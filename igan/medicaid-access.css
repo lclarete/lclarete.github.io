@@ -1,0 +1,68 @@
+.medicaid-access{--md-blue:#24659c;--md-active:#e7f2fd;--md-path:#466983;--md-alt:#805225}
+[data-theme=dark] .medicaid-access{--md-blue:#91c7ff;--md-active:#122a44;--md-path:#a0b8cd;--md-alt:#e4b079}
+.medicaid-access .md-journey{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.medicaid-access .md-diagram{overflow-x:auto;padding:9px}
+.medicaid-access .md-diagram svg{display:block;width:100%;min-width:900px;max-width:1500px;margin:auto}
+.medicaid-access .md-edge{fill:none;stroke:var(--md-path);stroke-width:1.6;marker-end:url(#md-arrow)}
+.medicaid-access .md-edge.md-alt{stroke:var(--md-alt);marker-end:url(#md-alt-arrow)}
+.medicaid-access .md-edge-label{fill:var(--ink);font:600 12px var(--sans);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.medicaid-access .ma-node rect,.medicaid-access .ma-node polygon{stroke:var(--md-path);fill:var(--paper)}
+.medicaid-access .ma-node:hover rect,.medicaid-access .ma-node:hover polygon,.medicaid-access .ma-node:focus-visible rect,.medicaid-access .ma-node:focus-visible polygon,.medicaid-access .ma-node.active rect,.medicaid-access .ma-node.active polygon{stroke:var(--ink);fill:color-mix(in srgb,var(--paper) 94%,var(--ink) 6%)}
+.medicaid-access .md-detail{padding:10px 14px;border-top:1px solid var(--line)}
+.medicaid-access .md-detail p{margin:0;font-size:13px;color:var(--muted)}
+.medicaid-access .md-detail strong{color:var(--ink);margin-inline-end:6px}
+.medicaid-access .md-detail a,.medicaid-access .md-note a,.medicaid-access .md-stat a,.medicaid-access td a{color:var(--md-blue)}
+.medicaid-access td a{font:inherit;text-decoration:underline;text-underline-offset:2px}
+.medicaid-access .md-note{font-size:12px;color:var(--muted);margin:7px 0}
+.medicaid-access .md-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.medicaid-access .md-stat{border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--paper)}
+.medicaid-access .md-stat strong{display:block;font-size:23px;color:var(--md-blue)}
+.medicaid-access .md-stat span{display:block;font-size:12px;color:var(--muted)}
+.medicaid-access .md-geography{container-type:inline-size;--md-map-none:#edf1f6;--md-map-suppressed:#a3acbb;--md-map-low:#bad7f3;--md-map-mid:#5395ce;--md-map-high:#205b94;--md-map-border:#657f96;margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 16px}
+[data-theme=dark] .medicaid-access .md-geography{--md-map-none:#20262e;--md-map-suppressed:#7b8798;--md-map-low:#426a96;--md-map-mid:#6299ca;--md-map-high:#a4d1fa;--md-map-border:#869bb0}
+.medicaid-access .md-map svg{display:block;width:100%;max-height:420px;margin:auto}
+.medicaid-access .md-map path{stroke:var(--md-map-border);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;fill:var(--md-map-none)}
+.medicaid-access .md-map path:hover,.medicaid-access .md-map path:focus-visible,.medicaid-access .md-map path[aria-pressed=true]{stroke:var(--ink);stroke-width:2.3;outline:none}
+.medicaid-access .md-map-legend,.medicaid-access .md-map-bottom{display:flex;gap:7px 15px;align-items:center;flex-wrap:wrap;font-size:12px}
+.medicaid-access .md-map-legend span{display:inline-flex;align-items:center;gap:5px}
+.medicaid-access .md-map-legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--md-map-border);border-radius:2px}
+.medicaid-access .md-geography [data-bin=missing]{fill:var(--md-map-none);background:var(--md-map-none)}
+.medicaid-access .md-geography [data-bin=suppressed]{fill:var(--md-map-suppressed);background:var(--md-map-suppressed)}
+.medicaid-access .md-geography [data-bin=low]{fill:var(--md-map-low);background:var(--md-map-low)}
+.medicaid-access .md-geography [data-bin=mid]{fill:var(--md-map-mid);background:var(--md-map-mid)}
+.medicaid-access .md-geography [data-bin=high]{fill:var(--md-map-high);background:var(--md-map-high)}
+.medicaid-access .md-map-bottom{justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.medicaid-access .md-map-detail{margin:0;font-weight:600}
+.medicaid-access .md-map-bottom button{font:inherit;color:var(--md-blue);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 7px;cursor:pointer}
+
+.medicaid-access .md-geo-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.medicaid-access .md-map-column,.medicaid-access .md-geo-data{min-width:0}
+.medicaid-access .md-geo-data{padding-left:14px;border-left:1px solid var(--line)}
+.medicaid-access .md-geo-grid h2{margin:0 0 4px;font-size:22px}
+.medicaid-access .md-geo-data .md-map-detail{font-size:12px;color:var(--muted);margin:0 0 8px}
+.medicaid-access .md-map-bottom{justify-content:flex-start}
+.medicaid-access .md-map-bottom button[aria-pressed=true]{background:var(--md-active);border-color:var(--md-blue);font-weight:700}
+.medicaid-access .md-table table{min-width:0;table-layout:fixed}
+.medicaid-access .md-table th,.medicaid-access .md-table td{width:auto;padding:8px;font-size:12px;overflow-wrap:anywhere}
+.medicaid-access .md-table th:first-child{width:48%;position:static;box-shadow:none}
+.medicaid-access .md-table th[scope=row]{font-size:13px;color:var(--ink);background:var(--paper)}
+.medicaid-access .md-table td{font-variant-numeric:tabular-nums}
+.medicaid-access .md-table small{font-weight:400}
+.medicaid-access .md-policy-active th[scope=row]{background:color-mix(in srgb,var(--paper) 96%,var(--ink) 4%)}
+@container(max-width:720px){.medicaid-access .md-geo-grid{grid-template-columns:1fr}.medicaid-access .md-geo-data{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
+
+.medicaid-access .md-state-meta{margin:0 0 9px}
+.medicaid-access .md-geo-data .md-map-detail{margin:0 0 2px}
+.medicaid-access .md-period{font-size:11px;color:var(--muted);margin:0}
+.medicaid-access .md-table .md-policy{display:block;margin-top:3px;font-size:11px;font-weight:400;line-height:1.3;white-space:normal;overflow-wrap:anywhere;color:var(--muted)}
+.medicaid-access .md-table .md-policy a{font:inherit;color:var(--md-blue);text-underline-offset:2px}
+
+:root:not([data-theme=dark]):has(#medicaid-access) {
+  --bg:#fff;
+  --paper:#fff;
+}
+:root:not([data-theme=dark]):has(#medicaid-access) .top,
+:root:not([data-theme=dark]) .medicaid-access,
+:root:not([data-theme=dark]) .medicaid-access .md-table thead th {
+  background:#fff;
+}

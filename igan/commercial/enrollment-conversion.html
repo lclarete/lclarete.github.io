@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Operations</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#172f46;--muted:#475e74;--line:#d7e3ef;--azure:#285b97;--highlight:#e8f2fc;--meter:#dceafb;--loss:#895024;--loss-ribbon:#e9c69e;--success:#166f64;--commercial:#356daf;--commercial-ribbon:#9cbfe8;--medicare:#168078;--medicare-ribbon:#a2d9ce;--medicaid:#7657a8;--medicaid-ribbon:#ceb9e8;--other:#657287;--other-ribbon:#c5cfdd;--badge-bg:#e7f1fc;--badge-text:#224b77;--stroke:#244d79}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--paper:#0b0b0b;--ink:#f4f6fa;--muted:#adbdd0;--line:#3a4656;--azure:#91c5ff;--highlight:#111e2c;--meter:#1e3046;--loss:#f2b77e;--loss-ribbon:#b97d4d;--success:#68d5be;--commercial:#79b5ff;--commercial-ribbon:#508ac7;--medicare:#62d9bd;--medicare-ribbon:#469d91;--medicaid:#c2a4f3;--medicaid-ribbon:#9472bc;--other:#bdc9d9;--other-ribbon:#75859b;--badge-bg:#162639;--badge-text:#d1e6ff;--stroke:#b0d6ff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.36 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+main{max-width:1340px;margin:auto;padding-inline:25px}
+.badge{font-size:11px;font-weight:700;background:var(--badge-bg);color:var(--badge-text);border-radius:5px;padding:3px 7px;white-space:nowrap}
+main{padding-block:17px 22px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px 15px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(23px,3.2vw,33px);line-height:1.12;letter-spacing:-.035em}
+.scope{color:var(--muted);font-size:12px;margin-top:2px}
+.summary-row,.barriers{display:grid;gap:11px}
+.summary-row{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);margin-bottom:12px;align-items:stretch}
+.summary-row.full{grid-template-columns:1fr}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.kpi,.card{background:var(--paper);border:1px solid var(--line);border-radius:9px;min-width:0}
+.kpi{border-left:3px solid var(--accent);padding:9px 9px 8px;display:grid;align-content:center;gap:4px}
+.kpi dt{font-size:12px;font-weight:730;color:var(--muted);line-height:1.24}
+.kpi dd{font-size:25px;line-height:1.13;font-weight:780;letter-spacing:-.029em;font-variant-numeric:tabular-nums}
+.kpi p{font-size:10.5px;color:var(--muted);line-height:1.25}
+.barriers{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}
+.barriers.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:10px 12px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:16px;line-height:1.2;letter-spacing:-.01em}
+.canvas-scroll{overflow-x:auto}
+canvas{width:100%;min-width:620px;height:330px;display:block}
+.coverage-chart{padding-bottom:8px}
+.coverage-chart h2{font-size:15px}
+.coverage-chart-scroll{overflow-x:auto}
+.rate-layout{--plot-height:116px;display:grid;grid-template-columns:30px 1fr;gap:5px;min-width:410px;margin-top:9px}
+.rate-axis{height:var(--plot-height);display:flex;flex-direction:column;justify-content:space-between;color:var(--muted);font-size:9px;text-align:right;padding-right:3px}
+.rate-groups{display:grid;grid-template-columns:repeat(var(--group-count),minmax(0,1fr));gap:6px}
+.coverage-group{min-width:0;padding:0 4px 3px;border-radius:5px}
+.coverage-group.coverage-active{background:var(--highlight)}
+.rate-columns{display:grid;grid-template-columns:repeat(var(--metric-count),minmax(0,1fr));gap:4px}
+.rate-cell{min-width:0;text-align:center}
+.plot{height:var(--plot-height);border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center}
+.plot-bar{height:var(--rate);width:min(62%,29px);background:var(--payer);border-radius:3px 3px 0 0;position:relative}
+.plot-value{position:absolute;bottom:100%;padding-bottom:2px;left:50%;transform:translateX(-50%);color:var(--ink);font-size:10px;font-variant-numeric:tabular-nums;font-weight:750;white-space:nowrap}
+.plot-label{font-size:9px;color:var(--muted);line-height:1.12;min-height:12px;margin-top:4px;white-space:nowrap}
+.rate-group-name{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:3px;color:var(--ink);font-size:11px;font-weight:730;text-align:center;line-height:1.16}
+.rate-group-name i{background:var(--payer);width:7px;height:7px;border-radius:50%;flex:none}
+.chart-base{font-size:10px;color:var(--muted);margin-top:3px}
+.reason-meter{height:5px;overflow:hidden;border-radius:4px;background:var(--meter)}
+.reason-meter i{display:block;height:100%;border-radius:4px}
+.barrier-title{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.barrier-title b{color:var(--loss);font-size:18px;letter-spacing:-.02em}
+.base{font-size:11px;color:var(--muted);margin:2px 0 6px}
+.reason-list{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.reason-list li{display:grid;grid-template-columns:minmax(0,1fr) 44px 19px;align-items:center;gap:5px;font-size:11.8px}
+.reason-list li:first-child{font-weight:740}
+.reason-list b{color:var(--loss);text-align:right;font-variant-numeric:tabular-nums}
+.reason-meter{height:4px;background:var(--meter)}
+.reason-meter i{background:var(--loss)}
+.flow-controls{display:flex;justify-content:space-between;align-items:center;gap:5px;min-height:22px;border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.flow-note{font-size:12px;color:var(--muted)}
+.flow-clear{font:inherit;font-size:11px;font-weight:700;color:var(--azure);background:none;border:0;padding:0 2px;cursor:pointer;white-space:nowrap}
+.flow-clear:focus-visible,canvas:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.barrier-panel{margin-top:12px}
+.barrier-sections{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:11px}
+.barrier-sections.only-access{grid-template-columns:1fr}
+.barrier-section-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 9px;margin-bottom:6px}
+.barrier-access{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.barrier-highlight{border-color:var(--azure);box-shadow:inset 0 0 0 1px var(--azure)}
+@media(max-width:690px){.barrier-sections,.barrier-access{grid-template-columns:1fr}}
+.empty{color:var(--muted);font-size:12px}.refill-note{font-size:10.5px;color:var(--muted);margin-top:5px}
+@media(max-width:890px){main{padding-inline:14px}.summary-row{grid-template-columns:minmax(0,1fr)}canvas{height:276px}.reason-list li{grid-template-columns:minmax(0,1fr) 20px 17px}}
+@media(max-width:610px){main{padding-inline:10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.barriers,.barriers.two{grid-template-columns:1fr}.reason-list li{grid-template-columns:minmax(0,1fr) 40px 18px}}
+</style>
+</head>
+<body><a href="/" style="display:block;padding:8px 16px;font:14px Arial;color:inherit;background:inherit">← livia.work</a>
+<main>
+<header class="toolbar">
+  <div><h1>Access Operations</h1><p class="scope" id="window"></p></div>
+  <span class="badge" id="demo">Demo data</span>
+</header>
+<div id="dashboard" aria-live="polite"></div>
+</main>
+<script>
+"use strict";
+const demoData={
+  day:30, refillGraceDays:7, illustrative:true,
+  groups:[
+    {id:"commercial",enrolled:130,access:111,filled:92,
+      unresolved:{counts:{authorizationPending:7,coverageDenied:4,documentationMissing:3,cost:3,unknown:2}},
+      afterAccess:{counts:{unreachable:6,declined:4,cost:4,shipping:3,unknown:2}},
+      refill:{due:66,onTime:56,counts:{reauthorization:4,prescription:2,contact:2,unknown:2}}},
+    {id:"medicare",enrolled:46,access:35,filled:26,
+      unresolved:{counts:{authorizationPending:4,coverageDenied:3,documentationMissing:1,cost:1,unknown:2}},
+      afterAccess:{counts:{unreachable:3,declined:2,cost:2,shipping:1,unknown:1}},
+      refill:{due:23,onTime:18,counts:{reauthorization:2,prescription:1,contact:1,unknown:1}}},
+    {id:"medicaid",enrolled:24,access:20,filled:14,
+      unresolved:{counts:{authorizationPending:1,coverageDenied:1,documentationMissing:1,cost:0,unknown:1}},
+      afterAccess:{counts:{unreachable:2,declined:2,cost:1,shipping:1,unknown:0}},
+      refill:{due:11,onTime:9,counts:{reauthorization:0,prescription:1,contact:1,unknown:0}}}
+  ]
+};
+const labels={
+  authorizationPending:"Prior authorization pending",coverageDenied:"Health plan denied coverage",
+  documentationMissing:"Missing clinic documentation",coverage:"Coverage or authorization",
+  cost:"Out-of-pocket cost",unreachable:"Pharmacy could not reach patient",
+  declined:"Patient deferred or declined",shipping:"Shipping not scheduled",
+  contact:"Patient contact or shipping",unknown:"Other or unknown",
+  reauthorization:"Reauthorization",prescription:"Prescription renewal"
+};
+const payerTypes=[
+  {id:"commercial",name:"Commercial",color:"var(--commercial)",light:"var(--commercial-ribbon)"},
+  {id:"medicare",name:"Medicare Part D",color:"var(--medicare)",light:"var(--medicare-ribbon)"},
+  {id:"medicaid",name:"Medicaid",color:"var(--medicaid)",light:"var(--medicaid-ribbon)"}
+];
+const rest={id:"other",name:"Other / unknown",color:"var(--other)",light:"var(--other-ribbon)"};
+const coverageMetrics=[
+  {id:"access",label:"Access confirmed",n:g=>g.access,d:g=>g.enrolled},
+  {id:"fill",label:"First fill",n:g=>g.filled,d:g=>g.enrolled},
+  {id:"refill",label:"On-time refill",n:g=>g.refill.onTime,d:g=>g.refill.due}
+];
+const number=new Intl.NumberFormat("en-US");
+const percent=new Intl.NumberFormat("en-US",{style:"percent",maximumFractionDigits:1});
+const sum=(groups,get)=>groups.reduce((n,g)=>n+get(g),0);
+const share=(n,d)=>d?n/d:0;
+const pct=(n,d)=>d?percent.format(n/d):"—";
+const isCount=v=>Number.isSafeInteger(v)&&v>=0;
+const root=document.getElementById("dashboard");
+let model,buckets,hasRefill,observer;
+function validReasons(values,expected){
+  if(!values||typeof values!=="object"||Array.isArray(values))return false;
+  return Object.entries(values).reduce((n,[key,v])=>Object.hasOwn(labels,key)&&isCount(v)?n+v:NaN,0)===expected;
+}
+function validGroup(g){
+  if(!g||![g.enrolled,g.access,g.filled].every(isCount)||g.access>g.enrolled||g.filled>g.access||
+    !validReasons(g.unresolved?.counts,g.enrolled-g.access)||!validReasons(g.afterAccess?.counts,g.access-g.filled))return false;
+  const r=g.refill;
+  return !r||[r.due,r.onTime].every(isCount)&&r.onTime<=r.due&&r.due<=g.filled&&validReasons(r.counts,r.due-r.onTime);
+}
+function totals(groups){
+  return {enrolled:sum(groups,g=>g.enrolled),access:sum(groups,g=>g.access),fill:sum(groups,g=>g.filled),
+    due:hasRefill?sum(groups,g=>g.refill.due):0,refill:hasRefill?sum(groups,g=>g.refill.onTime):0};
+}
+function kpi(label,value,note,accent){
+  return `<div class="kpi" style="--accent:${accent}"><dt>${label}</dt><dd>${value}</dd><p>${note}</p></div>`;
+}
+function compare(){
+  const metrics=coverageMetrics.filter(m=>m.id!=="refill"||hasRefill);
+  const shortLabels={access:"Access",fill:"First fill",refill:"Refill"};
+  return `<section class="card coverage-chart"><div class="card-head"><h2>Conversion by coverage</h2></div>
+    <div class="coverage-chart-scroll"><div class="rate-layout">
+      <div class="rate-axis" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+      <div class="rate-groups" style="--group-count:${buckets.length};--metric-count:${metrics.length}">
+      ${buckets.map(b=>`<section class="coverage-group" aria-label="${b.name}" data-coverage="${b.id}" style="--payer:${b.color}">
+        <div class="rate-columns">${metrics.map(m=>{
+          const n=sum(b.groups,m.n),d=sum(b.groups,m.d);
+          const detail=d?`${m.label}: ${number.format(n)} of ${number.format(d)} (${pct(n,d)})`:`${m.label}: no eligible patients`;
+          return `<div class="rate-cell" aria-label="${detail}" title="${detail}">
+            <div class="plot"><div class="plot-bar" style="--rate:${100*share(n,d)}%"><span class="plot-value">${pct(n,d)}</span></div></div>
+            <p class="plot-label">${shortLabels[m.id]}</p>
+          </div>`;
+        }).join("")}</div>
+        <h3 class="rate-group-name"><i aria-hidden="true"></i>${b.name}</h3>
+      </section>`).join("")}</div>
+    </div></div>
+    <p class="chart-base">Access and first fill: % of enrolled${hasRefill?" · On-time refill: % of refills due":""}</p>
+  </section>`;
+}
+function barrier(title,n,base,sub,groups,reasonCounts,foot="",highlight=false){
+  const reasonBase=n;
+  const rows=Object.keys(labels).map(key=>({key,n:sum(groups,g=>reasonCounts(g)[key]||0)}))
+    .filter(row=>row.n).sort((a,b)=>b.n-a.n);
+  return `<section class="card ${highlight?"barrier-highlight":""}"><div class="barrier-title"><h2>${title}</h2><b>${number.format(n)}</b></div>
+  <p class="base">${pct(n,base)} of ${number.format(base)} ${sub}</p>
+  ${rows.length?`<ul class="reason-list">${rows.map(({key,n})=>`<li><span>${labels[key]}</span>
+  <span class="reason-meter" aria-hidden="true"><i style="width:${100*share(n,reasonBase)}%"></i></span><b>${number.format(n)}</b></li>`).join("")}</ul>`:'<p class="empty">No cases recorded.</p>'}
+  ${foot?`<p class="refill-note">${foot}</p>`:""}</section>`;
+}
+function mountFlow(canvas,sources,onSelection){
+  const ctx=canvas.getContext("2d");
+  const clearButton=document.getElementById("clear-flow");
+  const note=document.getElementById("flow-note");
+  const flowNames={
+    enrolled:"Enrolled",access:"Access confirmed",noAccess:"Access not confirmed",
+    fill:"First fill",noFill:"No first fill after confirmed access"
+  };
+  let active=null,hover=null,geometry=null,keyboardIndex=-1,dpr=1;
+  const e=sum(sources,g=>g.enrolled),a=sum(sources,g=>g.access),f=sum(sources,g=>g.fill);
+  function eventData(stage,payer,n,base){
+    return {
+      key:stage+":"+(payer?.id||"all"),stage,payer:payer?.id||"",name:payer?.name||"All coverage",
+      label:flowNames[stage],n,base,basis:stage==="fill"||stage==="noFill"?"with confirmed access":"enrolled"
+    };
+  }
+  function caption(item){
+    if(!item){note.textContent="All coverage";return;}
+    note.textContent=`${item.name} · ${item.label} · ${number.format(item.n)} of ${number.format(item.base)} ${item.basis} (${pct(item.n,item.base)})`;
+  }
+  function layout(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    dpr=window.devicePixelRatio||1;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const x0=Math.round(w*.205),x1=Math.round(w*.51),x2=Math.round(w*.785);
+    const node=10,top=32,gap=14,scale=(h-top-39-(sources.length-1)*gap)/e;
+    const accessLossY=top+a*scale+20,fillLossY=top+f*scale+20;
+    const ribbons=[],nodes=[],targets=[];
+    function ribbon(from,to,y0,y1,data,color){
+      if(!data.n)return;
+      const start=from+node,end=to,distance=end-start,size=data.n*scale;
+      const c1=start+distance*.48,c2=end-distance*.48;
+      const path=new Path2D();
+      path.moveTo(start,y0);path.bezierCurveTo(c1,y0,c2,y1,end,y1);
+      path.lineTo(end,y1+size);path.bezierCurveTo(c2,y1+size,c1,y0+size,start,y0+size);path.closePath();
+      ribbons.push({path,data,color});
+    }
+    function box(x,y,data,color,labelX,labelY,align,tag=false){
+      if(!data.n)return;
+      const size=data.n*scale,label=data.stage==="enrolled"?data.name:
+        data.stage==="noFill"?"No first fill":data.label;
+      const shape=new Path2D();shape.rect(x,y,node,size);
+      const hit=new Path2D();
+      hit.rect(x-3,y-2,node+6,size+4);
+      ctx.font="650 12px system-ui";
+      const labelWidth=Math.max(24,ctx.measureText(label).width+9);
+      const labelLeft=align==="right"?labelX-labelWidth:align==="center"?labelX-labelWidth/2:labelX-4;
+      hit.rect(labelLeft,labelY-13,labelWidth,32);
+      nodes.push({shape,path:hit,data,color,label,labelX,labelY,align,tag,labelWidth});
+    }
+    let fromY=top,accessY=top,noAccessY=accessLossY,fillY=top,noFillY=fillLossY;
+    for(const p of sources){
+      ribbon(x0,x1,fromY,accessY,eventData("access",p,p.access,p.enrolled),p.light);
+      ribbon(x0,x1,fromY+p.access*scale,noAccessY,eventData("noAccess",p,p.enrolled-p.access,p.enrolled),"--loss-ribbon");
+      ribbon(x1,x2,accessY,fillY,eventData("fill",p,p.fill,p.access),p.light);
+      ribbon(x1,x2,accessY+p.fill*scale,noFillY,eventData("noFill",p,p.access-p.fill,p.access),"--loss-ribbon");
+      box(x0,fromY,eventData("enrolled",p,p.enrolled,e),p.color,x0-8,fromY+Math.max(5,p.enrolled*scale/2-4),"right");
+      fromY+=p.enrolled*scale+gap;accessY+=p.access*scale;noAccessY+=(p.enrolled-p.access)*scale;
+      fillY+=p.fill*scale;noFillY+=(p.access-p.fill)*scale;
+    }
+    box(x1,top,eventData("access",null,a,e),"--success",x1+node/2,top+a*scale/2-3,"center",true);
+    box(x1,accessLossY,eventData("noAccess",null,e-a,e),"--loss",x1+node/2,Math.min(h-17,accessLossY+(e-a)*scale+13),"center");
+    box(x2,top,eventData("fill",null,f,a),"--success",x2+node+8,top+f*scale/2-3,"left");
+    box(x2,fillLossY,eventData("noFill",null,a-f,a),"--loss",x2+node+8,fillLossY+Math.max(4,(a-f)*scale/2-3),"left");
+    targets.push(...nodes,...ribbons);
+    geometry={w,h,x0,x1,x2,node,ribbons,nodes,targets};
+    paint();
+  }
+  function related(item,pick){
+    if(!pick)return true;
+    if(pick.payer&&item.payer&&item.payer!==pick.payer)return false;
+    return pick.stage==="enrolled"||item.stage==="enrolled"||item.stage===pick.stage||
+      (item.stage==="access"&&(pick.stage==="fill"||pick.stage==="noFill"));
+  }
+  function paint(){
+    if(!geometry)return;
+    const {w,h,x0,x1,x2,node,ribbons,nodes}=geometry,pick=hover||active;
+    const colors=getComputedStyle(document.documentElement);
+    const color=value=>colors.getPropertyValue(value.replace(/^var\((--[\w-]+)\)$/,"$1")).trim()||value;
+    ctx.clearRect(0,0,w,h);
+    function text(value,x,y,align,font,color){
+      ctx.fillStyle=color;ctx.textAlign=align;ctx.font=font;
+      if(document.documentElement.dataset.theme==="dark"){
+        ctx.strokeStyle=colors.getPropertyValue("--paper").trim();
+        ctx.lineWidth=3;ctx.lineJoin="round";ctx.strokeText(value,x,y);
+      }
+      ctx.fillText(value,x,y);
+    }
+    for(const emphasised of [false,true]){
+      for(const r of ribbons){
+        if(related(r.data,pick)!==emphasised)continue;
+        ctx.globalAlpha=emphasised?1:.52;
+        ctx.fillStyle=color(r.color);ctx.fill(r.path);
+        if(pick&&r.data.key===pick.key){
+          ctx.strokeStyle=color("--stroke");ctx.lineWidth=1.15;ctx.stroke(r.path);
+        }
+      }
+    }
+    for(const n of nodes){
+      ctx.globalAlpha=related(n.data,pick)?1:.65;
+      ctx.fillStyle=color(n.color);ctx.fill(n.shape);
+      ctx.globalAlpha=1;
+      if(n.tag){
+        ctx.fillStyle=color("--paper");
+        ctx.beginPath();ctx.roundRect(n.labelX-n.labelWidth/2,n.labelY-12,n.labelWidth,32,5);ctx.fill();
+      }
+      text(n.label,n.labelX,n.labelY,n.align,"650 12px system-ui",color("--ink"));
+      const displayedCount=pick?.payer&&!n.data.payer&&n.data.stage===pick.stage
+        ?`${number.format(pick.n)} of ${number.format(n.data.n)}`:number.format(n.data.n);
+      text(displayedCount,n.labelX,n.labelY+15,n.align,"750 14px system-ui",color("--ink"));
+    }
+    ctx.globalAlpha=1;
+    for(const [heading,x] of [["ENROLLED",x0],["ACCESS DECISION",x1],["DISPENSING",x2]]){
+      text(heading,x+node/2,15,"center","750 11px system-ui",color("--muted"));
+    }
+  }
+  function locate(event){
+    if(!geometry)return null;
+    const rect=canvas.getBoundingClientRect();
+    const x=(event.clientX-rect.left)*canvas.width/rect.width;
+    const y=(event.clientY-rect.top)*canvas.height/rect.height;
+    return geometry.targets.find(t=>ctx.isPointInPath(t.path,x,y))?.data||null;
+  }
+  function choose(item){
+    active=item&&item.key!==active?.key?item:null;
+    hover=null;
+    clearButton.hidden=!active;
+    caption(active);
+    paint();
+    onSelection(active);
+  }
+  canvas.addEventListener("pointermove",event=>{
+    hover=locate(event);
+    canvas.style.cursor=hover?"pointer":"default";
+    caption(hover||active);
+    paint();
+  });
+  canvas.addEventListener("pointerleave",()=>{
+    hover=null;caption(active);paint();
+  });
+  canvas.addEventListener("click",event=>choose(locate(event)));
+  canvas.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){choose(null);return;}
+    if(event.key==="Enter"||event.key===" "){if(hover){event.preventDefault();choose(hover);}return;}
+    if(!["ArrowRight","ArrowDown","ArrowLeft","ArrowUp"].includes(event.key)||!geometry?.targets.length)return;
+    event.preventDefault();
+    const direction=["ArrowRight","ArrowDown"].includes(event.key)?1:-1;
+    const len=geometry.targets.length;
+    keyboardIndex=keyboardIndex<0?(direction===1?0:len-1):(keyboardIndex+direction+len)%len;
+    hover=geometry.targets[keyboardIndex].data;
+    caption(hover);paint();
+  });
+  canvas.addEventListener("blur",()=>{hover=null;caption(active);paint();});
+  clearButton.addEventListener("click",()=>{choose(null);canvas.focus();});
+  canvas.addEventListener("access-theme-change",paint);
+  layout();
+  const resize=new ResizeObserver(layout);
+  resize.observe(canvas);
+  return resize;
+}
+function renderBarriers(selection){
+  const cohort=selection?.payer?buckets.filter(b=>b.id===selection.payer):buckets;
+  const groups=cohort.flatMap(b=>b.groups);
+  const {enrolled:e,access:a,fill:f,due,refill}=totals(groups);
+  const scope=selection?.payer?selection.name:"All coverage";
+  for(const row of root.querySelectorAll("[data-coverage]")){
+    row.classList.toggle("coverage-active",row.dataset.coverage===selection?.payer);
+  }
+  const container=document.getElementById("access-barriers");
+  container.innerHTML=`<div class="barrier-sections ${hasRefill?"":"only-access"}">
+    <section aria-label="Access and first-fill barriers">
+      <div class="barrier-section-title"><h2>Access &amp; first-fill barriers</h2><p class="scope">${scope} · through day ${model.day}</p></div>
+      <div class="barrier-access">
+        ${barrier("Access not confirmed",e-a,e,"enrolled",groups,g=>g.unresolved.counts,"",selection?.stage==="noAccess")}
+        ${barrier("No first fill after access",a-f,a,"with confirmed access",groups,g=>g.afterAccess.counts,"",selection?.stage==="noFill")}
+      </div>
+    </section>
+    ${hasRefill?`<section aria-label="Refill follow-up">
+      <div class="barrier-section-title"><h2>Refill follow-up</h2><p class="scope">${scope}</p></div>
+      ${barrier("Late or missing refill",due-refill,due,"refills due",groups,g=>g.refill.counts,
+        `On time: by ${model.refillGraceDays} days after the expected date${f>due?` · ${number.format(f-due)} first fills not yet assessed`:""}`)}
+    </section>`:""}
+  </div>`;
+}
+function render(){
+  observer?.disconnect();
+  const groups=buckets.flatMap(b=>b.groups);
+  const {enrolled:e,access:a,fill:f,due,refill}=totals(groups);
+  const sources=buckets.map(b=>({...b,...totals(b.groups)})).filter(b=>b.enrolled);
+  const split=model.groups!=null;
+  root.innerHTML=`
+    <div class="summary-row ${split?"":"full"}"><dl class="kpis">
+      ${kpi("Enrolled",number.format(e),"Enrollment cohort","var(--commercial)")}
+      ${kpi("Access confirmed",pct(a,e),`${number.format(a)} of ${number.format(e)} enrolled`,"var(--success)")}
+      ${kpi("First fill",pct(f,e),`${number.format(f)} of ${number.format(e)} enrolled`,"var(--success)")}
+      ${kpi("Access not confirmed",number.format(e-a),`${pct(e-a,e)} of enrolled`,"var(--loss)")}
+      ${kpi("No first fill after access",number.format(a-f),`${pct(a-f,a)} of confirmed access`,"var(--loss)")}
+      ${hasRefill?kpi("On-time refill",pct(refill,due),`${number.format(refill)} of ${number.format(due)} due`,"var(--medicaid)"):""}
+    </dl>${split?compare():""}</div>
+      <section class="card"><div class="card-head"><h2>Access flow</h2><p class="scope">Patients</p></div>
+        ${e?`<div class="canvas-scroll"><canvas id="flow" tabindex="0" role="img" aria-describedby="flow-help" aria-label="${e} enrolled, ${a} with confirmed access, ${f} first fills. ${e-a} without confirmed access and ${a-f} without a first fill after access."></canvas></div>
+          <p class="sr-only" id="flow-help">Use the arrow keys to explore the diagram. Enter selects the current item. Escape clears the selection.</p>
+          <div class="flow-controls"><p class="flow-note" id="flow-note" aria-live="polite">All coverage</p><button class="flow-clear" type="button" id="clear-flow" hidden>Clear selection</button></div>`:'<p class="empty">No enrollments in this cohort.</p>'}
+      </section>
+    <div class="barrier-panel" id="access-barriers" aria-live="polite"></div>`;
+  const canvas=document.getElementById("flow");
+  renderBarriers(null);
+  if(canvas)observer=mountFlow(canvas,sources,renderBarriers);
+}
+window.setTrutaknaFunnelData=function(data){
+  if(!data||!isCount(data.day))throw new TypeError("Invalid dashboard data.");
+  const split=Array.isArray(data.groups);
+  const groups=split?data.groups:[data];
+  if(!groups.length||!groups.every(validGroup))throw new TypeError("Invalid access counts.");
+  hasRefill=groups.every(g=>g.refill);
+  if(hasRefill&&!isCount(data.refillGraceDays))throw new TypeError("Invalid refill window.");
+  model=data;
+  buckets=split?payerTypes.map(p=>({...p,groups:groups.filter(g=>g.id===p.id)})).filter(b=>b.groups.length):[];
+  const other=split?groups.filter(g=>!payerTypes.some(c=>c.id===g.id)):groups;
+  if(other.length)buckets.push({...rest,name:split?rest.name:"Enrolled",groups:other});
+  document.getElementById("demo").hidden=!data.illustrative;
+  document.getElementById("window").textContent=`Access and first fill by day ${data.day} after enrollment`;
+  render();
+};
+const embedded=new URLSearchParams(location.search).get("embed")==="1"&&window.frameElement;
+const themeRoot=embedded?window.parent.document.documentElement:null;
+function syncTheme(){
+  document.documentElement.dataset.theme=themeRoot
+    ? themeRoot.dataset.theme||""
+    : localStorage.getItem("igan-theme")==="dark"?"dark":"";
+  document.getElementById("flow")?.dispatchEvent(new Event("access-theme-change"));
+}
+syncTheme();
+if(themeRoot){
+  new MutationObserver(syncTheme).observe(themeRoot,{attributes:true,attributeFilter:["data-theme"]});
+}
+window.setTrutaknaFunnelData(demoData);
+
+if (embedded) {
+  const frame = embedded;
+  const content = document.querySelector("main");
+  const resizeFrame = () => {
+    const height = Math.ceil(content.getBoundingClientRect().bottom + window.scrollY);
+    frame.style.height = height + "px";
+  };
+  const observer = new ResizeObserver(resizeFrame);
+  observer.observe(content);
+  resizeFrame();
+}
+</script>
+</body>
+</html>

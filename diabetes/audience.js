@@ -1,0 +1,15 @@
+import {barList,dataTable,lineChart,measures} from './charts.js';
+import {card,pair} from './epidemiology.js';
+const cgStudy='https://pmc.ncbi.nlm.nih.gov/articles/PMC10387903/';
+const deviceCount='https://storage.googleapis.com/investably-app-documents/iYqh7TjYLZSij5q7l1Qh/documents/MODD_InvestorPresentation_September2026.pdf';
+export const cgmSources=[['BRFSS · CGM and fingerstick monitoring study',cgStudy],['BRFSS · Annual survey data','https://www.cdc.gov/brfss/annual_data/annual_data.htm'],['ADA · Claims by payer, Figure 6','https://diabetes.org/sites/default/files/2025-06/ADA-CGM-Covg-Report-Patient-and-HCP-Experience-of-Access-and-Choice-6-17-25.pdf'],['Modular Medical · 2024 U.S. estimates attributed to Seagrove Partners',deviceCount]];
+export const cgmMedicare={title:'CGM use among adults with type 2 diabetes on insulin',unit:'% of insulin-treated members in the Medicare Advantage study',format:'percent',labels:[2021,2022,2023],series:[['Used a CGM',[4.8,10.2,13.7]]],source:'https://pubmed.ncbi.nlm.nih.gov/41760572/'};
+export const cgmHistory={title:'Continuous glucose monitoring in BRFSS',unit:'Reported use per 10,000 surveyed adults with diagnosed diabetes',format:'rate',labels:[2014,2015,2016,2017,2018,2019,2020],series:[['Reported CGM use',[1.31,4.37,.30,6.12,4.28,16.55,7.29]]],source:cgStudy};
+export function monitor(){
+  return card('Who uses a continuous glucose monitor?',measures([['≈3.7M','U.S. users with type 1 or type 2 diabetes · 2024'],['50.3 years','Mean age of CGM users in the historical BRFSS study']])+
+    `<div class="matrix-grid">${[['Sex',[['Women',50.4],['Men',49.6]]],['Education',[['Less than high school',9.4],['High school',15.3],['Beyond high school',75.4]]],['Household income',[['Below $75,000',51.5],['$75,000 or more',48.5]]],['Race and ethnicity',[['White',71],['Black',12.5],['Hispanic',11.7],['Asian American, Native Hawaiian or Pacific Islander',4],['Multiracial or other',0.7]]]].map(([g,rows])=>`<section><h3>${g}</h3>${barList(rows)}</section>`).join('')}</div><p class="reading">In the 2014–20 study, 48.5% of CGM users reported income of at least $75,000, versus 22.0% of frequent fingerstick users.</p>`)+
+    lineChart(cgmMedicare)+lineChart(cgmHistory)+pair(
+    card('CGM users across survey periods',dataTable(['Characteristic','2014–16','2017–20','Pooled'],[['Respondents','35','196','231'],['Women','33.2%','53.9%','51.4%'],['Mean age, years','53.3','48.7','49.3'],['Beyond high school','81.8%','70.9%','72.2%']])+'<p class="reading">Survey-weighted reconstruction. The earlier period contains 35 respondents.</p>'),
+    card('Public payers for CGM claims',`<p class="axis-unit">Share of claims across the three public programs · 2022</p>${barList([['Traditional Medicare',52],['Medicare Advantage',23],['Medicaid',25]])}`))+
+    card('CGM and frequent fingerstick users',dataTable(['Characteristic','CGM','Fingerstick'],[['Mean age','50.3 years','56.1 years'],['Employed','59.6%','30.6%'],['Household income of $75,000+','48.5%','22.0%'],['Insured','99.7%','95.4%']]));
+}

@@ -1,0 +1,39 @@
+{
+  "biopsy_cohort": {
+    "n": 4375,
+    "mean_age": 47.7,
+    "male_pct": 62.7,
+    "known_race_n": 2998,
+    "race_pct_known_race_denominator": {"White": 72.4, "Black": 7.5, "Hispanic": 7.7, "Asian": 8.2},
+    "hypertension_pct_available_subset": 88.3,
+    "hematuria_pct_available_subset": 93.3,
+    "mean_egfr_available_subset": 44.2,
+    "ckd_stage_3_plus_pct_available_subset": 74.6,
+    "proteinuria_value_available_pct": 52.1,
+    "mean_proteinuria_g_day": 4.2,
+    "source": "Clinicopathological Characteristics of Adult IgA Nephropathy in the United States",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10496075/"
+  },
+  "biopsy_confirmed_diverse_cohort": {
+    "n": 378,
+    "race_pct": {"African American_Black": 19.3, "Asian": 15.6, "American Indian": 2.1, "Latino_Hispanic": 12.4, "White": 42.1, "Other": 0.8, "Unknown": 9.8},
+    "mean_age": 41.1,
+    "median_age": 40,
+    "age_pct": {"under_18": 7.4, "18_24": 12.4},
+    "source": "The incidence and prevalence of immunoglobulin A nephropathy in the United States",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11659967/"
+  },
+  "kidney_failure_usrds": {
+    "n": 10101,
+    "mean_age": 47.7,
+    "male_pct": 65.8,
+    "race_pct": {"White": 75.8, "Asian": 14.3, "Black": 6.4, "Native_Hawaiian_or_Pacific_Islander": 1.7, "Other": 1.8},
+    "hypertension_pct": 87.5,
+    "diabetes_pct": 12.9,
+    "initial_in_center_hemodialysis_pct": 63.1,
+    "initial_transplant_pct": 15.1,
+    "source": "USRDS IgAN-attributed kidney failure cohort, 2008–2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/"
+  }
+}
+

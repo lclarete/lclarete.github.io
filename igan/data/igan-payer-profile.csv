@@ -1,0 +1,19 @@
+payer,source,study_period,cohort,metric,value,unit,denominator,source_url
+Medicaid,Optum Market Clarity,2007-01 to 2021-03,All identified IgAN patients,Medicaid at baseline,1372,patients,9984,https://pmc.ncbi.nlm.nih.gov/articles/PMC10457441/
+Medicaid,Optum Market Clarity,2007-07 to 2020-09,Adults with linked claims,Medicaid at baseline,92,patients,813,https://pmc.ncbi.nlm.nih.gov/articles/PMC10457441/
+Medicaid,USRDS,2008–2018,All treated kidney failure attributed to IgAN,Medicaid at registration,1682,patients,10101,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicaid,USRDS,2008–2018,Medicare Parts A and B subgroup,Medicaid at registration,406,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Median age at registration,65,years,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Mean age at registration,59.7,years,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Age standard deviation,17.1,years,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Male,1130,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,"Female, by difference",566,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,White,1372,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Asian,155,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Black,108,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Native Hawaiian / Other Pacific Islander,22,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Other race,39,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Median eGFR at registration,8.8,mL/min/1.73 m²,,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,History of hypertension,1506,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Diabetes,395,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6
+Medicare,USRDS,2008–2018,Medicare Parts A and B subgroup,Congestive heart failure,276,patients,1696,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/pdf/#page=6

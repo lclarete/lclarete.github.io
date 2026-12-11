@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A research dashboard on diabetes in the United States, from diagnosis and care to public interest and the market.">
+<title>Diabetes research · Perspective</title><link rel="stylesheet" href="style.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="research.css?v=perspective-us-nov18"><link rel="stylesheet" href="caregiver.css?v=perspective-us-nov18"><link rel="stylesheet" href="industry.css?v=perspective-us-nov18"><link rel="stylesheet" href="pain.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="atlas.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="fda-timeline.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="glucose-prices.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="market-accounts.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="physician-workforce.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="organizations.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="treatment-accounts.css?v=perspective-us-nov18">
+<link rel="stylesheet" href="industry-explore.css?v=perspective-industry-nov18">
+<link rel="stylesheet" href="report-layout.css?v=us-research-20261118b">
+<link rel="stylesheet" href="chart-inspection.css?v=us-research-20261118b">
+<link rel="stylesheet" href="clinical.css?v=us-diabetes-20261119a">
+<link rel="stylesheet" href="epidemiology.css?v=state-cases-19b">
+<link rel="stylesheet" href="cost-care.css?v=us-diabetes-20261118c">
+<link rel="stylesheet" href="spending-map.css?v=us-diabetes-20261118c">
+<script>
+(function () {
+  var preference;
+  try { preference = localStorage.getItem('diabetes-research-theme'); } catch (_) {}
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var manual = preference === 'dark' || preference === 'light';
+  var active = manual ? preference : (system.matches ? 'dark' : 'light');
+  function apply(theme) {
+    active = theme;
+    document.documentElement.dataset.theme = theme;
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      document.getElementById('theme-toggle-state').textContent = theme === 'dark' ? 'On' : 'Off';
+    }
+  }
+  apply(active);
+  document.addEventListener('DOMContentLoaded', function () {
+    apply(active);
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      manual = true;
+      apply(active === 'dark' ? 'light' : 'dark');
+      try { localStorage.setItem('diabetes-research-theme', active); } catch (_) {}
+    });
+  });
+  function sync(event) { if (!manual) apply(event.matches ? 'dark' : 'light'); }
+  if (system.addEventListener) system.addEventListener('change', sync);
+  else if (system.addListener) system.addListener(sync);
+})();
+</script>
+<link rel="stylesheet" href="dark-theme.css?v=20261207-dark1">
+<link rel="stylesheet" href="research-overview.css?v=20261207b">
+<style>.d-dashboard .d-journey a{min-height:112px;justify-content:center}.d-dashboard .d-journey b{font-size:clamp(23px,2.2vw,32px);line-height:1.2;letter-spacing:-.025em;color:var(--d-ink);white-space:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}.d-dashboard .d-journey small,.d-dashboard .d-journey span{font-size:12px;line-height:1.35}.patient-path .stage-evidence strong{font-size:clamp(26px,2.8vw,38px)!important;line-height:1.2!important;font-variant-numeric:tabular-nums;white-space:normal}.patient-path .stage-evidence{min-height:70px;align-items:center}.patient-path .stage-number{font-size:16px!important}.patient-path .stage-evidence span{line-height:1.5}</style><style>.mi-report{display:grid;gap:28px;min-width:0}.mi-report h1{margin:0}.mi-report h2{font-size:20px;margin:0 0 12px}.mi-report p{max-width:none;margin:0 0 14px;line-height:1.65}.mi-report section{border-top:1px solid var(--line);padding-top:22px;min-width:0}.mi-report table{width:100%;font-variant-numeric:tabular-nums}.mi-report .value-table{overflow-x:auto;margin-bottom:14px}.mi-report th,.mi-report td{padding:10px;text-align:right}.mi-report th:first-child{text-align:left}.mi-report .mi-note{font-size:13px}.mi-report ol{padding-left:22px;line-height:1.8}</style></head><body><a href="/" style="display:block;padding:8px 16px;font:14px Arial;color:inherit;background:inherit">← livia.work</a>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span>Dark mode</span><span id="theme-toggle-state" class="theme-toggle-state" aria-hidden="true">Off</span></button>
+    <nav aria-label="Dashboard chapters" id="mobile-navigation"></nav>
+    <nav aria-label="Main navigation" id="navigation"></nav>
+    <div class="side-bottom"><span class="live-dot"></span>Research edition<small>Sources checked<br>November 18, 2026</small></div>
+  </aside>
+  <main id="main-content" tabindex="-1"><p class="loading-message" role="status">Loading research data…</p></main>
+</div>
+<dialog id="dialog"><button class="close" id="close">Close ×</button><div id="dialog-body"></div></dialog>
+<div id="compare-bar" hidden></div>
+<script type="importmap">{"imports":{"./app.js":"./app.js?v=market-intelligence-20261211","./atlas-figures.js":"./atlas-figures.js?v=perspective-us-nov18","./audience.js":"./audience.js?v=perspective-us-nov18","./caregiver-pages.js":"./caregiver-pages.js?v=us-research-20261118b","./charts.js":"./charts.js?v=state-cases-19b","./clinical.js":"./clinical.js?v=us-diabetes-20261119a","./collection-data.js":"./collection-data.js?v=perspective-industry-nov18","./data.js":"./data.js?v=perspective-us-nov18","./device-catalog.js":"./device-catalog.js?v=perspective-industry-nov18","./device-products.js":"./device-products.js?v=perspective-industry-nov18","./ecosystem.js":"./ecosystem.js?v=perspective-us-nov18","./epidemiology.js":"./epidemiology.js?v=state-cases-19b","./evidence.js":"./evidence.js?v=perspective-us-nov18","./fda-decisions.js":"./fda-decisions.js?v=perspective-us-nov18","./fda-timeline.js":"./fda-timeline.js?v=us-research-20261118b","./geography.js":"./geography.js?v=state-cases-19b","./glucose-prices.js":"./glucose-prices.js?v=perspective-us-nov18","./healthcare.js":"./healthcare.js?v=us-diabetes-20261118c","./industry-pages.js":"./industry-pages.js?v=perspective-industry-nov18","./map-data.js":"./map-data.js?v=perspective-us-nov18","./market-accounts.js":"./market-accounts.js?v=us-research-20261118b","./market-signals.js":"./market-signals.js?v=perspective-us-nov18","./nonprofit-data.js":"./nonprofit-data.js?v=perspective-us-nov18","./organizations.js":"./organizations.js?v=us-research-20261118b","./pain-data.js":"./pain-data.js?v=perspective-us-nov18","./patient-journey.js":"./patient-journey.js?v=perspective-us-nov18","./patient-pain.js":"./patient-pain.js?v=perspective-us-nov18","./patient-research.js":"./patient-research.js?v=us-research-20261118b","./patient-routines.js":"./patient-routines.js?v=perspective-us-nov18","./physician-workforce.js":"./physician-workforce.js?v=perspective-us-nov18","./professionals.js":"./professionals.js?v=perspective-us-nov18","./public-discussion.js":"./public-discussion.js?v=perspective-us-nov18","./system-pages.js":"./system-pages.js?v=perspective-us-nov18","./treatment-accounts.js":"./treatment-accounts.js?v=us-diabetes-20261118c","./treatment-drugs.js":"./treatment-drugs.js?v=perspective-us-nov18","./treatment-evolution.js":"./treatment-evolution.js?v=perspective-industry-nov18","./treatment-figures.js":"./treatment-figures.js?v=us-research-20261118b","./treatment-milestones.js":"./treatment-milestones.js?v=perspective-industry-nov18","./treatment-service-data.js":"./treatment-service-data.js?v=perspective-us-nov18","./glucose-overview.js":"./glucose-overview.js?v=state-cases-19b","./national-glucose.js":"./national-glucose.js?v=us-diabetes-20261118c","./clinical-figure.js":"./clinical-figure.js?v=us-research-20261118b","./spending-map.js":"./spending-map.js?v=us-diabetes-20261118c"}}</script>
+<script type="module" src="app.js?v=market-intelligence-20261211"></script>
+</body></html>

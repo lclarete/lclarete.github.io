@@ -1,0 +1,27 @@
+cohort,dimension,category,count,denominator,percent,source
+Optum Market Clarity,age,Under 18,802,9984,8.03,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,age,18–45,4106,9984,41.13,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,age,46–65,3848,9984,38.54,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,age,Over 65,1224,9984,12.26,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,age,Unknown,4,9984,0.04,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_sex,Female,4271,9984,42.78,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_sex,Male,5707,9984,57.16,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_sex,Unknown,6,9984,0.06,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,race,White,7401,9984,74.13,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,race,Asian,958,9984,9.60,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,race,Black,481,9984,4.82,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,race,Other or unknown,1144,9984,11.46,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,hispanic_ethnicity,Hispanic,815,9984,8.16,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,hispanic_ethnicity,Not Hispanic,8228,9984,82.41,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,hispanic_ethnicity,Unknown,941,9984,9.43,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,insurance,Commercial,5726,9984,57.35,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,insurance,Medicare,2235,9984,22.39,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,insurance,Medicaid,1372,9984,13.74,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,insurance,Other payer,236,9984,2.36,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,insurance,Uninsured,254,9984,2.54,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,insurance,Unknown,161,9984,1.61,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_region,Northeast,1670,9984,16.73,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_region,Midwest,4523,9984,45.30,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_region,South,1748,9984,17.51,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_region,West,1626,9984,16.29,https://doi.org/10.1016/j.xkme.2023.100693
+Optum Market Clarity,recorded_region,Other or unknown,417,9984,4.18,https://doi.org/10.1016/j.xkme.2023.100693

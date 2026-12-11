@@ -1,0 +1,17 @@
+:root:not([data-theme=dark]):has(#commercial-access) {
+  --bg:#fff;
+  --paper:#fff;
+}
+:root:not([data-theme=dark]):has(#commercial-access) .top,
+:root:not([data-theme=dark]) #commercial-access,
+:root:not([data-theme=dark]) #commercial-access .md-table thead th {
+  background:#fff;
+}
+#commercial-access .md-geography [data-bin=formulary] {
+  fill:var(--md-map-none);
+  background:var(--md-map-none);
+  stroke-dasharray:3 2;
+}
+#commercial-access .md-map-legend [data-bin=formulary] {
+  border-style:dashed;
+}

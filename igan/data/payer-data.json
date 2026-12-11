@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "updated": "2026-12-05",
+    "scope": "Public payer context for IgA nephropathy and kidney failure care",
+    "limitation": "Public CMS data do not provide a national IgAN-specific Medicare or Medicaid claims extract. IgAN-specific cost and utilization estimates remain anchored to published Optum and USRDS analyses; CMS files provide payer context and kidney-failure delivery-system measures."
+  },
+  "medicaid": {
+    "source": "CMS 2026 Medicaid and CHIP Beneficiary Profile",
+    "url": "https://www.medicaid.gov/medicaid/quality-of-care/downloads/beneficiary-profile-2026.pdf",
+    "year": 2024,
+    "total_expenditures_billions": 977.4,
+    "service_category_expenditures_billions": {
+      "managed_care": 509,
+      "long_term_care": 191,
+      "physician_laboratory_other": 129,
+      "inpatient": 72,
+      "prescription_drugs": 22,
+      "administrative": 42
+    },
+    "beneficiary_profile_year": 2023,
+    "beneficiary_profile": {
+      "total_enrollment_millions": 94.0,
+      "total_expenditures_billions": 877.2,
+      "people_with_disabilities": {"enrollment_millions": 9.3, "enrollment_share": 9.9, "expenditures_billions": 255.6, "expenditure_share": 29.1, "average_per_beneficiary": 27579},
+      "aged_65_plus": {"enrollment_millions": 9.6, "enrollment_share": 10.2, "expenditures_billions": 188.4, "expenditure_share": 21.5, "average_per_beneficiary": 19674}
+    }
+  },
+  "medicare": {
+    "sources": [
+      {"name": "CMS Program Statistics: Medicare Part A & B", "url": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/cms-program-statistics-medicare-part-a-part-b-all-types-of-service"},
+      {"name": "USRDS ESRD Admission Tool", "url": "https://tools.usrds.org/ESRDAdmission/"},
+      {"name": "CMS Dialysis Facility Data", "url": "https://data.cms.gov/provider-data/topics/dialysis-facilities"}
+    ],
+    "available_measures": ["inpatient admissions", "hospital days", "emergency utilization", "dialysis modality", "transplant waitlist", "facility quality", "Part A/B payments by service type"],
+    "igan_specific_published_values": {"kidney_failure_cohort": 10101, "medicare_subgroup_inpatient_share": 74.4, "medicare_subgroup_ed_share": 67.3, "medicare_subgroup_mean_cost_pppm": 6293}
+  }
+}
+
