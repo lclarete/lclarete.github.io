@@ -1,0 +1,36 @@
+name: Migrate portfolio dashboards
+on:
+  push:
+    paths:
+      - '.github/workflows/migrate-dashboards.yml'
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy complete public dashboards
+        run: |
+          git clone --depth 1 https://github.com/lclarete-test/gmbny.git /tmp/gmbny
+          git clone --depth 1 https://github.com/lclarete-test/IGAN.git /tmp/igan
+          mkdir -p diabetes igan
+          cp -a /tmp/gmbny/diabetes-product/. diabetes/
+          rsync -a --exclude=.git --exclude=.github /tmp/igan/ igan/
+          python3 - <<'PY'
+          from pathlib import Path
+          for folder in ('diabetes','igan'):
+              for p in Path(folder).rglob('*.html'):
+                  s=p.read_text()
+                  import re
+                  s=re.sub(r'(<body\b[^>]*>)',r'\1<a href="/" style="display:block;padding:8px 16px;font:14px Arial;color:inherit;background:inherit">← livia.work</a>',s,count=1,flags=re.I)
+                  p.write_text(s)
+          p=Path('index.html')
+          s=p.read_text().replace('https://lclarete-test.github.io/gmbny/diabetes-product/','/diabetes/').replace('https://lclarete-test.github.io/IGAN/','/igan/')
+          p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diabetes igan index.html
+          git diff --cached --quiet || git commit -m "Migrate complete diabetes and IgAN dashboards to portfolio"
+          git push
