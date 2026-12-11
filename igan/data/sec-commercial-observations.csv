@@ -1,0 +1,9 @@
+brand,period,metric,value,unit,indication_scope,source_url
+Tarpeyo,2023,new_patient_enrollments,1753,patients,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465924051960/tm2412634d1_ex99-1.htm
+Tarpeyo,2024 Q1,new_patient_enrollments,705,patients,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465924064706/tm2415442d1_ex99-1.htm
+Filspari,2026 Q1,new_patient_start_forms,993,forms,IgAN,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000041/a2026q1_8-kxex991.htm
+Filspari,2026 Q2,new_patient_start_forms,2012,forms,IgAN + FSGS,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000062/a2026q2_8-kxex991.htm
+Filspari,2026 Q3,new_patient_start_forms,1932,forms,IgAN + FSGS,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000074/a2026q3_8-kxex991.htm
+Trutakna,2026-09-15,cumulative_patient_start_forms,350,forms lower bound,IgAN,https://www.sec.gov/Archives/edgar/data/1831828/000119312526391280/d32300dex991.htm
+Trutakna,2026-11-05,cumulative_patient_start_forms,700,forms approximate,IgAN,https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm
+Fabhalta,2026 Q3,global_net_sales,237000000,USD,All indications,https://www.sec.gov/Archives/edgar/data/1114448/000111444826000014/a261027-99_1.htm
