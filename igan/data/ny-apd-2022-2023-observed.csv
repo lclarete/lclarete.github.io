@@ -1,0 +1,9 @@
+brand,year,payer,unique_members,dispensings
+Tarpeyo,2022,Commercial,18,81
+Tarpeyo,2023,Commercial,43,213
+Tarpeyo,2022,Medicare,13,31
+Tarpeyo,2023,Medicare,15,77
+Tarpeyo,2022,NYS Programs,26,83
+Tarpeyo,2023,NYS Programs,66,322
+Filspari,2023,Commercial,17,59
+Filspari,2023,NYS Programs,30,121
