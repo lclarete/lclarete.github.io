@@ -52,3 +52,18 @@ Voyxact,med,2026 H1,619,claims,All indications,
 Voyxact,public,2026 H1,944,claims + prescriptions,All indications,"Gross public events, no patient linkage"
 Trutakna,mfr,2026 Sep 15,350,cumulative PSFs,IgAN,More than
 Trutakna,mfr,2026 Nov 5,700,cumulative PSFs,IgAN,Approximate
+Tarpeyo,total,2022,608,published dispensing events,All indications,"Medicare Part D 179, Medicaid 348, NY commercial 81. Medicaid includes only published cells"
+Tarpeyo,total,2023,2380,published dispensing events,All indications,"Medicare Part D 1,061, Medicaid 1,106, NY commercial 213"
+Tarpeyo,total,2024,4093,published dispensing events,All indications,"Medicare Part D 2,385, Medicaid 1,708"
+Tarpeyo,total,2025,6608,published dispensing events,All indications,"Medicare Part D 3,758, Medicaid 2,850. +61.5% vs 2024 with matching source coverage"
+Tarpeyo,total,2026 H1,3258,published dispensing events,All indications,"Medicare Part D 1,896, Medicaid 1,362"
+Filspari,total,2023,805,published dispensing events,All indications,"Medicare Part D 426, Medicaid 320, NY commercial 59. Medicaid includes only published cells"
+Filspari,total,2024,3544,published dispensing events,All indications,"Medicare Part D 2,074, Medicaid 1,470"
+Filspari,total,2025,7641,published dispensing events,All indications,"Medicare Part D 4,761, Medicaid 2,880. +115.6% vs 2024 with matching source coverage"
+Filspari,total,2026 H1,5820,published dispensing events,Includes FSGS from Q2 2026,"Medicare Part D 3,817, Medicaid 2,003"
+Fabhalta,total,2024,955,published dispensing events,All indications,"Medicare Part D 724, Medicaid 231. Medicaid includes only published cells"
+Fabhalta,total,2025,2659,published dispensing events,All indications,"Medicare Part D 1,870, Medicaid 789"
+Fabhalta,total,2026 H1,1899,published dispensing events,All indications,"Medicare Part D 1,323, Medicaid 576"
+Vanrafia,total,2025,367,published dispensing events,All indications,"Medicare Part D 240, Medicaid 127. Medicaid includes only published cells"
+Vanrafia,total,2026 H1,857,published dispensing events,All indications,"Medicare Part D 535, Medicaid 322"
+Voyxact,total,2026 H1,944,published dispensing events,All indications,"Medicare Part D 619, Medicaid 325"

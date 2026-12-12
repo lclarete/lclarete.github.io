@@ -1,0 +1,13 @@
+brand,period,medicare_part_d_claims,medicaid_prescriptions,total,unit,prior_period,prior_total,yoy_change_pct,scope,medicare_source_id,medicaid_source_id,status
+Tarpeyo,2023,1061,1106,2167,dispensing events,,,,All indications,D annual,SDUD 2023,Observed public coverage
+Tarpeyo,2024,2385,1708,4093,dispensing events,2023,2167,88.88,All indications,D annual,SDUD 2024,Observed public coverage
+Tarpeyo,2025,3758,2850,6608,dispensing events,2024,4093,61.45,All indications,D interim,SDUD 2025,Observed public coverage
+Tarpeyo,2026 H1,1896,1362,3258,dispensing events,,,,All indications,D interim,SDUD 2026,Observed public coverage
+Filspari,2024,2074,1470,3544,dispensing events,,,,All indications,D annual,SDUD 2024,Observed public coverage
+Filspari,2025,4761,2880,7641,dispensing events,2024,3544,115.6,All indications,D interim,SDUD 2025,Observed public coverage
+Filspari,2026 H1,3817,2003,5820,dispensing events,,,,Includes FSGS from Q2,D interim,SDUD 2026,Observed public coverage
+Fabhalta,2025,1870,789,2659,dispensing events,,,,All indications,D interim,SDUD 2025,Observed public coverage
+Fabhalta,2026 H1,1323,576,1899,dispensing events,,,,All indications,D interim,SDUD 2026,Observed public coverage
+Vanrafia,2026 H1,535,322,857,dispensing events,,,,All indications,D interim,SDUD 2026,Observed public coverage
+Voyxact,2026 H1,619,325,944,dispensing events,,,,All indications,D interim,SDUD 2026,Observed public coverage
+Trutakna,2026 H1,,,,,,,,,,,Launch after the reporting period
