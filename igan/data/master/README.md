@@ -1,8 +1,10 @@
 # US IgA nephropathy | 11 December 2026
 
-Open igan.duckdb from the download or import the CSV tables with identifiers as text. The database has 22 tables. The main observations table and forecast-observations.csv contain the same rows. The category extracts repeat those rows for convenience. Join source_id to sources. Blank publication dates are unknown. Dates for government releases can be revision dates. The hashes refer to the source bytes examined, including uploaded ZIP containers where applicable. A screened filing was checked for relevant terms and may contain no usable metrics.
+Open igan.duckdb from the download or import the CSV tables with identifiers as text. The database has 23 tables. The main observations table and forecast-observations.csv contain the same rows. The category extracts repeat those rows for convenience. Join source_id to sources. Blank publication dates are unknown. Dates for government releases can be revision dates. The hashes refer to the source bytes examined, including uploaded ZIP containers where applicable. A screened filing was checked for relevant terms and may contain no usable metrics.
 
 ## Counting rules
+
+* The total table combines national Medicare Part D and Medicaid dispensing events for each brand and matching period with published components. It includes year-over-year change where the same period is available. The H1 2026 period precedes Trutakna launch. Commercial volumes and manufacturer-reported counts are outside this total.
 
 * H1 2026 covers January through June. CMS reports year-to-date totals here. A standalone Q2 or unique beneficiaries across periods cannot be inferred. Dosage units are absent from the interim file.
 * Public events add Part D claims and SDUD prescriptions in matching complete periods. The result is an administrative volume with no person-level linkage. The two programs may overlap. Never combine this with company figures or infer a private residual.
