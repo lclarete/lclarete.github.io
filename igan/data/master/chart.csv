@@ -32,7 +32,7 @@ Filspari,public,2025,7641,claims + prescriptions,All indications,"Gross public e
 Filspari,mfr,2025,3087,PSFs,IgAN,
 Filspari,md,2026 H1,2003,prescriptions,Includes FSGS from Q2,
 Filspari,med,2026 H1,3817,claims,Includes FSGS from Q2,
-Filspari,public,2026 H1,5820,claims + prescriptions,Includes FSGS from Q2,"Gross public events, no patient linkage"
+Filspari,public,2026 H1,5820,claims + prescriptions,Includes FSGS from Q2 2026,"Gross public events, no patient linkage"
 Filspari,mfr,2026 Q1–Q3,4937,PSFs,Includes FSGS from Q2,
 Fabhalta,md,2024,231,prescriptions,All indications,Published subtotal only
 Fabhalta,med,2024,724,claims,All indications,
@@ -67,3 +67,8 @@ Fabhalta,total,2026 H1,1899,published dispensing events,All indications,"Medicar
 Vanrafia,total,2025,367,published dispensing events,All indications,"Medicare Part D 240, Medicaid 127. Medicaid includes only published cells"
 Vanrafia,total,2026 H1,857,published dispensing events,All indications,"Medicare Part D 535, Medicaid 322"
 Voyxact,total,2026 H1,944,published dispensing events,All indications,"Medicare Part D 619, Medicaid 325"
+Tarpeyo,public,2022,527,claims + prescriptions,All indications,Published subtotal only
+Filspari,public,2023,746,claims + prescriptions,All indications,Published subtotal only
+Fabhalta,public,2024,955,claims + prescriptions,All indications,Published subtotal only
+Vanrafia,public,2025,367,claims + prescriptions,All indications,Published subtotal only
+Voyxact,mfr,2026 Feb 13,500,cumulative PSFs,IgAN,Approximate
