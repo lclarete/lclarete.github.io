@@ -40,33 +40,43 @@
     return parseCsv(await response.text());
   }
 
+  const treatedCohortMetrics = new Set([
+    "Patients treated and enrolled in registry",
+    "Patients treated for at least nine consecutive months",
+    "Patients treated in case series",
+    "Treated patients enrolled"
+  ]);
+
+  function observedPoint(row) {
+    const active = treatedCohortMetrics.has(row.metric);
+    const count = row.unit === "people" && row.value !== "" ? Number(row.value) : null;
+    const measure = row.metric.includes("paid-claim analysis") ? "claim cohort"
+      : row.metric.includes("Charts") ? "Rx records"
+      : active ? "treated cohort" : "start cohort";
+    const display = count !== null ? formatter.format(count) + " " + measure
+      : row.unit === "days" ? row.indication + " ≤" + row.value + " days to first starts" : "Paid claims confirmed";
+    return {
+      ...row, count, display,
+      year: Number(row.period_end.slice(0, 4)) || Number(row.period.match(/20\d\d/g)?.at(-1)),
+      control: (active ? "active-" : "starts-") + brands.indexOf(row.brand)
+    };
+  }
+
   function load() {
     if (loading) return;
     loading = true;
     Promise.all([read("treatment-starts-evidence.csv?v=20261211-2"), read("manufacturer-adoption.csv")])
       .then(([studies, adoption]) => {
-        evidence = studies.map(row => ({
-          ...row,
-          year: Number(row.period_end.slice(0, 4)) || Number(row.period.match(/20\d\d/g)?.at(-1)),
-          display: row.unit === "days" ? "≤" + row.value + " d" : row.value ? formatter.format(Number(row.value)) : "Paid",
-          valueLabel: row.unit === "days" ? "Within " + row.value + " days"
-            : row.value ? formatter.format(Number(row.value)) + " " + row.unit : "Count undisclosed"
-        }));
+        evidence = studies.map(observedPoint);
         share = adoption.filter(row => brands.includes(row.brand) && row.scope === "IgAN"
           && row.metric === "US new-to-brand prescription share" && row.value !== "").map(row => ({
-          ...row,
-          year: Number(row.period_end.slice(0, 4)),
-          display: "≈" + row.value + "%",
-          valueLabel: "About " + row.value + "%",
-          indication: row.scope,
-          source_url: row.ref,
-          reporting_entity: "Novartis"
+          ...row, count: null, year: Number(row.period_end.slice(0, 4)),
+          display: "≈" + row.value + "% NBRx share",
+          indication: row.scope, source_url: row.ref, reporting_entity: "Novartis estimate",
+          control: "starts-" + brands.indexOf(row.brand)
         }));
         window.fcDraw?.();
-      }).catch(() => {
-        const message = document.getElementById("forecast-evidence-status");
-        if (message) message.textContent = "The interactive treatment evidence could not load. The source data are listed below.";
-      });
+      }).catch(() => { loading = false; });
   }
 
   function node(tag, attrs, content) {
@@ -76,149 +86,78 @@
     return element;
   }
 
-  function label(x, y, value, attrs = {}) {
-    return node("text", { x, y, fill: "currentColor", "font-size": 11, ...attrs }, value);
-  }
-
-  function line(x1, y1, x2, y2, opacity) {
-    return node("path", { d: "M" + x1 + "," + y1 + "L" + x2 + "," + y2, stroke: "currentColor", opacity });
-  }
-
-  function pointRows(records, yearX, width) {
-    const spacing = yearX(2026) - yearX(2025);
-    const groups = new Map();
-    for (const point of records) {
-      if (!Number.isFinite(point.year)) continue;
-      if (!groups.has(point.year)) groups.set(point.year, []);
-      groups.get(point.year).push(point);
-    }
-    const marks = [];
-    let count = 1;
-    for (const [year, points] of groups) {
-      const center = yearX(year);
-      const left = Math.max(78, center - spacing / 2 + 2);
-      const right = Math.min(width - 3, center + spacing / 2 - 2);
-      const available = Math.max(30, right - left);
-      let rows = [[]], length = 0;
-      for (const point of points.sort((a, b) => (a.period_end || a.period).localeCompare(b.period_end || b.period))) {
-        const size = 8 + point.display.length * 6.4;
-        if (rows.at(-1).length && length + size + 5 > available) {
-          rows.push([]);
-          length = 0;
-        }
-        rows.at(-1).push({ point, size });
-        length += size + 5;
-      }
-      count = Math.max(count, rows.length);
-      rows.forEach((row, lineIndex) => {
-        const rowWidth = row.reduce((total, entry) => total + entry.size + 5, -5);
-        let x = Math.min(width - rowWidth - 2, Math.max(left, center - rowWidth / 2));
-        row.forEach(({ point, size }) => {
-          marks.push({ point, x, offset: lineIndex * 15 });
-          x += size + 5;
-        });
-      });
-    }
-    return { marks, height: 19 + (count - 1) * 15 };
-  }
-
-  function drawMark(parent, point, x, y) {
-    const color = "var(--forecast-" + point.brand.toLowerCase() + ")";
-    const detail = [point.brand, point.valueLabel, point.metric, point.period,
-      point.indication, point.notes].filter(Boolean).join(" · ");
-    const mark = node("g", { tabindex: 0, role: "button", "aria-label": detail, "data-detail": detail,
-      "data-evidence-point": point.brand, "data-evidence-year": point.year });
-    mark.append(node("title", {}, detail),
-      node("circle", { cx: x + 2, cy: y - 4, r: 2.5, stroke: color, fill: point.value ? color : "none" }),
-      label(x + 8, y, point.display, { fill: color, "font-weight": 650 }));
-    parent.append(mark);
-  }
-
-  function fillTables(article) {
-    const table = article.querySelector("#forecast-evidence-table");
-    if (!table || table.dataset.loaded) return;
-    table.dataset.loaded = "true";
-    const body = table.tBodies[0];
-    body.replaceChildren();
-    const sources = new Map();
-    for (const point of [...evidence, ...share].sort((a, b) =>
-      brands.indexOf(a.brand) - brands.indexOf(b.brand) || a.year - b.year)) {
-      const row = body.insertRow();
-      for (const value of [point.brand, point.valueLabel, point.metric, point.period,
-        [point.cohort || point.reporting_entity, point.indication, point.notes].filter(Boolean).join(" · ")]) {
-        row.insertCell().textContent = value;
-      }
-      if (/^https?:\/\//i.test(point.source_url)) {
-        const entry = sources.get(point.source_url) ?? new Set();
-        entry.add([point.brand, point.cohort || point.reporting_entity, point.period].filter(Boolean).join(" · "));
-        sources.set(point.source_url, entry);
-      }
-    }
+  function addSources(article) {
     const list = article.querySelector("#forecast-evidence-source-list");
-    for (const [url, descriptions] of sources) {
+    if (!list || list.childElementCount || !evidence.length) return;
+    const sources = new Map();
+    for (const point of [...evidence, ...share]) {
+      if (!/^https?:\/\//i.test(point.source_url)) continue;
+      const captions = sources.get(point.source_url) ?? new Set();
+      captions.add([point.brand, point.cohort || point.reporting_entity, point.period].filter(Boolean).join(" · "));
+      sources.set(point.source_url, captions);
+    }
+    for (const [url, captions] of sources) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.href = url;
-      link.textContent = [...descriptions].join(" / ");
+      link.textContent = [...captions].join(" / ");
       item.append(link);
       list.append(item);
     }
-    for (const [name, records] of [["observed", evidence], ["share", share]]) {
-      for (const cell of article.querySelectorAll("[data-forecast-evidence-" + name + "]")) {
-        const points = records.filter(point => point.brand === cell.getAttribute("data-forecast-evidence-" + name));
-        cell.textContent = points.map(point => point.display).join(" · ") || "—";
+  }
+
+  function drawPoint(svg, point, scale) {
+    const { X, Y, T, B, w, occupied } = scale;
+    const x = X(point.year);
+    const y = point.count === null ? T + 10 : Y(point.count);
+    const color = "var(--forecast-" + point.brand.toLowerCase() + ")";
+    const detail = [point.brand, point.display, point.metric, point.period, point.indication,
+      point.cohort || point.reporting_entity, point.notes].filter(Boolean).join(" · ");
+    const marker = node("g", { tabindex: 0, role: "button", "aria-label": detail, "data-detail": detail,
+      "data-evidence-point": point.brand, "data-evidence-control": point.control, style: "cursor:pointer" });
+    marker.append(node("title", {}, detail), node("circle", { cx: x, cy: y, r: 7, fill: "transparent" }));
+    if (point.count === null) {
+      marker.append(node("path", { d: "M" + x + " " + (y - 3) + " l3 3 -3 3 -3 -3 z",
+        stroke: color, fill: "var(--surface,#fff)" }));
+    } else {
+      marker.append(node("circle", { cx: x, cy: y, r: 3, stroke: color, fill: "var(--surface,#fff)" }));
+    }
+    const labelWidth = point.display.length * 5.9 + 8;
+    const offsets = [-9, 13, -22, 26, -35, 39, -48, 52, -61, 65];
+    const centers = [x, x + labelWidth / 2 + 9, x - labelWidth / 2 - 9].map(
+      center => Math.max(labelWidth / 2 + 7, Math.min(w - labelWidth / 2 - 7, center)));
+    let placement;
+    for (const dy of offsets) {
+      const ly = y + dy;
+      if (ly < T + 9 || ly > B - 5) continue;
+      const lx = centers.find(center => !occupied.some(item =>
+        Math.abs(item.x - center) < (item.w + labelWidth) / 2 && Math.abs(item.y - ly) < 12));
+      if (lx !== undefined) {
+        placement = { x: lx, y: ly, w: labelWidth };
+        break;
       }
     }
+    if (placement) {
+      occupied.push(placement);
+      if (Math.abs(placement.x - x) > 12 || Math.abs(placement.y - y) > 16) {
+        marker.append(node("path", { d: "M" + x + " " + y + "L" + placement.x + " " + (placement.y - 4),
+          stroke: color, opacity: 0.5 }));
+      }
+      marker.append(node("text", { x: placement.x, y: placement.y, "text-anchor": "middle",
+        "font-size": 10, fill: color }, point.display));
+    }
+    svg.append(marker);
   }
 
   window.forecastTreatmentEvidence = {
-    prepare(article, yearX, width) {
+    checkedPoints(article) {
       load();
-      if (!evidence.length) return null;
-      fillTables(article);
-      const sections = [
-        { title: "Treatment-start evidence", subtitle: "Studies and launch reports by end or reporting year",
-          names: brands, records: evidence },
-        { title: "US IgAN new-to-brand prescription share", subtitle: "Novartis estimates, %",
-          names: brands.filter(brand => share.some(point => point.brand === brand)), records: share }
-      ].filter(section => section.names.length);
-      let height = 6;
-      for (const section of sections) {
-        section.top = height;
-        height += 47;
-        section.rows = section.names.map(brand => {
-          const row = pointRows(section.records.filter(point => point.brand === brand), yearX, width);
-          const top = height;
-          height += row.height;
-          return { brand, row, top };
-        });
-        height += 7;
-      }
-      return {
-        height,
-        draw(svg, startY) {
-          const panel = node("g", { transform: "translate(0," + startY + ")", "data-forecast-evidence-panel": "" });
-          for (const section of sections) {
-            const y = section.top;
-            panel.append(line(0, y, width, y, 0.2),
-              label(4, y + 14, section.title, { "font-weight": 700 }),
-              label(4, y + 28, section.subtitle, { opacity: 0.75, "font-size": 10 }));
-            const years = new Set(section.records.map(point => point.year).filter(Number.isFinite));
-            for (const year of years) {
-              const x = yearX(year);
-              const last = section.rows.at(-1);
-              panel.append(line(x, y + 47, x, last.top + last.row.height, 0.12),
-                label(x, y + 42, String(year), { "text-anchor": "middle", opacity: 0.85 }));
-            }
-            for (const { brand, row, top } of section.rows) {
-              panel.append(label(4, top + 13, brand, { fill: "var(--forecast-" + brand.toLowerCase() + ")",
-                "font-weight": 650 }));
-              for (const { point, x, offset } of row.marks) drawMark(panel, point, x, top + 13 + offset);
-            }
-          }
-          svg.append(panel);
-        }
-      };
+      addSources(article);
+      const selected = new Set(Array.from(article.querySelectorAll('[data-fc-toggle]:checked'), input => input.dataset.fcToggle));
+      return [...evidence, ...share].filter(point => selected.has(point.control) && Number.isFinite(point.year));
+    },
+    draw(svg, scale, points) {
+      for (const point of points) drawPoint(svg, point, scale);
     }
   };
 })();
