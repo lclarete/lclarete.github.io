@@ -1,0 +1,13 @@
+#portfolio-header{width:min(1120px,calc(100% - 48px));margin:0 auto;min-height:64px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent;color:#232323;font:400 13px/1.3 Arial,sans-serif;position:relative;z-index:2}
+html.dark #portfolio-header{color:#eee}
+#portfolio-header .portfolio-brand{letter-spacing:.12em;font-weight:600;white-space:nowrap}
+#portfolio-header nav{display:flex;align-items:center;justify-content:flex-end;gap:22px;margin:0;padding:0;color:inherit;font:inherit}
+#portfolio-header a{color:inherit;text-decoration:none}#portfolio-header a:hover{text-decoration:underline}
+#portfolio-header button{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;margin:0;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+#portfolio-header button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#portfolio-header .portfolio-sun,html.dark #portfolio-header .portfolio-moon{display:none}
+html.dark #portfolio-header .portfolio-sun{display:block}
+#portfolio-header a:focus-visible,#portfolio-header button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:570px){#portfolio-header{width:calc(100% - 28px);gap:10px;font-size:11px}#portfolio-header nav{gap:10px}#portfolio-header button{width:29px;height:29px}#portfolio-header button svg{width:14px;height:14px}}
+html.portfolio-standard:not(.dark){--bg:#faf9f6;--ink:#202020;--body:#333;--muted:#555;--gold:#333;color-scheme:light}
+html.portfolio-editorial.dark{--paper:#141411;--ink:#efede4;--muted:#bbb8aa;--rule:#4c4a42;--accent:#c9cdab;color-scheme:dark}
