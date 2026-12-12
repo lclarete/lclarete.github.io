@@ -10,4 +10,4 @@ html.dark #portfolio-header .portfolio-sun{display:block}
 #portfolio-header a:focus-visible,#portfolio-header button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 @media(max-width:570px){#portfolio-header{width:calc(100% - 28px);gap:10px;font-size:11px}#portfolio-header nav{gap:10px}#portfolio-header button{width:29px;height:29px}#portfolio-header button svg{width:14px;height:14px}}
 html.portfolio-standard:not(.dark){--bg:#faf9f6;--ink:#202020;--body:#333;--muted:#555;--gold:#333;color-scheme:light}
-html.portfolio-editorial.dark{--paper:#141411;--ink:#efede4;--muted:#bbb8aa;--rule:#4c4a42;--accent:#c9cdab;color-scheme:dark}
+html.portfolio-editorial.dark{--paper:#101010;--ink:#f3f3f3;--muted:#b8b8b8;--rule:#484848;--accent:#ddd;color-scheme:dark}
