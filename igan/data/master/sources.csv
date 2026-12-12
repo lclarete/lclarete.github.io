@@ -1,5 +1,5 @@
 source_id,document,url,publication_or_release_date,review,sha256,extracted
-1438533_2026-11-02_10-Q.htm,1438533_2026-11-02_10-Q.htm,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000077/tvtx-20260930.htm,2026-11-02,Screened,8572165c9c374163042969e07a221e5cab76c4214ba2d08043ef2bf122b99627,2026-12-11
+1438533_2026-11-02_10-Q.htm,1438533_2026-11-02_10-Q.htm,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000077/tvtx-20260930.htm,2026-11-02,Extracted,8572165c9c374163042969e07a221e5cab76c4214ba2d08043ef2bf122b99627,2026-12-11
 1438533_2026-11-02_8-K.htm,1438533_2026-11-02_8-K.htm,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000074/tvtx-20261102.htm,2026-11-02,Screened,e6c8de25e1ced7394600cb84d3d2952d9dd2eefd42198bc54e7d3ba4e860778b,2026-12-11
 1438533_2026-08-04_10-Q.htm,1438533_2026-08-04_10-Q.htm,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000063/tvtx-20260630.htm,2026-08-04,Screened,6d3f798feb6ed4f80b15cf901a029f5d06e7d3009dc6bf2eab082c8ac31bb8ff,2026-12-11
 1438533_2026-08-04_8-K.htm,1438533_2026-08-04_8-K.htm,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000062/tvtx-20260804.htm,2026-08-04,Screened,07310c0a9990761606fc53d5054b756db633d122c7c324fc5e75ec9d7bcb659a,2026-12-11
@@ -297,3 +297,8 @@ Asahi 2512,Asahi 2512,https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/
 Asahi 2509,Asahi 2509,https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/financial-briefing/pdf/2509supplement.pdf,,Screened,e64e3b254d3185b4cddb5ad9e2a6599d9ba02d13ea5f14c547a36faecc55af83,2026-12-11
 PMC10457441,Optum Market Clarity,https://pmc.ncbi.nlm.nih.gov/articles/PMC10457441/,,Extracted,56661d169b88b2e50075f2d04851d8c7859548af855e2365aeb38086be18480f,2026-12-11
 PMC10818081,USRDS cohort,https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/,,Extracted,,2026-12-11
+Otsuka earnings 2026 Q1,Otsuka Holdings consolidated financial results 2026 Q1,https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260428/20260427511401.pdf,2026-04-28,Extracted,,2026-12-11
+Otsuka earnings 2026 H1,Otsuka Holdings consolidated financial results 2026 H1,https://storage.googleapis.com/disclosed-file-bucket-d4575ee/20260730503308/1/general.pdf,2026-07-31,Extracted,,2026-12-11
+Otsuka earnings 2026 9M,Otsuka Holdings consolidated financial results 2026 9M,https://www2.jpx.co.jp/disc/45780/140120261029559123.pdf,2026-10-30,Extracted,,2026-12-11
+Travere 2026-11-02 call,Travere Q3 2026 earnings call transcript,https://earningsapi.io/transcripts/travere-therapeutics-inc_tvtx_earnings_call_transcript_2026-11-02,2026-11-02,Screened for patient metrics,,2026-12-11
+Travere 2026-11-10 Stifel,Travere Stifel 2026 Healthcare Conference transcript,https://newsfilter.io/articles/stifel-2026-healthcare-conference-travere-therapeutics-inc-4502b413ac175b76bb6fb6e178932f20/transcript,2026-11-10,Screened for patient metrics,,2026-12-11
