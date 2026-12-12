@@ -9,6 +9,7 @@
   const namespace = "http://www.w3.org/2000/svg";
   const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
   const day = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  const month = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", timeZone: "UTC" });
 
   function parseCsv(text) {
     const rows = [];
@@ -136,6 +137,16 @@
     });
   }
 
+  function prescriptionSharePoints(rows) {
+    return rows.filter(row => ["Fabhalta", "Vanrafia"].includes(row.brand)
+      && row.metric === "US new-to-brand prescription share" && row.scope === "IgAN" && row.value !== "")
+      .map(row => {
+        const point = pointFromObservation(row, row.period, Number(row.value), "NBRx");
+        point.display = "≈" + point.display + "%";
+        return point;
+      });
+  }
+
   function drawPlot(mount, options) {
     const { width, height, points, start, end, yLabel, step, selectable, detail } = options;
     const left = 48, right = width - 18, top = 19, bottom = height - 32;
@@ -153,12 +164,19 @@
       svg.append(svgElement("path", { d: "M" + left + " " + gridY + "H" + right, class: "manufacturer-grid" }),
         svgElement("text", { x: left - 7, y: gridY + 4, "text-anchor": "end", class: "manufacturer-axis" }, number.format(i * gridStep)));
     }
-    for (let year = start.getUTCFullYear(); year <= end.getUTCFullYear(); year++) {
-      const january = new Date(Date.UTC(year, 0, 1));
-      const july = new Date(Date.UTC(year, 6, 1));
-      if (january >= start) svg.append(svgElement("path", { d: "M" + x(january) + " " + top + "V" + bottom, class: "manufacturer-grid" }));
-      if (july >= start && july <= end) svg.append(svgElement("text",
-        { x: x(july), y: bottom + 23, "text-anchor": "middle", class: "manufacturer-axis" }, String(year)));
+    if (options.dateTicks) {
+      for (const date of options.dateTicks) {
+        svg.append(svgElement("path", { d: "M" + x(date) + " " + top + "V" + bottom, class: "manufacturer-grid" }),
+          svgElement("text", { x: x(date), y: bottom + 23, "text-anchor": "middle", class: "manufacturer-axis" }, month.format(date)));
+      }
+    } else {
+      for (let year = start.getUTCFullYear(); year <= end.getUTCFullYear(); year++) {
+        const january = new Date(Date.UTC(year, 0, 1));
+        const july = new Date(Date.UTC(year, 6, 1));
+        if (january >= start) svg.append(svgElement("path", { d: "M" + x(january) + " " + top + "V" + bottom, class: "manufacturer-grid" }));
+        if (july >= start && july <= end) svg.append(svgElement("text",
+          { x: x(july), y: bottom + 23, "text-anchor": "middle", class: "manufacturer-axis" }, String(year)));
+      }
     }
 
     for (const brand of brands) {
@@ -216,7 +234,7 @@
     appendSource(parent, point.earlierSource, "Earlier report");
   }
 
-  function evidenceBars(panel, rows, picked) {
+  function showEvidence(panel, rows, picked) {
     const rank = { Tarpeyo: "PERFORM", Filspari: "Komodo oral therapy adherence study",
       Fabhalta: "APPRISE-IgAN", Vanrafia: "APPRISE-IgAN", Voyxact: "Spherix Patient Chart Dynamix" };
     const preferred = {
@@ -254,7 +272,7 @@
     panel.querySelector(".manufacturer-note").textContent = {
       sales: "Quarterly product sales as reported. US, global and company totals are labeled separately. Hollow points and * identify figures calculated from company reports.",
       forms: "Quarterly enrollments and patient start forms appear above cumulative launch forms. Form counts measure enrollment activity.",
-      starts: "Study and audit evidence for each product. Market-wide new-start counts are unavailable in the reviewed disclosures."
+      starts: "Novartis estimates share of new-to-brand prescriptions for Fabhalta and Vanrafia. The counts below come from studies and audits. The reviewed disclosures did not provide national commercial new-start counts."
     }[mode];
 
     const selected = new Set(brands);
@@ -282,15 +300,14 @@
     }
 
     plot.textContent = "Loading manufacturer reports…";
-    loadData(files[mode]).then(rows => {
+    Promise.all([loadData(files[mode]), mode === "starts" ? loadData(files.forms) : null]).then(([rows, adoption]) => {
       if (!panel.isConnected) return;
-      const points = mode === "sales" ? salesPoints(rows) : mode === "forms" ? formPoints(rows) : [];
+      const points = mode === "sales" ? salesPoints(rows) : mode === "forms" ? formPoints(rows) : prescriptionSharePoints(adoption);
       for (const brand of brands) {
-        if (mode === "starts") continue;
         const newest = points.filter(point => point.brand === brand).sort((a, b) => b.date.localeCompare(a.date))[0];
         const label = valueLabels.get(brand);
         if (!newest) {
-          label.textContent = "No public count";
+          if (mode !== "starts") label.textContent = "No public count";
           continue;
         }
         const region = mode === "sales" ? newest.scope.split(" · ")[0] : "";
@@ -299,11 +316,18 @@
       }
       redraw = () => {
         plot.replaceChildren();
+        const width = Math.max(320, plot.clientWidth);
         if (mode === "starts") {
-          evidenceBars(plot, rows, selected);
+          const visible = points.filter(point => selected.has(point.brand));
+          if (visible.length) drawPlot(plot, {
+            width, height: 165, points: visible, yLabel: "US IgAN new-to-brand prescription share (%)", step: 5,
+            start: new Date(Date.UTC(2025, 6, 1)), end: new Date(Date.UTC(2026, 5, 30)),
+            dateTicks: [...new Set(points.map(point => point.date))].map(getDate),
+            selectable: showDetail, detail
+          });
+          showEvidence(plot, rows, selected);
           return;
         }
-        const dimensions = { width: Math.max(320, plot.clientWidth), height: 198 };
         const definitions = mode === "sales"
           ? [
             { group: "USD", yLabel: "US$ millions · US sales and labeled global sales", step: 10, quarterly: true },
@@ -319,7 +343,7 @@
           const timelineStart = recentPeriod
             ? new Date(Date.UTC(2026, 0, 1)) : new Date(Date.UTC(2022, 0, 1));
           drawPlot(plot, {
-            ...dimensions, ...definition,
+            width, ...definition,
             height: definition.group === "USD" || definition.group === "Quarterly" ? 215 : 137,
             start: timelineStart,
             end: new Date(Date.UTC(2026, 11, 31)),
@@ -330,15 +354,13 @@
         }
       };
       redraw();
-      if (mode !== "starts") {
-        const observer = new ResizeObserver(() => {
-          if (panel.isConnected) redraw();
-          else observer.disconnect();
-        });
-        observer.observe(controls);
-        const show = points.filter(point => selected.has(point.brand)).sort((a, b) => b.date.localeCompare(a.date))[0];
-        if (show) showDetail(show, detail);
-      }
+      const observer = new ResizeObserver(() => {
+        if (panel.isConnected) redraw();
+        else observer.disconnect();
+      });
+      observer.observe(controls);
+      const show = points.filter(point => selected.has(point.brand)).sort((a, b) => b.date.localeCompare(a.date))[0];
+      if (show) showDetail(show, detail);
     }).catch(() => {
       if (panel.isConnected) plot.textContent = "The manufacturer data file could not be loaded. Refresh to retry.";
     });
