@@ -1,0 +1,27 @@
+field,definition
+brand,Product or disease
+ingredient,US active ingredient
+manufacturer,Company or successor
+ndc,"Package or 9 digit NY product, stored as text"
+geo,Geographic coverage
+state,State code where applicable
+payer,Payer universe
+scope,"Indication scope, administrative records lack diagnosis"
+metric,Measure as labeled
+value,"Blank is unknown, never zero"
+unit,Denominator or count type
+currency,Reported monetary denomination
+period,Period label
+period_start,Inclusive start or reporting window
+period_end,Inclusive end or as-of cutoff
+frequency,Reporting window type
+basis,"Flow, snapshot or cumulative basis"
+category,Subject table
+source_id,Join to Sources
+document,Filing or original filename
+ref,Original source URL or workbook index
+publication_or_release_date,Filing or dataset revision when known
+extracted,NY extraction date
+status,"Observed, calculated or estimated"
+suppression,Partial means visible cells only
+notes,Bounds and scope caveats

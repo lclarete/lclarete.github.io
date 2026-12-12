@@ -1,0 +1,22 @@
+brand,date,event,description,possible_mechanism,source_id,url
+Tarpeyo,2021-12-15,Accelerated approval,"Primary IgAN, reduction in proteinuria",Permits US marketing for the indication. Plan access may lag,Drugs@FDA,https://www.fda.gov/media/89850/download
+Tarpeyo,2022-01-28,Commercial launch,US availability announced,Can initiate dispensing,1795579_2022-05-20_6-K_calt-20220331xex99d3.htm,https://www.sec.gov/Archives/edgar/data/1795579/000141057822001814/calt-20220331xex99d3.htm
+Tarpeyo,2022-04-01,Medicaid coverage,Mandatory coverage date reported by company,State requirements can still delay access,1795579_2022-05-20_6-K_calt-20220331xex99d3.htm,https://www.sec.gov/Archives/edgar/data/1795579/000141057822001814/calt-20220331xex99d3.htm
+Filspari,2023-02-17,Accelerated approval,"Primary IgAN, reduction in proteinuria",Permits US marketing for the indication. Plan access may lag,Drugs@FDA,https://www.fda.gov/media/89850/download
+Filspari,2023-05-04,Shipment disclosure,First patient shipped within two weeks of approval,"Evidence of access before disclosure, exact day unknown",1438533_2023-05-04_8-K_a2023q1_8-kxex991.htm,https://www.sec.gov/Archives/edgar/data/1438533/000143853323000023/a2023q1_8-kxex991.htm
+IgAN,2023-10-01,Coding,N02.B family effective,Short first year of code capture,CKJ validation,https://academic.oup.com/ckj/article/18/11/sfaf327/8300361
+Fabhalta,2023-12-05,Initial approval,PNH,Pre-IgAN use included in claims,Drugs@FDA,https://www.fda.gov/media/89850/download
+Tarpeyo,2023-12-20,Traditional approval,"Primary IgAN, slowing loss of kidney function",May change prescribing and payer criteria,Drugs@FDA,https://www.fda.gov/media/89850/download
+Tarpeyo,2024-05-23,Disruption disclosed,Change Healthcare interruption affected Q1 revenue timing,May shift recognized sales to later periods,1795579_2024-05-23_6-K_tm2415442d1_ex99-2.htm,https://www.sec.gov/Archives/edgar/data/1795579/000110465924064706/tm2415442d1_ex99-2.htm
+Fabhalta,2024-08-07,Accelerated approval,"Primary IgAN, reduction in proteinuria",Permits US marketing for the indication. Plan access may lag,Drugs@FDA,https://www.fda.gov/media/89850/download
+Filspari,2024-09-05,Traditional approval,"Primary IgAN, slowing loss of kidney function",May change prescribing and payer criteria,Drugs@FDA,https://www.fda.gov/media/89850/download
+Fabhalta,2025-03-20,Label expansion,C3 glomerulopathy,More indications contribute to volume,Drugs@FDA,https://www.fda.gov/media/89850/download
+Vanrafia,2025-04-02,Accelerated approval,"Primary IgAN, reduction in proteinuria",Permits US marketing for the indication. Plan access may lag,Drugs@FDA,https://www.fda.gov/media/89850/download
+Filspari,2025-08-27,REMS,Liver monitoring every three months from initiation,Fewer early monitoring visits may ease starts and refills,Travere REMS,https://ir.travere.com/press-releases/news-details/2025/Travere-Therapeutics-Announces-U-S--FDA-Approves-REMS-Modification-for-FILSPARI-sparsentan-in-IgA-Nephropathy/
+IgAN,2025-09-18,Guideline publication,KDIGO IgAN / IgAV guideline,May change risk assessment or choice of therapy,KDIGO,https://kdigo.org/kdigo-announces-publication-of-igan-v-guideline/
+Voyxact,2025-11-25,Accelerated approval,"Primary IgAN, reduction in proteinuria",Permits US marketing for the indication. Plan access may lag,Drugs@FDA,https://www.fda.gov/media/89850/download
+Voyxact,2026-03-09,Plan policy,Aetna Better Health Medicaid coverage criteria effective,"Benefit-specific review, not national access",Aetna Voyxact,https://www.aetnabetterhealth.com/content/dam/aetna/medicaid/pdfs/formulary/guidelines/Voyxact-Aetna-Medicaid-Policy-ua.pdf
+Filspari,2026-04-13,Label expansion,FSGS without nephrotic syndrome,Q2 onward includes non-IgAN use,Drugs@FDA,https://www.fda.gov/media/89850/download
+Trutakna,2026-07-07,Accelerated approval,"Primary IgAN, reduction in proteinuria",Permits US marketing for the indication. Plan access may lag,Drugs@FDA,https://www.fda.gov/media/89850/download
+Fabhalta,2026-07-16,Traditional approval,"Primary IgAN, slowing loss of kidney function",May change prescribing and payer criteria,Drugs@FDA,https://www.fda.gov/media/89850/download
+Trutakna,2026-08-10,Launch disclosure,US launch confirmed by Q2 release,Launch occurred by disclosure date,1831828_2026-08-10_8-K_vera-ex99_1.htm,https://www.sec.gov/Archives/edgar/data/1831828/000119312526342335/vera-ex99_1.htm

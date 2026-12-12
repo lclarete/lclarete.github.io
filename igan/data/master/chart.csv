@@ -1,0 +1,54 @@
+brand,series,period,value,unit,scope,note
+Tarpeyo,md,2022,348,prescriptions,All indications,Published subtotal only
+Tarpeyo,med,2022,179,claims,All indications,
+Tarpeyo,ny,2022,81,commercial fills,NY only,
+Tarpeyo,mfr,2022,1039,enrollments,IgAN,
+Tarpeyo,md,2023,1106,prescriptions,All indications,
+Tarpeyo,med,2023,1061,claims,All indications,
+Tarpeyo,public,2023,2167,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Tarpeyo,ny,2023,213,commercial fills,NY only,
+Tarpeyo,mfr,2023,1753,enrollments,IgAN,
+Tarpeyo,md,2024,1708,prescriptions,All indications,
+Tarpeyo,med,2024,2385,claims,All indications,
+Tarpeyo,public,2024,4093,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Tarpeyo,mfr,2024 H1,1455,enrollments,IgAN,
+Tarpeyo,md,2025,2850,prescriptions,All indications,
+Tarpeyo,med,2025,3758,claims,All indications,
+Tarpeyo,public,2025,6608,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Tarpeyo,md,2026 H1,1362,prescriptions,All indications,
+Tarpeyo,med,2026 H1,1896,claims,All indications,
+Tarpeyo,public,2026 H1,3258,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Filspari,md,2023,320,prescriptions,All indications,Published subtotal only
+Filspari,med,2023,426,claims,All indications,
+Filspari,ny,2023,59,commercial fills,NY only,
+Filspari,mfr,2023,1452,PSFs,IgAN,
+Filspari,md,2024,1470,prescriptions,All indications,
+Filspari,med,2024,2074,claims,All indications,
+Filspari,public,2024,3544,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Filspari,mfr,2024,2230,PSFs,IgAN,
+Filspari,md,2025,2880,prescriptions,All indications,
+Filspari,med,2025,4761,claims,All indications,
+Filspari,public,2025,7641,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Filspari,mfr,2025,3087,PSFs,IgAN,
+Filspari,md,2026 H1,2003,prescriptions,Includes FSGS from Q2,
+Filspari,med,2026 H1,3817,claims,Includes FSGS from Q2,
+Filspari,public,2026 H1,5820,claims + prescriptions,Includes FSGS from Q2,"Gross public events, no patient linkage"
+Filspari,mfr,2026 Q1–Q3,4937,PSFs,Includes FSGS from Q2,
+Fabhalta,md,2024,231,prescriptions,All indications,Published subtotal only
+Fabhalta,med,2024,724,claims,All indications,
+Fabhalta,md,2025,789,prescriptions,All indications,
+Fabhalta,med,2025,1870,claims,All indications,
+Fabhalta,public,2025,2659,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Fabhalta,md,2026 H1,576,prescriptions,All indications,
+Fabhalta,med,2026 H1,1323,claims,All indications,
+Fabhalta,public,2026 H1,1899,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Vanrafia,md,2025,127,prescriptions,All indications,Published subtotal only
+Vanrafia,med,2025,240,claims,All indications,
+Vanrafia,md,2026 H1,322,prescriptions,All indications,
+Vanrafia,med,2026 H1,535,claims,All indications,
+Vanrafia,public,2026 H1,857,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Voyxact,md,2026 H1,325,prescriptions,All indications,
+Voyxact,med,2026 H1,619,claims,All indications,
+Voyxact,public,2026 H1,944,claims + prescriptions,All indications,"Gross public events, no patient linkage"
+Trutakna,mfr,2026 Sep 15,350,cumulative PSFs,IgAN,More than
+Trutakna,mfr,2026 Nov 5,700,cumulative PSFs,IgAN,Approximate

@@ -1,0 +1,20 @@
+# US IgA nephropathy | 11 December 2026
+
+Open igan.duckdb from the download or import the CSV tables with identifiers as text. The database has 22 tables. The main observations table and forecast-observations.csv contain the same rows. The category extracts repeat those rows for convenience. Join source_id to sources. Blank publication dates are unknown. Dates for government releases can be revision dates. The hashes refer to the source bytes examined, including uploaded ZIP containers where applicable. A screened filing was checked for relevant terms and may contain no usable metrics.
+
+## Counting rules
+
+* H1 2026 covers January through June. CMS reports year-to-date totals here. A standalone Q2 or unique beneficiaries across periods cannot be inferred. Dosage units are absent from the interim file.
+* Public events add Part D claims and SDUD prescriptions in matching complete periods. The result is an administrative volume with no person-level linkage. The two programs may overlap. Never combine this with company figures or infer a private residual.
+* Use only XX for national SDUD counts. State rows and XX overlap. FFSU and MCOU identify program channels. A suppressed cell has no numeric value. Medicaid July vintage and legacy audit are for reconciliation only. A chart subtotal marked ≥ excludes suppressed cells. The national composite omits those windows.
+* In NY APD, sum commercial fills only in NDC detail. Sparsentan members come from the overlapping ingredient summary. Budesonide as an ingredient does not identify Tarpeyo. Never sum members across strengths.
+* Drug claims lack indication. Fabhalta spans PNH, IgAN and C3G. Filspari expanded into FSGS on 13 April 2026. Sales have separate currency and geography fields. Fiscal periods can overlap calendar periods. Do not sum sales across currencies or frequencies.
+* Forms, enrollments and treatment initiations are distinct. Tarpeyo quarter sums are 1040 in 2022 and 1752 in 2023 versus 1039 and 1753 reported annually. Use reported annual values for the annual chart. Rounding, thresholds and conversion exclusions appear in notes. Trutakna snapshots overlap.
+* In Medicaid enrollment, use the updated record where present for each state-month. Keep preliminary status otherwise. Do not append the prior enrollment series without aligning definitions. Medicare prescription drug beneficiaries are a subset of Medicare beneficiaries.
+* USRDS A.7 covers 2017–2021 combined and B.7 covers 2021. HCUP NIS counts discharges and N02.B codes first apply in October 2023. No isolated IgAN series was extracted from the CKD expenditure or prevalence workbooks. Cohorts are not national treatment counts. Optum categories with known CKD stage use the measured subset.
+
+## Remaining gaps
+
+The search covered indexed filings, releases, selected presentations and public transcripts. Calliditas filings end in 2024. Asahi reports fiscal sales. Otsuka's dynamic briefing attachments could not be verified. A complete quarterly series for active patients, treated starts, payer mix, refills, discontinuation, authorization rates and conversion is unavailable. The events table distinguishes effective dates and disclosures. Exact first commercial shipment dates remain incomplete. The Medicaid crossover describes aggregate volumes only.
+
+No equivalent public brand-level commercial extract was validated for MA, CO, OR, WA, MD, VA, UT, ME, NH or VT. MA extract specifications and formulary documents contain no claim counts. Later USRDS and HCUP workbooks were not validated. No predictive model was fitted.

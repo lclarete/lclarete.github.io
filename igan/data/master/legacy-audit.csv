@@ -1,0 +1,143 @@
+brand,period,source,payer,geo,metric,value,unit,scope,ref,category,manufacturer,current,source_id,result
+Tarpeyo,2022 Q2,SDUD,Medicaid,US,Prescriptions,50.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,50.0,SDUD 2022,Match
+Tarpeyo,2022 Q3,SDUD,Medicaid,US,Prescriptions,118.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,118.0,SDUD 2022,Match
+Tarpeyo,2022 Q4,SDUD,Medicaid,US,Prescriptions,180.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,180.0,SDUD 2022,Match
+Tarpeyo,2023 Q1,SDUD,Medicaid,US,Prescriptions,215.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,215.0,SDUD 2023,Match
+Tarpeyo,2023 Q2,SDUD,Medicaid,US,Prescriptions,305.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,305.0,SDUD 2023,Match
+Tarpeyo,2023 Q3,SDUD,Medicaid,US,Prescriptions,301.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,301.0,SDUD 2023,Match
+Tarpeyo,2023 Q4,SDUD,Medicaid,US,Prescriptions,285.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,285.0,SDUD 2023,Match
+Tarpeyo,2024 Q1,SDUD,Medicaid,US,Prescriptions,294.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,294.0,SDUD 2024,Match
+Tarpeyo,2024 Q2,SDUD,Medicaid,US,Prescriptions,396.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,396.0,SDUD 2024,Match
+Tarpeyo,2024 Q3,SDUD,Medicaid,US,Prescriptions,488.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,488.0,SDUD 2024,Match
+Tarpeyo,2024 Q4,SDUD,Medicaid,US,Prescriptions,530.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,530.0,SDUD 2024,Match
+Tarpeyo,2025 Q1,SDUD,Medicaid,US,Prescriptions,615.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,615.0,SDUD 2025,Match
+Tarpeyo,2025 Q2,SDUD,Medicaid,US,Prescriptions,693.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,693.0,SDUD 2025,Match
+Tarpeyo,2025 Q3,SDUD,Medicaid,US,Prescriptions,795.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,795.0,SDUD 2025,Match
+Tarpeyo,2025 Q4,SDUD,Medicaid,US,Prescriptions,747.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,747.0,SDUD 2025,Match
+Tarpeyo,2026 Q1,SDUD,Medicaid,US,Prescriptions,669.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Calliditas,712.0,SDUD 2026,Changed
+Filspari,2023 Q3,SDUD,Medicaid,US,Prescriptions,113.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,113.0,SDUD 2023,Match
+Filspari,2023 Q4,SDUD,Medicaid,US,Prescriptions,207.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,207.0,SDUD 2023,Match
+Filspari,2024 Q1,SDUD,Medicaid,US,Prescriptions,271.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,271.0,SDUD 2024,Match
+Filspari,2024 Q2,SDUD,Medicaid,US,Prescriptions,329.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,329.0,SDUD 2024,Match
+Filspari,2024 Q3,SDUD,Medicaid,US,Prescriptions,405.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,405.0,SDUD 2024,Match
+Filspari,2024 Q4,SDUD,Medicaid,US,Prescriptions,465.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,465.0,SDUD 2024,Match
+Filspari,2025 Q1,SDUD,Medicaid,US,Prescriptions,592.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,592.0,SDUD 2025,Match
+Filspari,2025 Q2,SDUD,Medicaid,US,Prescriptions,655.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,655.0,SDUD 2025,Match
+Filspari,2025 Q3,SDUD,Medicaid,US,Prescriptions,794.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,794.0,SDUD 2025,Match
+Filspari,2025 Q4,SDUD,Medicaid,US,Prescriptions,839.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,839.0,SDUD 2025,Match
+Filspari,2026 Q1,SDUD,Medicaid,US,Prescriptions,906.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Travere,964.0,SDUD 2026,Changed
+Fabhalta,2024 Q1,SDUD,Medicaid,US,Prescriptions,21.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,21.0,SDUD 2024,Match
+Fabhalta,2024 Q2,SDUD,Medicaid,US,Prescriptions,52.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,52.0,SDUD 2024,Match
+Fabhalta,2024 Q3,SDUD,Medicaid,US,Prescriptions,77.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,77.0,SDUD 2024,Match
+Fabhalta,2024 Q4,SDUD,Medicaid,US,Prescriptions,81.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,81.0,SDUD 2024,Match
+Fabhalta,2025 Q1,SDUD,Medicaid,US,Prescriptions,95.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,95.0,SDUD 2025,Match
+Fabhalta,2025 Q2,SDUD,Medicaid,US,Prescriptions,178.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,178.0,SDUD 2025,Match
+Fabhalta,2025 Q3,SDUD,Medicaid,US,Prescriptions,249.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,249.0,SDUD 2025,Match
+Fabhalta,2025 Q4,SDUD,Medicaid,US,Prescriptions,267.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,267.0,SDUD 2025,Match
+Fabhalta,2026 Q1,SDUD,Medicaid,US,Prescriptions,279.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,295.0,SDUD 2026,Changed
+Vanrafia,2025 Q3,SDUD,Medicaid,US,Prescriptions,33.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,33.0,SDUD 2025,Match
+Vanrafia,2025 Q4,SDUD,Medicaid,US,Prescriptions,94.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,94.0,SDUD 2025,Match
+Vanrafia,2026 Q1,SDUD,Medicaid,US,Prescriptions,129.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Novartis,146.0,SDUD 2026,Changed
+Voyxact,2026 Q1,SDUD,Medicaid,US,Prescriptions,70.0,count,All indications,medicaid-2022-2026-quarterly.csv,Claims utilization,Otsuka,84.0,SDUD 2026,Changed
+Tarpeyo,2022,CMS Part D,Medicare,US,Patients,52.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,52.0,D annual,Match
+Tarpeyo,2022,CMS Part D,Medicare,US,Prescriptions,179.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,179.0,D annual,Match
+Tarpeyo,2022,CMS Part D,Medicare,US,Gross spending,2522852.07,USD,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,2522852.07,D annual,Match
+Tarpeyo,2022,CMS Part D,Medicare,US,Dosage units,20544.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,20544.0,D annual,Match
+Tarpeyo,2023,CMS Part D,Medicare,US,Patients,247.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,247.0,D annual,Match
+Tarpeyo,2023,CMS Part D,Medicare,US,Prescriptions,1061.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,1061.0,D annual,Match
+Tarpeyo,2023,CMS Part D,Medicare,US,Gross spending,16016956.62,USD,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,16016956.62,D annual,Match
+Tarpeyo,2023,CMS Part D,Medicare,US,Dosage units,122152.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,122152.0,D annual,Match
+Tarpeyo,2024,CMS Part D,Medicare,US,Patients,468.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,468.0,D annual,Match
+Tarpeyo,2024,CMS Part D,Medicare,US,Prescriptions,2385.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,2385.0,D annual,Match
+Tarpeyo,2024,CMS Part D,Medicare,US,Gross spending,38253795.73,USD,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,38253795.73,D annual,Match
+Tarpeyo,2024,CMS Part D,Medicare,US,Dosage units,277012.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Calliditas,277012.0,D annual,Match
+Filspari,2023,CMS Part D,Medicare,US,Patients,112.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,112.0,D annual,Match
+Filspari,2023,CMS Part D,Medicare,US,Prescriptions,426.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,426.0,D annual,Match
+Filspari,2023,CMS Part D,Medicare,US,Gross spending,4777835.97,USD,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,4777835.97,D annual,Match
+Filspari,2023,CMS Part D,Medicare,US,Dosage units,13852.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,13852.0,D annual,Match
+Filspari,2024,CMS Part D,Medicare,US,Patients,323.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,323.0,D annual,Match
+Filspari,2024,CMS Part D,Medicare,US,Prescriptions,2074.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,2074.0,D annual,Match
+Filspari,2024,CMS Part D,Medicare,US,Gross spending,24297520.32,USD,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,24297520.32,D annual,Match
+Filspari,2024,CMS Part D,Medicare,US,Dosage units,65271.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Travere,65271.0,D annual,Match
+Fabhalta,2024,CMS Part D,Medicare,US,Patients,129.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Novartis,129.0,D annual,Match
+Fabhalta,2024,CMS Part D,Medicare,US,Prescriptions,724.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Novartis,724.0,D annual,Match
+Fabhalta,2024,CMS Part D,Medicare,US,Gross spending,32520194.94,USD,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Novartis,32520194.94,D annual,Match
+Fabhalta,2024,CMS Part D,Medicare,US,Dosage units,43408.0,count,All indications,medicare-part-d-2024-validated.csv,Claims utilization,Novartis,43408.0,D annual,Match
+Fabhalta,2025,CMS Part D,Medicare,US,Patients,263.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,263.0,D interim,Match
+Fabhalta,2025,CMS Part D,Medicare,US,Prescriptions,1870.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,1870.0,D interim,Match
+Fabhalta,2025,CMS Part D,Medicare,US,Gross spending,86740473.71,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,86740473.71,D interim,Match
+Filspari,2025,CMS Part D,Medicare,US,Patients,660.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Travere,660.0,D interim,Match
+Filspari,2025,CMS Part D,Medicare,US,Prescriptions,4761.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Travere,4761.0,D interim,Match
+Filspari,2025,CMS Part D,Medicare,US,Gross spending,61544556.93,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Travere,61544556.93,D interim,Match
+Tarpeyo,2025,CMS Part D,Medicare,US,Patients,680.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Calliditas,680.0,D interim,Match
+Tarpeyo,2025,CMS Part D,Medicare,US,Prescriptions,3758.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Calliditas,3758.0,D interim,Match
+Tarpeyo,2025,CMS Part D,Medicare,US,Gross spending,65037010.56,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Calliditas,65037010.56,D interim,Match
+Vanrafia,2025,CMS Part D,Medicare,US,Patients,71.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,71.0,D interim,Match
+Vanrafia,2025,CMS Part D,Medicare,US,Prescriptions,240.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,240.0,D interim,Match
+Vanrafia,2025,CMS Part D,Medicare,US,Gross spending,3205058.2,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,3205058.2,D interim,Match
+Fabhalta,2026 H1,CMS Part D,Medicare,US,Patients,293.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,293.0,D interim,Match
+Fabhalta,2026 H1,CMS Part D,Medicare,US,Prescriptions,1323.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,1323.0,D interim,Match
+Fabhalta,2026 H1,CMS Part D,Medicare,US,Gross spending,62975757.79,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,62975757.79,D interim,Match
+Filspari,2026 H1,CMS Part D,Medicare,US,Patients,956.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Travere,956.0,D interim,Match
+Filspari,2026 H1,CMS Part D,Medicare,US,Prescriptions,3817.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Travere,3817.0,D interim,Match
+Filspari,2026 H1,CMS Part D,Medicare,US,Gross spending,54484233.91,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Travere,54484233.91,D interim,Match
+Tarpeyo,2026 H1,CMS Part D,Medicare,US,Patients,551.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Calliditas,551.0,D interim,Match
+Tarpeyo,2026 H1,CMS Part D,Medicare,US,Prescriptions,1896.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Calliditas,1896.0,D interim,Match
+Tarpeyo,2026 H1,CMS Part D,Medicare,US,Gross spending,34597622.84,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Calliditas,34597622.84,D interim,Match
+Vanrafia,2026 H1,CMS Part D,Medicare,US,Patients,144.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,144.0,D interim,Match
+Vanrafia,2026 H1,CMS Part D,Medicare,US,Prescriptions,535.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,535.0,D interim,Match
+Vanrafia,2026 H1,CMS Part D,Medicare,US,Gross spending,7622654.54,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Novartis,7622654.54,D interim,Match
+Voyxact,2026 H1,CMS Part D,Medicare,US,Patients,194.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Otsuka,194.0,D interim,Match
+Voyxact,2026 H1,CMS Part D,Medicare,US,Prescriptions,619.0,count,All indications,medicare-2025-2026-observed.csv,Claims utilization,Otsuka,619.0,D interim,Match
+Voyxact,2026 H1,CMS Part D,Medicare,US,Gross spending,19031918.62,USD,All indications,medicare-2025-2026-observed.csv,Claims utilization,Otsuka,19031918.62,D interim,Match
+Tarpeyo,2022,NY APD,Commercial,NY,Patients,18.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,18.0,dqfk-auc2,Match
+Tarpeyo,2022,NY APD,Commercial,NY,Prescriptions,81.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,81.0,dqfk-auc2,Match
+Tarpeyo,2023,NY APD,Commercial,NY,Patients,43.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,43.0,ch8f-5ikm,Match
+Tarpeyo,2023,NY APD,Commercial,NY,Prescriptions,213.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,213.0,ch8f-5ikm,Match
+Tarpeyo,2022,NY APD,Medicare,NY,Patients,13.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,13.0,dqfk-auc2,Match
+Tarpeyo,2022,NY APD,Medicare,NY,Prescriptions,31.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,31.0,dqfk-auc2,Match
+Tarpeyo,2023,NY APD,Medicare,NY,Patients,15.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,15.0,ch8f-5ikm,Match
+Tarpeyo,2023,NY APD,Medicare,NY,Prescriptions,77.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,77.0,ch8f-5ikm,Match
+Tarpeyo,2022,NY APD,NYS Programs,NY,Patients,26.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,26.0,dqfk-auc2,Match
+Tarpeyo,2022,NY APD,NYS Programs,NY,Prescriptions,83.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,83.0,dqfk-auc2,Match
+Tarpeyo,2023,NY APD,NYS Programs,NY,Patients,66.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,66.0,ch8f-5ikm,Match
+Tarpeyo,2023,NY APD,NYS Programs,NY,Prescriptions,322.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Calliditas,322.0,ch8f-5ikm,Match
+Filspari,2023,NY APD,Commercial,NY,Patients,17.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Travere,17.0,hz49-8qnd,Match
+Filspari,2023,NY APD,Commercial,NY,Prescriptions,59.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Travere,59.0,hz49-8qnd,Match
+Filspari,2023,NY APD,NYS Programs,NY,Patients,30.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Travere,30.0,hz49-8qnd,Match
+Filspari,2023,NY APD,NYS Programs,NY,Prescriptions,121.0,count,All indications,ny-apd-2022-2023-observed.csv,Claims utilization,Travere,121.0,hz49-8qnd,Match
+Filspari,2023 Q1,Manufacturer,All payers,US,Start forms,146.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,146.0,1438533_2023-05-04_8-K_a2023q1_8-kxex991.htm,Match
+Filspari,2023 Q2,Manufacturer,All payers,US,Start forms,417.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,417.0,1438533_2023-08-03_8-K_a2023q2_8-kxex991.htm,Match
+Filspari,2023 Q3,Manufacturer,All payers,US,Start forms,430.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,430.0,1438533_2023-11-07_8-K_a2023q3_8-kxex991.htm,Match
+Filspari,2023 Q4,Manufacturer,All payers,US,Start forms,459.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,459.0,1438533_2024-02-15_8-K_aex991_2023q4x10xkearnings.htm,Match
+Filspari,2024 Q1,Manufacturer,All payers,US,Start forms,511.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,511.0,1438533_2024-05-06_8-K_a2024q1_8-kxex991.htm,Match
+Filspari,2024 Q2,Manufacturer,All payers,US,Start forms,521.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,521.0,1438533_2024-08-01_8-K_a2024q2_8-kxex991.htm,Match
+Filspari,2024 Q3,Manufacturer,All payers,US,Start forms,505.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,505.0,1438533_2024-10-31_8-K_a2024q3_8-kxex991.htm,Match
+Filspari,2024 Q4,Manufacturer,All payers,US,Start forms,693.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,693.0,1438533_2025-02-20_8-K_aex991_2024q4x10xkearnings.htm,Match
+Filspari,2025 Q1,Manufacturer,All payers,US,Start forms,703.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,703.0,1438533_2025-05-01_8-K_a2025q1_8-kxex991.htm,Match
+Filspari,2025 Q2,Manufacturer,All payers,US,Start forms,745.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,745.0,1438533_2025-08-06_8-K_a2025q2_8-kxex991.htm,Match
+Filspari,2025 Q3,Manufacturer,All payers,US,Start forms,731.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,731.0,1438533_2025-10-30_8-K_a2025q3_8-kxex991.htm,Match
+Filspari,2025 Q4,Manufacturer,All payers,US,Start forms,908.0,count,IgAN,Travere January 2026 corporate overview slide 16,Manufacturer adoption,Travere,908.0,1438533_2026-02-19_8-K_aex991_2025q4x10xkearnings.htm,Match
+Tarpeyo,2023,SEC EDGAR,All payers,US,New enrollments,1753.0,patients,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465924051960/tm2412634d1_ex99-1.htm,Manufacturer adoption,Calliditas,1753.0,1795579_2024-04-25_6-K_tm2412634d1_ex99-1.htm,Match
+Tarpeyo,2024 Q1,SEC EDGAR,All payers,US,New enrollments,705.0,patients,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465924064706/tm2415442d1_ex99-1.htm,Manufacturer adoption,Calliditas,705.0,1795579_2024-05-23_6-K_tm2415442d1_ex99-1.htm,Match
+Filspari,2026 Q1,SEC EDGAR,All payers,US,Start forms,993.0,forms,IgAN,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000041/a2026q1_8-kxex991.htm,Manufacturer adoption,Travere,993.0,1438533_2026-05-04_8-K_a2026q1_8-kxex991.htm,Match
+Filspari,2026 Q2,SEC EDGAR,All payers,US,Start forms,2012.0,forms,IgAN + FSGS,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000062/a2026q2_8-kxex991.htm,Manufacturer adoption,Travere,2012.0,1438533_2026-08-04_8-K_a2026q2_8-kxex991.htm,Match
+Filspari,2026 Q3,SEC EDGAR,All payers,US,Start forms,1932.0,forms,IgAN + FSGS,https://www.sec.gov/Archives/edgar/data/1438533/000143853326000074/a2026q3_8-kxex991.htm,Manufacturer adoption,Travere,1932.0,1438533_2026-11-02_8-K_a2026q3_8-kxex991.htm,Match
+Trutakna,2026-09-15,SEC EDGAR,All payers,US,Cumulative start forms,350.0,forms lower bound,IgAN,https://www.sec.gov/Archives/edgar/data/1831828/000119312526391280/d32300dex991.htm,Manufacturer adoption,Vera,350.0,1831828_2026-09-15_8-K_d32300dex991.htm,Match
+Trutakna,2026-11-05,SEC EDGAR,All payers,US,Cumulative start forms,700.0,forms approximate,IgAN,https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm,Manufacturer adoption,Vera,700.0,1831828_2026-11-05_8-K_vera-ex99_1.htm,Match
+Fabhalta,2026 Q3,SEC EDGAR,All payers,Global,Net sales,237000000.0,USD,All indications,https://www.sec.gov/Archives/edgar/data/1114448/000111444826000014/a261027-99_1.htm,Pharmaceutical Sales,Novartis,237000000.0,1114448_2026-10-27_6-K_a261027-99_2.htm,Match
+Tarpeyo,2022,Manufacturer,All payers,US,Net sales,36800000.0,USD,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465923052916/tm2314044d1_ex99-1.htm,Pharmaceutical Sales,Calliditas,36800000.0,1795579_2023-02-23_6-K_tm237694d1_ex99-1.htm,Match
+Tarpeyo,2023,Manufacturer,All payers,US,Net sales,101400000.0,USD,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465924051960/tm2412634d1_ex99-1.htm,Pharmaceutical Sales,Calliditas,101400000.0,1795579_2024-04-25_6-K_tm2412634d1_ex99-1.htm,Match
+Tarpeyo,2022,Manufacturer,All payers,US,New enrollments,1039.0,count,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465923052916/tm2314044d1_ex99-1.htm,Manufacturer adoption,Calliditas,1039.0,1795579_2023-02-23_6-K_tm237694d1_ex99-1.htm,Match
+Tarpeyo,2022,Manufacturer,All payers,US,New prescribers,642.0,count,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465923052916/tm2314044d1_ex99-1.htm,Manufacturer adoption,Calliditas,642.0,1795579_2023-02-23_6-K_tm237694d1_ex99-1.htm,Match
+Tarpeyo,2023,Manufacturer,All payers,US,New prescribers,997.0,count,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465924051960/tm2412634d1_ex99-1.htm,Manufacturer adoption,Calliditas,997.0,1795579_2024-04-25_6-K_tm2412634d1_ex99-1.htm,Match
+Filspari,2023,Manufacturer,All payers,US,Net sales,29208000.0,USD,IgAN,https://www.sec.gov/Archives/edgar/data/1438533/000143853324000014/travereannualreportars.pdf,Pharmaceutical Sales,Travere,29208000.0,1438533_2025-02-20_8-K_aex991_2024q4x10xkearnings.htm,Match
+Filspari,2024,Manufacturer,All payers,US,Net sales,132222000.0,USD,IgAN,https://ir.travere.com/press-releases/news-details/2026/Travere-Therapeutics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx,Pharmaceutical Sales,Travere,132222000.0,1438533_2025-02-20_8-K_aex991_2024q4x10xkearnings.htm,Match
+Filspari,2025,Manufacturer,All payers,US,Net sales,322005000.0,USD,IgAN,https://ir.travere.com/press-releases/news-details/2026/Travere-Therapeutics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx,Pharmaceutical Sales,Travere,322005000.0,1438533_2026-02-19_8-K_aex991_2025q4x10xkearnings.htm,Match
+Filspari,2024 Q4,Manufacturer,All payers,US,Net sales,49644000.0,USD,IgAN,https://ir.travere.com/press-releases/news-details/2026/Travere-Therapeutics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx,Pharmaceutical Sales,Travere,49644000.0,1438533_2025-02-20_8-K_aex991_2024q4x10xkearnings.htm,Match
+Filspari,2025 Q4,Manufacturer,All payers,US,Net sales,103337000.0,USD,IgAN,https://ir.travere.com/press-releases/news-details/2026/Travere-Therapeutics-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx,Pharmaceutical Sales,Travere,103337000.0,1438533_2026-02-19_8-K_aex991_2025q4x10xkearnings.htm,Match
+Tarpeyo,2024 Q2,Manufacturer,All payers,US,Net sales,493356000.0,SEK,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000141057824001370/calt-20240630xex99d1.htm,Pharmaceutical Sales,Calliditas,493356000.0,1795579_2024-08-13_6-K_calt-20240630xex99d1.htm,Match
+Tarpeyo,2023 Q2,Manufacturer,All payers,US,Net sales,259239000.0,SEK,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000141057824001370/calt-20240630xex99d1.htm,Pharmaceutical Sales,Calliditas,259239000.0,1795579_2024-08-13_6-K_calt-20240630xex99d1.htm,Match
+Tarpeyo,2022,SEC EDGAR,All payers,US,Enrollment conversion,80.0,percent approximate,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465923024759/tm237694d1_ex99-2.htm,Manufacturer adoption,Calliditas,80.0,1795579_2023-02-23_6-K_tm237694d1_ex99-2.htm,Match
+Tarpeyo,2023 Q1,SEC EDGAR,All payers,US,Enrollment conversion excluding pending insurance,85.0,percent,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465923061373/tm2315949d1_ex99-1.htm,Manufacturer adoption,Calliditas,85.0,1795579_2023-05-16_6-K_tm2315949d1_ex99-1.htm,Match
+Tarpeyo,2023 Q1,SEC EDGAR,Commercial,US,Patients on therapy payer share,70.0,percent approximate,IgAN,https://www.sec.gov/Archives/edgar/data/1795579/000110465923061373/tm2315949d1_ex99-1.htm,Manufacturer adoption,Calliditas,70.0,1795579_2023-05-16_6-K_tm2315949d1_ex99-1.htm,Match
