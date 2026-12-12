@@ -1,4 +1,35 @@
 <!doctype html>
-<html lang="en" class="portfolio-standard"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Analytics, research and strategy"><meta name="theme-color" content="#090909"><title>About &amp; Contact | Livia Clarete</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/portfolio-header.css"><script src="/portfolio-theme.js"></script></head><body><header id="portfolio-header"><a class="portfolio-brand" href="/" aria-label="Livia Work home">LIVIA.WORK</a><nav aria-label="Site navigation"><a href="/case-studies/">Case Studies</a><a href="/field-notes/">Field Notes</a><a href="/about/">About &amp; Contact</a><button id="portfolio-theme" type="button" aria-label="Switch to dark mode"><svg class="portfolio-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><svg class="portfolio-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header><main class="shell inner"><a class="back" href="/">← Home</a><h1>About me</h1><section class="intro"><p>I work at the intersection of analytics, research, and strategy, integrating multiple sources of data to understand markets, human behavior, and complex systems</p>
+<html lang="en" class="portfolio-standard"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Analytics, research and strategy"><meta name="theme-color" content="#090909"><title>About &amp; Contact | Livia Clarete</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/portfolio-header.css"><script src="/portfolio-theme.js"></script><style>
+.about-contact{max-width:540px;margin-top:2.25rem}
+.about-contact h2{margin:0 0 8px}
+.about-contact p{line-height:1.55}
+.about-contact a{text-decoration:underline;text-underline-offset:3px}
+.about-contact form{display:grid;gap:14px;margin-top:22px}
+.about-contact label{display:grid;gap:5px;font-size:14px}
+.about-contact input,.about-contact textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid #777;border-radius:4px;padding:10px}
+.about-contact textarea{min-height:120px;resize:vertical}
+.about-contact button{justify-self:start;font:inherit;background:var(--ink);color:var(--bg);border:1px solid currentColor;border-radius:4px;padding:9px 14px;cursor:pointer}
+.about-contact .form-help{font-size:13px;margin:0}
+html.dark main,html.dark main h1,html.dark main .intro p,html.dark main a,html.dark .about-contact,html.dark .about-contact a{color:#fff}
+</style></head><body><header id="portfolio-header"><a class="portfolio-brand" href="/" aria-label="Livia Work home">LIVIA.WORK</a><nav aria-label="Site navigation"><a href="/case-studies/">Case Studies</a><a href="/field-notes/">Field Notes</a><a href="/about/">About &amp; Contact</a><button id="portfolio-theme" type="button" aria-label="Switch to dark mode"><svg class="portfolio-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><svg class="portfolio-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></nav></header><main class="shell inner"><a class="back" href="/">← Home</a><h1>About me</h1><section class="intro"><p>I work at the intersection of analytics, research, and strategy, integrating multiple sources of data to understand markets, human behavior, and complex systems</p>
 <p>My work focuses on building analytical frameworks, applying predictive methods, identifying patterns, and translating evidence into actionable insights</p>
-<p>I'm always curious to explore real-world questions about health, society, technology, and artificial intelligence</p></section><section id="contact" class="intro" style="margin-top:2rem"><h2>Contact</h2><p>For research projects, collaborations, or speaking inquiries, <a href="https://www.linkedin.com/in/lclarete">connect with me on LinkedIn</a>.</p></section></main></body></html>
+<p>I'm always curious to explore real-world questions about health, society, technology, and artificial intelligence</p></section><section id="contact" class="about-contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Contact</h2>
+<p><a href="mailto:livia.clarete@gmail.com">livia.clarete@gmail.com</a> · <a href="https://www.linkedin.com/in/lclarete">LinkedIn</a></p>
+<form id="contact-form" action="mailto:livia.clarete@gmail.com" method="post" enctype="text/plain">
+<label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>Your email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+<label>Message<textarea name="message" required maxlength="2000"></textarea></label>
+<button type="submit">Open email draft</button>
+<p class="form-help">This opens your email app with your message ready to send.</p>
+</form>
+</section></main><script>
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const subject = 'Portfolio inquiry';
+    const message = [values.get('message').trim(), '', values.get('name').trim(), values.get('email').trim()].join('\n');
+    window.location.href = form.getAttribute('action') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+  });
+</script></body></html>
