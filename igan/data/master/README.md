@@ -1,6 +1,6 @@
 # US IgA nephropathy | 11 December 2026
 
-Open igan.duckdb from the download or import the CSV tables with identifiers as text. The database has 27 tables. The main observations table and forecast-observations.csv contain the same rows. The category extracts repeat those rows for convenience. Join source_id to sources. Blank publication dates are unknown. Dates for government releases can be revision dates. The hashes refer to the source bytes examined, including uploaded ZIP containers where applicable. A screened filing was checked for relevant terms and may contain no usable metrics.
+Open igan.duckdb from the download or import the CSV tables with identifiers as text. The database has 28 tables. The main observations table and forecast-observations.csv contain the same rows. The category extracts repeat those rows for convenience. Join source_id to sources. Blank publication dates are unknown. Dates for government releases can be revision dates. The hashes refer to the source bytes examined, including uploaded ZIP containers where applicable. A screened filing was checked for relevant terms and may contain no usable metrics.
 
 ## Counting rules
 
@@ -26,3 +26,5 @@ No equivalent public brand-level commercial extract was validated for MA, CO, OR
 The filspari_quarters table links each quarter to the Travere results exhibit and its SEC periodic report. The edgar_audit table lists full-text search results reviewed for each keyword, including third-party references for Voyxact. Term matches include clinical and regulatory passages. See the observations and industry disclosures tables for validated metrics.
 
 Company investor presentations supplement the SEC filings. The manufacturer adoption table includes Novartis coverage, persistence and new-to-brand prescription shares. The Otsuka earnings-call transcript supplies the early Voyxact start-form count. Voyxact standalone second- and third-quarter revenue rows are calculated from cumulative company reports.
+
+The treatment_starts_evidence table records what was observed in selected cohorts, chart audits and commercial disclosures. First paid claim in a database defines the study's index and may differ from first-ever use. Recruitment windows and analysis cuts can overlap. Keep these data out of national dispensing and manufacturer enrollment totals.
