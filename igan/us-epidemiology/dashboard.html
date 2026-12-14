@@ -1957,11 +1957,11 @@ main{max-width:none;padding:18px 0 14px}
     const komodoChart = komodo.charts.find(chart => chart.title === 'Selected medications recorded at baseline');
     const komodoRows = new Map(komodoChart.rows);
     const percent = (count, cohort) => (100 * count / cohort.n).toFixed(1) + '%';
+    const shared = 'SGLT2 inhibitors';
     const group = (cohort, rows, name, citation) =>
-      `<article><h4>${name} <small>· n = ${number.format(cohort.n)}</small></h4><ul>${[...rows].map(([label, count]) =>
+      `<article><h4>${name} <small>· n = ${number.format(cohort.n)}</small></h4><ul>${[...rows].filter(([label]) => label !== shared).map(([label, count]) =>
         `<li><span>${label}</span><strong>${percent(count, cohort)}</strong></li>`).join('')}</ul>
         <footer>${study(sources[cohort.source], citation)}</footer></article>`;
-    const shared = 'SGLT2 inhibitors';
     return `<p class="medication-highlight"><strong>${shared}</strong>
       <span>CURE-CKD <b>${percent(cureRows.get(shared), cure)}</b></span>
       <span>Komodo + Norstella <b>${percent(komodoRows.get(shared), komodo)}</b></span></p>
