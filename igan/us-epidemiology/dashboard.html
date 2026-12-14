@@ -1942,28 +1942,26 @@ main{max-width:none;padding:18px 0 14px}
     const komodo = cohorts.find(cohort => cohort.id === 'komodo-norstella');
     const [early, late] = [36, 84].map(month =>
       komodo.charts.find(chart => chart.title.endsWith(`· ${month} months`)).rates);
-    const groups = early.map(([band, value], i) => {
-      const label = band.replaceAll('<', '&lt;');
-      const longTerm = late[i][1];
-      return `<div class="risk-band"><strong>${label}</strong>
-        ${outcomeBar('36 months', value, 60, value.toFixed(1) + '%', '', 'var(--d-teal)')}
-        ${outcomeBar('84 months', longTerm, 60, longTerm.toFixed(1) + '%')}</div>`;
-    });
+    const rows = early.map(([band, value], i) =>
+      `<tr><th scope="row">${band.replaceAll('<', '&lt;')}</th><td>${value.toFixed(1)}%</td><td>${late[i][1].toFixed(1)}%</td></tr>`);
     return outcomeCard('Kidney failure risk by proteinuria',
       'Adjusted cumulative incidence · Komodo + Norstella, n = 1,820',
-      groups.join(''), study(sources.komodoNorstella, 'Shah et al. · study'));
+      `<table class="compact-evidence-table"><thead><tr><th scope="col">Proteinuria</th><th scope="col">36 months</th><th scope="col">84 months</th></tr></thead><tbody>${rows.join('')}</tbody></table>`,
+      study(sources.komodoNorstella, 'Shah et al. · study'));
   }
 
-  function medicationCard(cohortId, title, chartTitle) {
-    const cohort = cohorts.find(item => item.id === cohortId);
-    const chart = cohort.charts.find(item => item.title === chartTitle);
-    const bars = chart.rows.map(([label, count]) => {
-      const share = count / cohort.n * 100;
-      return outcomeBar(label, share, 100, share.toFixed(1) + '%');
-    });
-    return outcomeCard(title, `n = ${number.format(cohort.n)}`,
-      `<div class="d-bars">${bars.join('')}</div>${chart.caption ? `<small>${chart.caption}</small>` : ''}`,
-      study(sources[cohort.source], cohort.citation));
+  function medicationTable() {
+    const cure = cohorts.find(cohort => cohort.id === 'cure-ckd');
+    const komodo = cohorts.find(cohort => cohort.id === 'komodo-norstella');
+    const cureRows = new Map(cure.charts.find(chart => chart.title === 'Medication use').rows);
+    const komodoChart = komodo.charts.find(chart => chart.title === 'Selected medications recorded at baseline');
+    const komodoRows = new Map(komodoChart.rows);
+    const labels = [...new Set([...cureRows.keys(), ...komodoRows.keys()])];
+    const percent = (count, total) => count === undefined ? '—' : (100 * count / total).toFixed(1) + '%';
+    return `<table class="compact-evidence-table"><thead><tr><th scope="col">Medication</th><th scope="col">CURE-CKD<br><small>n = 2,571</small></th><th scope="col">Komodo + Norstella<br><small>n = 1,820</small></th></tr></thead><tbody>${labels.map(label =>
+      `<tr><th scope="row">${label}</th><td>${percent(cureRows.get(label), cure.n)}</td><td>${percent(komodoRows.get(label), komodo.n)}</td></tr>`).join('')}</tbody></table>
+      <p>— = category not reported. Komodo + Norstella includes medication records from the six months before index.</p>
+      <p>${study(sources[cure.source], cure.citation)} · ${study(sources[komodo.source], komodo.citation)}</p>`;
   }
 
   function afterKidneyFailure() {
@@ -2098,12 +2096,20 @@ main{max-width:none;padding:18px 0 14px}
     .evidence-panel>h3{margin:0 0 10px;font-size:1rem}
     .evidence-panel>p{margin:8px 0 0;font-size:.75rem}
     .evidence-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .evidence-pair-proteinuria{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+    .evidence-pair-proteinuria{grid-template-columns:minmax(0,290px) minmax(0,390px)}
     .evidence-pair-proteinuria .d-donut{grid-template-columns:96px minmax(0,max-content);justify-content:start;gap:9px;min-height:0}
     .evidence-pair-proteinuria .d-legend :is(a,.d-legend-item){grid-template-columns:7px minmax(0,max-content) max-content;gap:6px;font-size:11px}
     .evidence-pair-proteinuria .d-legend b{justify-self:end;font-variant-numeric:tabular-nums}
     .outcome-dashboard .evidence-pair-proteinuria .risk-band .d-bar{grid-template-columns:63px minmax(0,120px) 42px;justify-content:start;gap:6px}
-    .evidence-pair-medication,.evidence-pair-after{align-items:start}
+    .outcome-dashboard .evidence-panel:has(.compact-evidence-table){width:fit-content;max-width:100%;box-sizing:border-box}
+    .evidence-pair-proteinuria{align-items:start}
+    .compact-evidence-table{border-collapse:collapse;font-size:.85rem;color:var(--d-ink);max-width:100%}
+    .compact-evidence-table th,.compact-evidence-table td{padding:4px 9px;border-bottom:1px solid var(--d-line);text-align:left}
+    .compact-evidence-table thead th{font-size:.73rem;vertical-align:bottom}
+    .compact-evidence-table tbody th{font-weight:500}
+    .compact-evidence-table td{font-size:.94rem;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .compact-evidence-table thead th:not(:first-child){text-align:right}
+    .evidence-pair-after{align-items:start}
     .outcome-dashboard .evidence-pair-medication .d-bar,.outcome-dashboard .evidence-pair-after .d-bar{grid-template-columns:minmax(0,190px) minmax(0,150px) 45px;justify-content:start;gap:8px}
     .population-dashboard .d-card:has(.d-map) .d-card-body{justify-content:start;gap:5px}
     .population-dashboard .d-map{margin-block:0}
@@ -2134,7 +2140,7 @@ main{max-width:none;padding:18px 0 14px}
         </div>
         <section class="evidence-panel" aria-labelledby="medication-heading">
           <h3 id="medication-heading">Medication use</h3>
-          <div class="evidence-pair evidence-pair-medication">${medicationCard('cure-ckd', 'CURE-CKD', 'Medication use')}${medicationCard('komodo-norstella', 'Komodo + Norstella', 'Selected medications recorded at baseline')}</div>
+          ${medicationTable()}
         </section>
         <section class="evidence-panel" aria-labelledby="after-failure-heading">
           <h3 id="after-failure-heading">After kidney failure</h3>
