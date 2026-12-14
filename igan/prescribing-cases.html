@@ -72,7 +72,20 @@ main{margin:0;width:100%}figure,.references{border:0;padding:0}body{background:w
 :root[data-theme=dark] .panel>header{background:#151515;color:var(--ink)}
 @media(prefers-color-scheme:dark){:root[data-theme=light]{color-scheme:light;--canvas:#edf2ef;--paper:#fff;--ink:#17332a;--muted:#465c53;--tint:#f7f9f8;--rule:#dce5df;--phase:#e7efea;--actual:#356d59;--pending:#7b5529;--ref:#266653}}
 .archive-reference{color:var(--muted);font-size:.76rem}
-</style></head>
+</style><script>
+if (new URLSearchParams(location.search).get('view') === 'prescribing') {
+  document.documentElement.dataset.layout = 'prescribing';
+}
+</script>
+<style>
+:root[data-layout=prescribing]{--canvas:#fff}
+:root[data-layout=prescribing][data-theme=dark]{--canvas:#000}
+:root[data-layout=prescribing] main{width:100%;max-width:none;margin:0}
+:root[data-layout=prescribing] figure{padding:0;border:0;border-radius:0;background:transparent}
+:root[data-layout=prescribing] figure>header{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root[data-layout=prescribing] .references{padding:12px 0 0;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent}
+</style>
+</head>
 <body>
 <main>
 <figure aria-labelledby="title" aria-describedby="scope">
