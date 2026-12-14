@@ -99,11 +99,11 @@
 .dash .profile-study-group h4 { margin:0 0 8px; font-size:14px; }
 .dash .profile-study-group .comparison-bar { grid-template-columns:minmax(0, clamp(120px, 43%, 280px)) minmax(0, 1fr) minmax(60px, 81px); }
 .dash .profile-study-group .comparison-bar-track { background:var(--paper); }
-.dash .comparison-sources { margin-top:22px; padding-top:16px; }
-.dash .comparison-sources h2 { font-size:20px; margin:0 0 8px; }
-.dash .comparison-sources ol { margin:0; padding-left:22px; }
-.dash .comparison-sources li { color:var(--muted); font-size:12px; line-height:1.45; padding:3px 0; }
-.dash .comparison-sources strong { color:var(--ink); }
+.dash.comparison-sources { margin-top:22px; padding-top:16px; }
+.dash.comparison-sources h2 { font-size:20px; margin:0 0 8px; }
+.dash.comparison-sources ol { margin:0; padding-left:22px; }
+.dash.comparison-sources li { color:var(--muted); font-size:12px; line-height:1.45; padding:3px 0; }
+.dash.comparison-sources strong { color:var(--ink); }
 @media (max-width:760px) {
   .dash .cohort-explorer { --study-cols:minmax(0,1fr) 62px; --study-gap:7px; }
   .dash .profile-study strong, .dash .comparison-bar-study { font-size:12px; overflow-wrap:anywhere; }
@@ -1705,10 +1705,11 @@ main{max-width:none;padding:18px 0 14px}
     const sourcePanel=document.createElement('section');
     sourcePanel.className='dash comparison-sources';
     sourcePanel.innerHTML=`<h2>Sources and methods</h2><p class="muted">Studies are ordered by the latest year of data. The unclassified column shows the share outside the known categories. Age bands follow each source’s cutoffs.</p><ol>${[...sources.values()].map(item=>`<li><strong>${escape(item.name)}</strong>${item.description?' · '+escape(item.description):''} · ${source(item.sourceKey,item.citation)}${item.note ? ' <small>'+escape(item.note)+'</small>' : ''}</li>`).join('')}</ol>`;
-    const sourceCoverage = root.querySelector('#source-coverage');
+    const page = frame.closest('main');
+    const sourceCoverage = page?.querySelector('#source-coverage');
     if (sourceCoverage) {
       sourcePanel.querySelector('h2').after(sourceCoverage.content.cloneNode(true));
-      root.append(sourcePanel);
+      page.append(sourcePanel);
     } else {
       frame.append(sourcePanel);
     }
@@ -2100,7 +2101,7 @@ main{max-width:none;padding:18px 0 14px}
     .evidence-pair-proteinuria{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
     .evidence-pair-proteinuria .d-donut{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:12px;min-height:0}
     .evidence-pair-medication .d-bar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}
-    #us-patients>.comparison-sources{margin-top:20px}
+    main>.comparison-sources{margin-top:20px}
     .evidence-pair-stage{grid-template-columns:repeat(3,minmax(0,1fr))}
     .outcome-dashboard .evidence-panel .d-card{grid-column:auto;border:0;border-radius:0;padding:0;min-width:0}
     .outcome-dashboard .evidence-panel .evidence-pair>.d-card+.d-card{border-inline-start:1px solid var(--d-line, currentColor);padding-inline-start:12px}
