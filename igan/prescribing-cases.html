@@ -94,7 +94,22 @@ if (new URLSearchParams(location.search).get('view') === 'prescribing') {
 @media(max-width:950px){.case{grid-template-columns:minmax(115px,1fr) minmax(0,4fr);row-gap:4px}.case-result{grid-column:2;border:0;padding:0}}
 @media(max-width:740px){.case{grid-template-columns:minmax(0,1fr)}.case-result{grid-column:1}}
 </style>
-<style>.patient-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;font-size:11px;line-height:1.2;margin-bottom:4px;color:var(--muted)}.patient-meta strong{color:var(--ink);font-weight:750}.patient-meta time{white-space:nowrap;font-variant-numeric:tabular-nums}</style><style>.case-result .case-rationale{margin-top:5px;color:var(--muted)}.case-rationale b{color:var(--ink);font-weight:700}</style></head>
+<style>.patient-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;font-size:11px;line-height:1.2;margin-bottom:4px;color:var(--muted)}.patient-meta strong{color:var(--ink);font-weight:750}.patient-meta time{white-space:nowrap;font-variant-numeric:tabular-nums}</style><style>.case-result .case-rationale{margin-top:5px;color:var(--muted)}.case-rationale b{color:var(--ink);font-weight:700}</style><style>
+:root[data-theme=light]{
+--steroid:#8a421c;--steroid-bg:#fff0e4;--bp:#214b89;--bp-bg:#ecf2ff;
+--sglt:#096656;--sglt-bg:#e7f6f2;--endo:#65408d;--endo-bg:#f3edfc;
+--complement:#725000;--complement-bg:#fff5d7;--immune:#98265a;--immune-bg:#fdebf5
+}
+:root[data-theme=dark]{
+--steroid:#ffb083;--steroid-bg:#321a10;--bp:#a7c7ff;--bp-bg:#111f39;
+--sglt:#80ddc8;--sglt-bg:#102821;--endo:#d0adff;--endo-bg:#24183a;
+--complement:#f8ce6a;--complement-bg:#2b210b;--immune:#f6a1ce;--immune-bg:#35162a
+}
+.class-key{list-style:none;display:flex;flex-wrap:wrap;gap:3px 11px;margin:0 0 9px;padding:0;font-size:11px;color:var(--muted)}
+.class-key li::before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:4px;border-radius:2px;background:var(--c,var(--bp))}
+.regimen-note{border-inline-start:2px solid var(--sglt);padding-inline-start:6px;margin-top:3px}
+</style>
+</head>
 <body>
 <main>
 <figure aria-labelledby="title" aria-describedby="scope">
@@ -103,10 +118,13 @@ if (new URLSearchParams(location.search).get('view') === 'prescribing') {
     <p class="sub">Eight patient reports from the Reddit archive</p>
   </header>
   <div class="key" aria-label="Flow legend"><span><i class="sample" aria-hidden="true"></i> Started or changed</span><span><i class="sample pending" aria-hidden="true"></i> Planned, discussed or ordered · start unconfirmed</span></div>
-  <section class="phase" aria-labelledby="after-biopsy"><h2 id="after-biopsy">After biopsy</h2><div role="list"><div class="case planned" role="listitem">
+  <ul class="class-key" aria-label="Medication colors by class">
+<li class="steroid">Corticosteroid</li><li class="bp">ACE inhibitor / ARB</li><li class="sglt">SGLT2 inhibitor</li><li class="endo">Endothelin pathway</li><li class="complement">Complement inhibitor</li><li class="immune">BAFF / APRIL pathway</li>
+</ul>
+<section class="phase" aria-labelledby="after-biopsy"><h2 id="after-biopsy">After biopsy</h2><div role="list"><div class="case planned" role="listitem">
       <div class="action"><div class="patient-meta"><strong>Patient 1</strong><time datetime="2026-09" title="Month of the Reddit report">Sep 2026</time></div><h3>Two replacements<sup><a href="#case-1" aria-label="Case 1 notes">1</a></sup></h3><span>Coverage pending</span></div>
-      <div class="case-result"><strong>Planned · start unconfirmed</strong><p>Tarpeyo and Filspari were planned replacements. Farxiga’s later status was unreported.</p><p class="case-rationale"><b>Decision context.</b> The reason for choosing these drugs was unreported. The patient described an active biopsy and asked how long the improvement in proteinuria might last.</p></div>
-      <div class="tracks"><div class="track"><div class="origin"><span class="meds"><span class="drug steroid"><b>Prednisone</b><small>Corticosteroid</small></span></span></div><span class="edge pending"><span>Replace</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><span class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Corticosteroid · budesonide</small></span></span></div></div><div class="track"><div class="origin"><span class="meds"><span class="drug bp"><b>Losartan</b><small>ARB · blood pressure</small></span></span></div><span class="edge pending"><span>Replace</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><span class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></span></div></div><p class="regimen-note"><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span> <span>Already in use · later status unreported</span></p></div>
+      <div class="case-result"><strong>Planned · start unconfirmed</strong><p>The plan was to replace prednisone with Tarpeyo and losartan with Filspari. Farxiga remained part of the current regimen while approval was pending.</p><p class="case-rationale"><b>Decision context.</b> The reason for choosing these drugs was unreported. The patient described an active biopsy and asked how long the improvement in proteinuria might last.</p></div>
+      <div class="tracks"><div class="track"><div class="origin"><span class="meds"><span class="drug steroid"><b>Prednisone</b><small>Corticosteroid</small></span></span></div><span class="edge pending"><span>Replace</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><span class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Corticosteroid · budesonide</small></span></span></div></div><div class="track"><div class="origin"><span class="meds"><span class="drug bp"><b>Losartan</b><small>ARB · blood pressure</small></span></span></div><span class="edge pending"><span>Replace</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><span class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></span></div></div><p class="regimen-note"><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span> <span>Continues while awaiting approval</span></p></div>
     </div><div class="case planned" role="listitem">
       <div class="action"><div class="patient-meta"><strong>Patient 2</strong><time datetime="2026-11" title="Month of the Reddit report">Nov 2026</time></div><h3>Two drugs ordered<sup><a href="#case-2" aria-label="Case 2 notes">2</a></sup></h3><span>Start unconfirmed</span></div>
       <div class="case-result"><strong>Ordered · start unconfirmed</strong><p>Filspari and Tarpeyo were ordered. The patient stayed on losartan while waiting.</p><p class="case-rationale"><b>Decision context.</b> The patient linked the concern about aggressive disease to a biopsy finding and reported that albuminuria fell on losartan. Why the clinician chose these two drugs was unreported.</p></div>
