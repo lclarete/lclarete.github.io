@@ -73,7 +73,7 @@ main{margin:0;width:100%}figure,.references{border:0;padding:0}body{background:w
 @media(prefers-color-scheme:dark){:root[data-theme=light]{color-scheme:light;--canvas:#edf2ef;--paper:#fff;--ink:#17332a;--muted:#465c53;--tint:#f7f9f8;--rule:#dce5df;--phase:#e7efea;--actual:#356d59;--pending:#7b5529;--ref:#266653}}
 .archive-reference{color:var(--muted);font-size:.76rem}
 </style><script>
-if (new URLSearchParams(location.search).get('view') === 'prescribing') {
+if (['prescribing','segment'].includes(new URLSearchParams(location.search).get('view'))) {
   document.documentElement.dataset.layout = 'prescribing';
 }
 </script>
@@ -165,5 +165,21 @@ if (new URLSearchParams(location.search).get('view') === 'prescribing') {
   <div class="labels"><a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0740ef68-7641-432e-bd46-4710687fc9d7">Prednisone</a><a href="https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=938cada4-d6bf-4252-836f-dd40f9eadb4d&amp;type=pdf">Tarpeyo</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020387s076lbl.pdf">Losartan</a><a href="https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e56f3738-3103-3ba4-e053-2a95a90aebb4">Lisinopril</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020387s076lbl.pdf">Losartan/HCTZ</a><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72ad22ae-efe6-4cd6-a302-98aaee423d69">Farxiga</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/204629s063lbl.pdf">Jardiance</a><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7354af1-f304-f4d9-e053-2995a90ab219">Filspari</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219208Orig1s001Correctedlbl.pdf">Vanrafia</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s007lbl.pdf">Fabhalta</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf">Trutakna</a><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf">Voyxact</a></div>
 </section>
 </main>
-</body>
+<script>
+(() => {
+ const query = new URLSearchParams(location.search);
+ if (query.get('view') !== 'segment') return;
+ const selected = new Set((query.get('patients') || '').split(',').filter(value => /^[1-8]$/.test(value)));
+ for (const row of document.querySelectorAll('.case')) {
+  const id = row.querySelector('.action a[href^="#case-"]')?.hash.slice(6);
+  if (!selected.has(id)) row.remove();
+ }
+ for (const phase of document.querySelectorAll('figure .phase')) {
+  if (!phase.querySelector('.case')) phase.remove();
+ }
+ for (const note of document.querySelectorAll('.references li[id^="case-"]')) {
+  if (!selected.has(note.id.slice(5))) note.remove();
+ }
+})();
+</script></body>
 </html>
