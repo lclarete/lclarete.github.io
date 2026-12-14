@@ -234,12 +234,22 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .prescribing #prescribing-heading{font:680 clamp(28px,4vw,43px)/1.04 system-ui,sans-serif;letter-spacing:-.043em;color:#03196b;margin:0 0 10px}
 [data-theme=dark] .prescribing #prescribing-heading{color:#d9e7ff}
 
-.prescribing .rx-flow{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;list-style:none;padding:0;margin:0 0 15px;font-size:13px}
-.prescribing .rx-flow>li{display:flex;align-items:center;gap:8px}
-.prescribing .rx-arrow{color:var(--muted)}
-.prescribing .rx-review{font-weight:700}
-.prescribing .rx-review-actions{list-style:none;display:grid;gap:1px;padding:2px 0 2px 7px;margin:0;border-inline-start:1px solid var(--line);font-size:12px;color:var(--accent)}
-.prescribing .rx-review-actions li{display:flex;gap:5px;align-items:center;line-height:1.15}
+.prescribing .rx-flow{display:flex;align-items:center;gap:18px;list-style:none;padding:0;margin:0 0 12px;font-size:13px}
+.prescribing .rx-step{display:grid;align-content:center;gap:2px;min-height:52px;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);position:relative;line-height:1.25;flex:0 1 132px}
+.prescribing .rx-step small,.prescribing .rx-review-actions small{font-size:11px;color:var(--muted)}
+.prescribing .rx-step:not(:first-child)::before,.prescribing .rx-review::before{content:"→";position:absolute;right:calc(100% + 3px);top:50%;transform:translateY(-50%);color:var(--muted)}
+.prescribing .rx-review{display:flex;align-items:center;gap:21px;position:relative;min-width:0}
+.prescribing .rx-review>.rx-step{border-color:var(--accent);flex:none}
+.prescribing .rx-review-actions{position:relative;display:grid;gap:3px;list-style:none;margin:0;padding:0}
+.prescribing .rx-review-actions li{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;line-height:1.2}
+.prescribing .rx-review-actions strong{color:var(--accent);font-size:12px}
+.prescribing .rx-review-actions::before{content:"";position:absolute;left:-13px;top:50%;width:12px;border-top:1px solid var(--accent)}
+.prescribing .rx-review-actions li::before{content:"→";position:absolute;right:100%;width:13px;color:var(--accent);text-align:center}
+.prescribing .rx-review-actions li:first-child::after,.prescribing .rx-review-actions li:last-child::after{content:"";position:absolute;right:calc(100% + 12px);height:calc(50% + 3px);border-left:1px solid var(--accent)}
+.prescribing .rx-review-actions li:first-child::after{top:50%}
+.prescribing .rx-review-actions li:last-child::after{bottom:50%}
+@media(max-width:850px){.prescribing .rx-flow{flex-wrap:wrap}.prescribing .rx-review{flex-basis:100%}.prescribing .rx-review::before{content:none}}
+@media(max-width:500px){.prescribing .rx-flow{gap:6px 18px}.prescribing .rx-flow>.rx-step{flex:0 0 calc((100% - 18px)/2)}.prescribing .rx-flow>.rx-step:nth-child(odd)::before{content:none}.prescribing .rx-review{margin-top:3px}}
 .prescribing .rx-cases{border-top:1px solid var(--line);padding-top:9px}
 .prescribing .rx-cases h2{margin:0 0 3px}
 .prescribing .rx-cases p{margin:0 0 6px;font-size:13px;color:var(--muted)}
@@ -248,21 +258,21 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 </style>
 <h1 id="prescribing-heading">Prescribing</h1>
 <ol class="rx-flow" aria-label="Prescribing journey">
-<li>Awareness</li>
-<li><span class="rx-arrow" aria-hidden="true">→</span>Consideration</li>
-<li><span class="rx-arrow" aria-hidden="true">→</span>First order</li>
-<li><span class="rx-arrow" aria-hidden="true">→</span>First dose</li>
-<li class="rx-review"><span class="rx-arrow" aria-hidden="true">→</span>Review
+<li class="rx-step"><strong>Awareness</strong><small>Know the options</small></li>
+<li class="rx-step"><strong>Consideration</strong><small>Assess patient fit</small></li>
+<li class="rx-step"><strong>First order</strong><small>Prescribe and arrange access</small></li>
+<li class="rx-step"><strong>First dose</strong><small>Confirm treatment started</small></li>
+<li class="rx-review"><div class="rx-step"><strong>Review</strong><small>Response and tolerability</small></div>
 <ul class="rx-review-actions" aria-label="Options at review">
-<li><span aria-hidden="true">→</span>Maintain</li>
-<li><span aria-hidden="true">→</span>Switch</li>
-<li><span aria-hidden="true">→</span>Layer</li>
+<li><strong>Maintain</strong><small>Keep the regimen</small></li>
+<li><strong>Switch</strong><small>Replace a therapy</small></li>
+<li><strong>Layer</strong><small>Add to the regimen</small></li>
 </ul></li>
 </ol>
 <section class="rx-cases" aria-labelledby="rx-cases-heading">
 <h2 id="rx-cases-heading">Eight IgAN cases reported on Reddit</h2>
 <p>Dates refer to the Reddit reports. Each case shows the previous regimen, the decision, and what the patient reported happening next.</p>
-<iframe data-prescribing-frame src="/igan/prescribing-cases.html?view=prescribing&amp;v=patient-decisions" title="Eight Reddit patient reports on IgAN prescribing"></iframe>
+<iframe data-prescribing-frame src="/igan/prescribing-cases.html?view=prescribing&amp;v=regimen-flow" title="Eight Reddit patient reports on IgAN prescribing"></iframe>
 </section>
 <aside class="rx-support"><strong>What physicians need.</strong> Evidence on patient fit, sequencing and combination safety, plus coverage and pharmacy support. <a href="https://youtu.be/shNDKpYLB44">Nephrologist interview</a> · <a href="/igan/treatment-algorithms.html">Treatment algorithms by segment</a></aside>
 </article>`};
