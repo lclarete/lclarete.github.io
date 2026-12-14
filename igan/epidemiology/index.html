@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epidemiology</title>
+<script>
+(() => {
+  let choice;
+  try { choice = localStorage.getItem('livia-theme'); } catch {}
+  const dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script><style>html{background:#fff;color-scheme:light}html[data-theme=dark]{background:#000;color:#eee;color-scheme:dark}</style>
 </head>
 <body>
-<p id="status">Loading Epidemiology…</p>
+<p id="status" role="status">Loading Epidemiology…</p>
 <script>
 fetch('/igan/index.html', {cache: 'no-cache'})
   .then(response => {
@@ -15,7 +23,7 @@ fetch('/igan/index.html', {cache: 'no-cache'})
   })
   .then(source => {
     document.open();
-    document.write(source.replace('<head>', '<head><base href="/igan/">'));
+    document.write(source);
     document.close();
   })
   .catch(() => {
