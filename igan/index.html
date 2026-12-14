@@ -254,6 +254,10 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .prescribing .rx-cases h2{margin:0 0 3px}
 .prescribing .rx-cases p{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .prescribing iframe{display:block;width:100%;height:850px;border:0;background:var(--bg)}
+.prescribing .rx-algorithms{margin-top:17px;border-top:1px solid var(--line);padding-top:10px;scroll-margin-top:68px}
+.prescribing .rx-algorithms h2{margin:0 0 4px}
+.prescribing .rx-algorithms p{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.prescribing .rx-jump{padding:3px 7px;margin:0 0 9px;background:var(--bg);color:var(--accent);font-size:12px}
 .prescribing .rx-support{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
 </style>
 <h1 id="prescribing-heading">Prescribing</h1>
@@ -269,12 +273,18 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 <li><strong>Layer</strong><small>Add to the regimen</small></li>
 </ul></li>
 </ol>
+<button type="button" class="rx-jump" data-prescribing-jump>Jump to treatment algorithms ↓</button>
 <section class="rx-cases" aria-labelledby="rx-cases-heading">
 <h2 id="rx-cases-heading">Eight IgAN cases reported on Reddit</h2>
 <p>Dates refer to the Reddit reports. Each case shows the previous regimen, the decision, and what the patient reported happening next.</p>
 <iframe data-prescribing-frame src="/igan/prescribing-cases.html?view=prescribing&amp;v=restored-flows" title="Eight Reddit patient reports on IgAN prescribing"></iframe>
 </section>
-<aside class="rx-support"><strong>What physicians need.</strong> Evidence on patient fit, sequencing and combination safety, plus coverage and pharmacy support. <a href="https://youtu.be/shNDKpYLB44">Nephrologist interview</a> · <a href="/igan/treatment-algorithms.html">Treatment algorithms by segment</a></aside>
+<aside class="rx-support"><strong>What physicians need.</strong> Evidence on patient fit, sequencing and combination safety, plus coverage and pharmacy support. <a href="https://youtu.be/shNDKpYLB44">Nephrologist interview</a></aside>
+<section class="rx-algorithms" aria-labelledby="rx-algorithms-heading">
+<h2 id="rx-algorithms-heading" tabindex="-1">Treatment algorithms by segment</h2>
+<p>Compare treatment sequencing, access to the first dose, and follow-up across four patient segments. <a href="/igan/treatment-algorithms.html">Open the algorithms separately</a>.</p>
+<iframe data-prescribing-frame src="/igan/treatment-algorithms.html?view=prescribing" title="IgAN treatment algorithms by patient segment" loading="lazy"></iframe>
+</section>
 </article>`};
 const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/prescribing","Prescribing"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
@@ -376,6 +386,11 @@ function render(id = location.hash.slice(1) || 'intro') {
     else link.removeAttribute('aria-current');
   }
   root.innerHTML = (patientJourney ? '<section class="patient-journey2"><iframe id="patient-journey2-frame" title="Patient Journey" src="/igan/patient-journey-2.html?v=black-surfaces" loading="eager"></iframe></section>' : dashboard ? '' : C[id].body);
+  root.querySelector('[data-prescribing-jump]')?.addEventListener('click', () => {
+    const section = root.querySelector('.rx-algorithms');
+    section.querySelector('h2').focus({preventScroll:true});
+    section.scrollIntoView({block:'start'});
+  });
   for (const frame of root.querySelectorAll('[data-prescribing-frame]')) {
     frame.addEventListener('load', () => {
       const main = frame.contentDocument?.querySelector('main');
