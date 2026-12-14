@@ -54,6 +54,13 @@ header{background:var(--cap);color:#fff;padding:10px 13px}header span{font-size:
 :root[data-theme=dark] .panel>header{background:#151515;color:var(--ink)}
 @media(prefers-color-scheme:dark){:root[data-theme=light]{color-scheme:light;--canvas:#edf2ef;--paper:#fff;--ink:#17332a;--muted:#465c53;--tint:#f7f9f8;--rule:#dce5df;--phase:#e7efea;--actual:#356d59;--pending:#7b5529;--ref:#266653}}
 .archive-reference{color:var(--muted);font-size:.76rem}
+</style><script>
+if (new URLSearchParams(location.search).get('view') === 'prescribing') document.documentElement.dataset.layout = 'prescribing';
+</script>
+<style>
+:root[data-layout=prescribing] main{max-width:none;padding:0 0 8px}
+:root[data-layout=prescribing] main>h1,:root[data-layout=prescribing] main>.intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root[data-layout=prescribing] main>nav{margin-top:0}
 </style></head><body><main>
 <h1>IgAN medication decisions and patient pathways</h1>
 <p class="intro">Medication choice, coverage and follow-up sit in three linked flows. The four patient segments follow below.</p>
