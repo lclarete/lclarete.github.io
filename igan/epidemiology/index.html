@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epidemiology</title>
+</head>
+<body>
+<p id="status">Loading Epidemiology…</p>
+<script>
+fetch('/igan/index.html', {cache: 'no-cache'})
+  .then(response => {
+    if (!response.ok) throw new Error('IgAN could not be loaded');
+    return response.text();
+  })
+  .then(source => {
+    document.open();
+    document.write(source.replace('<head>', '<head><base href="/igan/">'));
+    document.close();
+  })
+  .catch(() => {
+    document.getElementById('status').textContent = 'Epidemiology could not be loaded. Please reload the page.';
+  });
+</script>
+</body>
+</html>
