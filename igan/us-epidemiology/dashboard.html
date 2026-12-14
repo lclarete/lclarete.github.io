@@ -2098,9 +2098,16 @@ main{max-width:none;padding:18px 0 14px}
     .evidence-panel>h3{margin:0 0 10px;font-size:1rem}
     .evidence-panel>p{margin:8px 0 0;font-size:.75rem}
     .evidence-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .evidence-pair-proteinuria{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-    .evidence-pair-proteinuria .d-donut{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:12px;min-height:0}
-    .evidence-pair-medication .d-bar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}
+    .evidence-pair-proteinuria{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+    .evidence-pair-proteinuria .d-donut{grid-template-columns:96px minmax(0,max-content);justify-content:start;gap:9px;min-height:0}
+    .evidence-pair-proteinuria .d-legend a{grid-template-columns:7px minmax(0,max-content) max-content;gap:6px;font-size:11px}
+    .evidence-pair-proteinuria .d-legend b{justify-self:end;font-variant-numeric:tabular-nums}
+    .outcome-dashboard .evidence-pair-proteinuria .risk-band .d-bar{grid-template-columns:63px minmax(0,120px) 42px;justify-content:start;gap:6px}
+    .evidence-pair-medication,.evidence-pair-after{align-items:start}
+    .outcome-dashboard .evidence-pair-medication .d-bar,.outcome-dashboard .evidence-pair-after .d-bar{grid-template-columns:minmax(0,190px) minmax(0,150px) 45px;justify-content:start;gap:8px}
+    .population-dashboard .d-card:has(.d-map) .d-card-body{justify-content:start;gap:5px}
+    .population-dashboard .d-map{margin-block:0}
+    .population-dashboard .d-map-legend{margin-block:0}
     main>.comparison-sources{margin-top:20px}
     .evidence-pair-stage{grid-template-columns:repeat(3,minmax(0,1fr))}
     .outcome-dashboard .evidence-panel .d-card{grid-column:auto;border:0;border-radius:0;padding:0;min-width:0}
@@ -2131,7 +2138,7 @@ main{max-width:none;padding:18px 0 14px}
         </section>
         <section class="evidence-panel" aria-labelledby="after-failure-heading">
           <h3 id="after-failure-heading">After kidney failure</h3>
-          <div class="evidence-pair">${afterKidneyFailure()}</div>
+          <div class="evidence-pair evidence-pair-after">${afterKidneyFailure()}</div>
         </section>
       </section>${stageProfile()}`);
   };
