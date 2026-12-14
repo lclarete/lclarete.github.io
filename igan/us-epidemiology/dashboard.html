@@ -1956,11 +1956,18 @@ main{max-width:none;padding:18px 0 14px}
     const cureRows = new Map(cure.charts.find(chart => chart.title === 'Medication use').rows);
     const komodoChart = komodo.charts.find(chart => chart.title === 'Selected medications recorded at baseline');
     const komodoRows = new Map(komodoChart.rows);
-    const labels = [...new Set([...cureRows.keys(), ...komodoRows.keys()])];
-    const percent = (count, total) => count === undefined ? '—' : (100 * count / total).toFixed(1) + '%';
-    return `<table class="compact-evidence-table"><thead><tr><th scope="col">Medication</th><th scope="col">CURE-CKD<br><small>n = 2,571</small></th><th scope="col">Komodo + Norstella<br><small>n = 1,820</small></th></tr></thead><tbody>${labels.map(label =>
-      `<tr><th scope="row">${label}</th><td>${percent(cureRows.get(label), cure.n)}</td><td>${percent(komodoRows.get(label), komodo.n)}</td></tr>`).join('')}</tbody></table>
-      <p>— = category not reported. Komodo + Norstella includes medication records from the six months before index.</p>
+    const item = (label, rows, cohort) =>
+      `<li><span>${label}</span><strong>${(100 * rows.get(label) / cohort.n).toFixed(1)}%</strong></li>`;
+    const group = (heading, rows, cohort, labels) =>
+      `<div><h4>${heading}</h4><ul>${labels.map(label => item(label, rows, cohort)).join('')}</ul></div>`;
+    const shared = 'SGLT2 inhibitors';
+    return `<table class="compact-evidence-table medication-common"><thead><tr><th scope="col">Reported in both studies</th><th scope="col">CURE-CKD</th><th scope="col">Komodo + Norstella</th></tr></thead>
+      <tbody><tr><th scope="row">${shared}</th><td>${(100 * cureRows.get(shared) / cure.n).toFixed(1)}%</td><td>${(100 * komodoRows.get(shared) / komodo.n).toFixed(1)}%</td></tr></tbody></table>
+      <div class="medication-study-groups">
+        ${group('CURE-CKD · n = 2,571', cureRows, cure, [...cureRows.keys()].filter(label => label !== shared))}
+        ${group('Komodo + Norstella · n = 1,820', komodoRows, komodo, [...komodoRows.keys()].filter(label => label !== shared))}
+      </div>
+      <p>Komodo + Norstella used a six-month lookback. CURE-CKD reported ACE inhibitor or ARB use together.</p>
       <p>${study(sources[cure.source], cure.citation)} · ${study(sources[komodo.source], komodo.citation)}</p>`;
   }
 
@@ -2102,6 +2109,17 @@ main{max-width:none;padding:18px 0 14px}
     .evidence-pair-proteinuria .d-legend b{justify-self:end;font-variant-numeric:tabular-nums}
     .outcome-dashboard .evidence-pair-proteinuria .risk-band .d-bar{grid-template-columns:63px minmax(0,120px) 42px;justify-content:start;gap:6px}
     .outcome-dashboard .evidence-panel:has(.compact-evidence-table){width:fit-content;max-width:100%;box-sizing:border-box}
+    .compact-evidence-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+    .outcome-dashboard .compact-evidence-grid .evidence-panel{width:auto;min-width:0}
+    .compact-evidence-grid .evidence-pair-proteinuria{grid-template-columns:minmax(0,1fr);gap:8px}
+    .outcome-dashboard .compact-evidence-grid .evidence-pair-proteinuria>.d-card+.d-card{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--d-line);padding-top:8px}
+    .medication-common{width:100%}
+    .medication-study-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+    .medication-study-groups h4{font-size:.75rem;margin:0 0 4px}
+    .medication-study-groups ul{margin:0;padding:0;list-style:none}
+    .medication-study-groups li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:2px 0;border-bottom:1px solid var(--d-line);font-size:.75rem}
+    .medication-study-groups strong{font-variant-numeric:tabular-nums}
+    @media(max-width:760px){.compact-evidence-grid{grid-template-columns:minmax(0,1fr)}}
     .evidence-pair-proteinuria{align-items:start}
     .compact-evidence-table{border-collapse:collapse;font-size:.85rem;color:var(--d-ink);max-width:100%}
     .compact-evidence-table th,.compact-evidence-table td{padding:4px 9px;border-bottom:1px solid var(--d-line);text-align:left}
@@ -2135,6 +2153,7 @@ main{max-width:none;padding:18px 0 14px}
         <div class="evidence-panel">
           <div class="evidence-pair evidence-pair-stage"><div data-evidence="stage-at-biopsy"></div>${stageIncidenceCard()}${careUseCard()}</div>
         </div>
+        <div class="compact-evidence-grid">
         <div class="evidence-panel">
           <div class="evidence-pair evidence-pair-proteinuria"><div data-evidence="proteinuria-at-biopsy"></div>${kidneyFailureRisk()}</div>
         </div>
@@ -2142,6 +2161,7 @@ main{max-width:none;padding:18px 0 14px}
           <h3 id="medication-heading">Medication use</h3>
           ${medicationTable()}
         </section>
+        </div>
         <section class="evidence-panel" aria-labelledby="after-failure-heading">
           <h3 id="after-failure-heading">After kidney failure</h3>
           <div class="evidence-pair evidence-pair-after">${afterKidneyFailure()}</div>
