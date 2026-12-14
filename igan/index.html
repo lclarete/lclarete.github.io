@@ -283,14 +283,12 @@ function render(id = location.hash.slice(1) || 'intro') {
     }
   }
   const onUsEpidemiologyPage = /^\/igan\/us-epidemiology\/?$/.test(location.pathname);
-  if (onEpidemiologyPage) id = 'us-epidemiology';
-  else if (['epidemiology','science/biomarkers','epi-profile','epidemiology/geography','patients/profile','us-epidemiology'].includes(id)) {
+  if (!onUsEpidemiologyPage && ['epidemiology','science/biomarkers','epi-profile','epidemiology/geography','patients/profile','us-epidemiology'].includes(id)) {
     location.replace('/igan/us-epidemiology/' + location.search);
     return;
   }
-  if (onEpidemiologyPage) id = 'igan-epidemiology';
   const aliases = {commercial:'healthcare/access','commercial/enrollment-conversion':'healthcare/access',analytics:'healthcare','costs-detail':'healthcare','epi-profile':'epidemiology','epidemiology/geography':'epidemiology','patients/profile':'epidemiology'};
-  id = id.startsWith('forecasting/') ? 'forecasting' : aliases[id] || id;
+  id = onUsEpidemiologyPage ? 'us-epidemiology' : onEpidemiologyPage ? 'igan-epidemiology' : id.startsWith('forecasting/') ? 'forecasting' : aliases[id] || id;
   const patientJourney2 = id === 'patients/journey-2';
   if (!Object.hasOwn(C,id) && !patientJourney2) id = 'intro';
   const root = document.getElementById('content');
