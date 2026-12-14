@@ -520,49 +520,15 @@ main{max-width:none;padding:18px 0 14px}
   <p class="note">Each card draws on study snapshots with different entry criteria and measurement times.</p>
 </section></div>
 <section id="us-patients" aria-label="U.S. Patients"></section>
-<div class="biomarkers supporting"><section class="pathway" aria-labelledby="diagnostic-heading">
-  <h2 id="diagnostic-heading">Diagnostic &amp; Longitudinal Surveillance Pathway</h2>
-  <div class="pathway-grid">
-    <article>
-      <h3>1. Screening &amp; Presentation</h3>
-      <p>Microscopic blood or protein on<br>urinalysis, often without symptoms.<br>Some patients have visible hematuria.</p>
-    </article>
-    <span class="arrow" aria-hidden="true">→</span>
-    <article>
-      <h3>2. Histopathologic Confirmation</h3>
-      <p>Kidney biopsy confirms IgAN at any<br>CKD stage. Oxford MEST-C describes<br>the biopsy findings.</p>
-    </article>
-    <span class="arrow" aria-hidden="true">→</span>
-    <article>
-      <h3>3. Longitudinal Monitoring</h3>
-      <p>Serial serum creatinine/eGFR and<br>spot urine protein-to-creatinine ratio<br>(UPCR) or 24-hour urine protein.</p>
-    </article>
-  </div>
-</section>
-<section class="endpoints" aria-labelledby="endpoints-heading">
-  <h2 id="endpoints-heading">Primary Longitudinal Research Endpoints</h2>
-  <div class="endpoint-grid">
-    <article><h3>Annualized eGFR Slope</h3><p>Primary surrogate endpoint quantifying annualized<br>rate of eGFR decline (mL/min/1.73 m²/year).</p></article>
-    <article><h3>Persistent Proteinuria (UPCR)</h3><p>Key prognostic biomarker. Sustained UPCR ≥0.5 g/g<br>(or ≥0.5 g/day) predicts accelerated disease progression.</p></article>
-  </div>
-</section>
-<footer>
-  <p class="clinical">Clinical sources · <a href="https://kdigo.org/guidelines/iga-nephropathy/">KDIGO IgAN guideline</a> · <a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/">KDIGO CKD guideline</a> · <a href="https://www.kidney.org/">National Kidney Foundation</a> · <a href="https://www.niddk.nih.gov/">NIDDK</a></p>
-  <h4>Cohort sources</h4>
-  <p>Abner (PicnicHealth) &nbsp; • &nbsp; Bensink (USRDS Kidney Failure and Medicare) &nbsp; • &nbsp; Cannizzaro (Kaiser Southern California) &nbsp; • &nbsp; Caster (Arkana Laboratories)<br>
-  DeCongelio (Pathologist Survey) &nbsp; • &nbsp; FDA Sentinel (Definition B and Expanded) &nbsp; • &nbsp; Go (Kaiser Northern California) &nbsp; • &nbsp; Lerma (Optum Market Clarity and Linked Claims)<br>
-  O’Shaughnessy (UNC, USRDS Kidney Failure Onset and First Transplant) &nbsp; • &nbsp; Paul (Komodo Biopsy Claims) &nbsp; • &nbsp; Plantinga (USRDS Historical Kidney Failure)<br>
-  Shah (Komodo + Norstella) &nbsp; • &nbsp; Takahashi (Cedars-Sinai) &nbsp; • &nbsp; Tuttle (CURE-CKD)</p>
-</footer></div>
-<section class="cohort-guide" aria-labelledby="cohort-guide-heading"><h2 id="cohort-guide-heading">What each data source measures</h2>
-<table><thead><tr><th scope="col">Data source</th><th scope="col">What it covers</th></tr></thead><tbody>
+<template id="source-coverage"><div class="cohort-guide"><table><thead><tr><th scope="col">Data source</th><th scope="col">What it covers</th></tr></thead><tbody>
 <tr><th scope="row"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10496075/">Arkana · U.S. biopsy cohort</a></th><td>Age, sex, race and ethnicity, CKD stage and proteinuria at biopsy.</td></tr>
 <tr><th scope="row"><a href="https://jheor.org/article/158847-clinical-characteristics-as-predictors-of-healthcare-resource-utilization-in-immunoglobulin-a-nephropathy-a-retrospective-database-study">Kaiser Southern California</a></th><td>CKD stage and clinical characteristics at biopsy. Separate longitudinal analysis of kidney failure incidence.</td></tr>
 <tr><th scope="row"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10457441/">Optum EHR</a></th><td>Age, geography and coverage at identification.</td></tr>
 <tr><th scope="row"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11978333/">CURE-CKD</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13099337/">Kaiser Northern California</a>, <a href="https://link.springer.com/content/pdf/10.1007/s44531-026-00004-4.pdf#page=5">Komodo + Norstella</a></th><td>Baseline eGFR and longitudinal progression data where reported.</td></tr>
 <tr><th scope="row"><a href="https://www.sentinelinitiative.org/sites/default/files/documents/Sentinel_report_cder_mpl1r_wp204_v1.0.pdf#page=11">FDA Sentinel</a>, <a href="https://www.ispor.org/docs/default-source/intl2024/ispor2024abnereph234poster139702-pdf.pdf">PicnicHealth</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5383393/">UNC</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12664044/">Cedars-Sinai</a></th><td>Claims definitions, recorded conditions, and age at diagnosis or biopsy.</td></tr>
 <tr><th scope="row"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818081/">USRDS and Medicare subgroup</a></th><td>Kidney failure registration, dialysis, transplantation and first-year admissions.</td></tr>
-</tbody></table></section>
+</tbody></table></div></template>
+
 </main>
 <script>window.iganDashboardData = {
   sources: {
@@ -1707,11 +1673,6 @@ main{max-width:none;padding:18px 0 14px}
         graphs.push(plot('CKD stage at biopsy',stages,''));
       }
       if(key==='treatment'){
-        const meds=[];
-        for(const c of comparisonCohorts) for(const chart of c.charts??[]) if(/medication use|selected medications/i.test(chart.title)) meds.push(...percentageRows(c,chart.rows,c.n));
-        graphs.push(chartFrame('Medication use by study',studyMeasureGroups(meds,100,pct)));
-        const modality=[];for(const c of comparisonCohorts)for(const chart of c.charts??[])if(/treatment modality/i.test(chart.title))modality.push(...chart.rates.map(([label,value,count])=>({study:c.name,studyIndex:getStudyIndex(c),category:label,value,detail:fmt(count)+' patients'})));
-        graphs.push(plot('Kidney-failure treatment modality',modality,''));
         graphs.push(careUseComparison(comparisonCohorts));
         const outcome=[],hazard=[];for(const c of comparisonCohorts)for(const chart of c.charts??[])if(/outcome|risk|predictor/i.test(chart.title)){
           if(chart.rates) outcome.push(...chart.rates.map(([label,value,count])=>({study:c.name,studyIndex:getStudyIndex(c),category:chart.title+' · '+label,value,detail:count===undefined?'published rate':fmt(count)+' events',citation:citationFor(c)})));
@@ -1742,9 +1703,15 @@ main{max-width:none;padding:18px 0 14px}
       for(const study of c.coverageStudies??[])addSource(study.title,study.note,null,study.source,study.citation);
     }
     const sourcePanel=document.createElement('section');
-    sourcePanel.className='comparison-sources';
+    sourcePanel.className='dash comparison-sources';
     sourcePanel.innerHTML=`<h2>Sources and methods</h2><p class="muted">Studies are ordered by the latest year of data. The unclassified column shows the share outside the known categories. Age bands follow each source’s cutoffs.</p><ol>${[...sources.values()].map(item=>`<li><strong>${escape(item.name)}</strong>${item.description?' · '+escape(item.description):''} · ${source(item.sourceKey,item.citation)}${item.note ? ' <small>'+escape(item.note)+'</small>' : ''}</li>`).join('')}</ol>`;
-    frame.append(sourcePanel);
+    const sourceCoverage = root.querySelector('#source-coverage');
+    if (sourceCoverage) {
+      sourcePanel.querySelector('h2').after(sourceCoverage.content.cloneNode(true));
+      root.append(sourcePanel);
+    } else {
+      frame.append(sourcePanel);
+    }
   }
 
   function mountIndividualCohort(root, initialIndex) {
@@ -1986,6 +1953,18 @@ main{max-width:none;padding:18px 0 14px}
       groups.join(''), study(sources.komodoNorstella, 'Shah et al. · study'));
   }
 
+  function medicationCard(cohortId, title, chartTitle) {
+    const cohort = cohorts.find(item => item.id === cohortId);
+    const chart = cohort.charts.find(item => item.title === chartTitle);
+    const bars = chart.rows.map(([label, count]) => {
+      const share = count / cohort.n * 100;
+      return outcomeBar(label, share, 100, share.toFixed(1) + '%');
+    });
+    return outcomeCard(title, `n = ${number.format(cohort.n)}`,
+      `<div class="d-bars">${bars.join('')}</div>${chart.caption ? `<small>${chart.caption}</small>` : ''}`,
+      study(sources[cohort.source], cohort.citation));
+  }
+
   function afterKidneyFailure() {
     const historical = cohorts.find(cohort => cohort.id === 'usrds-historical');
     const modalities = historical.charts.find(chart => chart.title === 'Kidney failure treatment modality').rates;
@@ -2118,11 +2097,15 @@ main{max-width:none;padding:18px 0 14px}
     .evidence-panel>h3{margin:0 0 10px;font-size:1rem}
     .evidence-panel>p{margin:8px 0 0;font-size:.75rem}
     .evidence-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .evidence-pair-proteinuria{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+    .evidence-pair-proteinuria .d-donut{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:12px;min-height:0}
+    .evidence-pair-medication .d-bar{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}
+    #us-patients>.comparison-sources{margin-top:20px}
     .evidence-pair-stage{grid-template-columns:repeat(3,minmax(0,1fr))}
     .outcome-dashboard .evidence-panel .d-card{grid-column:auto;border:0;border-radius:0;padding:0;min-width:0}
     .outcome-dashboard .evidence-panel .evidence-pair>.d-card+.d-card{border-inline-start:1px solid var(--d-line, currentColor);padding-inline-start:12px}
     @media(max-width:1050px){.evidence-pair-stage{grid-template-columns:repeat(2,minmax(0,1fr))}.outcome-dashboard .evidence-panel .evidence-pair-stage>.d-card:last-child{grid-column:1/-1;border-inline-start:0;padding-inline-start:0}}
-    @media(max-width:700px){.evidence-pair,.evidence-pair-stage{grid-template-columns:minmax(0,1fr)}.outcome-dashboard .evidence-panel .evidence-pair>.d-card+.d-card{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--d-line, currentColor);padding-top:10px}}
+    @media(max-width:700px){.evidence-pair,.evidence-pair-stage,.evidence-pair-proteinuria{grid-template-columns:minmax(0,1fr)}.outcome-dashboard .evidence-panel .evidence-pair>.d-card+.d-card{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--d-line, currentColor);padding-top:10px}}
     @media(max-width:600px){.stage-outcomes .stage-cards{grid-template-columns:1fr}}
 </style>`;
 
@@ -2135,13 +2118,15 @@ main{max-width:none;padding:18px 0 14px}
     overview.insertAdjacentHTML('afterend', `${style}
       <section class="d-dashboard d-group outcome-dashboard" id="ckd-stage-outcomes" aria-labelledby="ckd-stage-heading">
         <h2 id="ckd-stage-heading">Biomarkers</h2>
-        <section class="evidence-panel" aria-labelledby="stage-evidence-heading">
-          <h3 id="stage-evidence-heading">CKD</h3>
+        <div class="evidence-panel">
           <div class="evidence-pair evidence-pair-stage"><div data-evidence="stage-at-biopsy"></div>${stageIncidenceCard()}${careUseCard()}</div>
-        </section>
-        <section class="evidence-panel" aria-labelledby="proteinuria-heading">
-          <h3 id="proteinuria-heading">Proteinuria</h3>
-          <div class="evidence-pair"><div data-evidence="proteinuria-at-biopsy"></div>${kidneyFailureRisk()}</div>
+        </div>
+        <div class="evidence-panel">
+          <div class="evidence-pair evidence-pair-proteinuria"><div data-evidence="proteinuria-at-biopsy"></div>${kidneyFailureRisk()}</div>
+        </div>
+        <section class="evidence-panel" aria-labelledby="medication-heading">
+          <h3 id="medication-heading">Medication use</h3>
+          <div class="evidence-pair evidence-pair-medication">${medicationCard('cure-ckd', 'CURE-CKD', 'Medication use')}${medicationCard('komodo-norstella', 'Komodo + Norstella', 'Selected medications recorded at baseline')}</div>
         </section>
         <section class="evidence-panel" aria-labelledby="after-failure-heading">
           <h3 id="after-failure-heading">After kidney failure</h3>
