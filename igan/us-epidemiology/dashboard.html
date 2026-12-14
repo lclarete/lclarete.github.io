@@ -2109,7 +2109,7 @@ main{max-width:none;padding:18px 0 14px}
     .evidence-pair-proteinuria .d-legend b{justify-self:end;font-variant-numeric:tabular-nums}
     .outcome-dashboard .evidence-pair-proteinuria .risk-band .d-bar{grid-template-columns:63px minmax(0,120px) 42px;justify-content:start;gap:6px}
     .outcome-dashboard .evidence-panel:has(.compact-evidence-table){width:fit-content;max-width:100%;box-sizing:border-box}
-    .outcome-dashboard>.evidence-pair-proteinuria{grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-bottom:10px}
+    .outcome-dashboard>.evidence-pair-proteinuria{grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-bottom:10px}
     .outcome-dashboard>.evidence-pair-proteinuria .d-donut{grid-template-columns:minmax(0,116px) minmax(0,max-content)}
     .outcome-dashboard>.evidence-pair-proteinuria>.d-card{grid-column:auto;border:1px solid var(--d-line);border-radius:9px;padding:10px;align-self:stretch}
     .outcome-dashboard>.evidence-pair-proteinuria .compact-evidence-table{width:100%}
@@ -2158,7 +2158,7 @@ main{max-width:none;padding:18px 0 14px}
           <div class="evidence-pair evidence-pair-stage"><div data-evidence="stage-at-biopsy"></div>${stageIncidenceCard()}${careUseCard()}</div>
         </div>
         <div class="evidence-pair evidence-pair-proteinuria">
-          ${kidneyFailureRisk()}<div data-evidence="proteinuria-at-biopsy"></div>
+          <div data-evidence="proteinuria-at-biopsy"></div>${kidneyFailureRisk()}
         </div>
         <section class="evidence-panel medication-panel" aria-labelledby="medication-heading">
           <h3 id="medication-heading">Medication use</h3>
