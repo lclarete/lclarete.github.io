@@ -1920,8 +1920,8 @@ main{max-width:none;padding:18px 0 14px}
   }
 
   function stageIncidenceCard() {
-    const bars = failureRates.map(([value, ci, n], i) =>
-      outcomeBar(stages[i][0], value, 300, value.toFixed(1), `95% CI ${ci} · n = ${n}`));
+    const bars = failureRates.map(([value], i) =>
+      outcomeBar(stages[i][0], value, 300, value.toFixed(1)));
     return outcomeCard('Kidney failure incidence', 'Events per 1,000 patient-years · Kaiser longitudinal cohort, n = 655',
       `<div class="d-bars">${bars.join('')}</div>`,
       `${study(progression, 'Sim et al. · Table 4')} · G5 excluded at baseline`);
