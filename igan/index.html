@@ -226,7 +226,7 @@ C['forecasting']={title:'Forecasting',body:`<article class="forecast-panel" styl
 <tr><td>Trutakna</td><td>US</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10.277</td></tr>
 <tr><td>Fabhalta</td><td>US</td><td>—</td><td>—</td><td>—</td><td>317</td><td>143</td></tr><tr><td>Fabhalta</td><td>Global</td><td>—</td><td>—</td><td>129</td><td>505</td><td>237</td></tr>
 <tr><td>Vanrafia</td><td>Global</td><td>—</td><td>—</td><td>—</td><td>—</td><td>31</td></tr></tbody></table></div><p style="font-size:12px">Net sales in USD millions. The final column covers one quarter. Dashes indicate unavailable or inapplicable values. Asahi Kasei reported US Tarpeyo sales of $175M for April–September 2026. Otsuka reported Voyxact product revenue of ¥35.465B for the first nine months of 2026.</p><h2>Medicaid crossover</h2><p>Filspari rose from 794 to 839 prescriptions between Q3 and Q4 2025 while Tarpeyo fell from 795 to 747. The gap widened by 93 prescriptions. Fee-for-service accounted for 69 of that change. Tarpeyo fell from 391 to 331 in fee-for-service but rose from 404 to 416 in managed care.The August 27 REMS change reduced early liver monitoring. KDIGO published its guideline on September 18. These dates suggest hypotheses. Aggregate data cannot identify switching or isolate the effect of either event.</p><h2>Model specification</h2><p>Target: observed fills per product and payer. Predictors: lagged fills, time since launch (when verified), product, payer, period length, label changes and dated formulary changes (when acquired). Start with naive and drift benchmarks; compare pooled count regression with exposure offsets when sufficient comparable periods exist. Missing observations are not zeros. Do not estimate seasonality from sparse annual data.</p><h2>Patient-based model</h2><p>Active patients = retained patients + new starts + switch-ins − switch-outs, with mutually exclusive transitions. Estimate initiation and persistence by payer and clinical eligibility. Validate with rolling-origin holdouts, MAE, WAPE and bias.</p><h2>Current limitations</h2><p>No fitted model yet. Monthly observations, national commercial utilization and broader payer policy histories remain to be acquired. Public drug claims include all indications.</p><h2 id="forecast-data-sources">Data sources</h2><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Dataset</th><th>Period / availability</th><th>Variables</th></tr></thead><tbody><tr><td style="padding:9px"><a href="https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536">Medicaid SDUD</a></td><td style="padding:9px">2021–2026 acquired; 2026 through Q2</td><td style="padding:9px">Quarterly prescriptions, units, reimbursement, state, FFS/MCO</td></tr><tr><td style="padding:9px"><a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug">Medicare annual Part D</a></td><td style="padding:9px">2020–2024 acquired</td><td style="padding:9px">Annual beneficiaries, fills, units, spending</td></tr><tr><td style="padding:9px"><a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-quarterly-part-d-spending-by-drug">Medicare quarterly Part D</a></td><td style="padding:9px">2025 and H1 2026 acquired</td><td style="padding:9px">Beneficiaries, claims, spending; cumulative periods</td></tr><tr><td style="padding:9px"><a href="https://health.data.ny.gov/">NY All Payer Database</a></td><td style="padding:9px">2022–2023 uploaded detail and summary extracts acquired</td><td style="padding:9px">Commercial fills, members; search prescription drug utilization</td></tr><tr><td style="padding:9px"><a href="https://www.iqvia.com/">IQVIA National Prescription Audit</a></td><td style="padding:9px">Licensed; not acquired</td><td style="padding:9px">National prescription volumes; fields depend on license</td></tr><tr><td style="padding:9px"><a href="https://www.komodohealth.com/">Komodo Healthcare Map</a></td><td style="padding:9px">Licensed; not acquired</td><td style="padding:9px">Diagnosis, patient-level utilization, payer, longitudinal treatment</td></tr><tr><td style="padding:9px"><a href="https://www.optum.com/">Optum Market Clarity</a></td><td style="padding:9px">Licensed; published cohorts only</td><td style="padding:9px">Linked claims/EHR, diagnosis, eligibility</td></tr><tr><td style="padding:9px"><a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a></td><td style="padding:9px">2022–2026 filings and exhibits · US and global series separated</td><td style="padding:9px">Reported product sales and launch metrics</td></tr><tr><td style="padding:9px"><a href="https://www.accessdata.fda.gov/scripts/cder/daf/">Drugs@FDA</a></td><td style="padding:9px">Approval history</td><td style="padding:9px">Approval and label changes</td></tr></tbody></table></div><p>Medicare and Medicaid enrollment through August 2026. The latest Medicaid months may be preliminary. NIS diagnosis counts represent discharges. USRDS A.7 covers incident ESRD in 2017–2021 and B.7 covers prevalent ESRD in 2021. <a href="./data/master/sources.csv">Source inventory</a></p><h3>Treatment evidence and prescription share</h3><ul id="forecast-evidence-source-list"></ul><p><a href="./data/master/treatment-starts-evidence.csv">Treatment-start evidence CSV</a></p><h3>Patient support and payer approval</h3><ul><li><a href="https://www.tarpeyo.com/savings-and-support">Tarpeyo Touchpoints · patient support program</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465922118763/tm2230450d1_ex99-1.htm">Calliditas Q3 2022 SEC filing · Tarpeyo reimbursement approval</a></li><li><a href="https://traveretotalcare.com/filsparihcp/">Filspari · Travere TotalCare</a></li><li><a href="https://www.fabhalta-hcp.com/igan/faqs">Fabhalta IgAN FAQ · Novartis Patient Support and claims-based PA approval</a></li><li><a href="https://www.vanrafia-hcp.com/novartis-patient-support">Vanrafia · Novartis Patient Support</a></li><li><a href="https://www.voyxacthcp.com/psf-standard.pdf">Voyxact start form · Otsuka Patient Services</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm">Vera Q3 2026 SEC filing · Trutakna Tru Support</a></li></ul><h3>Reports and datasets</h3><ul><li><a href="./data/master/total.csv">Total and components</a></li><li><a href="./data/master/public-market-total.csv">Public totals</a></li><li><a href="./data/igan-master.zip">All tables</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057824001370/calt-20240630xex99d1.htm">Tarpeyo · 2024 Q2 / Tarpeyo · — · 750</a></li><li><a href="https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/financial-briefing/pdf/2609supplement.pdf">Tarpeyo · — · US$175M</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000041/a2026q1_8-kxex991.htm">2026 Q1 · IgAN · Results / Filspari · — · First FSGS starts within 1 week / more than 100,000 for IgAN and FSGS combined</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000074/a2026q3_8-kxex991.htm">2026 Q3 · IgAN + FSGS · Results / Filspari · — · 1,932 / Filspari · — · US$200.192M</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1114448/000111444826000014/a261027-99_2.htm">Fabhalta · — · US$143M / Vanrafia · — · US$31M</a></li><li><a href="https://earningscalls.dev/transcripts/otsuka-holdings-co-ltd_4578_earnings_call_transcript_2026-02-13">Voyxact · Reported Feb 13, 2026 · Otsuka earnings call / Voyxact · — · ≈500</a></li><li><a href="https://www2.jpx.co.jp/disc/45780/140120261029559123.pdf">Voyxact · — · ¥35.465B</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm">Trutakna · 2026-07-07 / 2026-11-05 / Trutakna · — · US$10.277M / Trutakna · — · ≈700</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/2024-10-novartis-renal-portfolio-presentation.pdf#page=20">Fabhalta · Oct 2024 · Novartis renal investor day</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/2024-10-novartis-renal-portfolio-presentation.pdf#page=21">Fabhalta · Through Oct 15, 2024 · Novartis renal investor day</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/q1-2025-investor-presentation.pdf#page=14">Fabhalta · Q1 2025 · Novartis Q1 2025</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/q3-2025-investor-presentation.pdf#page=15">Fabhalta · Sep 2025 · Novartis Q3 2025 / Vanrafia · Sep 2025 · Novartis Q3 2025</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/q1-2026-investor-presentation.pdf#page=12">Vanrafia · Three months to Jan 2026 · Novartis Q1 2026</a></li><li><a href="./data/master/manufacturer-adoption.csv">Adoption, payer mix and manufacturer estimates / Download all adoption and access records</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000077/tvtx-20260930.htm">2026 Q3 · IgAN + FSGS · 10-Q / more than 70,000 for IgAN</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000062/a2026q2_8-kxex991.htm">2026 Q2 · IgAN + FSGS · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000063/tvtx-20260630.htm">2026 Q2 · IgAN + FSGS · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000042/tvtx-20260331.htm">2026 Q1 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000013/aex991_2025q4x10xkearnings.htm">2025 Q4 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000014/tvtx-20251231.htm">2025 Q4 · IgAN · 10-K</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000055/a2025q3_8-kxex991.htm">2025 Q3 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000056/tvtx-20250930.htm">2025 Q3 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000045/a2025q2_8-kxex991.htm">2025 Q2 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000046/tvtx-20250630.htm">2025 Q2 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000025/a2025q1_8-kxex991.htm">2025 Q1 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000026/tvtx-20250331.htm">2025 Q1 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000008/aex991_2024q4x10xkearnings.htm">2024 Q4 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000010/tvtx-20241231.htm">2024 Q4 · IgAN · 10-K</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000046/a2024q3_8-kxex991.htm">2024 Q3 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000048/tvtx-20240930.htm">2024 Q3 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000030/a2024q2_8-kxex991.htm">2024 Q2 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000031/tvtx-20240630.htm">2024 Q2 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000019/a2024q1_8-kxex991.htm">2024 Q1 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000020/tvtx-20240331.htm">2024 Q1 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000003/aex991_2023q4x10xkearnings.htm">2023 Q4 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000005/tvtx-20231231.htm">2023 Q4 · IgAN · 10-K</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000046/a2023q3_8-kxex991.htm">2023 Q3 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000048/tvtx-20230930.htm">2023 Q3 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000036/a2023q2_8-kxex991.htm">2023 Q2 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000039/tvtx-20230630.htm">2023 Q2 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000023/a2023q1_8-kxex991.htm">2023 Q1 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000024/tvtx-20230331.htm">2023 Q1 · IgAN · 10-Q</a></li><li><a href="./data/master/filspari-quarters.csv">Quarterly Filspari data</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526391280/d32300dex991.htm">Trutakna · 2026-07-07 / 2026-09-15</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465924064706/tm2415442d1_ex99-1.htm">Tarpeyo · 2024 Q1</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465924026016/tm246808d1_ex99-2.htm">Tarpeyo · 2023 Q4</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465924051960/tm2412634d1_ex99-1.htm">Tarpeyo · 2023</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465923115227/tm2330083d1_ex99-1.htm">Tarpeyo · 2023 Q3</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057823001980/calt-20230630xex99d1.htm">Tarpeyo · 2023 Q2</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465923061373/tm2315949d1_ex99-2.htm">Tarpeyo · 2023 Q1</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465923024759/tm237694d1_ex99-1.htm">Tarpeyo · 2022 / Tarpeyo · 2022 Q4</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465922118763/tm2230450d1_ex99-1.htm">Tarpeyo · 2022 Q3</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057822002673/calt-20220630xex99d2.htm">Tarpeyo · 2022 Q2</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057822001814/calt-20220331xex99d3.htm">Tarpeyo · 2022 Q1</a></li><li><a href="./data/master/industry-disclosures.csv">Disclosure notes and sources</a></li><li><a href="./data/master/edgar-audit.csv">EDGAR review by document</a></li><li><a href="./data/master/pharmaceutical-sales.csv">Sales and sources</a></li><li><a href="./data/master/crossover.csv">Compare channels</a></li><li><a href="./data/master/events.csv">Event dates</a></li><li><a href="./data/master/sdud-revisions.csv">Q1 revisions</a></li></ul></article>`};
-C['insights/prescribing']={title:'Prescribing',body:`<article class="section prescribing" aria-labelledby="prescribing-heading">
+C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class="section prescribing" aria-labelledby="prescribing-heading">
 <style>
 .main:has(>.content[data-page="insights/prescribing"])>.top{display:none}
 #content[data-page="insights/prescribing"]{width:auto;margin-inline:clamp(12px,2vw,32px);padding:18px 0 28px}
@@ -237,52 +237,86 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .prescribing .rx-step{display:grid;align-content:center;gap:2px;min-height:52px;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);position:relative;line-height:1.25;flex:0 1 132px}
 .prescribing .rx-step small{font-size:11px;color:var(--muted)}
 .prescribing .rx-step:not(:first-child)::before{content:"→";position:absolute;right:calc(100% + 3px);top:50%;transform:translateY(-50%);color:var(--muted)}
+
+
+.prescribing .rx-review{display:flex;align-items:center;gap:21px;position:relative;min-width:0}
+.prescribing .rx-review>.rx-step{border-color:var(--accent);flex:none}
+.prescribing .rx-review-actions{position:relative;display:grid;gap:3px;list-style:none;margin:0;padding:0}
+.prescribing .rx-review-actions li{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;line-height:1.2}
+.prescribing .rx-review-actions strong{color:var(--accent);font-size:12px}
+.prescribing .rx-review-actions::before{content:"";position:absolute;left:-13px;top:50%;width:12px;border-top:1px solid var(--accent)}
+.prescribing .rx-review-actions li::before{content:"→";position:absolute;right:100%;width:13px;color:var(--accent);text-align:center}
+.prescribing .rx-review-actions li:first-child::after,.prescribing .rx-review-actions li:last-child::after{content:"";position:absolute;right:calc(100% + 12px);height:calc(50% + 3px);border-left:1px solid var(--accent)}
+.prescribing .rx-review-actions li:first-child::after{top:50%}
+.prescribing .rx-review-actions li:last-child::after{bottom:50%}
+@media(max-width:850px){.prescribing .rx-flow{flex-wrap:wrap}.prescribing .rx-review{flex-basis:100%}.prescribing .rx-review::before{content:none}}
+@media(max-width:500px){.prescribing .rx-flow{gap:6px 18px}.prescribing .rx-flow>.rx-step{flex:0 0 calc((100% - 18px)/2)}.prescribing .rx-flow>.rx-step:nth-child(odd)::before{content:none}.prescribing .rx-review{margin-top:3px}}
+.prescribing .rx-step { flex: 0 1 148px; }
+.prescribing .rx-review { flex: 0 1 auto; }
+.prescribing .rx-phase-nav { display:flex; flex-wrap:wrap; gap:6px; margin: 12px 0; }
+.prescribing .rx-phase-nav a { display:inline-flex; align-items:center; min-height:32px; padding:4px 10px; border:1px solid var(--line); border-radius:5px; color:var(--ink); background:var(--paper); font-size:12px; font-weight:670; text-decoration:none; }
+.prescribing .rx-phase-nav a:hover, .prescribing .rx-phase-nav a[aria-current="location"] { border-color:var(--accent); background:var(--soft); }
+.prescribing .rx-phase-nav a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.prescribing .rx-gemini [id^="rx-phase-"] { scroll-margin-top:24px; }
+.prescribing .rx-gemini .legend { gap:4px 5px; align-items:center; }
+.prescribing .rx-gemini .leg { font-size:10.5px; font-weight:650; line-height:1.25; padding:2px 6px; gap:4px; white-space:nowrap; border-radius:4px; }
+.prescribing .rx-gemini .header { gap:7px 12px; margin-bottom:12px; padding-bottom:9px; align-items:center; }
+.prescribing .rx-gemini .header p { margin-top:0; }
 </style>
-<h1 id="prescribing-heading">Prescribing</h1>
+<h1 id="prescribing-heading">IgAN Treatment Decisions</h1>
 <ol class="rx-flow" aria-label="Prescribing journey">
 <li class="rx-step"><strong>Awareness</strong><small>Know the options</small></li>
 <li class="rx-step"><strong>Consideration</strong><small>Assess patient fit</small></li>
+<li class="rx-step"><strong>First order</strong><small>Prescribe and arrange access</small></li>
+<li class="rx-step"><strong>First dose</strong><small>Confirm treatment started</small></li>
+<li class="rx-review"><div class="rx-step"><strong>Review</strong><small>Response and tolerability</small></div>
+<ul class="rx-review-actions" aria-label="Options at review">
+<li><strong>Maintain</strong><small>Keep the regimen</small></li>
+<li><strong>Switch</strong><small>Replace a therapy</small></li>
+<li><strong>Layer</strong><small>Add to the regimen</small></li>
+</ul></li>
 </ol>
-<section class="rx-gemini" aria-labelledby="rx-gemini-title">
+<nav class="rx-phase-nav" aria-label="Treatment decision phases"><a href="#insights/prescribing/before-biopsy" data-rx-phase="before-biopsy">Before biopsy</a><a href="#insights/prescribing/after-biopsy" data-rx-phase="after-biopsy">After biopsy</a><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Drug choice</a><a href="#insights/prescribing/combinations" data-rx-phase="combinations">Combinations &amp; switches</a></nav>
+<section class="rx-gemini" aria-label="Treatment algorithms">
 <style>
 .rx-gemini{
       
-      --bg-page: #06080d;
-      --bg-canvas: #0b0f17;
-      --bg-card: #121724;
-      --bg-sub: #090c13;
-      --border-base: #232c40;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-page: var(--rx-tone-06080d, #06080d);
+      --bg-canvas: var(--rx-tone-0b0f17, #0b0f17);
+      --bg-card: var(--rx-tone-121724, #121724);
+      --bg-sub: var(--rx-tone-090c13, #090c13);
+      --border-base: var(--rx-tone-232c40, #232c40);
+      --text-main: var(--rx-tone-f8fafc, #f8fafc);
+      --text-muted: var(--rx-tone-94a3b8, #94a3b8);
 
       
-      --c-support: #38bdf8;
+      --c-support: var(--rx-tone-38bdf8, #38bdf8);
       --c-support-bg: rgba(56, 189, 248, 0.12);
       --c-support-bd: rgba(56, 189, 248, 0.42);
 
       
-      --c-eta: #f472b6;
+      --c-eta: var(--rx-tone-f472b6, #f472b6);
       --c-eta-bg: rgba(244, 114, 182, 0.12);
       --c-eta-bd: rgba(244, 114, 182, 0.42);
 
       
-      --c-steroid: #fbbf24;
+      --c-steroid: var(--rx-tone-fbbf24, #fbbf24);
       --c-steroid-bg: rgba(251, 191, 36, 0.12);
       --c-steroid-bd: rgba(251, 191, 36, 0.42);
 
       
-      --c-bio: #a78bfa;
+      --c-bio: var(--rx-tone-a78bfa, #a78bfa);
       --c-bio-bg: rgba(167, 139, 250, 0.12);
       --c-bio-bd: rgba(167, 139, 250, 0.42);
 
       
-      --c-comp: #fb923c;
+      --c-comp: var(--rx-tone-fb923c, #fb923c);
       --c-comp-bg: rgba(251, 146, 60, 0.12);
       --c-comp-bd: rgba(251, 146, 60, 0.42);
 
       
-      --c-stop: #f87171;
-      --c-keep: #4ade80;
+      --c-stop: var(--rx-tone-f87171, #f87171);
+      --c-keep: var(--rx-tone-4ade80, #4ade80);
     }
 .rx-gemini *{ box-sizing: border-box; margin: 0; padding: 0; }
 .rx-gemini .canvas{
@@ -326,10 +360,10 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .rx-gemini .leg-bio{ color: var(--c-bio);     background: var(--c-bio-bg);     border-color: var(--c-bio-bd); }
 .rx-gemini .leg-comp{ color: var(--c-comp);    background: var(--c-comp-bg);    border-color: var(--c-comp-bd); }
 .rx-gemini .tier{
-      border: 1.5px solid #2b354b;
+      border: 1.5px solid var(--rx-tone-2b354b, #2b354b);
       border-radius: 12px;
       padding: 16px;
-      background: #0e131e;
+      background: var(--rx-tone-0e131e, #0e131e);
     }
 .rx-gemini .tier-head{
       display: flex;
@@ -339,22 +373,22 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       gap: 8px;
       margin-bottom: 12px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #1e2638;
+      border-bottom: 1px solid var(--rx-tone-1e2638, #1e2638);
     }
 .rx-gemini .tier-title{
       font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #e2e8f0;
+      color: var(--rx-tone-e2e8f0, #e2e8f0);
     }
 .rx-gemini .tier-note{
       font-size: 11px;
       color: var(--text-muted);
-      background: #151c2c;
+      background: var(--rx-tone-151c2c, #151c2c);
       padding: 3px 9px;
       border-radius: 5px;
-      border: 1px solid #263147;
+      border: 1px solid var(--rx-tone-263147, #263147);
     }
 .rx-gemini .flow-row{
       display: flex;
@@ -363,18 +397,18 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       gap: 12px;
       flex-wrap: wrap;
     }
-.rx-gemini .arrow-right{ font-size: 18px; font-weight: 800; color: #64748b; }
+.rx-gemini .arrow-right{ font-size: 18px; font-weight: 800; color: var(--rx-tone-64748b, #64748b); }
 .rx-gemini .arrow-down{
       text-align: center;
       font-size: 13px;
       font-weight: 800;
-      color: #cbd5e1;
+      color: var(--rx-tone-cbd5e1, #cbd5e1);
       margin: 10px 0;
       letter-spacing: 0.04em;
     }
 .rx-gemini .decision-node{
-      background: #171f30;
-      border: 1.5px solid #475569;
+      background: var(--rx-tone-171f30, #171f30);
+      border: 1.5px solid var(--rx-tone-475569, #475569);
       border-radius: 10px;
       padding: 9px 16px;
       text-align: center;
@@ -385,11 +419,11 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #94a3b8;
+      color: var(--rx-tone-94a3b8, #94a3b8);
       display: block;
       margin-bottom: 2px;
     }
-.rx-gemini .d-q{ font-size: 12px; font-weight: 800; color: #f8fafc; }
+.rx-gemini .d-q{ font-size: 12px; font-weight: 800; color: var(--rx-tone-f8fafc, #f8fafc); }
 .rx-gemini .split-2{
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -422,9 +456,9 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       border-radius: 999px;
       margin-bottom: 6px;
       text-transform: uppercase;
-      background: #1a2234;
-      color: #cbd5e1;
-      border: 1px solid #334155;
+      background: var(--rx-tone-1a2234, #1a2234);
+      color: var(--rx-tone-cbd5e1, #cbd5e1);
+      border: 1px solid var(--rx-tone-334155, #334155);
     }
 .rx-gemini .node{
       background: var(--bg-card);
@@ -476,7 +510,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       align-items: flex-start;
       gap: 7px;
       line-height: 1.35;
-      color: #e2e8f0;
+      color: var(--rx-tone-e2e8f0, #e2e8f0);
     }
 .rx-gemini .ic{
       display: inline-flex;
@@ -490,9 +524,9 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       flex-shrink: 0;
       margin-top: 1px;
     }
-.rx-gemini .ic-pro{ background: rgba(74, 222, 128, 0.16); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
-.rx-gemini .ic-con{ background: rgba(248, 113, 113, 0.16); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); }
-.rx-gemini .ic-path{ background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35); }
+.rx-gemini .ic-pro{ background: rgba(74, 222, 128, 0.16); color: var(--rx-tone-4ade80, #4ade80); border: 1px solid rgba(74, 222, 128, 0.35); }
+.rx-gemini .ic-con{ background: rgba(248, 113, 113, 0.16); color: var(--rx-tone-f87171, #f87171); border: 1px solid rgba(248, 113, 113, 0.35); }
+.rx-gemini .ic-path{ background: rgba(167, 139, 250, 0.16); color: var(--rx-tone-ddd6fe, #ddd6fe); border: 1px solid rgba(167, 139, 250, 0.35); }
 .rx-gemini .pill{
       display: inline-block;
       font-size: 10.5px;
@@ -510,7 +544,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .rx-gemini .card-bottom{
       margin-top: auto;
       padding-top: 7px;
-      border-top: 1px dashed #28334a;
+      border-top: 1px dashed var(--rx-tone-28334a, #28334a);
     }
 .rx-gemini .cost-bar{
       display: flex;
@@ -518,23 +552,23 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       align-items: center;
       gap: 6px;
       background: var(--bg-sub);
-      border: 1px solid #1e2638;
+      border: 1px solid var(--rx-tone-1e2638, #1e2638);
       border-radius: 5px;
       padding: 4px 7px;
       font-family: ui-monospace, monospace;
       font-size: 10.5px;
-      color: #f1f5f9;
+      color: var(--rx-tone-f1f5f9, #f1f5f9);
     }
 .rx-gemini .access-tag{
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 700;
       font-size: 10px;
-      color: #94a3b8;
+      color: var(--rx-tone-94a3b8, #94a3b8);
     }
 .rx-gemini .gate-bar{
       margin: 14px 0;
-      background: #131927;
-      border: 1.5px solid #475569;
+      background: var(--rx-tone-131927, #131927);
+      border: 1.5px solid var(--rx-tone-475569, #475569);
       border-radius: 10px;
       padding: 10px 14px;
       text-align: center;
@@ -544,7 +578,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #e2e8f0;
+      color: var(--rx-tone-e2e8f0, #e2e8f0);
       margin-bottom: 6px;
     }
 .rx-gemini .gate-rules{
@@ -555,8 +589,8 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
     }
 .rx-gemini .combo-section{
       margin-top: 18px;
-      background: #0c1019;
-      border: 1.5px solid #334155;
+      background: var(--rx-tone-0c1019, #0c1019);
+      border: 1.5px solid var(--rx-tone-334155, #334155);
       border-radius: 12px;
       padding: 18px;
     }
@@ -568,13 +602,13 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #1e2638;
+      border-bottom: 1px solid var(--rx-tone-1e2638, #1e2638);
     }
 .rx-gemini .combo-header h3{
       font-size: 13.5px;
       font-weight: 800;
       text-transform: uppercase;
-      color: #f8fafc;
+      color: var(--rx-tone-f8fafc, #f8fafc);
     }
 .rx-gemini .combo-header p{
       font-size: 11.5px;
@@ -604,7 +638,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       justify-content: center;
       font-size: 22px;
       font-weight: 900;
-      color: #64748b;
+      color: var(--rx-tone-64748b, #64748b);
     }
 .rx-gemini .combo-grid-4{
       display: grid;
@@ -614,8 +648,8 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 @media (max-width: 1060px){.rx-gemini .combo-grid-4{ grid-template-columns: repeat(2, 1fr); }}
 @media (max-width: 720px){.rx-gemini .combo-grid-4{ grid-template-columns: 1fr; }}
 .rx-gemini .recipe-card{
-      background: #121724;
-      border: 1.5px solid #263147;
+      background: var(--rx-tone-121724, #121724);
+      border: 1.5px solid var(--rx-tone-263147, #263147);
       border-radius: 9px;
       padding: 12px;
       display: flex;
@@ -628,13 +662,13 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      border-bottom: 1px solid #1e2638;
+      border-bottom: 1px solid var(--rx-tone-1e2638, #1e2638);
       padding-bottom: 6px;
     }
 .rx-gemini .recipe-title{
       font-size: 11.5px;
       font-weight: 800;
-      color: #f8fafc;
+      color: var(--rx-tone-f8fafc, #f8fafc);
       text-transform: uppercase;
     }
 .rx-gemini .recipe-id{
@@ -643,16 +677,16 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       font-weight: 700;
       padding: 2px 6px;
       border-radius: 4px;
-      background: #1a2234;
-      color: #93c5fd;
+      background: var(--rx-tone-1a2234, #1a2234);
+      color: var(--rx-tone-93c5fd, #93c5fd);
     }
 .rx-gemini .recipe-stack{
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 5px;
-      background: #090c13;
-      border: 1px solid #1e2638;
+      background: var(--rx-tone-090c13, #090c13);
+      border: 1px solid var(--rx-tone-1e2638, #1e2638);
       padding: 7px 8px;
       border-radius: 6px;
     }
@@ -661,7 +695,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       flex-direction: column;
       gap: 4px;
       font-size: 11px;
-      color: #cbd5e1;
+      color: var(--rx-tone-cbd5e1, #cbd5e1);
     }
 .rx-gemini .rule-strip{
       margin-top: 12px;
@@ -670,7 +704,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       border: 1px dashed rgba(248, 113, 113, 0.35);
       border-radius: 7px;
       font-size: 11px;
-      color: #fca5a5;
+      color: var(--rx-tone-fca5a5, #fca5a5);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -684,14 +718,14 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .rx-gemini .node p,.rx-gemini .tier p { color:var(--text-muted); }
 .rx-gemini .pro-con-list li,.rx-gemini .recipe-meta { font-size:12px; line-height:1.45; }
 .rx-gemini .pro-con-list li span,.rx-gemini .recipe-meta div { overflow-wrap:anywhere; }
-.rx-gemini .tier-note,.rx-gemini .mech-sub,.rx-gemini .branch-label { color:#aebcd0; }
+.rx-gemini .tier-note,.rx-gemini .mech-sub,.rx-gemini .branch-label { color:var(--rx-tone-aebcd0, #aebcd0); }
 .rx-gemini .tier + .tier { margin-top: 12px; }
 .rx-gemini .split-tier2 .split-tier2 { grid-template-columns: minmax(0,1fr) minmax(0,2.2fr); }
 .rx-gemini .split-tier2 .split-tier2 .split-chronic { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .rx-gemini a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 .rx-gemini .recipe-grid-4,.rx-gemini .recipe-meta { min-width:0; }
 .rx-gemini .combo-grid-4 { grid-template-columns:repeat(5,minmax(0,1fr)); }
-.rx-gemini .rx-gemini-sources { color:#aab8cb; font-size:12px; margin:13px 0 0; }
+.rx-gemini .rx-gemini-sources { color:var(--rx-tone-aab8cb, #aab8cb); font-size:12px; margin:13px 0 0; }
 @media(max-width:1410px) {
   .rx-gemini .tier > .split-tier2 { grid-template-columns:minmax(0,1fr); }
   .rx-gemini .combo-grid-4 { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -706,28 +740,68 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
   .rx-gemini .split-tier2 .split-tier2 .split-chronic, .rx-gemini .combo-grid-4 { grid-template-columns:minmax(0,1fr); }
   .rx-gemini .tier,.rx-gemini .combo-section { padding:10px; }
 }
+
+[data-theme=light] .rx-gemini {
+  --rx-tone-06080d:#ffffff;
+  --rx-tone-0b0f17:#f7f9fc;
+  --rx-tone-121724:#ffffff;
+  --rx-tone-090c13:#f0f4f8;
+  --rx-tone-232c40:#d1dce7;
+  --rx-tone-f8fafc:#1e3045;
+  --rx-tone-94a3b8:#526477;
+  --rx-tone-38bdf8:#195c82;
+  --rx-tone-f472b6:#86345b;
+  --rx-tone-fbbf24:#735314;
+  --rx-tone-a78bfa:#594286;
+  --rx-tone-fb923c:#87512b;
+  --rx-tone-f87171:#9b3546;
+  --rx-tone-4ade80:#236449;
+  --rx-tone-2b354b:#cfdae6;
+  --rx-tone-0e131e:#fff;
+  --rx-tone-1e2638:#d9e2eb;
+  --rx-tone-e2e8f0:#23394f;
+  --rx-tone-151c2c:#eaf0f6;
+  --rx-tone-263147:#d4dfe9;
+  --rx-tone-171f30:#edf3fa;
+  --rx-tone-475569:#afbdcd;
+  --rx-tone-64748b:#61758a;
+  --rx-tone-cbd5e1:#42596d;
+  --rx-tone-ddd6fe:#52417c;
+  --rx-tone-1a2234:#eaf0f6;
+  --rx-tone-334155:#ccd8e5;
+  --rx-tone-28334a:#d9e2eb;
+  --rx-tone-f1f5f9:#253c51;
+  --rx-tone-131927:#eff4f9;
+  --rx-tone-0c1019:#f6f8fb;
+  --rx-tone-93c5fd:#245784;
+  --rx-tone-fca5a5:#8b3340;
+  --rx-tone-aebcd0:#475c70;
+  --rx-tone-aab8cb:#475c70;
+  --c-support-bg:#e9f5fc;--c-support-bd:#bad8eb;--c-eta-bg:#fbecf4;--c-eta-bd:#e9c7d9;--c-steroid-bg:#fbf1da;--c-steroid-bd:#dfc790;--c-bio-bg:#f0eafa;--c-bio-bd:#dbcfef;--c-comp-bg:#fcf0e7;--c-comp-bd:#eacca9;
+}
+[data-theme=light] .rx-gemini .ic-path {color:var(--c-bio);background:var(--c-bio-bg);border-color:var(--c-bio-bd)}
+[data-theme=light] .rx-gemini .rule-strip {background:#fff3f4;border-color:#e5bbc3}
 </style>
-<div class="canvas" aria-labelledby="rx-gemini-title">
+<div class="canvas">
 
     <!-- HEADER & STRICT 5-MECHANISM COLOR KEY -->
     <div class="header">
       <div>
-        <h2 id="rx-gemini-title">IgAN treatment decisions</h2>
         <p>Kidney protection, drug selection and dated treatment changes</p>
       </div>
-      <div class="legend">
-        <span class="leg leg-support">■ Hemodynamic Support (ACEi/ARB + SGLT2i)</span>
-        <span class="leg leg-steroid">■ Steroids (Generic Prednisone / Tarpeyo)</span>
-        <span class="leg leg-eta">■ Endothelin Pathway (Filspari / Vanrafia)</span>
-        <span class="leg leg-bio">■ B-Cell Biologics (Trutakna / Voyxact)</span>
-        <span class="leg leg-comp">■ Complement Factor B (Fabhalta)</span>
+      <div class="legend" aria-label="Drug mechanisms">
+        <span class="leg leg-support">Kidney protection</span>
+        <span class="leg leg-steroid">Steroids</span>
+        <span class="leg leg-eta">Endothelin</span>
+        <span class="leg leg-bio">APRIL / BAFF</span>
+        <span class="leg leg-comp">Complement</span>
       </div>
     </div>
 
     <!-- =================================================================== -->
     <!-- TIER 1: GENERIC & FOUNDATIONAL LAYER                                -->
     <!-- =================================================================== -->
-    <div class="tier">
+    <div class="tier" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
       <div class="tier-head">
         <span class="tier-title">Initial workup and kidney protection</span>
         </div>
@@ -773,7 +847,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 
       <!-- Post-biopsy -->
       <div class="flow-row">
-        <div class="decision-node">
+        <div class="decision-node" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
           <span class="d-step">After biopsy</span>
           <span class="d-q">What do proteinuria and eGFR show after biopsy?</span>
         </div>
@@ -815,7 +889,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
-    <div class="tier">
+    <div class="tier" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
       <div class="tier-head">
         <span class="tier-title">Drug choice and monitoring</span>
         </div>
@@ -943,7 +1017,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
       <!-- =================================================================== -->
       <!-- DETAILED DUAL-PATHWAY COMBINATION SECTION ("RAIN BOOTS + UMBRELLA") -->
       <!-- =================================================================== -->
-      <div class="combo-section">
+      <div class="combo-section" id="rx-phase-combinations" tabindex="-1" role="region" aria-label="Combinations and switches">
         <div class="combo-header">
           <div>
             <h3>Combining treatments across pathways</h3>
@@ -973,9 +1047,9 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 
           <div class="arch-op">→</div>
 
-          <div class="arch-box" style="border-color:#475569; background:#141a29;">
+          <div class="arch-box" style="border-color:var(--rx-tone-475569, #475569); background:#141a29;">
             <div>
-              <strong style="color:#f8fafc; font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Decision at follow-up</strong>
+              <strong style="color:var(--rx-tone-f8fafc, #f8fafc); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Decision at follow-up</strong>
               <ul class="pro-con-list" style="margin-bottom:0;"><li><span>Review proteinuria, eGFR, tolerability, treatment completion and access to decide whether to keep, add, switch or stop.</span></li></ul>
             </div>
           </div>
@@ -1043,7 +1117,7 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
   <p class="rx-gemini-sources"><strong>Clinical sources:</strong> <a href="https://kdigo.org/guidelines/iga-nephropathy/">KDIGO 2025 IgAN guideline</a> · <a href="/igan/prescribing-cases.html">Additional case reports</a></p></div>
 </section>
 </article>`};
-const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/prescribing","Prescribing"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/prescribing","IgAN Treatment Decisions"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/#${id}`}" data-id="${id}">${label}</a>`;
@@ -1099,6 +1173,24 @@ function mountSocial(root) {
 let epidemiologyThemeObserver;
 let epidemiologyResizeObserver;
 let renderedLocation;
+const rxPhaseRoutes = new Set(["before-biopsy","after-biopsy","drug-choice","combinations"]);
+function prescribingPhase(id) {
+  const prefix = 'insights/prescribing/';
+  if (!id.startsWith(prefix)) return null;
+  const phase = id.slice(prefix.length);
+  return rxPhaseRoutes.has(phase) ? phase : null;
+}
+function showPrescribingPhase(phase) {
+  const target = document.getElementById('rx-phase-' + phase);
+  if (!target) return false;
+  for (const link of document.querySelectorAll('.rx-phase-nav a')) {
+    if (link.dataset.rxPhase === phase) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'});
+  return true;
+}
 function render(id = location.hash.slice(1) || 'intro') {
   renderedLocation = location.href;
   epidemiologyThemeObserver?.disconnect();
@@ -1128,6 +1220,8 @@ function render(id = location.hash.slice(1) || 'intro') {
     renderedLocation = location.href;
     id = 'insights/prescribing';
   }
+  const rxPhase = prescribingPhase(id);
+  if (rxPhase) id = 'insights/prescribing';
   const patientJourney = id === 'patients/journey';
   if (!Object.hasOwn(C,id) && !patientJourney) id = 'intro';
   const root = document.getElementById('content');
@@ -1271,7 +1365,7 @@ function render(id = location.hash.slice(1) || 'intro') {
   }
   routeLabel.parentElement.hidden = !routeLabel.textContent;
   document.title = onUsEpidemiologyPage ? 'IgAN U.S. Epidemiology' : onEpidemiologyPage ? 'Epidemiology' : (patientJourney ? 'Patient Journey' : C[id].title) + ' · Perspective';
-  window.scrollTo(0,0);
+  if (!rxPhase || !showPrescribingPhase(rxPhase)) window.scrollTo(0,0);
 }
 document.addEventListener('click',event=>{const choice=event.target.closest('[data-stage-choice]');if(!choice)return;const reader=choice.closest('.stage-reader');const opening=choice.getAttribute('aria-expanded')!=='true';for(const button of reader.querySelectorAll('[data-stage-choice]')){const active=opening&&button===choice;button.setAttribute('aria-expanded',String(active));document.getElementById(button.getAttribute('aria-controls')).hidden=!active;}const visible=reader.querySelector('.stage-side>div:not([hidden]) section');if(visible)visible.scrollTop=0;});
 document.addEventListener('click',event=>{const btn=event.target.closest('[data-fc]');if(!btn)return;const article=btn.closest('article');for(const el of article.querySelectorAll('[data-fc]')){const active=el===btn;el.setAttribute('aria-pressed',String(active));article.querySelector('#fc-'+el.dataset.fc).hidden=!active;}});nav();
@@ -1290,7 +1384,14 @@ document.getElementById('nav').addEventListener('click', event => {
   window.scrollTo(0, 0);
 });
 const renderOnNavigation = () => {
-  if (renderedLocation !== location.href) render();
+  if (renderedLocation === location.href) return;
+  const phase = prescribingPhase(location.hash.slice(1));
+  const current = document.getElementById('content');
+  if (phase && current.dataset.page === 'insights/prescribing' && showPrescribingPhase(phase)) {
+    renderedLocation = location.href;
+    return;
+  }
+  render();
 };
 window.addEventListener('popstate', renderOnNavigation);
 window.addEventListener('hashchange', renderOnNavigation);
