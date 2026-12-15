@@ -233,217 +233,814 @@ C['insights/prescribing']={title:'Prescribing',body:`<article class="section pre
 .prescribing{margin:0}
 .prescribing #prescribing-heading{font:680 clamp(28px,4vw,43px)/1.04 system-ui,sans-serif;letter-spacing:-.043em;color:#03196b;margin:0 0 10px}
 [data-theme=dark] .prescribing #prescribing-heading{color:#d9e7ff}
-
-.prescribing .rx-flow{display:flex;align-items:center;gap:18px;list-style:none;padding:0;margin:0 0 12px;font-size:13px}
+.prescribing .rx-flow{display:flex;align-items:stretch;gap:18px;list-style:none;padding:0;margin:0 0 12px;font-size:13px}
 .prescribing .rx-step{display:grid;align-content:center;gap:2px;min-height:52px;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);position:relative;line-height:1.25;flex:0 1 132px}
-.prescribing .rx-step small,.prescribing .rx-review-actions small{font-size:11px;color:var(--muted)}
-.prescribing .rx-step:not(:first-child)::before,.prescribing .rx-review::before{content:"→";position:absolute;right:calc(100% + 3px);top:50%;transform:translateY(-50%);color:var(--muted)}
-.prescribing .rx-review{display:flex;align-items:center;gap:21px;position:relative;min-width:0}
-.prescribing .rx-review>.rx-step{border-color:var(--accent);flex:none}
-.prescribing .rx-review-actions{position:relative;display:grid;gap:3px;list-style:none;margin:0;padding:0}
-.prescribing .rx-review-actions li{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;line-height:1.2}
-.prescribing .rx-review-actions strong{color:var(--accent);font-size:12px}
-.prescribing .rx-review-actions::before{content:"";position:absolute;left:-13px;top:50%;width:12px;border-top:1px solid var(--accent)}
-.prescribing .rx-review-actions li::before{content:"→";position:absolute;right:100%;width:13px;color:var(--accent);text-align:center}
-.prescribing .rx-review-actions li:first-child::after,.prescribing .rx-review-actions li:last-child::after{content:"";position:absolute;right:calc(100% + 12px);height:calc(50% + 3px);border-left:1px solid var(--accent)}
-.prescribing .rx-review-actions li:first-child::after{top:50%}
-.prescribing .rx-review-actions li:last-child::after{bottom:50%}
-@media(max-width:850px){.prescribing .rx-flow{flex-wrap:wrap}.prescribing .rx-review{flex-basis:100%}.prescribing .rx-review::before{content:none}}
-@media(max-width:500px){.prescribing .rx-flow{gap:6px 18px}.prescribing .rx-flow>.rx-step{flex:0 0 calc((100% - 18px)/2)}.prescribing .rx-flow>.rx-step:nth-child(odd)::before{content:none}.prescribing .rx-review{margin-top:3px}}
-.prescribing .rx-cases{border-top:1px solid var(--line);padding-top:9px}
-.prescribing .rx-cases h2{margin:0 0 3px}
-.prescribing .rx-cases p{margin:0 0 6px;font-size:13px;color:var(--muted)}
-.prescribing iframe{display:block;width:100%;height:850px;border:0;background:var(--bg)}
-.prescribing .rx-algorithms{margin-top:17px;border-top:1px solid var(--line);padding-top:10px;scroll-margin-top:68px}
-.prescribing .rx-algorithms h2{margin:0 0 4px}
-.prescribing .rx-algorithms p{margin:0 0 8px;font-size:13px;color:var(--muted)}
-.prescribing .rx-jump{padding:3px 7px;margin:0 0 9px;background:var(--bg);color:var(--accent);font-size:12px}
-.prescribing .rx-support{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.prescribing .rx-step small{font-size:11px;color:var(--muted)}
+.prescribing .rx-step:not(:first-child)::before{content:"→";position:absolute;right:calc(100% + 3px);top:50%;transform:translateY(-50%);color:var(--muted)}
 </style>
 <h1 id="prescribing-heading">Prescribing</h1>
 <ol class="rx-flow" aria-label="Prescribing journey">
 <li class="rx-step"><strong>Awareness</strong><small>Know the options</small></li>
 <li class="rx-step"><strong>Consideration</strong><small>Assess patient fit</small></li>
-<li class="rx-step"><strong>First order</strong><small>Prescribe and arrange access</small></li>
-<li class="rx-step"><strong>First dose</strong><small>Confirm treatment started</small></li>
-<li class="rx-review"><div class="rx-step"><strong>Review</strong><small>Response and tolerability</small></div>
-<ul class="rx-review-actions" aria-label="Options at review">
-<li><strong>Maintain</strong><small>Keep the regimen</small></li>
-<li><strong>Switch</strong><small>Replace a therapy</small></li>
-<li><strong>Layer</strong><small>Add to the regimen</small></li>
-</ul></li>
 </ol>
-<button type="button" class="rx-jump" data-prescribing-jump>Jump to the four segments ↓</button>
-
+<section class="rx-gemini" aria-labelledby="rx-gemini-title">
 <style>
-.prescribing .rx-map {
-  --rx-support: #195781; --rx-support-fill: #edf5fb;
-  --rx-eta: #8b365c; --rx-eta-fill: #fbf0f5;
-  --rx-steroid: #735416; --rx-steroid-fill: #faf3e4;
-  --rx-april: #574184; --rx-april-fill: #f2eef9;
-  --rx-factor: #864527; --rx-factor-fill: #fbf0e9;
-  --rx-alert: #963b45; --rx-alert-fill: #fcf0f0;
-  margin: 18px 0 22px; padding: clamp(15px,2.3vw,28px);
-  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+.rx-gemini{
+      
+      --bg-page: #06080d;
+      --bg-canvas: #0b0f17;
+      --bg-card: #121724;
+      --bg-sub: #090c13;
+      --border-base: #232c40;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+
+      
+      --c-support: #38bdf8;
+      --c-support-bg: rgba(56, 189, 248, 0.12);
+      --c-support-bd: rgba(56, 189, 248, 0.42);
+
+      
+      --c-eta: #f472b6;
+      --c-eta-bg: rgba(244, 114, 182, 0.12);
+      --c-eta-bd: rgba(244, 114, 182, 0.42);
+
+      
+      --c-steroid: #fbbf24;
+      --c-steroid-bg: rgba(251, 191, 36, 0.12);
+      --c-steroid-bd: rgba(251, 191, 36, 0.42);
+
+      
+      --c-bio: #a78bfa;
+      --c-bio-bg: rgba(167, 139, 250, 0.12);
+      --c-bio-bd: rgba(167, 139, 250, 0.42);
+
+      
+      --c-comp: #fb923c;
+      --c-comp-bg: rgba(251, 146, 60, 0.12);
+      --c-comp-bd: rgba(251, 146, 60, 0.42);
+
+      
+      --c-stop: #f87171;
+      --c-keep: #4ade80;
+    }
+.rx-gemini *{ box-sizing: border-box; margin: 0; padding: 0; }
+.rx-gemini .canvas{
+      max-width: 1620px;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-base);
+      border-radius: 14px;
+      padding: 22px;
+    }
+.rx-gemini .header{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-base);
+    }
+.rx-gemini .header h1{ font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; }
+.rx-gemini .header p{ font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.rx-gemini .legend{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+.rx-gemini .leg{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid;
+    }
+.rx-gemini .leg-support{ color: var(--c-support); background: var(--c-support-bg); border-color: var(--c-support-bd); }
+.rx-gemini .leg-eta{ color: var(--c-eta);     background: var(--c-eta-bg);     border-color: var(--c-eta-bd); }
+.rx-gemini .leg-steroid{ color: var(--c-steroid); background: var(--c-steroid-bg); border-color: var(--c-steroid-bd); }
+.rx-gemini .leg-bio{ color: var(--c-bio);     background: var(--c-bio-bg);     border-color: var(--c-bio-bd); }
+.rx-gemini .leg-comp{ color: var(--c-comp);    background: var(--c-comp-bg);    border-color: var(--c-comp-bd); }
+.rx-gemini .tier{
+      border: 1.5px solid #2b354b;
+      border-radius: 12px;
+      padding: 16px;
+      background: #0e131e;
+    }
+.rx-gemini .tier-head{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e2638;
+    }
+.rx-gemini .tier-title{
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e2e8f0;
+    }
+.rx-gemini .tier-note{
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #151c2c;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid #263147;
+    }
+.rx-gemini .flow-row{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+.rx-gemini .arrow-right{ font-size: 18px; font-weight: 800; color: #64748b; }
+.rx-gemini .arrow-down{
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin: 10px 0;
+      letter-spacing: 0.04em;
+    }
+.rx-gemini .decision-node{
+      background: #171f30;
+      border: 1.5px solid #475569;
+      border-radius: 10px;
+      padding: 9px 16px;
+      text-align: center;
+      min-width: 240px;
+    }
+.rx-gemini .d-step{
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 2px;
+    }
+.rx-gemini .d-q{ font-size: 12px; font-weight: 800; color: #f8fafc; }
+.rx-gemini .split-2{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+.rx-gemini .split-tier2{
+      display: grid;
+      grid-template-columns: 0.8fr 1.45fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+.rx-gemini .split-chronic{
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+@media (max-width: 1060px){.rx-gemini .split-2,.rx-gemini .split-tier2,.rx-gemini .split-chronic{ grid-template-columns: 1fr; }}
+.rx-gemini .branch-col{
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+.rx-gemini .branch-label{
+      align-self: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      background: #1a2234;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+.rx-gemini .node{
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-base);
+      border-radius: 10px;
+      padding: 12px 13px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+.rx-gemini .m-support{ border-color: var(--c-support-bd); border-top: 3.5px solid var(--c-support); }
+.rx-gemini .m-eta{ border-color: var(--c-eta-bd);     border-top: 3.5px solid var(--c-eta); }
+.rx-gemini .m-steroid{ border-color: var(--c-steroid-bd); border-top: 3.5px solid var(--c-steroid); }
+.rx-gemini .m-bio{ border-color: var(--c-bio-bd);     border-top: 3.5px solid var(--c-bio); }
+.rx-gemini .m-comp{ border-color: var(--c-comp-bd);    border-top: 3.5px solid var(--c-comp); }
+.rx-gemini .node-head{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+.rx-gemini .node h3{
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+.rx-gemini .m-support h3{ color: var(--c-support); }
+.rx-gemini .m-eta h3{ color: var(--c-eta); }
+.rx-gemini .m-steroid h3{ color: var(--c-steroid); }
+.rx-gemini .m-bio h3{ color: var(--c-bio); }
+.rx-gemini .m-comp h3{ color: var(--c-comp); }
+.rx-gemini .mech-sub{
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+.rx-gemini .pro-con-list{
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 9px;
+      font-size: 11.5px;
+    }
+.rx-gemini .pro-con-list li{
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+.rx-gemini .ic{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+.rx-gemini .ic-pro{ background: rgba(74, 222, 128, 0.16); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+.rx-gemini .ic-con{ background: rgba(248, 113, 113, 0.16); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.35); }
+.rx-gemini .ic-path{ background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.35); }
+.rx-gemini .pill{
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+    }
+.rx-gemini .p-support{ color: var(--c-support); background: var(--c-support-bg); border: 1px solid var(--c-support-bd); }
+.rx-gemini .p-eta{ color: var(--c-eta);     background: var(--c-eta-bg);     border: 1px solid var(--c-eta-bd); }
+.rx-gemini .p-steroid{ color: var(--c-steroid); background: var(--c-steroid-bg); border: 1px solid var(--c-steroid-bd); }
+.rx-gemini .p-bio{ color: var(--c-bio);     background: var(--c-bio-bg);     border: 1px solid var(--c-bio-bd); }
+.rx-gemini .p-comp{ color: var(--c-comp);    background: var(--c-comp-bg);    border: 1px solid var(--c-comp-bd); }
+.rx-gemini .p-stop{ color: var(--c-stop);    background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.35); }
+.rx-gemini .p-keep{ color: var(--c-keep);    background: rgba(74,222,128,0.12);  border: 1px solid rgba(74,222,128,0.35); }
+.rx-gemini .card-bottom{
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed #28334a;
+    }
+.rx-gemini .cost-bar{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-sub);
+      border: 1px solid #1e2638;
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      color: #f1f5f9;
+    }
+.rx-gemini .access-tag{
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+.rx-gemini .gate-bar{
+      margin: 14px 0;
+      background: #131927;
+      border: 1.5px solid #475569;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+.rx-gemini .gate-bar strong{
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+.rx-gemini .gate-rules{
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+.rx-gemini .combo-section{
+      margin-top: 18px;
+      background: #0c1019;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+    }
+.rx-gemini .combo-header{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e2638;
+    }
+.rx-gemini .combo-header h3{
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+.rx-gemini .combo-header p{
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+.rx-gemini .pairing-arch{
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1.2fr;
+      align-items: stretch;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+@media (max-width: 1140px){.rx-gemini .pairing-arch{ grid-template-columns: 1fr; }}
+.rx-gemini .arch-box{
+      background: var(--bg-card);
+      border-radius: 9px;
+      padding: 12px 14px;
+      border: 1.5px solid;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+.rx-gemini .arch-op{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #64748b;
+    }
+.rx-gemini .combo-grid-4{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+@media (max-width: 1060px){.rx-gemini .combo-grid-4{ grid-template-columns: repeat(2, 1fr); }}
+@media (max-width: 720px){.rx-gemini .combo-grid-4{ grid-template-columns: 1fr; }}
+.rx-gemini .recipe-card{
+      background: #121724;
+      border: 1.5px solid #263147;
+      border-radius: 9px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+.rx-gemini .recipe-head{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #1e2638;
+      padding-bottom: 6px;
+    }
+.rx-gemini .recipe-title{
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+.rx-gemini .recipe-id{
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #1a2234;
+      color: #93c5fd;
+    }
+.rx-gemini .recipe-stack{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      background: #090c13;
+      border: 1px solid #1e2638;
+      padding: 7px 8px;
+      border-radius: 6px;
+    }
+.rx-gemini .recipe-meta{
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+.rx-gemini .rule-strip{
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px dashed rgba(248, 113, 113, 0.35);
+      border-radius: 7px;
+      font-size: 11px;
+      color: #fca5a5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+.rx-gemini { margin: 14px 0 22px; min-width: 0; color: var(--text-main); font-family: var(--sans); }
+.rx-gemini .canvas { padding: clamp(12px,2vw,22px); }
+.rx-gemini .header h2 { font: 750 clamp(21px,2.35vw,33px)/1.12 var(--sans); letter-spacing: -.029em; color: var(--text-main); }
+.rx-gemini .header p { font-size: 13px; margin-top: 5px; color: var(--text-muted); }
+.rx-gemini .node,.rx-gemini .recipe-card,.rx-gemini .arch-box,.rx-gemini .decision-node { min-width:0; }
+.rx-gemini .node p,.rx-gemini .tier p { color:var(--text-muted); }
+.rx-gemini .pro-con-list li,.rx-gemini .recipe-meta { font-size:12px; line-height:1.45; }
+.rx-gemini .pro-con-list li span,.rx-gemini .recipe-meta div { overflow-wrap:anywhere; }
+.rx-gemini .tier-note,.rx-gemini .mech-sub,.rx-gemini .branch-label { color:#aebcd0; }
+.rx-gemini .tier + .tier { margin-top: 12px; }
+.rx-gemini .split-tier2 .split-tier2 { grid-template-columns: minmax(0,1fr) minmax(0,2.2fr); }
+.rx-gemini .split-tier2 .split-tier2 .split-chronic { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.rx-gemini a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.rx-gemini .recipe-grid-4,.rx-gemini .recipe-meta { min-width:0; }
+.rx-gemini .combo-grid-4 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.rx-gemini .rx-gemini-sources { color:#aab8cb; font-size:12px; margin:13px 0 0; }
+@media(max-width:1410px) {
+  .rx-gemini .tier > .split-tier2 { grid-template-columns:minmax(0,1fr); }
+  .rx-gemini .combo-grid-4 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
-[data-theme=dark] .prescribing .rx-map {
-  --rx-support: #a2d4f5; --rx-support-fill: #121d25;
-  --rx-eta: #efacce; --rx-eta-fill: #261921;
-  --rx-steroid: #f1d391; --rx-steroid-fill: #272016;
-  --rx-april: #d3c4f4; --rx-april-fill: #211b2d;
-  --rx-factor: #f0b697; --rx-factor-fill: #2a1d17;
-  --rx-alert: #ffb3bb; --rx-alert-fill: #28191d;
+@media(max-width:950px) {
+  .rx-gemini .split-tier2 .split-tier2 { grid-template-columns:minmax(0,1fr); }
+  .rx-gemini .pairing-arch { grid-template-columns:minmax(0,1fr); }
+  .rx-gemini .arch-op { min-height:19px; font-size:17px; }
+  .rx-gemini .combo-grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-.prescribing .rx-map :is(h2,h3,h4,p) { margin: 0; }
-.prescribing .rx-map h2 { font: 700 clamp(22px,3vw,32px)/1.12 var(--sans); letter-spacing: -.035em; }
-.prescribing .rx-map h3 { font: 670 16px/1.3 var(--sans); letter-spacing: -.01em; }
-.prescribing .rx-map h4 { font: 680 15px/1.3 var(--sans); }
-.prescribing .rx-map p { color: var(--muted); font-size: 13px; line-height: 1.48; overflow-wrap: anywhere; }
-.prescribing .rx-map a { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-.prescribing .rx-map .rx-map-intro { margin-top: 6px; max-width: 74ch; }
-.prescribing .rx-map .rx-map-key { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
-.prescribing .rx-map .rx-map-chip { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; border-radius: 4px; padding: 2px 7px; background: var(--chip-fill,var(--soft)); color: var(--chip-ink,var(--ink)); font-size: 12px; font-weight: 700; }
-.prescribing .rx-map [data-path=support] { --chip-fill: var(--rx-support-fill); --chip-ink: var(--rx-support); }
-.prescribing .rx-map [data-path=eta] { --chip-fill: var(--rx-eta-fill); --chip-ink: var(--rx-eta); }
-.prescribing .rx-map [data-path=steroid] { --chip-fill: var(--rx-steroid-fill); --chip-ink: var(--rx-steroid); }
-.prescribing .rx-map [data-path=april] { --chip-fill: var(--rx-april-fill); --chip-ink: var(--rx-april); }
-.prescribing .rx-map [data-path=factor] { --chip-fill: var(--rx-factor-fill); --chip-ink: var(--rx-factor); }
-.prescribing .rx-map [data-path=urgent] { --chip-fill: var(--rx-alert-fill); --chip-ink: var(--rx-alert); }
-.prescribing .rx-map .rx-map-stage { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
-.prescribing .rx-map .rx-map-stage h3 { margin-bottom: 7px; }
-.prescribing .rx-map .rx-map-stage h3 span { color: var(--muted); font-size: 12px; margin-right: 7px; font-variant-numeric: tabular-nums; }
-.prescribing .rx-map .rx-map-grid { display: grid; gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); }
-.prescribing .rx-map .rx-map-grid.rx-map-cases { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.prescribing .rx-map .rx-map-box { min-width: 0; padding: 9px 11px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
-.prescribing .rx-map .rx-map-box[data-path] { border-top: 2px solid var(--chip-ink); }
-.prescribing .rx-map .rx-map-box h4 + p, .prescribing .rx-map .rx-map-box p + p { margin-top: 4px; }
-.prescribing .rx-map .rx-map-fork { position: relative; padding-top: 14px; }
-.prescribing .rx-map .rx-map-fork::before { content: ""; position: absolute; top: 0; left: 50%; height: 7px; border-left: 1px solid var(--line); }
-.prescribing .rx-map .rx-map-fork::after { content: ""; position: absolute; top: 7px; left: 25%; right: 25%; height: 7px; border: 1px solid var(--line); border-bottom: 0; }
-.prescribing .rx-map .rx-map-hub { justify-self: center; width: fit-content; max-width: 100%; padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--soft); font-size: 13px; font-weight: 680; }
-.prescribing .rx-map .rx-map-hub-row { display: grid; }
-.prescribing .rx-map .rx-map-note { margin-top: 7px; padding: 6px 9px; border-left: 2px solid var(--accent); background: var(--soft); }
-.prescribing .rx-map .rx-map-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin: 5px 0; }
-.prescribing .rx-map .rx-map-stack span[aria-hidden] { color: var(--muted); font-size: 12px; }
-.prescribing .rx-map .rx-map-pair { display: grid; gap: 7px; margin-top: 6px; }
-.prescribing .rx-map .rx-map-pair > div + div { border-top: 1px solid var(--line); padding-top: 6px; }
-.prescribing .rx-map .rx-map-pair b { font-size: 13px; color: var(--ink); }
-.prescribing .rx-map .rx-map-meta { display: flex; gap: 5px; justify-content: space-between; flex-wrap: wrap; align-items: baseline; }
-.prescribing .rx-map .rx-map-meta span { font-size: 11px; color: var(--muted); }
-.prescribing .rx-map .rx-map-sources { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-@media(max-width: 1100px) { .prescribing .rx-map .rx-map-grid.rx-map-cases { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media(max-width: 670px) {
-  .prescribing .rx-map .rx-map-grid, .prescribing .rx-map .rx-map-grid.rx-map-cases { grid-template-columns: minmax(0,1fr); }
-  .prescribing .rx-map .rx-map-fork::after { display: none; }
+@media(max-width:620px) {
+  .rx-gemini .split-tier2 .split-tier2 .split-chronic, .rx-gemini .combo-grid-4 { grid-template-columns:minmax(0,1fr); }
+  .rx-gemini .tier,.rx-gemini .combo-section { padding:10px; }
 }
 </style>
-<section class="rx-map" aria-labelledby="rx-map-title">
-  <h2 id="rx-map-title">IgAN treatment decisions</h2>
-  <p class="rx-map-intro">What changes the choice, what can stay in the regimen, and what happened in the 2025–2026 case reports.</p>
-  <div class="rx-map-key" aria-label="Treatment pathways">
-    <span class="rx-map-chip" data-path="support">Kidney protection</span>
-    <span class="rx-map-chip" data-path="eta">Endothelin</span>
-    <span class="rx-map-chip" data-path="steroid">Corticosteroid</span>
-    <span class="rx-map-chip" data-path="april">APRIL / BAFF</span>
-    <span class="rx-map-chip" data-path="factor">Complement</span>
-  </div>
+<div class="canvas" aria-labelledby="rx-gemini-title">
 
-  <section class="rx-map-stage">
-    <h3><span>01</span> Before biopsy</h3>
-    <div class="rx-map-hub-row"><div class="rx-map-hub">Is kidney function deteriorating rapidly?</div></div>
-    <div class="rx-map-grid rx-map-fork">
-      <div class="rx-map-box" data-path="urgent">
-        <h4>Rapid decline · urgent workup</h4>
-        <p>Check for reversible causes and other forms of rapidly progressive glomerulonephritis. Once rapidly progressive IgAN is established, KDIGO supports systemic glucocorticoids plus cyclophosphamide. The criterion is an eGFR decline of at least 50% within three months, after exclusions.</p>
+    <!-- HEADER & STRICT 5-MECHANISM COLOR KEY -->
+    <div class="header">
+      <div>
+        <h2 id="rx-gemini-title">IgAN treatment decisions</h2>
+        <p>Kidney protection, drug selection and dated treatment changes</p>
       </div>
-      <div class="rx-map-box" data-path="support">
-        <h4>Stable enough · outpatient workup</h4>
-        <p>Quantify proteinuria, follow eGFR and blood pressure, and arrange biopsy when indicated. Kidney protection can begin during the workup. In C01, lisinopril started before biopsy and prednisone began after confirmation.</p>
+      <div class="legend">
+        <span class="leg leg-support">■ Hemodynamic Support (ACEi/ARB + SGLT2i)</span>
+        <span class="leg leg-steroid">■ Steroids (Generic Prednisone / Tarpeyo)</span>
+        <span class="leg leg-eta">■ Endothelin Pathway (Filspari / Vanrafia)</span>
+        <span class="leg leg-bio">■ B-Cell Biologics (Trutakna / Voyxact)</span>
+        <span class="leg leg-comp">■ Complement Factor B (Fabhalta)</span>
       </div>
     </div>
-  </section>
 
-  <section class="rx-map-stage">
-    <h3><span>02</span> After biopsy</h3>
-    <div class="rx-map-hub-row"><div class="rx-map-hub">Proteinuria ≥0.5 g/day or equivalent warrants a treatment review</div></div>
-    <div class="rx-map-grid rx-map-fork">
-      <div class="rx-map-box" data-path="support"><h4>Lower proteinuria and stable eGFR</h4><p>Follow the trend and optimize kidney protection as tolerated. Assess ACE inhibitor or ARB use, eligibility for an SGLT2 inhibitor, and blood-pressure control.</p></div>
-      <div class="rx-map-box" data-path="eta"><h4>Persistent proteinuria or falling eGFR</h4><p>Reassess progression risk, current therapy and safety. Disease-targeted therapy can be considered alongside kidney protection. MEST-C informs prognosis, while the choice depends on the clinical context and the drug label.</p></div>
-    </div>
-    <p class="rx-map-note">KDIGO targets proteinuria below 0.5 g/day or equivalent, ideally below 0.3. UPCR measures protein relative to creatinine; UACR measures albumin relative to creatinine.</p>
-  </section>
+    <!-- =================================================================== -->
+    <!-- TIER 1: GENERIC & FOUNDATIONAL LAYER                                -->
+    <!-- =================================================================== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-title">Initial workup and kidney protection</span>
+        </div>
 
-  <section class="rx-map-stage">
-    <h3><span>03</span> What makes one drug fit?</h3>
-    <div class="rx-map-grid">
-      <div class="rx-map-box" data-path="eta">
-        <h4>Endothelin · replace or add?</h4>
-        <div class="rx-map-pair">
-          <div><b>Filspari</b><p>Replaces the ACE inhibitor or ARB. US labeling requires baseline liver tests, monitoring every three months and REMS. In <a href="https://www.reddit.com/r/IgANephropathy/comments/1u2z8hp/">C14</a>, persistent proteinuria drove the switch from losartan.</p></div>
-          <div><b>Vanrafia</b><p>Can be added to an existing ACE inhibitor or ARB. Baseline liver tests and follow-up as indicated still apply. In <a href="https://www.reddit.com/r/IgANephropathy/comments/1k1qqk1/">C09</a>, trial data informed the decision to add it while keeping Jardiance and losartan/HCTZ.</p></div>
+      <!-- Pre-biopsy -->
+      <div class="flow-row">
+        <div class="node m-support" style="min-width:170px; padding:8px 12px;">
+          <h3 style="margin-bottom:2px;">Suspected IgAN</h3>
+          <span class="mech-sub">Hematuria / Proteinuria</span>
+        </div>
+        <span class="arrow-right">→</span>
+        <div class="decision-node">
+          <span class="d-step">Before biopsy</span>
+          <span class="d-q">Is the pace of kidney function decline urgent?</span>
         </div>
       </div>
-      <div class="rx-map-box" data-path="april">
-        <h4>APRIL / BAFF · which dosing schedule fits?</h4>
-        <div class="rx-map-pair">
-          <div><b>Trutakna</b><p>Atacicept blocks BAFF and APRIL. Weekly injection. In <a href="https://www.reddit.com/r/IgANephropathy/comments/1vnnhfx/">C20</a>, the patient attributed the proposed add-on to the clinician’s preference for weekly dosing.</p></div>
-          <div><b>Voyxact</b><p>Sibeprenlimab blocks APRIL. Injection every four weeks. Review administration preferences, infection precautions and access for either option. Use of both together has no established role.</p></div>
+
+      <div class="split-2">
+        <div class="branch-col">
+          <span class="branch-label">Rapid deterioration</span>
+          <div class="node m-steroid">
+            <div class="node-head">
+              <h3>Urgent nephrology workup</h3>
+              <span class="mech-sub">Rapid decline</span>
+            </div>
+            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Evaluate reversible causes and other causes of rapidly progressive glomerulonephritis.</span></li><li><span class="ic ic-path">!</span><span>For established rapidly progressive IgAN (eGFR falls at least 50% within three months after exclusions), KDIGO supports systemic glucocorticoids plus cyclophosphamide.</span></li></ul>
+          </div>
+        </div>
+
+        <div class="branch-col">
+          <span class="branch-label">Stable enough for outpatient workup</span>
+          <div class="node m-support">
+            <div class="node-head">
+              <h3>Outpatient investigation</h3>
+              <span class="mech-sub">Kidney protection as appropriate</span>
+            </div>
+            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Quantify proteinuria, follow eGFR and blood pressure, and arrange biopsy when indicated.</span></li><li><span class="ic ic-path">✓</span><span>C01 started lisinopril in February 2026. Prednisone followed biopsy confirmation in March.</span></li></ul>
+          </div>
         </div>
       </div>
-      <div class="rx-map-box" data-path="steroid">
-        <h4>Tarpeyo · a defined steroid course</h4>
-        <p>Targeted-release budesonide. The labeled course is nine months. Review steroid effects and liver status. In <a href="https://www.reddit.com/r/IgANephropathy/comments/1votxa8/">A07</a>, the caregiver reported that liver history led the clinician to defer Filspari and recommend Tarpeyo.</p>
-      </div>
-      <div class="rx-map-box" data-path="factor">
-        <h4>Fabhalta · oral complement inhibition</h4>
-        <p>Iptacopan inhibits factor B. Vaccination, serious infection risk and REMS affect readiness. In <a href="https://www.reddit.com/r/IgANephropathy/comments/1u2kflu/">C21</a>, it was started after limited perceived benefit from Tarpeyo.</p>
-      </div>
-    </div>
-    <p class="rx-map-note">Filspari replaces RAS blockade and cannot be paired with another endothelin antagonist. An SGLT2 inhibitor can remain when appropriate. Assess each proposed combination for safety and evidence.</p>
-  </section>
 
-  <section class="rx-map-stage">
-    <h3><span>04</span> Start, add, or switch</h3>
-    <div class="rx-map-grid rx-map-cases">
-      <article class="rx-map-box">
-        <div class="rx-map-meta"><h4>First plan after biopsy</h4><span>Oct 2026 · ordered</span></div>
-        <div class="rx-map-stack"><span class="rx-map-chip" data-path="support">Losartan</span><span aria-hidden="true">→</span><span class="rx-map-chip" data-path="eta">Filspari</span><span aria-hidden="true">+</span><span class="rx-map-chip" data-path="steroid">Tarpeyo</span></div>
-        <p><a href="https://www.reddit.com/r/IgANephropathy/comments/1xg8lqk/">C05</a> reported albuminuria and a crescent on biopsy. Losartan continued while waiting. Both first doses were unconfirmed.</p>
-      </article>
-      <article class="rx-map-box">
-        <div class="rx-map-meta"><h4>Start after monitoring</h4><span>Apr 2026 · started</span></div>
-        <div class="rx-map-stack"><span class="rx-map-chip" data-path="eta">Filspari</span><span aria-hidden="true">+</span><span class="rx-map-chip" data-path="steroid">Tarpeyo</span></div>
-        <p><a href="https://www.reddit.com/r/IgANephropathy/comments/1ugckmt/">C43</a> started both after proteinuria rose to about 800 mg/g during an infection and stayed elevated.</p>
-      </article>
-      <article class="rx-map-box">
-        <div class="rx-map-meta"><h4>Change after a course ends</h4><span>Jan 19–22, 2026 · started</span></div>
-        <div class="rx-map-stack"><span class="rx-map-chip" data-path="steroid">Tarpeyo</span><span aria-hidden="true">→</span><span class="rx-map-chip" data-path="april">Voyxact</span></div>
-        <p><a href="https://www.reddit.com/r/IgANephropathy/comments/1s723jj/">C23</a> finished Tarpeyo and started Voyxact after coverage approval. Filspari and Farxiga continued.</p>
-      </article>
-      <article class="rx-map-box">
-        <div class="rx-map-meta"><h4>Layer onto treatment</h4><span>2026 · plan and reported use</span></div>
-        <div class="rx-map-stack"><span class="rx-map-chip" data-path="eta">Filspari</span><span aria-hidden="true">+</span><span class="rx-map-chip" data-path="april">Trutakna</span></div>
-        <p><a href="https://www.reddit.com/r/IgANephropathy/comments/1vnnhfx/">C20</a> planned the add-on. <a href="https://www.reddit.com/r/IgANephropathy/comments/1ycmpzs/comment/19tsae6kqbsn9/">C33</a> reported using both after trouble tolerating Tarpeyo.</p>
-      </article>
-      <article class="rx-map-box">
-        <div class="rx-map-meta"><h4>Stop after a reaction</h4><span>Nov 2026 · start unconfirmed</span></div>
-        <div class="rx-map-stack"><span class="rx-map-chip" data-path="april">Voyxact</span><span aria-hidden="true">→</span><span class="rx-map-chip" data-path="april">Trutakna considered</span></div>
-        <p><a href="https://www.reddit.com/r/IgANephropathy/comments/1xz6cql/">C36</a> stopped Voyxact after an injection-site reaction and sought coverage for Trutakna.</p>
-      </article>
-      <article class="rx-map-box">
-        <div class="rx-map-meta"><h4>Bridge access before first dose</h4><span>2026 · bridge enrollment</span></div>
-        <div class="rx-map-stack"><span class="rx-map-chip" data-path="eta">Filspari</span><span aria-hidden="true">+</span><span class="rx-map-chip" data-path="april">Voyxact</span><span aria-hidden="true">+</span><span class="rx-map-chip" data-path="factor">Fabhalta considered</span></div>
-        <p><a href="https://www.reddit.com/r/IgANephropathy/comments/1viic1h/">C18</a> reported Fabhalta bridge enrollment after a denial. A first dose was unconfirmed.</p>
-      </article>
+      <div class="arrow-down">↓   BIOPSY · MEST-C, URINE PROTEIN AND eGFR   ↓</div>
+
+      <!-- Post-biopsy -->
+      <div class="flow-row">
+        <div class="decision-node">
+          <span class="d-step">After biopsy</span>
+          <span class="d-q">What do proteinuria and eGFR show after biopsy?</span>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div class="branch-col">
+          <span class="branch-label">Lower proteinuria and stable eGFR</span>
+          <div class="node m-support">
+            <div class="node-head">
+              <h3>Stable trend</h3>
+              <span class="mech-sub">Lower proteinuria and stable eGFR</span>
+            </div>
+            <ul class="pro-con-list"><li><span class="ic ic-path">✓</span><span>Optimize an ACE inhibitor or ARB as tolerated and assess eligibility for an SGLT2 inhibitor. Follow proteinuria and eGFR.</span></li><li><span class="ic ic-path">⇄</span><span>C13 switched from lisinopril to losartan because of cough. Farxiga and Tarpeyo continued.</span></li></ul>
+          </div>
+        </div>
+
+        <div class="branch-col">
+          <span class="branch-label">Persistent proteinuria or falling eGFR</span>
+          <div class="node m-steroid">
+            <div class="node-head">
+              <h3>Risk of progression</h3>
+              <span class="mech-sub">Proteinuria at least 0.5 g/day or equivalent</span>
+            </div>
+            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Consider treatment or intensification. Falling eGFR also warrants reassessment. MEST-C informs prognosis.</span></li><li><span class="ic ic-path">→</span><span>C05 was prescribed Filspari plus Tarpeyo after biopsy and continued losartan while awaiting treatment. Starts were unconfirmed.</span></li></ul>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
-  <p class="rx-map-sources"><strong>Clinical evidence</strong> · <a href="https://kdigo.org/guidelines/iga-nephropathy/">KDIGO 2025</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf">Filspari</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7e7f85-bfd0-44a0-beda-3bcfa8215c64">Vanrafia</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=24aa29f6-ccff-45d3-89af-4d26e525cef8">Trutakna</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf">Voyxact</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Tarpeyo">Tarpeyo</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s007lbl.pdf">Fabhalta</a> · <a href="/igan/prescribing-cases.html">Additional case reports</a></p>
-</section>
-<aside class="rx-support"><strong>What physicians need.</strong> Evidence on patient fit, sequencing and combination safety, plus coverage and pharmacy support. <a href="https://youtu.be/shNDKpYLB44">Nephrologist interview</a></aside>
-<section class="rx-algorithms" aria-labelledby="rx-algorithms-heading">
-<h2 id="rx-algorithms-heading" tabindex="-1">Treatment algorithms by segment</h2>
-<p>The Reddit cases sit below the closest segment, with incomplete matches labeled. <a href="/igan/prescribing-cases.html">View all eight cases</a> · <a href="/igan/treatment-algorithms.html">Open the algorithms separately</a>.</p>
-<iframe data-prescribing-frame src="/igan/treatment-algorithms.html?view=prescribing&amp;v=segment-cases" title="IgAN treatment algorithms by patient segment" loading="lazy"></iframe>
+
+    <!-- =================================================================== -->
+    <!-- MANDATORY TRANSITION GATE                                           -->
+    <!-- =================================================================== -->
+    <div class="gate-bar">
+      <strong>What stays in the regimen?</strong>
+      <div class="gate-rules"><span class="pill p-stop">Filspari replaces the ACE inhibitor / ARB</span><span class="pill p-stop">Avoid Filspari with another endothelin antagonist</span><span class="pill p-keep">An SGLT2 inhibitor may continue when appropriate</span></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
+    <!-- =================================================================== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-title">Drug choice and monitoring</span>
+        </div>
+
+      <div class="flow-row">
+        <div class="decision-node">
+          <span class="d-step">Choosing a drug</span>
+          <span class="d-q">What fits the current regimen and the main treatment goal?</span>
+        </div>
+      </div>
+
+      <div class="split-tier2">
+
+        <!-- LEFT WING: ENDOTHELIN (PINK) -->
+        <div class="branch-col">
+          <span class="branch-label">Endothelin pathway</span>
+          <div class="decision-node" style="margin-bottom:8px;">
+            <span class="d-step">Endothelin options</span>
+            <span class="d-q">Would the new drug replace the ACE inhibitor or ARB?</span>
+          </div>
+
+          <div class="split-2" style="margin-top:4px;">
+            <div class="branch-col">
+              <span class="branch-label">Replace ACE inhibitor / ARB</span>
+              <div class="node m-eta">
+                <div>
+                  <div class="node-head">
+                    <h3>Filspari</h3>
+                    <span class="mech-sub">Sparsentan · ET-A/AT1</span>
+                  </div>
+                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Replace:</strong> Replaces the ACE inhibitor or ARB. C14 switched from losartan after persistent proteinuria when coverage cleared.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Liver tests at baseline and every three months under the current US label. REMS applies.</span></li></ul>
+                </div>
+                <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf">US prescribing information</a></span></div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <span class="branch-label">Add to the existing regimen</span>
+              <div class="node m-eta">
+                <div>
+                  <div class="node-head">
+                    <h3>Vanrafia</h3>
+                    <span class="mech-sub">Atrasentan · ET-A</span>
+                  </div>
+                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Add:</strong> C09 added Vanrafia and kept Jardiance plus losartan/HCTZ after reviewing trial results with the clinician.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Check liver enzymes at baseline and repeat as clinically indicated. Consider fluid retention.</span></li></ul>
+                </div>
+                <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219208Orig1s001Correctedlbl.pdf">US prescribing information</a></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT WING: STEROID (AMBER) + BIOLOGICS (VIOLET) + COMPLEMENT (ORANGE) -->
+        <div class="branch-col">
+          <span class="branch-label">Other disease-targeted options</span>
+          <div class="decision-node" style="margin-bottom:8px;">
+            <span class="d-step">Steroid, APRIL / BAFF and complement options</span>
+            <span class="d-q">How do course length, route and safety affect the choice?</span>
+          </div>
+
+          <div class="split-tier2" style="margin-top:4px;">
+            <!-- YES -> TARPEYO -->
+            <div class="branch-col">
+              <span class="branch-label">Targeted-release steroid</span>
+              <div class="node m-steroid">
+                <div>
+                  <div class="node-head">
+                    <h3>Tarpeyo</h3>
+                    <span class="mech-sub">Budesonide · 9 Mos</span>
+                  </div>
+                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Course:</strong> The US label specifies a nine-month course of targeted-release budesonide.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> In A07, liver history led the clinician to defer Filspari and recommend Tarpeyo. The start was unconfirmed.</span></li></ul>
+                </div>
+                <div class="card-bottom"><span class="access-tag"><a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Tarpeyo">US prescribing information</a></span></div>
+              </div>
+            </div>
+
+            <!-- NO / POST-TARPEYO -> 3 SIDE-BY-SIDE CHRONIC BOXES -->
+            <div class="branch-col">
+              <span class="branch-label">APRIL / BAFF and complement</span>
+              <div class="split-chronic">
+
+                <!-- TRUTAKNA (RESTORED WEEKLY DOSING + DUAL BAFF/APRIL + INTOLERANCE + BRIDGE ACCESS) -->
+                <div class="node m-bio">
+                  <div>
+                    <div class="node-head">
+                      <h3>Trutakna</h3>
+                      <span class="mech-sub">Weekly SC · BAFF+APRIL</span>
+                    </div>
+                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> C20 attributed the planned add-on to a preference for weekly dosing. In C32, a bridge program enabled access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Review infection risk. Use alongside other immunomodulatory therapies has not been evaluated in its label.</span></li></ul>
+                  </div>
+                  <div class="card-bottom"><span class="access-tag"><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=24aa29f6-ccff-45d3-89af-4d26e525cef8">US prescribing information</a></span></div>
+                </div>
+
+                <!-- VOYXACT -->
+                <div class="node m-bio">
+                  <div>
+                    <div class="node-head">
+                      <h3>Voyxact</h3>
+                      <span class="mech-sub">Every 4 Wks SC · APRIL</span>
+                    </div>
+                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> Injection every four weeks. Consider the schedule, infection precautions and access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> C36 reported an injection-site reaction. Voyxact was stopped and Trutakna coverage was pursued.</span></li></ul>
+                  </div>
+                  <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf">US prescribing information</a></span></div>
+                </div>
+
+                <!-- FABHALTA -->
+                <div class="node m-comp">
+                  <div>
+                    <div class="node-head">
+                      <h3>Fabhalta</h3>
+                      <span class="mech-sub">Oral 2x/day · Factor B</span>
+                    </div>
+                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Route:</strong> Oral factor B inhibitor. In C21, Fabhalta was started after the patient reported limited benefit from Tarpeyo.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Review vaccination, serious infection risk and REMS requirements.</span></li></ul>
+                  </div>
+                  <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s007lbl.pdf">US prescribing information</a></span></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- DETAILED DUAL-PATHWAY COMBINATION SECTION ("RAIN BOOTS + UMBRELLA") -->
+      <!-- =================================================================== -->
+      <div class="combo-section">
+        <div class="combo-header">
+          <div>
+            <h3>Combining treatments across pathways</h3>
+            <p>Start, add, or replace a treatment. The dated cases show what was planned and what actually started.<strong>1 Hemodynamic Filter Drug</strong> + <strong>1 Upstream Immune/Complement Drug</strong>.</p>
+          </div>
+          </div>
+
+        <!-- Step 1: How Mechanisms Pair -->
+        <div class="pairing-arch">
+          <div class="arch-box m-eta" style="border-top-width: 2.5px;">
+            <div>
+              <strong style="color:var(--c-eta); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Kidney protection</strong>
+              <div style="margin-bottom:6px;"><span class="pill p-support">ACE inhibitor / ARB</span> or <span class="pill p-eta">Filspari</span><br><span class="pill p-support">SGLT2 inhibitor when appropriate</span></div>
+              <ul class="pro-con-list" style="margin-bottom:0;"><li><span>Filspari replaces the ACE inhibitor or ARB. Vanrafia was studied as an add-on to RAS blockade.</span></li></ul>
+            </div>
+          </div>
+
+          <div class="arch-op">+</div>
+
+          <div class="arch-box m-bio" style="border-top-width: 2.5px;">
+            <div>
+              <strong style="color:var(--c-bio); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Disease-targeted options</strong>
+              <div style="margin-bottom:6px;"><span class="pill p-steroid">Tarpeyo</span> <span class="pill p-bio">Trutakna or Voyxact</span> <span class="pill p-comp">Fabhalta</span></div>
+              <ul class="pro-con-list" style="margin-bottom:0;"><li><span>Compare safety, trial evidence, dosing preferences, and coverage before adding a drug.</span></li></ul>
+            </div>
+          </div>
+
+          <div class="arch-op">→</div>
+
+          <div class="arch-box" style="border-color:#475569; background:#141a29;">
+            <div>
+              <strong style="color:#f8fafc; font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Decision at follow-up</strong>
+              <ul class="pro-con-list" style="margin-bottom:0;"><li><span>Review proteinuria, eGFR, tolerability, treatment completion and access to decide whether to keep, add, switch or stop.</span></li></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: 4 Concrete Observed Combination Regimens Side-by-Side -->
+        <div class="combo-grid-4">
+
+          <!-- Recipe 1 -->
+          <article class="recipe-card"><div class="recipe-head"><span class="recipe-title">Start after monitoring</span><span class="recipe-id"><a href="https://www.reddit.com/r/IgANephropathy/comments/1ugckmt/">C43</a></span></div><div class="recipe-stack"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-steroid">Tarpeyo</span></div><div class="recipe-meta"><div><strong>Apr 2026 · Started</strong></div><div>The patient reported starting both after proteinuria stayed elevated following an infection.</div></div></article><div class="recipe-card">
+            <div>
+              <div class="recipe-head">
+                <span class="recipe-title">Ordered after biopsy</span>
+                <span class="recipe-id"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xg8lqk/">C05</a></span>
+              </div>
+              <div class="recipe-stack" style="margin-top:8px;"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-steroid">Tarpeyo</span></div>
+            </div>
+            <div class="recipe-meta"><div><strong>Oct 2026 · Ordered</strong></div><div>Losartan continued while waiting. Proteinuria and biopsy findings were reported; starts were unconfirmed.</div></div>
+          </div>
+
+          <!-- Recipe 2 -->
+          <div class="recipe-card">
+            <div>
+              <div class="recipe-head">
+                <span class="recipe-title">Proposed weekly add-on</span>
+                <span class="recipe-id"><a href="https://www.reddit.com/r/IgANephropathy/comments/1vnnhfx/">C20</a></span>
+              </div>
+              <div class="recipe-stack" style="margin-top:8px;"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-bio">Trutakna</span></div>
+            </div>
+            <div class="recipe-meta"><div><strong>Sep 2026 · Planned</strong></div><div>The patient attributed the proposed choice to the clinician’s weekly dosing preference. No first dose was reported.</div></div>
+          </div>
+
+          <!-- Recipe 3 -->
+          <div class="recipe-card">
+            <div>
+              <div class="recipe-head">
+                <span class="recipe-title">Start after completing Tarpeyo</span>
+                <span class="recipe-id"><a href="https://www.reddit.com/r/IgANephropathy/comments/1s723jj/">C23</a></span>
+              </div>
+              <div class="recipe-stack" style="margin-top:8px;"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-support">Farxiga</span><span aria-hidden="true">+</span><span class="pill p-bio">Voyxact</span></div>
+            </div>
+            <div class="recipe-meta"><div><strong>Jan 19–22, 2026 · Started</strong></div><div>Tarpeyo ended Jan 19. Voyxact started Jan 22 after coverage approval. Filspari and Farxiga continued.</div></div>
+          </div>
+
+          <!-- Recipe 4 -->
+          <div class="recipe-card">
+            <div>
+              <div class="recipe-head">
+                <span class="recipe-title">Complement add-on under review</span>
+                <span class="recipe-id"><a href="https://www.reddit.com/r/IgANephropathy/comments/1viic1h/">C18</a></span>
+              </div>
+              <div class="recipe-stack" style="margin-top:8px;"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-bio">Voyxact</span><span aria-hidden="true">+</span><span class="pill p-comp">Fabhalta considered</span></div>
+            </div>
+            <div class="recipe-meta"><div><strong>2026 · Bridge enrollment</strong></div><div>The patient reported Fabhalta bridge enrollment after a denial. First dose was unconfirmed.</div></div>
+          </div>
+
+        </div>
+
+        <!-- Prohibited Pairings Footer -->
+        <div class="rule-strip"><span><strong>Combination safety:</strong> Filspari cannot be combined with an ARB or another endothelin antagonist. Trutakna with another immunomodulator has not been evaluated in its US label.</span></div>
+      </div>
+
+    </div>
+
+  <p class="rx-gemini-sources"><strong>Clinical sources:</strong> <a href="https://kdigo.org/guidelines/iga-nephropathy/">KDIGO 2025 IgAN guideline</a> · <a href="/igan/prescribing-cases.html">Additional case reports</a></p></div>
 </section>
 </article>`};
 const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/prescribing","Prescribing"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
