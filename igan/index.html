@@ -799,105 +799,81 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .v8-wire + .split-2,.rx-v8 .split-2 + .v8-wire + .biopsy-hub {margin-top:9px}
 }
 
+.rx-v8 .canvas {max-width:none}
 .rx-v8 .v8-overview {
-  --flow-gap:22px;
+  --flow-gap:34px;
   --flow-wire:var(--v8-64748b);
-  display:grid;grid-template-columns:var(--workup-track) minmax(0,1fr);
-  gap:var(--flow-gap);align-items:stretch;
+  display:grid;grid-template-columns:clamp(245px,27%,330px) minmax(0,1fr);
+  gap:var(--flow-gap);align-items:start;
 }
 .rx-v8 .v8-overview-row {min-width:0}
-.rx-v8 #rx-phase-after-biopsy {display:flex;flex-direction:column}
-.rx-v8 #rx-phase-after-biopsy > .v8-overview-step {text-align:center}
-.rx-v8 #rx-phase-after-biopsy > .v8-overview-branches {flex:1}
-.rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch {
-  display:grid;align-content:start;gap:3px;padding:8px 9px;
-  border:1px solid var(--border-base);border-radius:6px;background:var(--bg-card);
-  font-size:12px;line-height:1.35;
+.rx-v8 .v8-overview-intro {margin-bottom:10px;font-size:12px;color:var(--text-muted)}
+.rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch,.rx-v8 .v8-rapid-panel {
+  border:1px solid var(--border-base);border-radius:9px;background:var(--bg-sub);
 }
-.rx-v8 .v8-overview-step {position:relative;align-content:center;min-height:64px}
-.rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {
-  content:"→";position:absolute;left:100%;width:var(--flow-gap);top:50%;
-  transform:translateY(-50%);text-align:center;color:var(--flow-wire);font-size:16px;
+.rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch,.rx-v8 .v8-rapid-panel {padding:11px 13px}
+.rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch,.rx-v8 .v8-rapid-header {
+  display:grid;align-content:start;gap:4px;font-size:13px;line-height:1.35;
 }
-.rx-v8 .v8-overview-step small,.rx-v8 .v8-overview-branch span {font-size:11px;color:var(--text-muted)}
-.rx-v8 .v8-overview-intro {margin-bottom:8px;font-size:11px;color:var(--text-muted)}
+.rx-v8 .v8-overview-step > strong,.rx-v8 .v8-rapid-header > strong {font-size:15px}
+.rx-v8 .v8-overview-step small,.rx-v8 .v8-rapid-header small,.rx-v8 .v8-overview-branch span {
+  color:var(--text-muted);font-size:12px;
+}
+.rx-v8 .v8-rapid-header {position:relative}
+.rx-v8 .v8-rapid-header::after {
+  content:"→";position:absolute;left:calc(100% + 14px);width:var(--flow-gap);top:50%;
+  transform:translateY(-50%);text-align:center;color:var(--flow-wire);font-size:17px;
+}
+.rx-v8 .v8-rapid-answer {
+  display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;border-top:1px solid var(--border-base);
+  margin-top:9px;padding-top:9px;font-size:12px;line-height:1.35;
+}
+.rx-v8 .v8-rapid-answer > :first-child {color:var(--v8-93c5fd);font-size:11px;text-transform:uppercase}
+.rx-v8 .v8-rapid-answer p {margin-top:3px;color:var(--text-muted)}
 .rx-v8 .v8-overview-branches {
   position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  column-gap:10px;padding-top:21px;
+  align-items:start;column-gap:12px;padding-top:20px;
 }
 .rx-v8 .v8-overview-branches::before,.rx-v8 .v8-overview-branches::after {
   content:"";position:absolute;top:0;left:50%;height:8px;border-left:1px solid var(--flow-wire);
 }
 .rx-v8 .v8-overview-branches::after {
-  top:8px;left:calc(25% - 2.5px);right:calc(25% - 2.5px);height:0;
+  top:8px;left:calc(25% - 3px);right:calc(25% - 3px);height:0;
   border-left:0;border-top:1px solid var(--flow-wire);
 }
-.rx-v8 .v8-overview-branch {
-  position:relative;grid-row:1;min-width:0;overflow-wrap:break-word;
+.rx-v8 .v8-overview-branches > * {position:relative;min-width:0}
+.rx-v8 .v8-overview-branches > *::before,.rx-v8 .v8-overview-branches > *::after {
+  content:"";position:absolute;left:50%;top:-12px;height:8px;border-left:1px solid var(--flow-wire);
 }
-.rx-v8 .v8-overview-branch::before,.rx-v8 .v8-overview-branch::after {
-  content:"";position:absolute;left:50%;top:-13px;height:8px;border-left:1px solid var(--flow-wire);
+.rx-v8 .v8-overview-branches > *::after {
+  top:-6px;height:0;transform:translateX(-50%);border:4px solid transparent;
+  border-top-color:var(--flow-wire);border-bottom:0;
 }
-.rx-v8 .v8-overview-branch::after {
-  top:-6px;height:0;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--flow-wire);border-bottom:0;
-}
-.rx-v8 .v8-branch-answer {color:var(--v8-93c5fd);font-size:10px;text-transform:uppercase}
-.rx-v8 .v8-therapy-classes {
-  list-style:disc;display:grid;gap:2px;margin:2px 0 0;padding-left:14px;
-  font-size:11px;color:var(--text-main);
-}
-@container (max-width:680px) {
-  .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:18px}
-  .rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {display:none}
-  .rx-v8 .v8-overview-row:not(:last-child)::after {
-    content:"↓";display:block;height:0;text-align:center;color:var(--flow-wire);line-height:18px;
-  }
-}
-
-.rx-v8 .canvas {
-  max-width:none;
-  --workup-track:clamp(230px,27%,355px);
-  --risk-center:calc(var(--workup-track) + 22px + (100% - var(--workup-track) - 22px) * .25 - 2.5px);
-  --target-left:calc((100% - 18px) * .186363636);
-  --target-right:calc(100% - (100% - 18px) * .313636364);
-  --target-line:var(--v8-64748b);
-}
-.rx-v8 .v8-target-fork {height:30px;position:relative;color:var(--target-line)}
-.rx-v8 .v8-target-fork::before {
-  content:"";position:absolute;left:var(--target-left);right:calc(100% - var(--target-right));
-  top:12px;border-top:1px solid currentColor;
-}
-.rx-v8 .v8-target-fork::after {
-  content:"";position:absolute;top:0;left:var(--risk-center);height:13px;
-  border-left:1px solid currentColor;
-}
-.rx-v8 .v8-target-fork span {
-  position:absolute;top:12px;height:11px;border-left:1px solid currentColor;
-}
-.rx-v8 .v8-target-fork span:first-child {left:var(--target-left)}
-.rx-v8 .v8-target-fork span:last-child {left:var(--target-right)}
-.rx-v8 .v8-target-fork span::after {
-  content:"";position:absolute;top:100%;left:-4px;border:4px solid transparent;
-  border-bottom:0;border-top-color:currentColor;
-}
+.rx-v8 .v8-risk-card,.rx-v8 .v8-monitor-card {min-height:104px}
+.rx-v8 .v8-risk-card {background:var(--c-support-bg);border-color:var(--c-support-bd)}
+.rx-v8 .v8-risk-card > strong:first-child,.rx-v8 .v8-choice-card > strong:first-child {color:var(--v8-93c5fd)}
+.rx-v8 .v8-choice-card {min-height:100px}
+.rx-v8 .v8-target-flow {margin-top:22px}
 .rx-v8 .v8-target-flow > .split-tier2 {margin-top:0}
 .rx-v8 .v8-target-label {margin:0 0 5px;text-align:center;font-size:12px}
 @container (max-width:1230px) {
-  .rx-v8 .v8-target-fork {height:13px}
-  .rx-v8 .v8-target-fork::before {left:0;right:calc(100% - var(--risk-center))}
-  .rx-v8 .v8-target-fork span {display:none}
-  .rx-v8 .v8-target-flow > .split-tier2 {
-    grid-template-columns:minmax(0,1fr);gap:14px;position:relative;padding-left:15px;
-    border-left:1px solid var(--target-line);
-  }
-  .rx-v8 .v8-target-flow > .split-tier2 > .branch-col {position:relative}
-  .rx-v8 .v8-target-flow > .split-tier2 > .branch-col::before {
-    content:"→";position:absolute;top:0;left:-14px;color:var(--target-line);font-size:12px;
-  }
+  .rx-v8 .v8-target-flow > .split-tier2 {grid-template-columns:minmax(0,1fr);gap:18px}
   .rx-v8 .v8-target-label {text-align:left}
 }
-@container (max-width:680px) {
-  .rx-v8 .canvas {--risk-center:calc(25% - 2.5px)}
+@container (max-width:720px) {
+  .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:19px}
+  .rx-v8 .v8-rapid-header::after {display:none}
+  .rx-v8 .v8-rapid-panel {position:relative}
+  .rx-v8 .v8-rapid-panel::after {
+    content:"↓";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+    line-height:19px;color:var(--flow-wire);
+  }
+}
+@container (max-width:510px) {
+  .rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch,.rx-v8 .v8-rapid-panel {padding-inline:8px}
+  .rx-v8 .v8-overview-branch {font-size:12px}
+  .rx-v8 .v8-overview-branch span {font-size:11px}
+  .rx-v8 .v8-risk-card,.rx-v8 .v8-monitor-card {min-height:120px}
 }
 </style>
 
@@ -909,22 +885,24 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <div class="v8-assessment-flow" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
       <p class="v8-overview-intro"><strong>Suspected IgAN</strong> · Hematuria or proteinuria</p>
       <div class="v8-overview">
-        <div class="v8-overview-row">
-          <div class="v8-overview-step">
+        <div class="v8-overview-row v8-rapid-panel">
+          <div class="v8-rapid-header">
             <strong>Rapid eGFR drop?</strong>
             <small>≥50% decline in ≤3 months</small>
           </div>
-          <div class="v8-overview-branches">
-            <div class="v8-overview-branch">
-              <strong class="v8-branch-answer">Yes</strong>
+          <div class="v8-rapid-answer">
+            <strong>Yes</strong>
+            <div>
               <strong>Urgent nephrology evaluation</strong>
-              <span>Confirmed rapidly progressive IgAN</span>
-              <span><b>Systemic glucocorticoid</b> + <b>cyclophosphamide</b> (alkylating immunosuppressant)</span>
+              <p>If rapidly progressive IgAN is confirmed:</p>
+              <p><b>Systemic glucocorticoid + cyclophosphamide</b></p>
             </div>
-            <div class="v8-overview-branch">
-              <strong class="v8-branch-answer">No</strong>
+          </div>
+          <div class="v8-rapid-answer">
+            <strong>No</strong>
+            <div>
               <strong>Outpatient workup</strong>
-              <span><b>ACE inhibitor or ARB</b> ± <b>SGLT2 inhibitor</b></span>
+              <p>ACE inhibitor or ARB ± SGLT2 inhibitor</p>
             </div>
           </div>
         </div>
@@ -934,19 +912,29 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <small>Assess progression risk using proteinuria and eGFR.</small>
           </div>
           <div class="v8-overview-branches">
-            <div class="v8-overview-branch">
-              <strong>≥0.5 g/day (or equivalent)</strong>
-              <span class="v8-branch-answer">Primary treatment target?</span>
-              <ul class="v8-therapy-classes">
-                <li>Targeted-release corticosteroid</li>
-                <li>Endothelin receptor antagonists</li>
-                <li>Complement factor B inhibitor</li>
-                <li>APRIL or dual BAFF/APRIL inhibitors</li>
-              </ul>
+            <div>
+              <div class="v8-overview-branch v8-risk-card">
+                <strong>≥0.5 g/day (or equivalent)</strong>
+                <span>Consider starting or intensifying treatment.</span>
+                <strong>Which treatment target fits?</strong>
+              </div>
+              <div class="v8-overview-branches">
+                <div class="v8-overview-branch v8-choice-card">
+                  <strong>Endothelin pathway</strong>
+                  <strong>Replace ACE inhibitor or ARB?</strong>
+                  <span>Filspari · Vanrafia</span>
+                </div>
+                <div class="v8-overview-branch v8-choice-card">
+                  <strong>Immune or complement</strong>
+                  <strong>Consider a 9-month steroid course?</strong>
+                  <span>Targeted steroid, APRIL / BAFF, or factor B inhibitor</span>
+                </div>
+              </div>
             </div>
-            <div class="v8-overview-branch">
+            <div class="v8-overview-branch v8-monitor-card">
               <strong>&lt;0.5 g/day with stable eGFR</strong>
-              <span>Continue kidney protection and monitoring. Reassess if eGFR falls.</span>
+              <span>Continue kidney protection and monitoring.</span>
+              <span>Reassess if eGFR falls.</span>
             </div>
           </div>
         </div>
@@ -957,8 +945,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
     <div class="v8-target-flow" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
-
-      <div class="v8-target-fork" aria-hidden="true"><span></span><span></span></div>
 
       <div class="split-tier2">
 
