@@ -781,6 +781,101 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 }
 [data-theme=light] .rx-gemini .ic-path {color:var(--c-bio);background:var(--c-bio-bg);border-color:var(--c-bio-bd)}
 [data-theme=light] .rx-gemini .rule-strip {background:#fff3f4;border-color:#e5bbc3}
+[data-theme=dark] .rx-gemini {
+  --bg-page:#000; --bg-canvas:#000; --bg-card:#000; --bg-sub:#000;
+  --rx-tone-0e131e:#000; --rx-tone-131927:#000; --rx-tone-0c1019:#000;
+  --rx-tone-171f30:#070707; --rx-tone-151c2c:#0c0c0c; --rx-tone-1a2234:#0c0c0c;
+}
+.rx-gemini {
+  --rx-flow-line: var(--rx-tone-475569, #829bb5);
+  --rx-decision-border: var(--rx-tone-93c5fd, #93c5fd);
+}
+.rx-gemini .decision-node {
+  position:relative; isolation:isolate; display:grid; align-content:center;
+  justify-items:center; gap:3px; width:min(100%,420px); min-width:0;
+  min-height:102px; padding:16px clamp(30px,7%,75px);
+  border:0; border-radius:0; background:transparent; text-align:center;
+}
+.rx-gemini .decision-node::before,.rx-gemini .decision-node::after {
+  content:""; position:absolute; z-index:-1;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.rx-gemini .decision-node::before {inset:0;background:var(--rx-decision-border)}
+.rx-gemini .decision-node::after {inset:2px 4px;background:var(--rx-tone-171f30,#171f30)}
+.rx-gemini .decision-node .d-step {margin:0;font-size:10px}
+.rx-gemini .decision-node .d-q {line-height:1.24}
+.rx-gemini .decision-node:focus-visible {outline:2px solid var(--rx-decision-border);outline-offset:3px}
+.rx-gemini .branch-col > .decision-node {align-self:center}
+.rx-gemini .rx-fork {
+  --rx-left:25%; --rx-right:75%; position:relative; margin-top:0!important; padding-top:24px;
+}
+.rx-gemini .rx-fork::before,.rx-gemini .rx-fork::after {
+  content:""; position:absolute; pointer-events:none;
+}
+.rx-gemini .rx-fork::before {left:50%;top:0;height:9px;border-left:1px solid var(--rx-flow-line)}
+.rx-gemini .rx-fork::after {left:var(--rx-left);right:calc(100% - var(--rx-right));top:8px;border-top:1px solid var(--rx-flow-line)}
+.rx-gemini .rx-fork > .branch-col {position:relative;min-width:0}
+.rx-gemini .rx-fork > .branch-col::before {
+  content:"";position:absolute;left:50%;top:-16px;height:10px;border-left:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-fork > .branch-col > .branch-label::before {
+  content:"";position:absolute;left:calc(50% - 4px);top:-6px;border:4px solid transparent;
+  border-top-color:var(--rx-decision-border);
+}
+.rx-gemini .rx-fork > .branch-col > .node {height:auto;flex:1}
+.rx-gemini .rx-main-fork {--rx-left:18%;--rx-right:68%}
+.rx-gemini .rx-options-fork {--rx-left:16%;--rx-right:66%}
+.rx-gemini .rx-join {
+  position:relative; display:grid; justify-items:center; padding-top:25px; margin:0 0 7px;
+}
+.rx-gemini .rx-join::before,.rx-gemini .rx-join::after {
+  content:"";position:absolute;pointer-events:none;
+}
+.rx-gemini .rx-join::before {left:25%;right:25%;top:0;height:10px;border:1px solid var(--rx-flow-line);border-top:0}
+.rx-gemini .rx-join::after {left:50%;top:10px;height:10px;border-left:1px solid var(--rx-flow-line)}
+.rx-gemini .rx-join span {
+  position:relative;display:block;padding:4px 10px;border:1px solid var(--rx-flow-line);
+  border-radius:5px;background:var(--bg-sub);font-size:11px;font-weight:700;text-align:center;
+}
+.rx-gemini .rx-join span::before {
+  content:"";position:absolute;left:calc(50% - 4px);top:-5px;border:4px solid transparent;
+  border-top-color:var(--rx-decision-border);
+}
+.rx-gemini .rx-join span::after {content:"↓";position:absolute;left:calc(50% - 5px);bottom:-17px;color:var(--rx-decision-border)}
+.rx-gemini .rx-join {margin-bottom:18px}
+.rx-gemini .rx-next {
+  display:grid;justify-items:center;gap:2px;margin:8px 0;text-align:center;
+  color:var(--text-muted);font-size:12px;font-weight:650;
+}
+.rx-gemini .rx-next::after {content:"↓";color:var(--rx-decision-border);font-size:20px;line-height:1}
+.rx-gemini .rx-follow-card {background:var(--bg-card);border-color:var(--rx-flow-line);align-items:center;justify-content:center}
+.rx-gemini .rx-follow-card .decision-node {width:min(100%,330px);margin-inline:auto}
+.rx-gemini .rx-follow-card .pro-con-list {margin:4px 0 0}
+.rx-gemini .rx-follow-actions {display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:7px}
+.rx-gemini .rx-follow-actions span {padding:2px 6px;border:1px solid var(--border-base);border-radius:4px;font-size:11px}
+@media(max-width:1410px) {
+  .rx-gemini .rx-main-fork {--rx-stacked:1}
+  .rx-gemini .rx-main-fork::before,.rx-gemini .rx-main-fork::after {display:none}
+  .rx-gemini .rx-main-fork {padding:0 0 0 14px;margin-top:10px!important;border-left:1px solid var(--rx-flow-line)}
+  .rx-gemini .rx-main-fork > .branch-col::before {left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line)}
+  .rx-gemini .rx-main-fork > .branch-col > .branch-label::before {left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border)}
+}
+@media(max-width:960px) {
+  .rx-gemini .rx-fork::before,.rx-gemini .rx-fork::after,.rx-gemini .rx-join::before {display:none}
+  .rx-gemini .rx-fork {padding:0 0 0 14px;margin-top:9px!important;border-left:1px solid var(--rx-flow-line)}
+  .rx-gemini .rx-fork > .branch-col::before {left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line)}
+  .rx-gemini .rx-fork > .branch-col > .branch-label::before {left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border)}
+  .rx-gemini .rx-join::after {top:0;height:20px}
+  .rx-gemini .pairing-arch .arch-op.rx-advance {transform:rotate(90deg)}
+}
+@media(max-width:450px) {
+  .rx-gemini .decision-node {padding-inline:48px;min-height:110px}
+  .rx-gemini .rx-fork > .branch-col > .branch-label {max-width:100%;text-align:center}
+}
+.rx-gemini .rx-intake {flex-direction:column;gap:2px}
+.rx-gemini .rx-intake .arrow-right {transform:rotate(90deg);line-height:1.1;color:var(--rx-decision-border)}
+@media(max-width:1140px) {.rx-gemini .pairing-arch .arch-op.rx-advance {transform:rotate(90deg)}}
+
 </style>
 <div class="canvas">
 
@@ -807,7 +902,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
 
       <!-- Pre-biopsy -->
-      <div class="flow-row">
+      <div class="flow-row rx-intake">
         <div class="node m-support" style="min-width:170px; padding:8px 12px;">
           <h3 style="margin-bottom:2px;">Suspected IgAN</h3>
           <span class="mech-sub">Hematuria / Proteinuria</span>
@@ -819,7 +914,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
       </div>
 
-      <div class="split-2">
+      <div class="split-2 rx-fork">
         <div class="branch-col">
           <span class="branch-label">Rapid deterioration</span>
           <div class="node m-steroid">
@@ -843,7 +938,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
       </div>
 
-      <div class="arrow-down">↓   BIOPSY · MEST-C, URINE PROTEIN AND eGFR   ↓</div>
+      <div class="rx-join"><span>Biopsy and baseline assessment · MEST-C, urine protein and eGFR</span></div>
 
       <!-- Post-biopsy -->
       <div class="flow-row">
@@ -853,7 +948,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
       </div>
 
-      <div class="split-2">
+      <div class="split-2 rx-fork">
         <div class="branch-col">
           <span class="branch-label">Lower proteinuria and stable eGFR</span>
           <div class="node m-support">
@@ -881,6 +976,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- =================================================================== -->
     <!-- MANDATORY TRANSITION GATE                                           -->
     <!-- =================================================================== -->
+    <div class="rx-next">If progression risk warrants a treatment review</div>
     <div class="gate-bar">
       <strong>What stays in the regimen?</strong>
       <div class="gate-rules"><span class="pill p-stop">Filspari replaces the ACE inhibitor / ARB</span><span class="pill p-stop">Avoid Filspari with another endothelin antagonist</span><span class="pill p-keep">An SGLT2 inhibitor may continue when appropriate</span></div>
@@ -889,6 +985,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
+    <div class="rx-next" aria-label="Next: drug choice"></div>
     <div class="tier" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
       <div class="tier-head">
         <span class="tier-title">Drug choice and monitoring</span>
@@ -901,7 +998,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
       </div>
 
-      <div class="split-tier2">
+      <div class="split-tier2 rx-fork rx-main-fork">
 
         <!-- LEFT WING: ENDOTHELIN (PINK) -->
         <div class="branch-col">
@@ -911,7 +1008,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <span class="d-q">Would the new drug replace the ACE inhibitor or ARB?</span>
           </div>
 
-          <div class="split-2" style="margin-top:4px;">
+          <div class="split-2 rx-fork">
             <div class="branch-col">
               <span class="branch-label">Replace ACE inhibitor / ARB</span>
               <div class="node m-eta">
@@ -950,7 +1047,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <span class="d-q">How do course length, route and safety affect the choice?</span>
           </div>
 
-          <div class="split-tier2" style="margin-top:4px;">
+          <div class="split-tier2 rx-fork rx-options-fork">
             <!-- YES -> TARPEYO -->
             <div class="branch-col">
               <span class="branch-label">Targeted-release steroid</span>
@@ -1017,11 +1114,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <!-- =================================================================== -->
       <!-- DETAILED DUAL-PATHWAY COMBINATION SECTION ("RAIN BOOTS + UMBRELLA") -->
       <!-- =================================================================== -->
+      <div class="rx-next">If adding or changing treatment is being considered</div>
       <div class="combo-section" id="rx-phase-combinations" tabindex="-1" role="region" aria-label="Combinations and switches">
         <div class="combo-header">
           <div>
             <h3>Combining treatments across pathways</h3>
-            <p>Start, add, or replace a treatment. The dated cases show what was planned and what actually started.<strong>1 Hemodynamic Filter Drug</strong> + <strong>1 Upstream Immune/Complement Drug</strong>.</p>
+            <p>Start, add, or replace a treatment. The dated cases show what was planned and what actually started.</p>
           </div>
           </div>
 
@@ -1045,12 +1143,13 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
           </div>
 
-          <div class="arch-op">→</div>
+          <div class="arch-op rx-advance" aria-label="Then reassess">→</div>
 
-          <div class="arch-box" style="border-color:var(--rx-tone-475569, #475569); background:#141a29;">
+          <div class="arch-box rx-follow-card">
             <div>
-              <strong style="color:var(--rx-tone-f8fafc, #f8fafc); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Decision at follow-up</strong>
-              <ul class="pro-con-list" style="margin-bottom:0;"><li><span>Review proteinuria, eGFR, tolerability, treatment completion and access to decide whether to keep, add, switch or stop.</span></li></ul>
+              <div class="decision-node"><span class="d-step">Follow-up decision</span><span class="d-q">Does the regimen need to change?</span></div>
+              <ul class="pro-con-list" style="margin-bottom:0;"><li><span>Review proteinuria, eGFR, tolerability, course completion and access.</span></li></ul>
+              <div class="rx-follow-actions" aria-label="Options at follow-up"><span>Keep</span><span>Add</span><span>Switch</span><span>Stop</span></div>
             </div>
           </div>
         </div>
