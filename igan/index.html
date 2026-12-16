@@ -783,7 +783,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-mobile-label {display:none}
 .rx-v8 ul.pro-con-list {padding:0;list-style:none}
 @container (max-width:1230px) {
-  .rx-v8 .v8-drug-root,.rx-v8 .v8-drug-merge {display:none}
+  .rx-v8 .v8-wire.v8-drug-root,.rx-v8 .v8-drug-merge {display:none}
   .rx-v8 #rx-phase-drug-choice .combo-section {margin-top:14px}
 }
 @container (max-width:850px) {
@@ -804,10 +804,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-overview {
   --flow-gap:22px;
   --flow-wire:var(--v8-64748b);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(128px,.44fr) minmax(0,1.12fr);
-  gap:var(--flow-gap);align-items:start;max-width:1120px;
+  display:grid;grid-template-columns:minmax(0,1fr) var(--biopsy-track) minmax(0,1.12fr);
+  gap:var(--flow-gap);align-items:stretch;
 }
 .rx-v8 .v8-overview-row {min-width:0}
+.rx-v8 #rx-phase-after-biopsy {display:flex;flex-direction:column}
+.rx-v8 #rx-phase-after-biopsy > .v8-overview-branches {flex:1}
 .rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch {
   display:grid;align-content:start;gap:3px;padding:8px 9px;
   border:1px solid var(--border-base);border-radius:6px;background:var(--bg-card);
@@ -845,12 +847,50 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   list-style:disc;display:grid;gap:2px;margin:2px 0 0;padding-left:14px;
   font-size:11px;color:var(--text-main);
 }
-.rx-v8 .v8-tier2-link {justify-self:start;margin-top:3px;font-size:11px;font-weight:750}
 @container (max-width:680px) {
   .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:18px}
   .rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {display:none}
   .rx-v8 .v8-overview-row:not(:last-child)::after {
     content:"↓";display:block;height:0;text-align:center;color:var(--flow-wire);line-height:18px;
+  }
+}
+
+.rx-v8 .canvas {
+  --biopsy-track:clamp(128px,17.2%,190px);
+  --risk-center:calc(100% - (100% - var(--biopsy-track) - 44px) * .396226415 - 2.5px);
+}
+.rx-v8 .v8-assessment-flow,.rx-v8 .v8-target-flow {max-width:1120px;margin-inline:auto}
+.rx-v8 .v8-risk-wire {
+  height:29px;position:relative;color:var(--v8-64748b);
+}
+.rx-v8 .v8-risk-wire::before {
+  content:"";position:absolute;top:0;left:50%;right:calc(100% - var(--risk-center));height:12px;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+}
+.rx-v8 .v8-risk-wire::after {
+  content:"";position:absolute;top:12px;left:50%;height:16px;border-left:1px solid currentColor;
+}
+.rx-v8 .v8-risk-wire {background:linear-gradient(135deg,transparent 50%,var(--v8-64748b) 51%) calc(50% - 2px) bottom / 4px 4px no-repeat,linear-gradient(225deg,transparent 50%,var(--v8-64748b) 51%) calc(50% + 2px) bottom / 4px 4px no-repeat}
+@container (max-width:1230px) {
+  .rx-v8 .v8-target-flow > .split-tier2 {
+    position:relative;padding:19px 0 0 15px;margin-top:0;
+  }
+  .rx-v8 .v8-target-flow > .split-tier2::before {
+    content:"";position:absolute;top:0;left:0;right:50%;height:9px;
+    border:1px solid var(--v8-64748b);border-top:0;
+  }
+  .rx-v8 .v8-target-flow > .split-tier2::after {
+    content:"";position:absolute;top:9px;left:0;bottom:0;border-left:1px solid var(--v8-64748b);
+  }
+  .rx-v8 .v8-target-flow > .split-tier2 > .branch-col {position:relative}
+  .rx-v8 .v8-target-flow > .split-tier2 > .branch-col::before {
+    content:"→";position:absolute;top:0;left:-14px;color:var(--v8-64748b);font-size:12px;
+  }
+}
+@container (max-width:680px) {
+  .rx-v8 .canvas {--risk-center:calc(25% - 2.5px)}
+  .rx-v8 .v8-risk-wire::before {
+    left:var(--risk-center);right:50%;border-right:0;border-left:1px solid currentColor;
   }
 }
 
@@ -861,8 +901,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <!-- =================================================================== -->
     <!-- TIER 1: FOUNDATIONAL LAYER                                          -->
     <!-- =================================================================== -->
-    <div class="tier" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
-      <span class="tier-title">Tier 1 · Initial assessment</span>
+    <div class="v8-assessment-flow" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
       <p class="v8-overview-intro"><strong>Suspected IgAN</strong> · Hematuria or proteinuria</p>
       <div class="v8-overview">
         <div class="v8-overview-row">
@@ -898,14 +937,13 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           <div class="v8-overview-branches">
             <div class="v8-overview-branch">
               <strong>≥0.5 g/day (or equivalent)</strong>
-              <span>Consider starting or intensifying treatment based on progression risk.</span>
+              <span>Review progression risk. When starting or intensifying treatment, choose the primary treatment target.</span>
               <ul class="v8-therapy-classes">
                 <li>Targeted-release corticosteroid</li>
                 <li>Endothelin receptor antagonists</li>
                 <li>Complement factor B inhibitor</li>
                 <li>APRIL or dual BAFF/APRIL inhibitors</li>
               </ul>
-              <a class="v8-tier2-link" href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Compare therapies <span aria-hidden="true">↓</span></a>
             </div>
             <div class="v8-overview-branch">
               <strong>&lt;0.5 g/day with stable eGFR</strong>
@@ -919,14 +957,15 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
-    <div class="tier" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
-      <span class="tier-title">Tier 2 · High-Cost IgAN-Specific Therapies (Decision Diamonds, Pros/Cons &amp; List Cost)</span>
+    <div class="v8-target-flow" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
+
+      <div class="v8-risk-wire" aria-hidden="true"></div>
 
       <!-- DIAMOND 3: PRIMARY MECHANISM -->
       <div class="diamond-outer wide v8-drug-root">
         <div class="diamond-inner">
           <span class="d-q">Primary Treatment Target?</span>
-          <span class="d-crit">Filter Pressure (Non-Immune) vs. Gd-IgA1 / Complement</span>
+          <span class="d-crit">Kidney protection or immune / complement targeting?</span>
         </div>
       </div>
 
