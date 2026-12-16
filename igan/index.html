@@ -395,19 +395,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       gap: 14px;
       margin-top: 10px;
     }
-.rx-gemini .split-tier2{
-      display: grid;
-      grid-template-columns: 0.8fr 1.45fr;
-      gap: 14px;
-      margin-top: 10px;
-    }
-.rx-gemini .split-chronic{
-      display: grid;
-      grid-template-columns: 1.2fr 0.9fr 0.9fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-@media (max-width: 1060px){.rx-gemini .split-2,.rx-gemini .split-tier2,.rx-gemini .split-chronic{ grid-template-columns: 1fr; }}
+@media (max-width:1060px) {.rx-gemini .split-2 {grid-template-columns:1fr}}
 .rx-gemini .branch-col{
       display: flex;
       flex-direction: column;
@@ -661,24 +649,20 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-gemini .pro-con-list li span,.rx-gemini .recipe-meta div { overflow-wrap:anywhere; }
 .rx-gemini .tier-note,.rx-gemini .mech-sub,.rx-gemini .branch-label { color:var(--rx-tone-aebcd0, #aebcd0); }
 .rx-gemini .tier + .tier { margin-top: 12px; }
-.rx-gemini .split-tier2 .split-tier2 { grid-template-columns: minmax(0,1fr) minmax(0,2.2fr); }
-.rx-gemini .split-tier2 .split-tier2 .split-chronic { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .rx-gemini a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
 .rx-gemini .recipe-grid-4,.rx-gemini .recipe-meta { min-width:0; }
 .rx-gemini .combo-grid-4 { grid-template-columns:repeat(5,minmax(0,1fr)); }
 .rx-gemini .rx-gemini-sources { color:var(--rx-tone-aab8cb, #aab8cb); font-size:12px; margin:13px 0 0; }
 @media(max-width:1410px) {
-  .rx-gemini .tier > .split-tier2 { grid-template-columns:minmax(0,1fr); }
   .rx-gemini .combo-grid-4 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:950px) {
-  .rx-gemini .split-tier2 .split-tier2 { grid-template-columns:minmax(0,1fr); }
   .rx-gemini .pairing-arch { grid-template-columns:minmax(0,1fr); }
   .rx-gemini .arch-op { min-height:19px; font-size:17px; }
   .rx-gemini .combo-grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:620px) {
-  .rx-gemini .split-tier2 .split-tier2 .split-chronic, .rx-gemini .combo-grid-4 { grid-template-columns:minmax(0,1fr); }
+  .rx-gemini .combo-grid-4 { grid-template-columns:minmax(0,1fr); }
   .rx-gemini .tier,.rx-gemini .combo-section { padding:10px; }
 }
 
@@ -764,8 +748,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   border-top-color:var(--rx-decision-border);
 }
 .rx-gemini .rx-fork > .branch-col > .node {height:auto;flex:1}
-.rx-gemini .rx-main-fork {--rx-left:18%;--rx-right:68%}
-.rx-gemini .rx-options-fork {--rx-left:16%;--rx-right:66%}
 .rx-gemini .rx-join {
   position:relative; display:grid; justify-items:center; padding-top:25px; margin:0 0 7px;
 }
@@ -794,13 +776,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-gemini .rx-follow-card .pro-con-list {margin:4px 0 0}
 .rx-gemini .rx-follow-actions {display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:7px}
 .rx-gemini .rx-follow-actions span {padding:2px 6px;border:1px solid var(--border-base);border-radius:4px;font-size:11px}
-@media(max-width:1410px) {
-  .rx-gemini .rx-main-fork {--rx-stacked:1}
-  .rx-gemini .rx-main-fork::before,.rx-gemini .rx-main-fork::after {display:none}
-  .rx-gemini .rx-main-fork {padding:0 0 0 14px;margin-top:10px!important;border-left:1px solid var(--rx-flow-line)}
-  .rx-gemini .rx-main-fork > .branch-col::before {left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line)}
-  .rx-gemini .rx-main-fork > .branch-col > .branch-label::before {left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border)}
-}
 @media(max-width:960px) {
   .rx-gemini .rx-fork::before,.rx-gemini .rx-fork::after,.rx-gemini .rx-join::before {display:none}
   .rx-gemini .rx-fork {padding:0 0 0 14px;margin-top:9px!important;border-left:1px solid var(--rx-flow-line)}
@@ -846,46 +821,90 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-gemini .rx-follow-card .decision-node {padding-inline:min(18%,68px)}
 .rx-gemini .decision-node::after {background:var(--bg-card)}
 .rx-gemini .branch-label {background:var(--bg-card);max-width:100%;text-align:center}
-.rx-gemini .tier > .rx-main-fork {
-  grid-template-columns:minmax(0,1fr);padding:0 0 0 14px;margin-top:10px!important;
-  border-left:1px solid var(--rx-flow-line);
-}
-.rx-gemini .rx-main-fork::before,.rx-gemini .rx-main-fork::after {display:none}
-.rx-gemini .rx-main-fork > .branch-col::before {
-  left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line);
-}
-.rx-gemini .rx-main-fork > .branch-col > .branch-label::before {
-  left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border);
-}
-.rx-gemini .rx-main-fork .rx-fork {gap:12px}
-.rx-gemini .rx-main-fork .split-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
-.rx-gemini .rx-main-fork .rx-options-fork {
-  --rx-left:12.5%;--rx-right:62.5%;
-  grid-template-columns:minmax(0,calc((100% - 36px)/4)) minmax(0,1fr);
-}
-.rx-gemini .rx-options-fork .split-chronic {
-  flex:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:0;
-}
-.rx-gemini .rx-options-fork .node {height:auto}
 .rx-gemini .pill {color:var(--text-main);background:var(--bg-card);border-color:var(--border-base)}
-@container (max-width:850px) {
-  .rx-gemini .rx-main-fork .rx-options-fork {
-    grid-template-columns:minmax(0,1fr);padding:0 0 0 14px;margin-top:9px!important;
+@container (max-width:570px) {
+  .rx-gemini .decision-node {min-height:120px}
+}
+.rx-gemini #rx-phase-drug-choice > .flow-row,.rx-gemini .rx-drug-lane > .flow-row {margin-bottom:0}
+.rx-gemini .rx-price-source {margin:0 0 10px;font-size:12px}
+.rx-gemini .rx-price {padding-top:7px;font-size:12px;color:var(--text-muted)}
+.rx-gemini .rx-price strong {font-size:16px;color:var(--text-main)}
+.rx-gemini .rx-drug-lanes {
+  position:relative;display:grid;gap:20px;padding:18px 0 0 15px;
+}
+.rx-gemini .rx-drug-lanes::before {
+  content:"";position:absolute;left:0;right:50%;top:0;height:12px;
+  border:1px solid var(--rx-flow-line);border-top:0;
+}
+.rx-gemini .rx-drug-lanes::after {
+  content:"";position:absolute;left:0;top:12px;bottom:0;border-left:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-drug-lane {min-width:0;position:relative}
+.rx-gemini .rx-drug-lane > h3 {margin:0 0 4px;font-size:14px}
+.rx-gemini .rx-drug-lane > h3::before {
+  content:"";position:absolute;left:-15px;top:10px;width:12px;border-top:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-drug-lane > h3::after {
+  content:"";position:absolute;left:-6px;top:7px;border:3px solid transparent;border-left-color:var(--rx-decision-border);
+}
+.rx-gemini .rx-drug-grid {
+  position:relative;display:grid;gap:12px;padding-top:25px;
+}
+.rx-gemini .rx-drug-grid-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.rx-gemini .rx-drug-grid-4 {grid-template-columns:repeat(4,minmax(0,1fr))}
+.rx-gemini .rx-drug-grid::before {
+  content:"";position:absolute;left:50%;top:0;height:9px;border-left:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-drug-choice {position:relative;min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:6px}
+.rx-gemini .rx-drug-choice::before {
+  content:"";position:absolute;left:-6px;right:-6px;top:-17px;border-top:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-drug-choice:first-child::before {left:50%}
+.rx-gemini .rx-drug-choice:last-child::before {right:50%}
+.rx-gemini .rx-choice-label {
+  position:relative;justify-self:center;align-self:end;text-align:center;
+  padding:2px 5px;color:var(--text-muted);font-size:11px;font-weight:750;
+}
+.rx-gemini .rx-choice-label::before {
+  content:"";position:absolute;left:50%;top:-17px;height:10px;border-left:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-choice-label::after {
+  content:"";position:absolute;left:calc(50% - 4px);top:-7px;
+  border:4px solid transparent;border-top-color:var(--rx-decision-border);
+}
+.rx-gemini .rx-drug-choice .node {height:auto}
+
+@container (max-width:880px) {
+  .rx-gemini .rx-drug-grid-4 {
+    grid-template-columns:minmax(0,1fr);padding:10px 0 0 14px;gap:10px;
     border-left:1px solid var(--rx-flow-line);
   }
-  .rx-gemini .rx-options-fork::before,.rx-gemini .rx-options-fork::after {display:none}
-  .rx-gemini .rx-options-fork > .branch-col::before {
-    left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line);
+  .rx-gemini .rx-drug-grid-4::before {display:none}
+  .rx-gemini .rx-drug-grid-4 .rx-drug-choice {grid-template-rows:auto 1fr;grid-row:auto}
+  .rx-gemini .rx-drug-grid-4 .rx-drug-choice::before {
+    left:-14px;right:auto;top:9px;width:12px;
   }
-  .rx-gemini .rx-options-fork > .branch-col > .branch-label::before {
-    left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border);
+  .rx-gemini .rx-drug-grid-4 .rx-choice-label {justify-self:start}
+  .rx-gemini .rx-drug-grid-4 .rx-choice-label::before {display:none}
+  .rx-gemini .rx-drug-grid-4 .rx-choice-label::after {
+    left:-5px;top:6px;border-top-color:transparent;border-left-color:var(--rx-decision-border);
   }
 }
-@container (max-width:570px) {
-  .rx-gemini .rx-options-fork .split-chronic,.rx-gemini .rx-main-fork .split-2 {
-    grid-template-columns:minmax(0,1fr);
+@container (max-width:560px) {
+  .rx-gemini .rx-drug-grid-2 {
+    grid-template-columns:minmax(0,1fr);padding:10px 0 0 14px;gap:10px;
+    border-left:1px solid var(--rx-flow-line);
   }
-  .rx-gemini .decision-node {min-height:120px}
+  .rx-gemini .rx-drug-grid-2::before {display:none}
+  .rx-gemini .rx-drug-grid-2 .rx-drug-choice {grid-template-rows:auto 1fr;grid-row:auto}
+  .rx-gemini .rx-drug-grid-2 .rx-drug-choice::before {
+    left:-14px;right:auto;top:9px;width:12px;
+  }
+  .rx-gemini .rx-drug-grid-2 .rx-choice-label {justify-self:start}
+  .rx-gemini .rx-drug-grid-2 .rx-choice-label::before {display:none}
+  .rx-gemini .rx-drug-grid-2 .rx-choice-label::after {
+    left:-5px;top:6px;border-top-color:transparent;border-left-color:var(--rx-decision-border);
+  }
 }
 
 </style>
@@ -917,7 +936,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
               <h3>Urgent nephrology workup</h3>
               <span class="mech-sub">Rapid decline</span>
             </div>
-            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Evaluate reversible causes and other causes of rapidly progressive glomerulonephritis.</span></li><li><span class="ic ic-path">!</span><span>For established rapidly progressive IgAN (eGFR falls at least 50% within three months after exclusions), KDIGO supports systemic glucocorticoids plus cyclophosphamide.</span></li></ul>
+            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Evaluate reversible causes and other causes of rapidly progressive glomerulonephritis.</span></li><li><span class="ic ic-path">!</span><span>For established rapidly progressive IgAN (eGFR falls at least 50% within three months after exclusions), KDIGO supports systemic glucocorticoids plus cyclophosphamide.</span></li><li><span class="ic ic-path">›</span><span><strong>R10 · After biopsy:</strong> A patient reported eGFR <strong>23</strong> at hospitalization, <strong>63</strong> after cyclophosphamide and <strong>72</strong> at later follow-up on mycophenolate. <a href="https://www.reddit.com/r/IgANephropathy/comments/1wuqfvq/28f_igan/">Patient report</a></span></li></ul>
           </div>
         </div>
 
@@ -950,7 +969,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
               <h3>Stable trend</h3>
               <span class="mech-sub">Lower proteinuria and stable eGFR</span>
             </div>
-            <ul class="pro-con-list"><li><span class="ic ic-path">✓</span><span>Optimize an ACE inhibitor or ARB as tolerated and assess eligibility for an SGLT2 inhibitor. Follow proteinuria and eGFR.</span></li><li><span class="ic ic-path">⇄</span><span>C13 switched from lisinopril to losartan because of cough. Farxiga and Tarpeyo continued.</span></li></ul>
+            <ul class="pro-con-list"><li><span class="ic ic-path">✓</span><span>Optimize an ACE inhibitor or ARB as tolerated and assess eligibility for an SGLT2 inhibitor. Follow proteinuria and eGFR. KDIGO’s proteinuria goal is <strong>&lt;0.5 g/day</strong>, ideally <strong>&lt;0.3 g/day</strong> (or equivalent).</span></li><li><span class="ic ic-path">⇄</span><span>C13 switched from lisinopril to losartan because of cough. Farxiga and Tarpeyo continued.</span></li></ul>
           </div>
         </div>
 
@@ -961,7 +980,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
               <h3>Risk of progression</h3>
               <span class="mech-sub">Proteinuria at least 0.5 g/day or equivalent</span>
             </div>
-            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Consider treatment or intensification. Falling eGFR also warrants reassessment. MEST-C informs prognosis.</span></li><li><span class="ic ic-path">→</span><span>C05 was prescribed Filspari plus Tarpeyo after biopsy and continued losartan while awaiting treatment. Starts were unconfirmed.</span></li></ul>
+            <ul class="pro-con-list"><li><span class="ic ic-path">→</span><span>Consider treatment or intensification. Falling eGFR also warrants reassessment. MEST-C informs prognosis.</span></li><li><span class="ic ic-path">→</span><span>C05 was prescribed Filspari plus Tarpeyo after biopsy and continued losartan while awaiting treatment. Reported eGFR at diagnosis was <strong>81</strong>. UACR fell from <strong>2,600 to 1,500</strong> on losartan (units unreported). Both starts were unconfirmed.</span></li></ul>
           </div>
         </div>
       </div>
@@ -978,26 +997,20 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <span class="tier-title">Drug choice and monitoring</span>
         </div>
 
+      <p class="rx-price-source">Estimated annual US list prices · <a href="https://www.cumulant.org/articles/igan-425k-newcomer-price-not-proof">July 2026 snapshot</a>. Tarpeyo’s annualized estimate differs from the cost of its nine-month course.</p>
       <div class="flow-row">
         <div class="decision-node">
-          <span class="d-step">Choosing a drug</span>
-          <span class="d-q">What fits the current regimen and the main treatment goal?</span>
+          <span class="d-q">Which treatment goal is under review?</span>
         </div>
       </div>
-
-      <div class="split-tier2 rx-fork rx-main-fork">
-
-        <!-- LEFT WING: ENDOTHELIN (PINK) -->
-        <div class="branch-col">
-          <span class="branch-label">Endothelin pathway</span>
-          <div class="decision-node" style="margin-bottom:8px;">
-            <span class="d-q">Replace or keep the ACE inhibitor / ARB?</span>
-          </div>
-
-          <div class="split-2 rx-fork">
-            <div class="branch-col">
-              <span class="branch-label">Replace ACE inhibitor / ARB</span>
-              <div class="node m-eta">
+      <div class="rx-drug-lanes">
+        <section class="rx-drug-lane" aria-label="Endothelin pathway">
+          <h3>Endothelin pathway</h3>
+          <div class="flow-row"><div class="decision-node"><span class="d-q">Replace or keep the ACE inhibitor / ARB?</span></div></div>
+        <div class="rx-drug-grid rx-drug-grid-2">
+          <div class="rx-drug-choice">
+            <div class="rx-choice-label">Replace ACE inhibitor / ARB</div>
+            <div class="node m-eta">
                 <div>
                   <div class="node-head">
                     <h3>Filspari</h3>
@@ -1005,13 +1018,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   </div>
                   <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Replace:</strong> Replaces the ACE inhibitor or ARB. Avoid combining it with another endothelin antagonist. C14 switched from losartan after persistent proteinuria when coverage cleared.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Liver tests at baseline and every three months under the current US label. REMS applies.</span></li></ul>
                 </div>
-                <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf">US prescribing information</a></span></div>
+                <div class="card-bottom rx-price"><strong>~$119k</strong><span> / year</span></div>
               </div>
-            </div>
-
-            <div class="branch-col">
-              <span class="branch-label">Add to the existing regimen</span>
-              <div class="node m-eta">
+          </div>
+          <div class="rx-drug-choice">
+            <div class="rx-choice-label">Keep the existing RAS blocker</div>
+            <div class="node m-eta">
                 <div>
                   <div class="node-head">
                     <h3>Vanrafia</h3>
@@ -1019,66 +1031,57 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   </div>
                   <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Add:</strong> C09 added Vanrafia and kept Jardiance plus losartan/HCTZ after reviewing trial results with the clinician.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Check liver enzymes at baseline and repeat as clinically indicated. Consider fluid retention.</span></li></ul>
                 </div>
-                <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219208Orig1s001Correctedlbl.pdf">US prescribing information</a></span></div>
+                <div class="card-bottom rx-price"><strong>~$163k</strong><span> / year</span></div>
               </div>
-            </div>
           </div>
         </div>
-
-        <!-- RIGHT WING: STEROID (AMBER) + BIOLOGICS (VIOLET) + COMPLEMENT (ORANGE) -->
-        <div class="branch-col">
-          <span class="branch-label">Other disease-targeted options</span>
-          <div class="decision-node" style="margin-bottom:8px;">
-            <span class="d-q">Which course, route and safety profile fit?</span>
-          </div>
-
-          <div class="split-tier2 rx-fork rx-options-fork">
-            <!-- YES -> TARPEYO -->
-            <div class="branch-col">
-              <span class="branch-label">Targeted-release steroid</span>
-              <div class="node m-steroid">
+        </section>
+        <section class="rx-drug-lane" aria-label="Other disease-targeted options">
+          <h3>Other disease-targeted options</h3>
+          <div class="flow-row"><div class="decision-node"><span class="d-q">Which course, route and safety profile fit?</span></div></div>
+        <div class="rx-drug-grid rx-drug-grid-4">
+          <div class="rx-drug-choice">
+            <div class="rx-choice-label">Finite steroid course</div>
+            <div class="node m-steroid">
                 <div>
                   <div class="node-head">
                     <h3>Tarpeyo</h3>
                     <span class="mech-sub">Budesonide · 9 months</span>
                   </div>
-                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Course:</strong> The US label specifies a nine-month course of targeted-release budesonide.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> In A07, liver history led the clinician to defer Filspari and recommend Tarpeyo. The start was unconfirmed.</span></li></ul>
+                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Course:</strong> The US label specifies a nine-month course of targeted-release budesonide.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> In A07 (reported eGFR 27–32), liver history led the clinician to defer Filspari and recommend Tarpeyo. The start was unconfirmed.</span></li></ul>
                 </div>
-                <div class="card-bottom"><span class="access-tag"><a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Tarpeyo">US prescribing information</a></span></div>
+                <div class="card-bottom rx-price"><strong>~$181k</strong><span> / year</span></div>
               </div>
-            </div>
-
-            <!-- NO / POST-TARPEYO -> 3 SIDE-BY-SIDE CHRONIC BOXES -->
-            <div class="branch-col">
-              <span class="branch-label">APRIL / BAFF and complement</span>
-              <div class="split-chronic">
-
-                <!-- TRUTAKNA (RESTORED WEEKLY DOSING + DUAL BAFF/APRIL + INTOLERANCE + BRIDGE ACCESS) -->
-                <div class="node m-bio">
+          </div>
+          <div class="rx-drug-choice">
+            <div class="rx-choice-label">Weekly BAFF + APRIL injection</div>
+            <div class="node m-bio">
                   <div>
                     <div class="node-head">
                       <h3>Trutakna</h3>
                       <span class="mech-sub">Weekly injection · BAFF + APRIL</span>
                     </div>
-                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> C20 attributed the planned add-on to a preference for weekly dosing. In C32, a bridge program enabled access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Review infection risk. Use alongside other immunomodulatory therapies has not been evaluated in its label.</span></li></ul>
+                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> C20 attributed the planned add-on to a preference for weekly dosing. In C32, a bridge program enabled access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Weekly dosing is about 52 injections per year. Review infection risk. Use alongside other immunomodulatory therapies has not been evaluated in its label.</span></li></ul>
                   </div>
-                  <div class="card-bottom"><span class="access-tag"><a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=24aa29f6-ccff-45d3-89af-4d26e525cef8">US prescribing information</a></span></div>
+                  <div class="card-bottom rx-price"><strong>~$425k</strong><span> / year</span></div>
                 </div>
-
-                <!-- VOYXACT -->
-                <div class="node m-bio">
+          </div>
+          <div class="rx-drug-choice">
+            <div class="rx-choice-label">APRIL injection every 4 weeks</div>
+            <div class="node m-bio">
                   <div>
                     <div class="node-head">
                       <h3>Voyxact</h3>
                       <span class="mech-sub">Injection every 4 weeks · APRIL</span>
                     </div>
-                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> Injection every four weeks. Consider the schedule, infection precautions and access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> C36 reported an injection-site reaction. Voyxact was stopped and Trutakna coverage was pursued.</span></li></ul>
+                    <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> Injection every four weeks (about 13 per 52 weeks). Consider the schedule, infection precautions and access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> C36 reported an injection-site reaction. Voyxact was stopped and Trutakna coverage was pursued.</span></li></ul>
                   </div>
-                  <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf">US prescribing information</a></span></div>
+                  <div class="card-bottom rx-price"><strong>~$390k</strong><span> / year</span></div>
                 </div>
-
-                <!-- FABHALTA -->
-                <div class="node m-comp">
+          </div>
+          <div class="rx-drug-choice">
+            <div class="rx-choice-label">Oral complement inhibition</div>
+            <div class="node m-comp">
                   <div>
                     <div class="node-head">
                       <h3>Fabhalta</h3>
@@ -1086,14 +1089,11 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                     </div>
                     <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Route:</strong> Oral factor B inhibitor. In C21, Fabhalta was started after the patient reported limited benefit from Tarpeyo.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Review vaccination, serious infection risk and REMS requirements.</span></li></ul>
                   </div>
-                  <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s007lbl.pdf">US prescribing information</a></span></div>
+                  <div class="card-bottom rx-price"><strong>~$550k</strong><span> / year</span></div>
                 </div>
-
-              </div>
-            </div>
           </div>
         </div>
-
+        </section>
       </div>
 
       <!-- =================================================================== -->
@@ -1163,7 +1163,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
               </div>
               <div class="recipe-stack" style="margin-top:8px;"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-bio">Trutakna</span></div>
             </div>
-            <div class="recipe-meta"><div><strong>Sep 2026 · Planned</strong></div><div>The patient attributed the proposed choice to the clinician’s weekly dosing preference. No first dose was reported.</div></div>
+            <div class="recipe-meta"><div><strong>Sep 2026 · Planned</strong></div><div>The patient attributed the proposed choice to the clinician’s weekly dosing preference. No first dose was reported. <strong>T02, a separate case:</strong> at reported eGFR <strong>42</strong> on Filspari + Jardiance, a Trutakna add-on was planned.</div></div>
           </div>
 
           <!-- Recipe 3 -->
@@ -1175,7 +1175,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
               </div>
               <div class="recipe-stack" style="margin-top:8px;"><span class="pill p-eta">Filspari</span><span aria-hidden="true">+</span><span class="pill p-support">Farxiga</span><span aria-hidden="true">+</span><span class="pill p-bio">Voyxact</span></div>
             </div>
-            <div class="recipe-meta"><div><strong>Jan 19–22, 2026 · Started</strong></div><div>Tarpeyo ended Jan 19. Voyxact started Jan 22 after coverage approval. Filspari and Farxiga continued.</div></div>
+            <div class="recipe-meta"><div><strong>Jan 19–22, 2026 · Started</strong></div><div>Tarpeyo ended Jan 19. Voyxact started Jan 22 after coverage approval. Filspari and Farxiga continued. Reported UPCR was <strong>0.125 g/g in Dec 2025</strong> and <strong>0.087 g/g in Mar 2026</strong>. eGFR was <strong>29 → 31</strong> over those dates.</div></div>
           </div>
 
           <!-- Recipe 4 -->
