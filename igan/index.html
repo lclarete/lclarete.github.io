@@ -260,8 +260,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .prescribing .rx-gemini [id^="rx-phase-"] { scroll-margin-top:24px; }
 .prescribing .rx-gemini .legend { gap:4px 5px; align-items:center; }
 .prescribing .rx-gemini .leg { font-size:10.5px; font-weight:650; line-height:1.25; padding:2px 6px; gap:4px; white-space:nowrap; border-radius:4px; }
-.prescribing .rx-gemini .header { gap:7px 12px; margin-bottom:12px; padding-bottom:9px; align-items:center; }
-.prescribing .rx-gemini .header p { margin-top:0; }
 </style>
 <h1 id="prescribing-heading">IgAN Treatment Decisions</h1>
 <ol class="rx-flow" aria-label="Prescribing journey">
@@ -276,8 +274,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 <li><strong>Layer</strong><small>Add to the regimen</small></li>
 </ul></li>
 </ol>
-<nav class="rx-phase-nav" aria-label="Treatment decision phases"><a href="#insights/prescribing/before-biopsy" data-rx-phase="before-biopsy">Before biopsy</a><a href="#insights/prescribing/after-biopsy" data-rx-phase="after-biopsy">After biopsy</a><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Drug choice</a><a href="#insights/prescribing/combinations" data-rx-phase="combinations">Combinations &amp; switches</a></nav>
-<section class="rx-gemini" aria-label="Treatment algorithms">
+<section class="rx-gemini" aria-label="Treatment decision phases">
 <style>
 .rx-gemini{
       
@@ -327,38 +324,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       border-radius: 14px;
       padding: 22px;
     }
-.rx-gemini .header{
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-base);
-    }
-.rx-gemini .header h1{ font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; }
-.rx-gemini .header p{ font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-.rx-gemini .legend{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-.rx-gemini .leg{
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid;
-    }
-.rx-gemini .leg-support{ color: var(--c-support); background: var(--c-support-bg); border-color: var(--c-support-bd); }
-.rx-gemini .leg-eta{ color: var(--c-eta);     background: var(--c-eta-bg);     border-color: var(--c-eta-bd); }
-.rx-gemini .leg-steroid{ color: var(--c-steroid); background: var(--c-steroid-bg); border-color: var(--c-steroid-bd); }
-.rx-gemini .leg-bio{ color: var(--c-bio);     background: var(--c-bio-bg);     border-color: var(--c-bio-bd); }
-.rx-gemini .leg-comp{ color: var(--c-comp);    background: var(--c-comp-bg);    border-color: var(--c-comp-bd); }
 .rx-gemini .tier{
       border: 1.5px solid var(--rx-tone-2b354b, #2b354b);
       border-radius: 12px;
@@ -565,28 +530,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       font-size: 10px;
       color: var(--rx-tone-94a3b8, #94a3b8);
     }
-.rx-gemini .gate-bar{
-      margin: 14px 0;
-      background: var(--rx-tone-131927, #131927);
-      border: 1.5px solid var(--rx-tone-475569, #475569);
-      border-radius: 10px;
-      padding: 10px 14px;
-      text-align: center;
-    }
-.rx-gemini .gate-bar strong{
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--rx-tone-e2e8f0, #e2e8f0);
-      margin-bottom: 6px;
-    }
-.rx-gemini .gate-rules{
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
 .rx-gemini .combo-section{
       margin-top: 18px;
       background: var(--rx-tone-0c1019, #0c1019);
@@ -712,8 +655,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     }
 .rx-gemini { margin: 14px 0 22px; min-width: 0; color: var(--text-main); font-family: var(--sans); }
 .rx-gemini .canvas { padding: clamp(12px,2vw,22px); }
-.rx-gemini .header h2 { font: 750 clamp(21px,2.35vw,33px)/1.12 var(--sans); letter-spacing: -.029em; color: var(--text-main); }
-.rx-gemini .header p { font-size: 13px; margin-top: 5px; color: var(--text-muted); }
 .rx-gemini .node,.rx-gemini .recipe-card,.rx-gemini .arch-box,.rx-gemini .decision-node { min-width:0; }
 .rx-gemini .node p,.rx-gemini .tier p { color:var(--text-muted); }
 .rx-gemini .pro-con-list li,.rx-gemini .recipe-meta { font-size:12px; line-height:1.45; }
@@ -872,26 +813,85 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-gemini .decision-node {padding-inline:48px;min-height:110px}
   .rx-gemini .rx-fork > .branch-col > .branch-label {max-width:100%;text-align:center}
 }
-.rx-gemini .rx-intake {flex-direction:column;gap:2px}
-.rx-gemini .rx-intake .arrow-right {transform:rotate(90deg);line-height:1.1;color:var(--rx-decision-border)}
 @media(max-width:1140px) {.rx-gemini .pairing-arch .arch-op.rx-advance {transform:rotate(90deg)}}
+
+.rx-gemini {
+  container-type:inline-size;
+  --c-support:var(--rx-decision-border);
+  --c-steroid:var(--text-main);
+  --c-eta:var(--text-main);
+  --c-bio:var(--text-main);
+  --c-comp:var(--text-main);
+}
+.rx-gemini .canvas {background:transparent;border:0;border-radius:0;padding:0}
+.rx-gemini .rx-phase-nav {margin:0 0 12px;gap:4px 14px}
+.rx-gemini .rx-phase-nav a {padding:3px 0;border:0;border-radius:0;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.rx-gemini .rx-phase-nav a:hover,.rx-gemini .rx-phase-nav a[aria-current="location"] {color:var(--accent);background:transparent}
+.rx-gemini .tier-head {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.rx-gemini .tier-note {font-size:12px}
+.rx-gemini .node {
+  border:1px solid var(--border-base);
+  border-top:2px solid var(--rx-flow-line);
+}
+.rx-gemini .node-head {display:grid;justify-content:stretch;gap:2px}
+.rx-gemini .node h3 {margin:0;overflow-wrap:break-word}
+.rx-gemini .node .mech-sub {text-align:left;overflow-wrap:break-word}
+.rx-gemini .pro-con-list li span,.rx-gemini .recipe-meta div {overflow-wrap:break-word;min-width:0}
+.rx-gemini .ic-path,[data-theme=light] .rx-gemini .ic-path {color:var(--text-muted);background:transparent;border-color:var(--border-base)}
+.rx-gemini .decision-node {min-height:96px;padding:12px 24%;}
+.rx-gemini .decision-node .d-q {max-inline-size:100%;overflow-wrap:break-word}
+.rx-gemini .flow-row > .decision-node,.rx-gemini .branch-col > .decision-node {
+  inline-size:min(100%,420px);padding-inline:min(20%,93px);
+}
+.rx-gemini .rx-follow-card .decision-node {padding-inline:min(18%,68px)}
+.rx-gemini .decision-node::after {background:var(--bg-card)}
+.rx-gemini .branch-label {background:var(--bg-card);max-width:100%;text-align:center}
+.rx-gemini .tier > .rx-main-fork {
+  grid-template-columns:minmax(0,1fr);padding:0 0 0 14px;margin-top:10px!important;
+  border-left:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-main-fork::before,.rx-gemini .rx-main-fork::after {display:none}
+.rx-gemini .rx-main-fork > .branch-col::before {
+  left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line);
+}
+.rx-gemini .rx-main-fork > .branch-col > .branch-label::before {
+  left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border);
+}
+.rx-gemini .rx-main-fork .rx-fork {gap:12px}
+.rx-gemini .rx-main-fork .split-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.rx-gemini .rx-main-fork .rx-options-fork {
+  --rx-left:12.5%;--rx-right:62.5%;
+  grid-template-columns:minmax(0,calc((100% - 36px)/4)) minmax(0,1fr);
+}
+.rx-gemini .rx-options-fork .split-chronic {
+  flex:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:0;
+}
+.rx-gemini .rx-options-fork .node {height:auto}
+.rx-gemini .pill {color:var(--text-main);background:var(--bg-card);border-color:var(--border-base)}
+@container (max-width:850px) {
+  .rx-gemini .rx-main-fork .rx-options-fork {
+    grid-template-columns:minmax(0,1fr);padding:0 0 0 14px;margin-top:9px!important;
+    border-left:1px solid var(--rx-flow-line);
+  }
+  .rx-gemini .rx-options-fork::before,.rx-gemini .rx-options-fork::after {display:none}
+  .rx-gemini .rx-options-fork > .branch-col::before {
+    left:-14px;top:11px;width:13px;height:0;border-left:0;border-top:1px solid var(--rx-flow-line);
+  }
+  .rx-gemini .rx-options-fork > .branch-col > .branch-label::before {
+    left:-6px;top:7px;border-top-color:transparent;border-left-color:var(--rx-decision-border);
+  }
+}
+@container (max-width:570px) {
+  .rx-gemini .rx-options-fork .split-chronic,.rx-gemini .rx-main-fork .split-2 {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .rx-gemini .decision-node {min-height:120px}
+}
 
 </style>
 <div class="canvas">
 
-    <!-- HEADER & STRICT 5-MECHANISM COLOR KEY -->
-    <div class="header">
-      <div>
-        <p>Kidney protection, drug selection and dated treatment changes</p>
-      </div>
-      <div class="legend" aria-label="Drug mechanisms">
-        <span class="leg leg-support">Kidney protection</span>
-        <span class="leg leg-steroid">Steroids</span>
-        <span class="leg leg-eta">Endothelin</span>
-        <span class="leg leg-bio">APRIL / BAFF</span>
-        <span class="leg leg-comp">Complement</span>
-      </div>
-    </div>
+    <nav class="rx-phase-nav" aria-label="Treatment decision phases"><a href="#insights/prescribing/before-biopsy" data-rx-phase="before-biopsy">Before biopsy</a><a href="#insights/prescribing/after-biopsy" data-rx-phase="after-biopsy">After biopsy</a><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Drug choice</a><a href="#insights/prescribing/combinations" data-rx-phase="combinations">Combinations &amp; switches</a></nav>
 
     <!-- =================================================================== -->
     <!-- TIER 1: GENERIC & FOUNDATIONAL LAYER                                -->
@@ -899,18 +899,13 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <div class="tier" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
       <div class="tier-head">
         <span class="tier-title">Initial workup and kidney protection</span>
-        </div>
+        <span class="tier-note">Suspected IgAN · Blood or protein in urine</span>
+      </div>
 
       <!-- Pre-biopsy -->
-      <div class="flow-row rx-intake">
-        <div class="node m-support" style="min-width:170px; padding:8px 12px;">
-          <h3 style="margin-bottom:2px;">Suspected IgAN</h3>
-          <span class="mech-sub">Hematuria / Proteinuria</span>
-        </div>
-        <span class="arrow-right">→</span>
+      <div class="flow-row">
         <div class="decision-node">
-          <span class="d-step">Before biopsy</span>
-          <span class="d-q">Is the pace of kidney function decline urgent?</span>
+          <span class="d-q">Is kidney function declining rapidly?</span>
         </div>
       </div>
 
@@ -943,8 +938,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <!-- Post-biopsy -->
       <div class="flow-row">
         <div class="decision-node" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
-          <span class="d-step">After biopsy</span>
-          <span class="d-q">What do proteinuria and eGFR show after biopsy?</span>
+          <span class="d-q">What do proteinuria and eGFR show?</span>
         </div>
       </div>
 
@@ -974,18 +968,11 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     </div>
 
     <!-- =================================================================== -->
-    <!-- MANDATORY TRANSITION GATE                                           -->
     <!-- =================================================================== -->
     <div class="rx-next">If progression risk warrants a treatment review</div>
-    <div class="gate-bar">
-      <strong>What stays in the regimen?</strong>
-      <div class="gate-rules"><span class="pill p-stop">Filspari replaces the ACE inhibitor / ARB</span><span class="pill p-stop">Avoid Filspari with another endothelin antagonist</span><span class="pill p-keep">An SGLT2 inhibitor may continue when appropriate</span></div>
-    </div>
-
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
-    <div class="rx-next" aria-label="Next: drug choice"></div>
     <div class="tier" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
       <div class="tier-head">
         <span class="tier-title">Drug choice and monitoring</span>
@@ -1004,8 +991,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <div class="branch-col">
           <span class="branch-label">Endothelin pathway</span>
           <div class="decision-node" style="margin-bottom:8px;">
-            <span class="d-step">Endothelin options</span>
-            <span class="d-q">Would the new drug replace the ACE inhibitor or ARB?</span>
+            <span class="d-q">Replace or keep the ACE inhibitor / ARB?</span>
           </div>
 
           <div class="split-2 rx-fork">
@@ -1017,7 +1003,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                     <h3>Filspari</h3>
                     <span class="mech-sub">Sparsentan · ET-A/AT1</span>
                   </div>
-                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Replace:</strong> Replaces the ACE inhibitor or ARB. C14 switched from losartan after persistent proteinuria when coverage cleared.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Liver tests at baseline and every three months under the current US label. REMS applies.</span></li></ul>
+                  <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Replace:</strong> Replaces the ACE inhibitor or ARB. Avoid combining it with another endothelin antagonist. C14 switched from losartan after persistent proteinuria when coverage cleared.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Liver tests at baseline and every three months under the current US label. REMS applies.</span></li></ul>
                 </div>
                 <div class="card-bottom"><span class="access-tag"><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf">US prescribing information</a></span></div>
               </div>
@@ -1043,8 +1029,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <div class="branch-col">
           <span class="branch-label">Other disease-targeted options</span>
           <div class="decision-node" style="margin-bottom:8px;">
-            <span class="d-step">Steroid, APRIL / BAFF and complement options</span>
-            <span class="d-q">How do course length, route and safety affect the choice?</span>
+            <span class="d-q">Which course, route and safety profile fit?</span>
           </div>
 
           <div class="split-tier2 rx-fork rx-options-fork">
@@ -1055,7 +1040,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                 <div>
                   <div class="node-head">
                     <h3>Tarpeyo</h3>
-                    <span class="mech-sub">Budesonide · 9 Mos</span>
+                    <span class="mech-sub">Budesonide · 9 months</span>
                   </div>
                   <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Course:</strong> The US label specifies a nine-month course of targeted-release budesonide.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> In A07, liver history led the clinician to defer Filspari and recommend Tarpeyo. The start was unconfirmed.</span></li></ul>
                 </div>
@@ -1073,7 +1058,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div>
                     <div class="node-head">
                       <h3>Trutakna</h3>
-                      <span class="mech-sub">Weekly SC · BAFF+APRIL</span>
+                      <span class="mech-sub">Weekly injection · BAFF + APRIL</span>
                     </div>
                     <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> C20 attributed the planned add-on to a preference for weekly dosing. In C32, a bridge program enabled access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Monitor:</strong> Review infection risk. Use alongside other immunomodulatory therapies has not been evaluated in its label.</span></li></ul>
                   </div>
@@ -1085,7 +1070,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div>
                     <div class="node-head">
                       <h3>Voyxact</h3>
-                      <span class="mech-sub">Every 4 Wks SC · APRIL</span>
+                      <span class="mech-sub">Injection every 4 weeks · APRIL</span>
                     </div>
                     <ul class="pro-con-list"><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Schedule:</strong> Injection every four weeks. Consider the schedule, infection precautions and access.</span></li><li><span class="ic ic-path" aria-hidden="true">›</span><span><strong>Case:</strong> C36 reported an injection-site reaction. Voyxact was stopped and Trutakna coverage was pursued.</span></li></ul>
                   </div>
