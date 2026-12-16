@@ -992,10 +992,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-combination-tab[aria-pressed="true"] {
   background:var(--c-support-bg);border-color:var(--c-support-bd);
 }
-.rx-v8 .v8-combination-tab::before {
+.rx-v8 .v8-combination-has-rationale .v8-combination-tab::before {
   content:"";position:absolute;left:100%;top:50%;width:20px;border-top:1px solid var(--v8-93c5fd);
 }
-.rx-v8 .v8-combination-tab::after {
+.rx-v8 .v8-combination-has-rationale .v8-combination-tab::after {
   content:"";position:absolute;left:calc(100% + 20px);top:calc(50% - 4px);
   border:4px solid transparent;border-left-color:var(--v8-93c5fd);border-right:0;
 }
@@ -1004,19 +1004,15 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   outline:2px solid var(--v8-93c5fd);outline-offset:2px;
 }
 .rx-v8 .v8-combination-panel {
-  min-width:0;padding:11px 13px;background:var(--bg-sub);border:1px solid var(--border-base);border-radius:7px;
+  min-width:0;margin:0;padding:8px 10px;font-size:12px;line-height:1.4;color:var(--text-muted);
 }
-.rx-v8 .v8-combination-panel h4 {margin:3px 0 5px;font-size:14px}
-.rx-v8 .v8-combination-panel h5 {margin:7px 0 2px;font-size:12px}
-.rx-v8 .v8-combination-panel p,.rx-v8 .v8-combination-checks {font-size:12px;color:var(--text-muted)}
 .rx-v8 .v8-combination-panel .v8-combination-source {font-size:11px;color:var(--v8-93c5fd);font-weight:700}
-.rx-v8 p.v8-combination-checks {margin-top:9px}
 @container (max-width:610px) {
   .rx-v8 .v8-combination-row {grid-template-columns:minmax(0,1fr);row-gap:12px}
-  .rx-v8 .v8-combination-tab::before {
+  .rx-v8 .v8-combination-has-rationale .v8-combination-tab::before {
     top:100%;width:0;height:8px;left:50%;border-top:0;border-left:1px solid var(--v8-93c5fd);
   }
-  .rx-v8 .v8-combination-tab::after {
+  .rx-v8 .v8-combination-has-rationale .v8-combination-tab::after {
     top:calc(100% + 7px);left:calc(50% - 4px);border:4px solid transparent;
     border-top-color:var(--v8-93c5fd);border-bottom:0;
   }
@@ -1154,64 +1150,25 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <button type="button" class="v8-combination-tab" aria-pressed="false" data-highlight-drugs="Filspari Tarpeyo">
               <span>Reported use</span><strong>Filspari + Tarpeyo</strong>
             </button>
-            <article class="v8-combination-panel">
-              <p class="v8-combination-source">R03 · Patient report</p>
-              <h4>Filspari + Tarpeyo</h4>
-              <p><strong>What happened.</strong> Farxiga was added while Filspari and Tarpeyo were still in use. The patient later completed the Tarpeyo course.</p>
-              <h5>Treatment rationale</h5>
-              <p>The report documents the regimen and its timing. It does not give the clinician’s reason for choosing the original pairing.</p>
-            </article>
           </li>
-          <li class="v8-combination-row">
+          <li class="v8-combination-row v8-combination-has-rationale">
             <button type="button" class="v8-combination-tab" aria-pressed="false" data-highlight-drugs="Filspari Trutakna">
               <span>Proposed</span><strong>Filspari + Trutakna</strong>
             </button>
-            <article class="v8-combination-panel">
-              <p class="v8-combination-source">T02 and C20 · Separate patient reports</p>
-              <h4>Filspari + Trutakna</h4>
-              <p><strong>What happened.</strong> In T02, Trutakna was proposed while the patient was taking Filspari and Jardiance. The first dose was unconfirmed.</p>
-              <h5>Treatment rationale</h5>
-              <p>In C20, a separate patient attributed a proposed Trutakna add-on to the clinician’s preference for weekly dosing. T02 did not establish why its clinician chose Trutakna.</p>
-            </article>
+            <p class="v8-combination-panel">A patient attributed the proposed add-on to the clinician’s preference for weekly dosing.</p>
           </li>
           <li class="v8-combination-row">
             <button type="button" class="v8-combination-tab" aria-pressed="false" data-highlight-drugs="Filspari Voyxact">
               <span>Reported use</span><strong>Filspari + Voyxact</strong>
             </button>
-            <article class="v8-combination-panel">
-              <p class="v8-combination-source">R03 · Patient report</p>
-              <h4>Filspari + Voyxact</h4>
-              <p><strong>What happened.</strong> Voyxact started three days after Tarpeyo ended. Filspari and Farxiga continued.</p>
-              <h5>Treatment rationale</h5>
-              <p>The report documents the switch and the drugs that stayed in place. It does not say why the clinician chose Voyxact.</p>
-            </article>
           </li>
-          <li class="v8-combination-row">
+          <li class="v8-combination-row v8-combination-has-rationale">
             <button type="button" class="v8-combination-tab" aria-pressed="false" data-highlight-drugs="Filspari Voyxact Fabhalta">
               <span>Access only</span><strong>Filspari + Voyxact + Fabhalta</strong>
             </button>
-            <article class="v8-combination-panel">
-              <p class="v8-combination-source">R08 · Patient report</p>
-              <h4>Filspari + Voyxact + Fabhalta</h4>
-              <p><strong>What happened.</strong> Filspari and Voyxact were already in use. After an insurance denial, the patient entered the Fabhalta bridge program. First dose unconfirmed.</p>
-              <h5>Treatment rationale</h5>
-              <p>The patient attributed the proposed Fabhalta add-on to the nephrologist’s concern about progressive kidney scarring. This was the reported goal of adding it.</p>
-            </article>
-          </li>
-          <li class="v8-combination-row">
-            <button type="button" class="v8-combination-tab" aria-pressed="false" data-highlight-drugs="Trutakna Fabhalta">
-              <span>Not evaluated</span><strong>Trutakna + Fabhalta</strong>
-            </button>
-            <article class="v8-combination-panel">
-              <p class="v8-combination-source">U.S. prescribing information</p>
-              <h4>Trutakna + Fabhalta</h4>
-              <p><strong>What happened.</strong> The Trutakna label states that concurrent use with other immune-modulating therapies has not been evaluated.</p>
-              <h5>Treatment rationale</h5>
-              <p>There is no documented prescribing decision for this pairing in these cases.</p>
-            </article>
+            <p class="v8-combination-panel">The patient said the nephrologist considered adding Fabhalta to help slow progressive kidney scarring.</p>
           </li>
         </ol>
-        <p class="v8-combination-checks">Filspari replaces an ACE inhibitor or ARB and cannot be combined with another endothelin receptor antagonist such as Vanrafia. Vanrafia was studied on stable ACE inhibitor or ARB therapy. Consider SGLT2 inhibition when appropriate and review steroid overlap with Tarpeyo.</p>
       </section>
 
     </div>
