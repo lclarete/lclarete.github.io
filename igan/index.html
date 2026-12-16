@@ -274,14 +274,15 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 [data-theme="dark"] .v8-supplied-chart [stroke="#1d4ed8"] {stroke:#8cbcff}
 [data-theme="dark"] .v8-supplied-chart [stroke="#1e3a8a"] {stroke:#a9c9ff}
 [data-theme="dark"] .v8-supplied-chart [stroke="#312e81"] {stroke:#a194df}
+[data-theme="dark"] .v8-supplied-chart text[fill="#1e293b"] {fill:#cbd7e7}
 </style>
 <div class="v8-supplied-chart" tabindex="0" role="region" aria-label="IgAN treatment flowchart">
   <div class="v8-supplied-content">
     <span class="v8-chart-anchor" id="rx-phase-before-biopsy" tabindex="-1" style="--anchor-top:2%"></span>
     <span class="v8-chart-anchor" id="rx-phase-after-biopsy" tabindex="-1" style="--anchor-top:3.2%"></span>
-    <span class="v8-chart-anchor" id="rx-phase-drug-choice" tabindex="-1" style="--anchor-top:28.8%"></span>
-    <span class="v8-chart-anchor" id="rx-phase-combinations" tabindex="-1" style="--anchor-top:73.8%"></span>
-    <svg role="group" aria-labelledby="rx-supplied-title" viewBox="0 0 1380 690" xmlns="http://www.w3.org/2000/svg">
+    <span class="v8-chart-anchor" id="rx-phase-drug-choice" tabindex="-1" style="--anchor-top:27.8%"></span>
+    <span class="v8-chart-anchor" id="rx-phase-combinations" tabindex="-1" style="--anchor-top:77.9%"></span>
+    <svg role="group" aria-labelledby="rx-supplied-title" viewBox="0 0 1380 655" xmlns="http://www.w3.org/2000/svg">
       <title id="rx-supplied-title">IgAN treatment decisions after initial assessment</title>
       <defs>
         <marker id="rx-supplied-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -295,250 +296,252 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <!-- =================================================================== -->
       <!-- TOP EYEBROW                                                         -->
       <!-- =================================================================== -->
-      <text x="6" y="16" fill="#475569" font-size="11.5" font-weight="700">Suspected IgAN · Hematuria or proteinuria</text>
+      <text x="6" y="15" fill="#475569" font-size="11.5" font-weight="700">Suspected IgAN · Hematuria or proteinuria</text>
 
       <!-- =================================================================== -->
-      <!-- STAGE 1: COMPACT PRE-BIOPSY TRIAGE (x=6..316, y=26..172)            -->
+      <!-- STAGE 1: ULTRA-COMPACT PRE-BIOPSY MEDICATION TRIAGE (y=24..128)     -->
       <!-- =================================================================== -->
-      <rect x="6" y="26" width="310" height="146" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-      <text x="18" y="45" fill="#0f172a" font-size="12.5" font-weight="800">Rapid eGFR drop? <tspan font-size="10" font-weight="600" fill="#64748b">(&ge;50% in &le;3 mos)</tspan></text>
-      <line x1="18" y1="53" x2="304" y2="53" stroke="#e2e8f0" stroke-width="1" />
+      <rect x="6" y="24" width="320" height="104" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="18" y="42" fill="#0f172a" font-size="12" font-weight="800">Rapid eGFR drop? <tspan font-size="10" font-weight="600" fill="#64748b">(&ge;50% in &le;3 mos)</tspan></text>
+      <line x1="18" y1="49" x2="314" y2="49" stroke="#e2e8f0" stroke-width="1" />
 
-      <!-- YES Row -->
-      <text x="18" y="70" fill="#1d4ed8" font-size="10" font-weight="800">YES</text>
-      <text x="46" y="70" fill="#0f172a" font-size="11" font-weight="700">Urgent evaluation</text>
-      <text x="46" y="84" fill="#334155" font-size="10.5">If rapidly progressive IgAN confirmed:</text>
-      <text x="46" y="98" fill="#0f172a" font-size="10.5" font-weight="800">Systemic glucocorticoid + cyclophosphamide</text>
+      <!-- YES Row (Medication only) -->
+      <text x="18" y="63" fill="#1d4ed8" font-size="10" font-weight="800">YES</text>
+      <text x="46" y="63" fill="#334155" font-size="10">If rapidly progressive IgAN is confirmed:</text>
+      <text x="46" y="76" fill="#0f172a" font-size="11" font-weight="700">Systemic glucocorticoid + cyclophosphamide</text>
 
-      <line x1="18" y1="108" x2="304" y2="108" stroke="#e2e8f0" stroke-width="1" />
+      <line x1="18" y1="82" x2="314" y2="82" stroke="#e2e8f0" stroke-width="1" />
 
-      <!-- NO Row -->
-      <text x="18" y="124" fill="#1d4ed8" font-size="10" font-weight="800">NO</text>
-      <text x="46" y="124" fill="#0f172a" font-size="11" font-weight="700">Outpatient workup</text>
-      <text x="46" y="138" fill="#334155" font-size="10.5">ACE inhibitor or ARB &plusmn; SGLT2 inhibitor</text>
-      <text x="46" y="152" fill="#64748b" font-size="10">while awaiting biopsy confirmation</text>
+      <!-- NO Row (Medication only) -->
+      <text x="18" y="95" fill="#1d4ed8" font-size="10" font-weight="800">NO</text>
+      <text x="46" y="95" fill="#0f172a" font-size="11" font-weight="700">ACE inhibitor or ARB &plusmn; SGLT2 inhibitor</text>
+      <text x="46" y="110" fill="#64748b" font-size="10">while awaiting biopsy</text>
 
       <!-- =================================================================== -->
-      <!-- HORIZONTAL CONNECTOR: PRE-BIOPSY -> POST-BIOPSY (COMPACT HUB)       -->
+      <!-- HORIZONTAL CONNECTOR: PRE-BIOPSY -> POST-BIOPSY                     -->
       <!-- =================================================================== -->
-      <line x1="316" y1="56" x2="544" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#rx-supplied-arr-blue)" />
-      <rect x="392" y="42" width="74" height="16" rx="3" fill="#ffffff" />
-      <text x="429" y="53" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800">BIOPSY</text>
+      <line x1="326" y1="50" x2="544" y2="50" stroke="#1d4ed8" stroke-width="2" marker-end="url(#rx-supplied-arr-blue)" />
+      <rect x="398" y="37" width="72" height="15" rx="3" fill="#ffffff" />
+      <text x="434" y="48" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="800">BIOPSY</text>
 
       <!-- =================================================================== -->
-      <!-- STAGE 2 HEADER: TIGHT, PROPORTIONAL BOX (x=550..1110, width=560)    -->
+      <!-- STAGE 2 HEADER: COMPACT BOX (x=550..1110, y=24..74)                 -->
       <!-- =================================================================== -->
-      <rect x="550" y="26" width="560" height="60" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-      <text x="830" y="51" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="800">Treatment After Biopsy-Confirmed IgAN</text>
-      <text x="830" y="70" text-anchor="middle" fill="#475569" font-size="12">Assess progression risk using proteinuria and eGFR.</text>
+      <rect x="550" y="24" width="560" height="50" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="830" y="45" text-anchor="middle" fill="#0f172a" font-size="14.5" font-weight="800">Treatment After Biopsy-Confirmed IgAN</text>
+      <text x="830" y="62" text-anchor="middle" fill="#475569" font-size="11.5">Assess progression risk using proteinuria and eGFR.</text>
 
-      <!-- Split Arrows from Stage 2 Header (x=830) to Diamond (x=645) & Box (x=1140) -->
-      <line x1="830" y1="86" x2="830" y2="97" stroke="#475569" stroke-width="1.6" />
-      <line x1="645" y1="97" x2="1140" y2="97" stroke="#475569" stroke-width="1.6" />
-      <line x1="645" y1="97" x2="645" y2="106" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="1140" y1="97" x2="1140" y2="110" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-
-      <!-- =================================================================== -->
-      <!-- DIAMOND 1: >= 0.5 g/day (centered at x=645, y=125..225)             -->
-      <!-- =================================================================== -->
-      <polygon points="645,109 783,141 645,173 507,141" fill="#ffffff" stroke="#334155" stroke-width="2" />
-      <text x="645" y="137" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">&ge;0.5 g/day (or equivalent)</text>
-      <text x="645" y="152" text-anchor="middle" fill="#475569" font-size="11.5">Which treatment target fits?</text>
+      <!-- Split Arrows from Stage 2 Header (y=74) -->
+      <line x1="830" y1="74" x2="830" y2="88" stroke="#475569" stroke-width="1.5" />
+      <line x1="645" y1="88" x2="1140" y2="88" stroke="#475569" stroke-width="1.5" />
+      <line x1="645" y1="88" x2="645" y2="101" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="1140" y1="88" x2="1140" y2="103" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
 
       <!-- =================================================================== -->
-      <!-- RIGHT BOX: < 0.5 g/day (TIGHT FIT: x=980..1300, y=129..221)         -->
+      <!-- MINI DIAMOND 1: >= 0.5 g/day (centered at x=645, height=44px)       -->
       <!-- =================================================================== -->
-      <rect x="980" y="113" width="320" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-      <text x="1000" y="140" fill="#0f172a" font-size="13.5" font-weight="800">&lt;0.5 g/day with stable eGFR</text>
-      <text x="1000" y="160" fill="#334155" font-size="12">Continue kidney protection and monitoring.</text>
-      <text x="1000" y="179" fill="#64748b" font-size="11.5">Reassess if eGFR falls.</text>
+      <polygon points="645,103 775,125 645,147 515,125" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+      <text x="645" y="123" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">&ge;0.5 g/day (or equiv.)</text>
+      <text x="645" y="135" text-anchor="middle" fill="#475569" font-size="9.5">Which treatment target?</text>
 
       <!-- =================================================================== -->
-      <!-- DISTRIBUTOR ARROWS FROM >= 0.5 g/day DIAMOND TO TWO TARGETS         -->
+      <!-- RIGHT BOX: < 0.5 g/day (COMPACT: y=105..155, height=50px)           -->
       <!-- =================================================================== -->
-      <line x1="645" y1="173" x2="645" y2="185" stroke="#475569" stroke-width="1.8" />
-      <line x1="226" y1="185" x2="922" y2="185" stroke="#475569" stroke-width="1.8" />
-      <line x1="226" y1="185" x2="226" y2="196" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="922" y1="185" x2="922" y2="196" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-supplied-arr-slate)" />
+      <rect x="980" y="105" width="320" height="52" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="994" y="124" fill="#0f172a" font-size="12.5" font-weight="800">&lt;0.5 g/day with stable eGFR</text>
+      <text x="994" y="141" fill="#334155" font-size="11">Continue kidney protection &amp; monitoring; reassess if eGFR falls.</text>
 
       <!-- =================================================================== -->
-      <!-- LEFT TARGET DIAMOND: ENDOTHELIN PATHWAY (centered at x=226)         -->
+      <!-- DISTRIBUTOR ARROWS FROM MINI DIAMOND 1 TO TWO TARGETS               -->
       <!-- =================================================================== -->
-      <polygon points="226,199 359,230 226,261 93,230" fill="#ffffff" stroke="#334155" stroke-width="2" />
-      <text x="226" y="226" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Endothelin pathway</text>
-      <text x="226" y="241" text-anchor="middle" fill="#475569" font-size="11.5">Replace ACE inhibitor or ARB?</text>
+      <line x1="645" y1="147" x2="645" y2="164" stroke="#475569" stroke-width="1.5" />
+      <line x1="226" y1="164" x2="922" y2="164" stroke="#475569" stroke-width="1.5" />
+      <line x1="226" y1="164" x2="226" y2="180" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="922" y1="164" x2="922" y2="180" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+
+      <!-- =================================================================== -->
+      <!-- MINI LEFT TARGET DIAMOND: ENDOTHELIN PATHWAY (height=44px)          -->
+      <!-- =================================================================== -->
+      <polygon points="226,182 356,204 226,226 96,204" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+      <text x="226" y="202" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Endothelin pathway</text>
+      <text x="226" y="214" text-anchor="middle" fill="#475569" font-size="9.5">Replace ACEi or ARB?</text>
 
       <!-- Split Arrows to Card 1 (x=112) & Card 2 (x=340) -->
-      <line x1="226" y1="261" x2="226" y2="270" stroke="#475569" stroke-width="1.6" />
-      <line x1="112" y1="270" x2="340" y2="270" stroke="#475569" stroke-width="1.6" />
-      <line x1="112" y1="270" x2="112" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="340" y1="270" x2="340" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="226" y1="226" x2="226" y2="240" stroke="#475569" stroke-width="1.5" />
+      <line x1="112" y1="240" x2="340" y2="240" stroke="#475569" stroke-width="1.5" />
+      <line x1="112" y1="240" x2="112" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="340" y1="240" x2="340" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
 
-      <rect x="34" y="275" width="156" height="15" rx="3" fill="#ffffff" />
-      <text x="112" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Replace ACE inhibitor / ARB</text>
+      <rect x="34" y="245" width="156" height="14" rx="3" fill="#ffffff" />
+      <text x="112" y="255" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Replace ACE inhibitor / ARB</text>
 
-      <rect x="268" y="275" width="144" height="15" rx="3" fill="#ffffff" />
-      <text x="340" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Keep ACE inhibitor / ARB</text>
+      <rect x="268" y="245" width="144" height="14" rx="3" fill="#ffffff" />
+      <text x="340" y="255" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Keep ACE inhibitor / ARB</text>
 
       <!-- =================================================================== -->
-      <!-- RIGHT TARGET DIAMOND: IMMUNE OR COMPLEMENT (centered at x=922)      -->
+      <!-- MINI RIGHT TARGET DIAMOND: IMMUNE OR COMPLEMENT (height=44px)       -->
       <!-- =================================================================== -->
-      <polygon points="922,199 1063,230 922,261 781,230" fill="#ffffff" stroke="#334155" stroke-width="2" />
-      <text x="922" y="226" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Immune or complement</text>
-      <text x="922" y="241" text-anchor="middle" fill="#475569" font-size="11.5">Consider a 9-month steroid course?</text>
+      <polygon points="922,182 1056,204 922,226 788,204" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+      <text x="922" y="202" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Immune or complement</text>
+      <text x="922" y="214" text-anchor="middle" fill="#475569" font-size="9.5">9-mo steroid course?</text>
 
       <!-- 4-Way Split Arrows to Cards 3 (580), 4 (808), 5 (1036), 6 (1264) -->
-      <line x1="922" y1="261" x2="922" y2="270" stroke="#475569" stroke-width="1.6" />
-      <line x1="580" y1="270" x2="1264" y2="270" stroke="#475569" stroke-width="1.6" />
+      <line x1="922" y1="226" x2="922" y2="240" stroke="#475569" stroke-width="1.5" />
+      <line x1="580" y1="240" x2="1264" y2="240" stroke="#475569" stroke-width="1.5" />
 
-      <line x1="580" y1="270" x2="580" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="808" y1="270" x2="808" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="1036" y1="270" x2="1036" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="1264" y1="270" x2="1264" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="580" y1="240" x2="580" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="808" y1="240" x2="808" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="1036" y1="240" x2="1036" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="1264" y1="240" x2="1264" y2="270" stroke="#475569" stroke-width="1.5" marker-end="url(#rx-supplied-arr-slate)" />
 
-      <rect x="510" y="275" width="140" height="15" rx="3" fill="#ffffff" />
-      <text x="580" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">9-month steroid course</text>
+      <rect x="510" y="245" width="140" height="14" rx="3" fill="#ffffff" />
+      <text x="580" y="255" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">9-month steroid course</text>
 
-      <rect x="762" y="275" width="92" height="15" rx="3" fill="#ffffff" />
-      <text x="808" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">BAFF + APRIL</text>
+      <rect x="762" y="245" width="92" height="14" rx="3" fill="#ffffff" />
+      <text x="808" y="255" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">BAFF + APRIL</text>
 
-      <rect x="1008" y="275" width="56" height="15" rx="3" fill="#ffffff" />
-      <text x="1036" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">APRIL</text>
+      <rect x="1008" y="245" width="56" height="14" rx="3" fill="#ffffff" />
+      <text x="1036" y="255" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">APRIL</text>
 
-      <rect x="1196" y="275" width="136" height="15" rx="3" fill="#ffffff" />
-      <text x="1264" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Complement factor B</text>
+      <rect x="1196" y="245" width="136" height="14" rx="3" fill="#ffffff" />
+      <text x="1264" y="255" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Complement factor B</text>
 
       <!-- =================================================================== -->
-      <!-- 6 COMPACT, PROPORTIONAL DRUG CARDS (y=442..624, height=182px)       -->
+      <!-- 6 PROMINENT DRUG CARDS (y=274..492, height=218px — MORE TEXT FOCUS) -->
       <!-- =================================================================== -->
 
-      <g transform="translate(0 -135)">
       <!-- CARD 1: FILSPARI -->
       <g data-cascade-drug="Filspari">
-      <rect x="4" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" />
-      <path d="M 4 450 Q 4 442 12 442 L 212 442 Q 220 442 220 450 L 220 446 L 4 446 Z" fill="#881337" />
-      <text x="16" y="465" fill="#881337" font-size="13" font-weight="800">FILSPARI</text>
-      <text x="208" y="465" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">~$119k/yr</text>
-      <text x="16" y="483" fill="#0f172a" font-size="11" font-weight="700">Class <tspan font-weight="400" fill="#334155">Dual ETA / AT1 antagonist</tspan></text>
-      <text x="16" y="499" fill="#0f172a" font-size="11" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, once daily</tspan></text>
-      <line x1="16" y1="509" x2="208" y2="509" stroke="#f1f5f9" stroke-width="1" />
-      <text x="16" y="525" fill="#334155" font-size="11">• Replaces ACEi/ARB; keep SGLT2i</text>
-      <text x="24" y="539" fill="#334155" font-size="11">when appropriate.</text>
-      <text x="16" y="557" fill="#334155" font-size="11">• REMS required: liver tests at</text>
-      <text x="24" y="571" fill="#334155" font-size="11">baseline &amp; q3m; monitor BP.</text>
-
+      <rect x="4" y="274" width="216" height="218" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" />
+      <path d="M 4 282 Q 4 274 12 274 L 212 274 Q 220 274 220 282 L 220 278 L 4 278 Z" fill="#881337" />
+      <text x="16" y="298" fill="#881337" font-size="14" font-weight="800">FILSPARI</text>
+      <text x="208" y="298" text-anchor="end" fill="#475569" font-size="11" font-weight="700">~$119k/yr</text>
+      <text x="16" y="318" fill="#0f172a" font-size="11.5" font-weight="700">Class <tspan font-weight="400" fill="#334155">Dual ETA / AT1 antagonist</tspan></text>
+      <text x="16" y="335" fill="#0f172a" font-size="11.5" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, once daily</tspan></text>
+      <line x1="16" y1="346" x2="208" y2="346" stroke="#f1f5f9" stroke-width="1" />
+      <text x="16" y="364" fill="#1e293b" font-size="11.5">• Replaces ACE inhibitor or</text>
+      <text x="24" y="379" fill="#1e293b" font-size="11.5">ARB. Continue SGLT2i when</text>
+      <text x="24" y="394" fill="#1e293b" font-size="11.5">appropriate.</text>
+      <text x="16" y="414" fill="#1e293b" font-size="11.5">• REMS required. Liver tests</text>
+      <text x="24" y="429" fill="#1e293b" font-size="11.5">at baseline &amp; every 3 mos.</text>
+      <text x="24" y="444" fill="#1e293b" font-size="11.5">Monitor blood pressure.</text>
       </g>
+
       <!-- CARD 2: VANRAFIA -->
       <g data-cascade-drug="Vanrafia">
-      <rect x="232" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#f472b6" stroke-width="1.8" />
-      <path d="M 232 450 Q 232 442 240 442 L 440 442 Q 448 442 448 450 L 448 446 L 232 446 Z" fill="#be185d" />
-      <text x="244" y="465" fill="#9d174d" font-size="13" font-weight="800">VANRAFIA</text>
-      <text x="436" y="465" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">~$163k/yr</text>
-      <text x="244" y="483" fill="#0f172a" font-size="11" font-weight="700">Class <tspan font-weight="400" fill="#334155">Selective ETA antagonist</tspan></text>
-      <text x="244" y="499" fill="#0f172a" font-size="11" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, once daily</tspan></text>
-      <line x1="244" y1="509" x2="436" y2="509" stroke="#f1f5f9" stroke-width="1" />
-      <text x="244" y="525" fill="#334155" font-size="11">• Studied on stable ACEi or ARB.</text>
-      <text x="244" y="544" fill="#334155" font-size="11">• No REMS; baseline liver labs;</text>
-      <text x="252" y="558" fill="#334155" font-size="11">monitor edema &amp; anemia.</text>
-
+      <rect x="232" y="274" width="216" height="218" rx="10" fill="#ffffff" stroke="#f472b6" stroke-width="1.8" />
+      <path d="M 232 282 Q 232 274 240 274 L 440 274 Q 448 274 448 282 L 448 278 L 232 278 Z" fill="#be185d" />
+      <text x="244" y="298" fill="#9d174d" font-size="14" font-weight="800">VANRAFIA</text>
+      <text x="436" y="298" text-anchor="end" fill="#475569" font-size="11" font-weight="700">~$163k/yr</text>
+      <text x="244" y="318" fill="#0f172a" font-size="11.5" font-weight="700">Class <tspan font-weight="400" fill="#334155">Selective ETA antagonist</tspan></text>
+      <text x="244" y="335" fill="#0f172a" font-size="11.5" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, once daily</tspan></text>
+      <line x1="244" y1="346" x2="436" y2="346" stroke="#f1f5f9" stroke-width="1" />
+      <text x="244" y="364" fill="#1e293b" font-size="11.5">• Studied on stable ACE</text>
+      <text x="252" y="379" fill="#1e293b" font-size="11.5">inhibitor or ARB therapy.</text>
+      <text x="244" y="400" fill="#1e293b" font-size="11.5">• No REMS. Check liver</text>
+      <text x="252" y="415" fill="#1e293b" font-size="11.5">enzymes at baseline.</text>
+      <text x="252" y="430" fill="#1e293b" font-size="11.5">Monitor edema &amp; anemia.</text>
       </g>
+
       <!-- CARD 3: TARPEYO -->
       <g data-cascade-drug="Tarpeyo">
-      <rect x="472" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" />
-      <path d="M 472 450 Q 472 442 480 442 L 680 442 Q 688 442 688 450 L 688 446 L 472 446 Z" fill="#b45309" />
-      <text x="484" y="465" fill="#92400e" font-size="13" font-weight="800">TARPEYO</text>
-      <text x="676" y="465" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">~$181k/yr</text>
-      <text x="484" y="483" fill="#0f172a" font-size="11" font-weight="700">Class <tspan font-weight="400" fill="#334155">Targeted corticosteroid</tspan></text>
-      <text x="484" y="499" fill="#0f172a" font-size="11" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, daily for 9 mos</tspan></text>
-      <line x1="484" y1="509" x2="676" y2="509" stroke="#f1f5f9" stroke-width="1" />
-      <text x="484" y="525" fill="#334155" font-size="11">• A07: recommended after liver</text>
-      <text x="492" y="539" fill="#334155" font-size="11">history deferred Filspari.</text>
-      <text x="484" y="557" fill="#334155" font-size="11">• Review steroid side effects &amp;</text>
-      <text x="492" y="571" fill="#334155" font-size="11">reassess UPCR after 9 mos.</text>
-
+      <rect x="472" y="274" width="216" height="218" rx="10" fill="#ffffff" stroke="#eab308" stroke-width="1.8" />
+      <path d="M 472 282 Q 472 274 480 274 L 680 274 Q 688 274 688 282 L 688 278 L 472 278 Z" fill="#b45309" />
+      <text x="484" y="298" fill="#92400e" font-size="14" font-weight="800">TARPEYO</text>
+      <text x="676" y="298" text-anchor="end" fill="#475569" font-size="11" font-weight="700">~$181k/yr</text>
+      <text x="484" y="318" fill="#0f172a" font-size="11.5" font-weight="700">Class <tspan font-weight="400" fill="#334155">Targeted corticosteroid</tspan></text>
+      <text x="484" y="335" fill="#0f172a" font-size="11.5" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, daily for 9 mos</tspan></text>
+      <line x1="484" y1="346" x2="676" y2="346" stroke="#f1f5f9" stroke-width="1" />
+      <text x="484" y="364" fill="#1e293b" font-size="11.5">• A07 reported Tarpeyo pick</text>
+      <text x="492" y="379" fill="#1e293b" font-size="11.5">after Filspari deferred due</text>
+      <text x="492" y="394" fill="#1e293b" font-size="11.5">to prior liver history.</text>
+      <text x="484" y="414" fill="#1e293b" font-size="11.5">• Review steroid side effects</text>
+      <text x="492" y="429" fill="#1e293b" font-size="11.5">&amp; reassess UPCR at mo 9.</text>
       </g>
+
       <!-- CARD 4: TRUTAKNA -->
       <g data-cascade-drug="Trutakna">
-      <rect x="700" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#a855f7" stroke-width="1.8" />
-      <path d="M 700 450 Q 700 442 708 442 L 908 442 Q 916 442 916 450 L 916 446 L 700 446 Z" fill="#6b21a8" />
-      <text x="712" y="465" fill="#581c87" font-size="13" font-weight="800">TRUTAKNA</text>
-      <text x="904" y="465" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">~$425k/yr</text>
-      <text x="712" y="483" fill="#0f172a" font-size="11" font-weight="700">Class <tspan font-weight="400" fill="#334155">BAFF + APRIL inhibitor</tspan></text>
-      <text x="712" y="499" fill="#0f172a" font-size="11" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Subcutaneous, weekly</tspan></text>
-      <line x1="712" y1="509" x2="904" y2="509" stroke="#f1f5f9" stroke-width="1" />
-      <text x="712" y="525" fill="#334155" font-size="11">• C20: weekly dosing preference;</text>
-      <text x="720" y="539" fill="#334155" font-size="11">C32: bridge program access.</text>
-      <text x="712" y="557" fill="#334155" font-size="11">• Review infection risk &amp; local</text>
-      <text x="720" y="571" fill="#334155" font-size="11">injection-site reactions.</text>
-
+      <rect x="700" y="274" width="216" height="218" rx="10" fill="#ffffff" stroke="#a855f7" stroke-width="1.8" />
+      <path d="M 700 282 Q 700 274 708 274 L 908 274 Q 916 274 916 282 L 916 278 L 700 278 Z" fill="#6b21a8" />
+      <text x="712" y="298" fill="#581c87" font-size="14" font-weight="800">TRUTAKNA</text>
+      <text x="904" y="298" text-anchor="end" fill="#475569" font-size="11" font-weight="700">~$425k/yr</text>
+      <text x="712" y="318" fill="#0f172a" font-size="11.5" font-weight="700">Class <tspan font-weight="400" fill="#334155">BAFF + APRIL inhibitor</tspan></text>
+      <text x="712" y="335" fill="#0f172a" font-size="11.5" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Subcutaneous, weekly</tspan></text>
+      <line x1="712" y1="346" x2="904" y2="346" stroke="#f1f5f9" stroke-width="1" />
+      <text x="712" y="364" fill="#1e293b" font-size="11.5">• C20 reported weekly dosing</text>
+      <text x="720" y="379" fill="#1e293b" font-size="11.5">preference. C32 reported</text>
+      <text x="720" y="394" fill="#1e293b" font-size="11.5">bridge program access.</text>
+      <text x="712" y="414" fill="#1e293b" font-size="11.5">• Review infection risk and</text>
+      <text x="720" y="429" fill="#1e293b" font-size="11.5">injection-site reactions.</text>
       </g>
+
       <!-- CARD 5: VOYXACT -->
       <g data-cascade-drug="Voyxact">
-      <rect x="928" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#312e81" stroke-width="1.8" />
-      <path d="M 928 450 Q 928 442 936 442 L 1136 442 Q 1144 442 1144 450 L 1144 446 L 928 446 Z" fill="#1e1b4b" />
-      <text x="940" y="465" fill="#1e1b4b" font-size="13" font-weight="800">VOYXACT</text>
-      <text x="1132" y="465" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">~$390k/yr</text>
-      <text x="940" y="483" fill="#0f172a" font-size="11" font-weight="700">Class <tspan font-weight="400" fill="#334155">APRIL blocker</tspan></text>
-      <text x="940" y="499" fill="#0f172a" font-size="11" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">SC, every 4 weeks</tspan></text>
-      <line x1="940" y1="509" x2="1132" y2="509" stroke="#f1f5f9" stroke-width="1" />
-      <text x="940" y="525" fill="#334155" font-size="11">• C36: injection-site reaction.</text>
-      <text x="940" y="544" fill="#334155" font-size="11">• Review infection risk &amp; payer</text>
-      <text x="948" y="558" fill="#334155" font-size="11">prior authorization hurdles.</text>
-
+      <rect x="928" y="274" width="216" height="218" rx="10" fill="#ffffff" stroke="#312e81" stroke-width="1.8" />
+      <path d="M 928 282 Q 928 274 936 274 L 1136 274 Q 1144 274 1144 282 L 1144 278 L 928 278 Z" fill="#1e1b4b" />
+      <text x="940" y="298" fill="#1e1b4b" font-size="14" font-weight="800">VOYXACT</text>
+      <text x="1132" y="298" text-anchor="end" fill="#475569" font-size="11" font-weight="700">~$390k/yr</text>
+      <text x="940" y="318" fill="#0f172a" font-size="11.5" font-weight="700">Class <tspan font-weight="400" fill="#334155">APRIL blocker</tspan></text>
+      <text x="940" y="335" fill="#0f172a" font-size="11.5" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">SC, every 4 weeks</tspan></text>
+      <line x1="940" y1="346" x2="1132" y2="346" stroke="#f1f5f9" stroke-width="1" />
+      <text x="940" y="364" fill="#1e293b" font-size="11.5">• C36 reported an injection-</text>
+      <text x="948" y="379" fill="#1e293b" font-size="11.5">site reaction.</text>
+      <text x="940" y="400" fill="#1e293b" font-size="11.5">• Review infection risk and</text>
+      <text x="948" y="415" fill="#1e293b" font-size="11.5">payer access hurdles.</text>
       </g>
+
       <!-- CARD 6: FABHALTA -->
       <g data-cascade-drug="Fabhalta">
-      <rect x="1156" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" />
-      <path d="M 1156 450 Q 1156 442 1164 442 L 1364 442 Q 1372 442 1372 450 L 1372 446 L 1156 446 Z" fill="#9a3412" />
-      <text x="1168" y="465" fill="#9a3412" font-size="13" font-weight="800">FABHALTA</text>
-      <text x="1360" y="465" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">~$550k/yr</text>
-      <text x="1168" y="483" fill="#0f172a" font-size="11" font-weight="700">Class <tspan font-weight="400" fill="#334155">Complement factor B</tspan></text>
-      <text x="1168" y="499" fill="#0f172a" font-size="11" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, twice daily</tspan></text>
-      <line x1="1168" y1="509" x2="1360" y2="509" stroke="#f1f5f9" stroke-width="1" />
-      <text x="1168" y="525" fill="#334155" font-size="11">• REMS required: review</text>
-      <text x="1176" y="539" fill="#334155" font-size="11">vaccination &amp; serious</text>
-      <text x="1176" y="553" fill="#334155" font-size="11">infection risk.</text>
-
+      <rect x="1156" y="274" width="216" height="218" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8" />
+      <path d="M 1156 282 Q 1156 274 1164 274 L 1364 274 Q 1372 274 1372 282 L 1372 278 L 1156 278 Z" fill="#9a3412" />
+      <text x="1168" y="298" fill="#9a3412" font-size="14" font-weight="800">FABHALTA</text>
+      <text x="1360" y="298" text-anchor="end" fill="#475569" font-size="11" font-weight="700">~$550k/yr</text>
+      <text x="1168" y="318" fill="#0f172a" font-size="11.5" font-weight="700">Class <tspan font-weight="400" fill="#334155">Complement factor B</tspan></text>
+      <text x="1168" y="335" fill="#0f172a" font-size="11.5" font-weight="700">Dosing <tspan font-weight="400" fill="#334155">Oral, twice daily</tspan></text>
+      <line x1="1168" y1="346" x2="1360" y2="346" stroke="#f1f5f9" stroke-width="1" />
+      <text x="1168" y="364" fill="#1e293b" font-size="11.5">• REMS required. Review</text>
+      <text x="1176" y="379" fill="#1e293b" font-size="11.5">vaccination and serious</text>
+      <text x="1176" y="394" fill="#1e293b" font-size="11.5">infection risk.</text>
       </g>
-      <!-- =================================================================== -->
-      <!-- TREATMENT COMBINATIONS SECTION (y=646..815)                         -->
-      <!-- =================================================================== -->
-      <line x1="4" y1="644" x2="1374" y2="644" stroke="#e2e8f0" stroke-width="1.5" />
-      <text x="6" y="666" fill="#0f172a" font-size="14" font-weight="800">Treatment combinations</text>
 
-      <!-- Row 1 -->
+      <!-- =================================================================== -->
+      <!-- TREATMENT COMBINATIONS — PROPERLY SIZED BOXES (ZERO OVERLAP)        -->
+      <!-- =================================================================== -->
+      <line x1="4" y1="510" x2="1374" y2="510" stroke="#e2e8f0" stroke-width="1.5" />
+      <text x="6" y="532" fill="#0f172a" font-size="14" font-weight="800">Treatment combinations</text>
+
+      <!-- Row 1: Width 192px so "REPORTED" + "Filspari + Tarpeyo" fit cleanly -->
       <g class="v8-supplied-combo" role="button" tabindex="0" aria-pressed="false" data-highlight-drugs="Filspari Tarpeyo">
-      <rect x="6" y="676" width="310" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-      <text x="16" y="688" fill="#1e40af" font-size="8.5" font-weight="800">REPORTED USE</text>
-      <text x="16" y="700" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Tarpeyo</text>
+      <rect x="6" y="542" width="192" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <text x="14" y="558" fill="#1e40af" font-size="8.5" font-weight="800" letter-spacing="0.03em">REPORTED</text>
+      <text x="72" y="558" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Tarpeyo</text>
       </g>
 
-      <!-- Row 2 -->
+      <!-- Row 2: Width 202px + arrow starting at x=214 -->
       <g class="v8-supplied-combo" role="button" tabindex="0" aria-pressed="false" data-highlight-drugs="Filspari Trutakna">
-      <rect x="6" y="712" width="310" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-      <text x="16" y="724" fill="#1e40af" font-size="8.5" font-weight="800">PROPOSED</text>
-      <text x="16" y="736" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Trutakna</text>
+      <rect x="6" y="571" width="202" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <text x="14" y="587" fill="#1e40af" font-size="8.5" font-weight="800" letter-spacing="0.03em">PROPOSED</text>
+      <text x="72" y="587" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Trutakna</text>
       </g>
-      <line x1="322" y1="727" x2="352" y2="727" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#rx-supplied-arr-blue)" />
-      <text x="362" y="731" fill="#334155" font-size="11.5">A patient attributed the proposed add-on to the clinician's preference for weekly dosing.</text>
+      <line x1="214" y1="583" x2="242" y2="583" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#rx-supplied-arr-blue)" />
+      <text x="250" y="587" fill="#334155" font-size="11.5">A patient attributed the proposed add-on to the clinician's preference for weekly dosing.</text>
 
-      <!-- Row 3 -->
+      <!-- Row 3: Width 194px -->
       <g class="v8-supplied-combo" role="button" tabindex="0" aria-pressed="false" data-highlight-drugs="Filspari Voyxact">
-      <rect x="6" y="748" width="310" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-      <text x="16" y="760" fill="#1e40af" font-size="8.5" font-weight="800">REPORTED USE</text>
-      <text x="16" y="772" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Voyxact</text>
+      <rect x="6" y="600" width="194" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      <text x="14" y="616" fill="#1e40af" font-size="8.5" font-weight="800" letter-spacing="0.03em">REPORTED</text>
+      <text x="72" y="616" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Voyxact</text>
       </g>
 
-      <!-- Row 4 -->
+      <!-- Row 4: Width 276px + arrow starting at x=288 -->
       <g class="v8-supplied-combo" role="button" tabindex="0" aria-pressed="false" data-highlight-drugs="Filspari Voyxact Fabhalta">
-      <rect x="6" y="784" width="310" height="30" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" />
-      <text x="16" y="796" fill="#1e40af" font-size="8.5" font-weight="800">ACCESS ONLY</text>
-      <text x="16" y="808" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Voyxact + Fabhalta</text>
+      <rect x="6" y="629" width="276" height="24" rx="5" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" />
+      <text x="14" y="645" fill="#1e40af" font-size="8.5" font-weight="800" letter-spacing="0.03em">ACCESS ONLY</text>
+      <text x="86" y="645" fill="#0f172a" font-size="11.5" font-weight="800">Filspari + Voyxact + Fabhalta</text>
       </g>
-      <line x1="322" y1="799" x2="352" y2="799" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#rx-supplied-arr-blue)" />
-      <text x="362" y="803" fill="#334155" font-size="11.5">The patient said the nephrologist considered adding Fabhalta to help slow progressive kidney scarring.</text>
+      <line x1="288" y1="641" x2="316" y2="641" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#rx-supplied-arr-blue)" />
+      <text x="324" y="645" fill="#334155" font-size="11.5">The patient said the nephrologist considered adding Fabhalta to help slow progressive kidney scarring.</text>
 
-      </g>
     </svg>
   </div>
 </div>
