@@ -853,8 +853,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-target-flow {
   --flow-wire:var(--v8-64748b);
   --risk-x:calc(clamp(245px,27%,330px) + 34px + (100% - clamp(245px,27%,330px) - 34px) * .25 - 3px);
-  --endothelin-x:calc((100% - 18px) * .16);
-  --immune-x:calc(100% - (100% - 18px) * .34);
+  --endothelin-x:calc((100% / 3 - 9px) / 2);
+  --immune-x:calc(100% - (100% - 18px - (100% / 3 - 9px)) / 2);
 }
 .rx-v8 .v8-decision-diamond {
   position:relative;isolation:isolate;display:grid;place-content:center;gap:2px;
@@ -886,17 +886,24 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   content:"";position:absolute;left:-4px;top:100%;
   border:4px solid transparent;border-bottom:0;border-top-color:var(--flow-wire);
 }
-.rx-v8 .v8-pathway-grid {display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:18px}
+.rx-v8 .v8-pathway-grid {
+  display:grid;grid-template-columns:minmax(0,calc(100% / 3 - 9px)) minmax(0,1fr);gap:0 18px;
+}
+@container (min-width:901px) {
+  .rx-v8 .v8-pathway {display:grid;grid-template-rows:subgrid;grid-row:span 2}
+}
 .rx-v8 .v8-pathway {min-width:0}
 .rx-v8 .v8-drug-fan {
   position:relative;display:grid;gap:9px;padding-top:23px;
 }
 .rx-v8 .v8-endothelin-fan {grid-template-columns:repeat(2,minmax(0,1fr))}
-.rx-v8 .v8-immune-fan {grid-template-columns:minmax(0,0.8fr) repeat(3,minmax(0,1.067fr))}
+.rx-v8 .v8-immune-fan {grid-template-columns:repeat(4,minmax(0,1fr))}
 .rx-v8 .v8-drug-fan::before {
   content:"";position:absolute;top:0;left:50%;height:9px;border-left:1px solid var(--flow-wire);
 }
-.rx-v8 .v8-drug-destination {min-width:0;position:relative}
+.rx-v8 .v8-drug-destination {
+  min-width:0;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);
+}
 .rx-v8 .v8-drug-destination::before {
   content:"";position:absolute;left:-4.5px;right:-4.5px;top:-15px;border-top:1px solid var(--flow-wire);
 }
@@ -1304,7 +1311,11 @@ function setupPrescribingCascade(root) {
     const tracks = new Map(cards.map(({name}, index) => [name, bounds.width * (.075 + index * .095)]));
     const rows = cases.map(({card, inputs, status}) => {
       const box = card.getBoundingClientRect();
-      return {inputs, status, x:box.left - bounds.left, y:box.top + box.height / 2 - bounds.top};
+      return {
+        inputs, status, x:box.left - bounds.left, right:box.right - bounds.left,
+        top:box.top - bounds.top, bottom:box.bottom - bounds.top,
+        y:box.top + box.height / 2 - bounds.top
+      };
     });
     for (const [index, {name, card}] of cards.entries()) {
       const endpoints = rows.filter(row => row.inputs.includes(name));
@@ -1315,7 +1326,17 @@ function setupPrescribingCascade(root) {
       const track = tracks.get(name);
       const elbow = top + 7 + index * 5;
       const end = endpoints[endpoints.length - 1].y;
-      add('path', {class:'v8-cascade-stem', d:'M '+x+' '+y+' V '+elbow+' H '+track+' V '+end});
+      add('path', {class:'v8-cascade-stem', d:'M '+x+' '+y+' V '+elbow+' H '+track});
+      let from = elbow;
+      for (const row of rows) {
+        if (track < row.x - 2 || track > row.right + 2 || row.bottom < from || row.top > end) continue;
+        const stop = Math.min(end, row.top - 2);
+        if (stop > from) {
+          add('path', {class:'v8-cascade-stem', d:'M '+track+' '+from+' V '+stop});
+        }
+        from = Math.max(from, row.bottom + 2);
+      }
+      if (end > from) add('path', {class:'v8-cascade-stem', d:'M '+track+' '+from+' V '+end});
     }
     for (const row of rows) {
       const xs = row.inputs.map(name => tracks.get(name));
