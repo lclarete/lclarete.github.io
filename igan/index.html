@@ -1297,7 +1297,6 @@ function setupPrescribingCascade(root) {
     const active = rows[cases.indexOf(selected)];
     for (const [index, {name, card}] of cards.entries()) {
       if (!active.inputs.includes(name)) continue;
-      if (!endpoints.length) continue;
       const box = card.getBoundingClientRect();
       const x = box.left + box.width / 2 - bounds.left;
       const y = box.bottom - bounds.top;
