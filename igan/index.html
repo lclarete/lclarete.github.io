@@ -802,11 +802,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-overview {
   --flow-gap:22px;
   --flow-wire:var(--v8-64748b);
-  display:grid;grid-template-columns:minmax(0,1fr) var(--biopsy-track) minmax(0,1.12fr);
+  display:grid;grid-template-columns:var(--workup-track) minmax(0,1fr);
   gap:var(--flow-gap);align-items:stretch;
 }
 .rx-v8 .v8-overview-row {min-width:0}
 .rx-v8 #rx-phase-after-biopsy {display:flex;flex-direction:column}
+.rx-v8 #rx-phase-after-biopsy > .v8-overview-step {text-align:center}
 .rx-v8 #rx-phase-after-biopsy > .v8-overview-branches {flex:1}
 .rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch {
   display:grid;align-content:start;gap:3px;padding:8px 9px;
@@ -855,19 +856,23 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
 .rx-v8 .canvas {
   max-width:none;
-  --biopsy-track:clamp(128px,17.2%,190px);
-  --risk-center:calc(100% - (100% - var(--biopsy-track) - 44px) * .396226415 - 2.5px);
+  --workup-track:clamp(230px,27%,355px);
+  --risk-center:calc(var(--workup-track) + 22px + (100% - var(--workup-track) - 22px) * .25 - 2.5px);
   --target-left:calc((100% - 18px) * .186363636);
   --target-right:calc(100% - (100% - 18px) * .313636364);
   --target-line:var(--v8-64748b);
 }
-.rx-v8 .v8-target-fork {height:28px;position:relative;color:var(--target-line)}
+.rx-v8 .v8-target-fork {height:30px;position:relative;color:var(--target-line)}
 .rx-v8 .v8-target-fork::before {
-  content:"";position:absolute;top:0;left:var(--target-left);right:calc(100% - var(--risk-center));height:11px;
-  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  content:"";position:absolute;left:var(--target-left);right:calc(100% - var(--target-right));
+  top:12px;border-top:1px solid currentColor;
+}
+.rx-v8 .v8-target-fork::after {
+  content:"";position:absolute;top:0;left:var(--risk-center);height:13px;
+  border-left:1px solid currentColor;
 }
 .rx-v8 .v8-target-fork span {
-  position:absolute;top:11px;height:12px;border-left:1px solid currentColor;
+  position:absolute;top:12px;height:11px;border-left:1px solid currentColor;
 }
 .rx-v8 .v8-target-fork span:first-child {left:var(--target-left)}
 .rx-v8 .v8-target-fork span:last-child {left:var(--target-right)}
@@ -879,7 +884,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-target-label {margin:0 0 5px;text-align:center;font-size:12px}
 @container (max-width:1230px) {
   .rx-v8 .v8-target-fork {height:13px}
-  .rx-v8 .v8-target-fork::before {left:0}
+  .rx-v8 .v8-target-fork::before {left:0;right:calc(100% - var(--risk-center))}
   .rx-v8 .v8-target-fork span {display:none}
   .rx-v8 .v8-target-flow > .split-tier2 {
     grid-template-columns:minmax(0,1fr);gap:14px;position:relative;padding-left:15px;
@@ -923,16 +928,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
           </div>
         </div>
-        <div class="v8-overview-row">
-          <div class="v8-overview-step">
-            <strong>Diagnostic renal biopsy</strong>
-            <small>Confirm IgAN. Record MEST-C and baseline UPCR and eGFR.</small>
-          </div>
-        </div>
         <div class="v8-overview-row" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
           <div class="v8-overview-step">
-            <strong>Post-biopsy proteinuria</strong>
-            <small>Review progression risk using proteinuria and eGFR.</small>
+            <strong>Treatment After Biopsy-Confirmed IgAN</strong>
+            <small>Assess progression risk using proteinuria and eGFR.</small>
           </div>
           <div class="v8-overview-branches">
             <div class="v8-overview-branch">
