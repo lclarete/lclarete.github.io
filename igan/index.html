@@ -735,9 +735,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .cost-bar {flex-wrap:wrap}
 .rx-v8 [id^="rx-phase-"] {scroll-margin-top:24px}
 .rx-v8 .v8-source {font-size:12px;color:var(--text-muted);margin-top:9px}
-.rx-v8 .v8-stacked-label {display:none}
 @container (max-width:1230px) {
-  .rx-v8 .v8-stacked-label {display:block;margin-bottom:6px;font-size:13px}
   .rx-v8 #rx-phase-drug-choice > .split-tier2 {grid-template-columns:1fr;gap:20px}
   .rx-v8 #rx-phase-drug-choice > .connector-svg:not(.tall) {display:none}
   .rx-v8 #rx-phase-drug-choice > .split-tier2 > .branch-col + .branch-col {border-top:1px solid var(--border-base);padding-top:14px}
@@ -783,7 +781,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-mobile-label {display:none}
 .rx-v8 ul.pro-con-list {padding:0;list-style:none}
 @container (max-width:1230px) {
-  .rx-v8 .v8-wire.v8-drug-root,.rx-v8 .v8-drug-merge {display:none}
+  .rx-v8 .v8-drug-merge {display:none}
   .rx-v8 #rx-phase-drug-choice .combo-section {margin-top:14px}
 }
 @container (max-width:850px) {
@@ -856,44 +854,46 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 }
 
 .rx-v8 .canvas {
+  max-width:none;
   --biopsy-track:clamp(128px,17.2%,190px);
   --risk-center:calc(100% - (100% - var(--biopsy-track) - 44px) * .396226415 - 2.5px);
+  --target-left:calc((100% - 18px) * .186363636);
+  --target-right:calc(100% - (100% - 18px) * .313636364);
+  --target-line:var(--v8-64748b);
 }
-.rx-v8 .v8-assessment-flow,.rx-v8 .v8-target-flow {max-width:1120px;margin-inline:auto}
-.rx-v8 .v8-risk-wire {
-  height:29px;position:relative;color:var(--v8-64748b);
-}
-.rx-v8 .v8-risk-wire::before {
-  content:"";position:absolute;top:0;left:50%;right:calc(100% - var(--risk-center));height:12px;
+.rx-v8 .v8-target-fork {height:28px;position:relative;color:var(--target-line)}
+.rx-v8 .v8-target-fork::before {
+  content:"";position:absolute;top:0;left:var(--target-left);right:calc(100% - var(--risk-center));height:11px;
   border-right:1px solid currentColor;border-bottom:1px solid currentColor;
 }
-.rx-v8 .v8-risk-wire::after {
-  content:"";position:absolute;top:12px;left:50%;height:16px;border-left:1px solid currentColor;
+.rx-v8 .v8-target-fork span {
+  position:absolute;top:11px;height:12px;border-left:1px solid currentColor;
 }
-.rx-v8 .v8-risk-wire {background:linear-gradient(135deg,transparent 50%,var(--v8-64748b) 51%) calc(50% - 2px) bottom / 4px 4px no-repeat,linear-gradient(225deg,transparent 50%,var(--v8-64748b) 51%) calc(50% + 2px) bottom / 4px 4px no-repeat}
+.rx-v8 .v8-target-fork span:first-child {left:var(--target-left)}
+.rx-v8 .v8-target-fork span:last-child {left:var(--target-right)}
+.rx-v8 .v8-target-fork span::after {
+  content:"";position:absolute;top:100%;left:-4px;border:4px solid transparent;
+  border-bottom:0;border-top-color:currentColor;
+}
+.rx-v8 .v8-target-flow > .split-tier2 {margin-top:0}
+.rx-v8 .v8-target-label {margin:0 0 5px;text-align:center;font-size:12px}
 @container (max-width:1230px) {
+  .rx-v8 .v8-target-fork {height:13px}
+  .rx-v8 .v8-target-fork::before {left:0}
+  .rx-v8 .v8-target-fork span {display:none}
   .rx-v8 .v8-target-flow > .split-tier2 {
-    position:relative;padding:19px 0 0 15px;margin-top:0;
-  }
-  .rx-v8 .v8-target-flow > .split-tier2::before {
-    content:"";position:absolute;top:0;left:0;right:50%;height:9px;
-    border:1px solid var(--v8-64748b);border-top:0;
-  }
-  .rx-v8 .v8-target-flow > .split-tier2::after {
-    content:"";position:absolute;top:9px;left:0;bottom:0;border-left:1px solid var(--v8-64748b);
+    grid-template-columns:minmax(0,1fr);gap:14px;position:relative;padding-left:15px;
+    border-left:1px solid var(--target-line);
   }
   .rx-v8 .v8-target-flow > .split-tier2 > .branch-col {position:relative}
   .rx-v8 .v8-target-flow > .split-tier2 > .branch-col::before {
-    content:"→";position:absolute;top:0;left:-14px;color:var(--v8-64748b);font-size:12px;
+    content:"→";position:absolute;top:0;left:-14px;color:var(--target-line);font-size:12px;
   }
+  .rx-v8 .v8-target-label {text-align:left}
 }
 @container (max-width:680px) {
   .rx-v8 .canvas {--risk-center:calc(25% - 2.5px)}
-  .rx-v8 .v8-risk-wire::before {
-    left:var(--risk-center);right:50%;border-right:0;border-left:1px solid currentColor;
-  }
 }
-
 </style>
 
   <div class="canvas">
@@ -932,12 +932,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <div class="v8-overview-row" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
           <div class="v8-overview-step">
             <strong>Post-biopsy proteinuria</strong>
-            <small>Assess alongside the eGFR trend.</small>
+            <small>Review progression risk using proteinuria and eGFR.</small>
           </div>
           <div class="v8-overview-branches">
             <div class="v8-overview-branch">
               <strong>≥0.5 g/day (or equivalent)</strong>
-              <span>Review progression risk. When starting or intensifying treatment, choose the primary treatment target.</span>
+              <span class="v8-branch-answer">Primary treatment target?</span>
               <ul class="v8-therapy-classes">
                 <li>Targeted-release corticosteroid</li>
                 <li>Endothelin receptor antagonists</li>
@@ -959,28 +959,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- =================================================================== -->
     <div class="v8-target-flow" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
 
-      <div class="v8-risk-wire" aria-hidden="true"></div>
-
-      <!-- DIAMOND 3: PRIMARY MECHANISM -->
-      <div class="diamond-outer wide v8-drug-root">
-        <div class="diamond-inner">
-          <span class="d-q">Primary Treatment Target?</span>
-          <span class="d-crit">Kidney protection or immune / complement targeting?</span>
-        </div>
-      </div>
-
-      <!-- SPLIT ARROWS FROM DIAMOND 3 TO LEFT WING (ENDOTHELIN) & RIGHT WING (IMMUNE) -->
-      <div class="v8-wire v8-drug-root" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
-        <path d="M 500 0 L 500 18 L 210 18 L 210 40" style="stroke:var(--v8-f472b6)" stroke-width="2.2" fill="none" />
-        
-        
-        
-
-        <path d="M 500 0 L 500 18 L 740 18 L 740 40" style="stroke:var(--v8-a78bfa)" stroke-width="2.2" fill="none" />
-        
-        
-        
-      </svg><span class="v8-wire-label" style="--x:35%;--y:35.416666666666664%;--wire-color:var(--v8-f9a8d4)">HEMODYNAMIC · Non-Immunosuppressive</span><span class="v8-wire-label" style="--x:62.5%;--y:35.416666666666664%;--wire-color:var(--v8-ddd6fe)">IMMUNE / IgA1 · Targeted Blockade</span><span class="v8-wire-tip" style="--x:21%;--y:97.91666666666667%;--wire-color:var(--v8-f472b6)"></span><span class="v8-wire-tip" style="--x:74%;--y:97.91666666666667%;--wire-color:var(--v8-a78bfa)"></span></div>
+      <div class="v8-target-fork" aria-hidden="true"><span></span><span></span></div>
 
       <div class="split-tier2">
 
@@ -988,7 +967,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <!-- LEFT WING: ENDOTHELIN DIAMOND -> FILSPARI VS VANRAFIA           -->
         <!-- =============================================================== -->
         <div class="branch-col">
-          <h3 class="v8-stacked-label">Endothelin pathway</h3>
+          <h3 class="v8-target-label">Kidney protection · Endothelin pathway</h3>
           <div class="diamond-outer">
             <div class="diamond-inner">
               <span class="d-q">Replace ACE inhibitor or ARB?</span>
@@ -1051,7 +1030,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <!-- RIGHT WING: DURATION DIAMOND -> TARPEYO VS 3 CHRONIC AGENTS     -->
         <!-- =============================================================== -->
         <div class="branch-col">
-          <h3 class="v8-stacked-label">Other disease-targeted options</h3>
+          <h3 class="v8-target-label">Immune or complement targeting</h3>
           <div class="diamond-outer">
             <div class="diamond-inner">
               <span class="d-q">Consider a 9-month steroid course?</span>
