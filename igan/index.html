@@ -801,6 +801,64 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .v8-wire + .split-2,.rx-v8 .split-2 + .v8-wire + .biopsy-hub {margin-top:9px}
 }
 
+.rx-v8 .v8-initial-grid,.rx-v8 .v8-initial-merge {
+  --decision-width:clamp(235px,27%,340px);
+  --branch-gap:24px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--decision-width) minmax(0,1fr);
+  column-gap:var(--branch-gap);
+}
+.rx-v8 .v8-initial-grid {margin-top:30px}
+.rx-v8 .v8-initial-decision {grid-column:2;grid-row:1;align-self:center;position:relative}
+.rx-v8 .v8-entry-clue {position:absolute;bottom:calc(100% + 14px);width:100%;font-size:11px;text-align:center;color:var(--text-muted)}
+.rx-v8 .v8-entry-down {position:absolute;bottom:100%;width:100%;font-size:15px;line-height:1;text-align:center;color:var(--v8-64748b)}
+.rx-v8 .v8-initial-decision .diamond-outer {width:100%;margin:0}
+.rx-v8 .v8-initial-grid > .branch-col {grid-row:1;align-self:stretch;position:relative}
+.rx-v8 .v8-acute {grid-column:1;--entry-line:var(--v8-f87171)}
+.rx-v8 .v8-preserved {grid-column:3;--entry-line:var(--v8-38bdf8)}
+.rx-v8 .v8-entry-branch-label {
+  position:absolute;bottom:100%;width:100%;margin-bottom:5px;text-align:center;color:var(--entry-line);
+  font-size:11px;font-weight:750;
+}
+.rx-v8 .v8-initial-grid .node {position:relative;flex:1;height:auto}
+.rx-v8 .v8-initial-grid .node::before {
+  content:"";position:absolute;top:50%;width:var(--branch-gap);border-top:1px solid var(--entry-line);
+}
+.rx-v8 .v8-acute .node::before {left:100%}
+.rx-v8 .v8-preserved .node::before {right:100%}
+.rx-v8 .v8-initial-grid .node::after {
+  content:"";position:absolute;top:calc(50% - 4px);border:4px solid transparent;
+}
+.rx-v8 .v8-acute .node::after {left:100%;border-right-color:var(--entry-line)}
+.rx-v8 .v8-preserved .node::after {right:100%;border-left-color:var(--entry-line)}
+.rx-v8 .v8-initial-merge {height:27px;color:var(--v8-64748b)}
+.rx-v8 .v8-initial-merge span {height:11px;border-bottom:1px solid currentColor;position:relative}
+.rx-v8 .v8-initial-merge span:first-child {margin-left:50%;margin-right:calc(-1 * var(--branch-gap));border-left:1px solid currentColor}
+.rx-v8 .v8-initial-merge span:last-child {margin-right:50%;margin-left:calc(-1 * var(--branch-gap));border-right:1px solid currentColor}
+.rx-v8 .v8-initial-merge span:nth-child(2)::before {
+  content:"";position:absolute;top:100%;left:50%;height:10px;border-left:1px solid currentColor;
+}
+.rx-v8 .v8-initial-merge span:nth-child(2)::after {
+  content:"";position:absolute;top:calc(100% + 10px);left:calc(50% - 4px);
+  border:4px solid transparent;border-top-color:currentColor;
+}
+.rx-v8 .v8-treatment-link {text-align:center;margin:6px 0;font-size:12px}
+.rx-v8 .v8-treatment-link a {display:inline-flex;gap:6px}
+@container (max-width:850px) {
+  .rx-v8 .v8-initial-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:0}
+  .rx-v8 .v8-entry-clue,.rx-v8 .v8-entry-down,.rx-v8 .v8-entry-branch-label {position:static}
+  .rx-v8 .v8-initial-decision {grid-column:1/-1;justify-self:center;width:min(100%,310px)}
+  .rx-v8 .v8-initial-grid > .branch-col {grid-column:auto;grid-row:2}
+  .rx-v8 .v8-initial-grid .node::before,.rx-v8 .v8-initial-grid .node::after {display:none}
+  .rx-v8 .v8-initial-merge {grid-template-columns:1fr 0 1fr;--branch-gap:0px}
+}
+@container (max-width:540px) {
+  .rx-v8 .v8-initial-grid {grid-template-columns:minmax(0,1fr)}
+  .rx-v8 .v8-initial-grid > .branch-col {grid-row:auto}
+  .rx-v8 .v8-initial-merge span:first-child,.rx-v8 .v8-initial-merge span:last-child {visibility:hidden}
+  .rx-v8 .v8-initial-merge span:nth-child(2)::before {top:0;height:20px}
+}
+
 </style>
 
   <div class="canvas">
@@ -812,46 +870,18 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <div class="tier" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
       <span class="tier-title">Tier 1 · Low-Cost Foundational Layer (Pre-Biopsy, Low-Risk Post-Biopsy &amp; Coverage Bridges)</span>
 
-      <!-- ENTRY -> DIAMOND 1 -->
-      <div class="h-flow v8-entry">
-        <div class="v8-entry-start">
-        <div class="node m-support" style="min-width:175px; padding:10px 14px;">
-          <h3 style="margin-bottom:2px;">Suspected IgAN</h3>
-          <span class="mech-sub">Hematuria / Proteinuria</span>
-        </div>
-
-        <div class="h-arrow">
-          <svg viewBox="0 0 44 20">
-            <line x1="0" y1="10" x2="36" y2="10" style="stroke:var(--v8-94a3b8)" stroke-width="2.2" />
-            <polygon points="34,5 44,10 34,15" style="fill:var(--v8-94a3b8)" />
-          </svg>
-        </div>
-
-        </div>
-        <div class="diamond-outer">
-          <div class="diamond-inner">
-            <span class="d-q">Rapid eGFR Drop?</span>
-            <span class="d-crit">≥50% eGFR decline in ≤3 months</span>
+      <div class="v8-initial-grid">
+        <div class="v8-initial-decision">
+          <div class="v8-entry-clue"><strong>Suspected IgAN</strong> · Hematuria / proteinuria</div>
+          <div class="v8-entry-down" aria-hidden="true">↓</div>
+          <div class="diamond-outer">
+            <div class="diamond-inner">
+              <span class="d-q">Rapid eGFR Drop?</span>
+              <span class="d-crit">≥50% eGFR decline in ≤3 months</span>
+            </div>
           </div>
         </div>
-      </div>
-
-      <!-- SPLIT ARROWS FROM DIAMOND 1 TO YES / NO -->
-      <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
-        <path d="M 500 0 L 500 18 L 250 18 L 250 40" style="stroke:var(--v8-f87171)" stroke-width="2.2" fill="none" />
-        
-        
-        
-
-        <path d="M 500 0 L 500 18 L 750 18 L 750 40" style="stroke:var(--v8-38bdf8)" stroke-width="2.2" fill="none" />
-        
-        
-        
-      </svg><span class="v8-wire-label" style="--x:37.5%;--y:35.416666666666664%;--wire-color:var(--v8-fca5a5)">YES · Acute Decline</span><span class="v8-wire-label" style="--x:62.7%;--y:35.416666666666664%;--wire-color:var(--v8-7dd3fc)">NO · Preserved Function</span><span class="v8-wire-tip" style="--x:25%;--y:97.91666666666667%;--wire-color:var(--v8-f87171)"></span><span class="v8-wire-tip" style="--x:75%;--y:97.91666666666667%;--wire-color:var(--v8-38bdf8)"></span></div>
-
-      <!-- PRE-BIOPSY BRANCHES -->
-      <div class="split-2">
-        <div class="branch-col"><div class="v8-mobile-label">Rapid decline</div>
+        <div class="branch-col v8-acute"><span class="v8-entry-branch-label">Yes · Acute decline</span>
           <div class="node m-steroid">
             <div class="node-head">
               <h3>Urgent nephrology workup</h3>
@@ -863,8 +893,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </ul>
           </div>
         </div>
-
-        <div class="branch-col"><div class="v8-mobile-label">Stable enough for outpatient workup</div>
+        <div class="branch-col v8-preserved"><span class="v8-entry-branch-label">No · Preserved function</span>
           <div class="node m-support">
             <div class="node-head">
               <h3>Foundational Filter Support (Pre-Biopsy)</h3>
@@ -877,13 +906,9 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </div>
         </div>
       </div>
-
-      <!-- CONVERGENCE ARROWS INTO BIOPSY HUB -->
-      <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
-        <path d="M 250 0 L 250 22 L 500 22 L 500 40" style="stroke:var(--v8-64748b)" stroke-width="2" fill="none" />
-        <path d="M 750 0 L 750 22 L 500 22 L 500 40" style="stroke:var(--v8-38bdf8)" stroke-width="2" fill="none" />
-        
-      </svg><span class="v8-wire-tip" style="--x:50%;--y:97.91666666666667%;--wire-color:var(--v8-38bdf8)"></span></div>
+      <div class="v8-initial-merge" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
 
       <div class="biopsy-hub">
         <strong>DIAGNOSTIC RENAL BIOPSY</strong>
@@ -947,38 +972,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       </div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- ARROWS FROM TIER 1 INTO MANDATORY SWAP GATE                         -->
-    <!-- =================================================================== -->
-    <div class="v8-wire" aria-hidden="true"><svg class="connector-svg tall" viewBox="0 0 1000 62" preserveAspectRatio="none">
-      <!-- Dashed escalation arrow from Low Risk if UPCR rises -->
-      <path d="M 250 0 L 250 28 L 480 28 L 480 54" style="stroke:var(--v8-4ade80)" stroke-width="2" stroke-dasharray="5 3" fill="none" />
-      
-      
-      
-
-      <!-- Solid arrow from High Risk Bridge -->
-      <path d="M 750 0 L 750 28 L 520 28 L 520 54" style="stroke:var(--v8-fbbf24)" stroke-width="2.2" fill="none" />
-      
-      
-      
-    </svg><span class="v8-wire-label" style="--x:36.5%;--y:27.419354838709676%;--wire-color:var(--v8-86efac)">Reassess if progression risk rises</span><span class="v8-wire-label" style="--x:63.5%;--y:27.419354838709676%;--wire-color:var(--v8-fde047)">Review treatment options</span><span class="v8-wire-tip" style="--x:48%;--y:98.38709677419355%;--wire-color:var(--v8-4ade80)"></span><span class="v8-wire-tip" style="--x:52%;--y:98.38709677419355%;--wire-color:var(--v8-fbbf24)"></span></div>
-
-    <div class="swap-bar">
-      <strong>Regimen checks before adding or switching</strong>
-      <div class="swap-rules">
-        <span class="pill p-stop">Review steroid overlap before starting Tarpeyo</span>
-        <span class="pill p-stop">Filspari starts → STOP ACEi / ARB</span>
-        <span class="pill p-stop">Filspari &ne; Vanrafia (Never combined)</span>
-        <span class="pill p-keep">Continue SGLT2 inhibitor when appropriate</span>
-      </div>
-    </div>
-
-    <!-- ARROW DOWN INTO TIER 2 PRIMARY DIAMOND -->
-    <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" style="height:34px;" viewBox="0 0 1000 34" preserveAspectRatio="none">
-      <line x1="500" y1="0" x2="500" y2="26" style="stroke:var(--v8-a78bfa)" stroke-width="2.2" />
-      
-    </svg><span class="v8-wire-tip" style="--x:50%;--y:97.05882352941177%;--wire-color:var(--v8-a78bfa)"></span></div>
+    <div class="v8-treatment-link"><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Review treatment options <span aria-hidden="true">↓</span></a></div>
 
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
@@ -1341,10 +1335,11 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
         <!-- Prohibited Pairings Footer -->
         <div class="rule-strip">
-          <span><strong>✕ Avoid Combining Same-Pathway Drugs:</strong></span>
+          <span><strong>Regimen checks before adding or switching</strong></span>
           <span>• Filspari + Vanrafia (duplicate ET-A blockade)</span>
           <span>• Filspari + ACEi/ARB (duplicate AT1 blockade)</span>
           <span>• Review overlap between Tarpeyo and systemic steroids</span>
+          <span>• Continue an SGLT2 inhibitor when appropriate</span>
           <span>• Use of Trutakna with other immunomodulators has not been evaluated</span>
         </div>
       </div>
