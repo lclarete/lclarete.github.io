@@ -320,16 +320,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
     
 .rx-v8 .header h1 { font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; }
-.rx-v8 .legend { display: flex; flex-wrap: wrap; gap: 8px; }
     .rx-v8 .leg {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid;
     }
-    .rx-v8 .leg-support { color: var(--c-support); background: var(--c-support-bg); border-color: var(--c-support-bd); }
-    .rx-v8 .leg-eta { color: var(--c-eta);     background: var(--c-eta-bg);     border-color: var(--c-eta-bd); }
-    .rx-v8 .leg-steroid { color: var(--c-steroid); background: var(--c-steroid-bg); border-color: var(--c-steroid-bd); }
-    .rx-v8 .leg-bio { color: var(--c-bio);     background: var(--c-bio-bg);     border-color: var(--c-bio-bd); }
-    .rx-v8 .leg-comp { color: var(--c-comp);    background: var(--c-comp-bg);    border-color: var(--c-comp-bd); }
 
     
     .rx-v8 .tier {
@@ -734,8 +728,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .canvas {padding:0;border:0;border-radius:0;background:transparent}
 .rx-v8 *, .rx-v8 *::before, .rx-v8 *::after {box-sizing:border-box}
 .rx-v8 h3,.rx-v8 p,.rx-v8 ul {margin:0}
-.rx-v8 .legend {gap:4px;margin-bottom:10px}
-.rx-v8 .leg {padding:2px 6px;font-size:10px}
 .rx-v8 .diamond-outer {max-width:100%}
 .rx-v8 .node-head {display:grid;justify-content:stretch;gap:2px}
 .rx-v8 .node,.rx-v8 .branch-col,.rx-v8 .recipe-card,.rx-v8 .arch-box,.rx-v8 .pro-con-list li span {min-width:0}
@@ -764,27 +756,64 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .tier-title {line-height:1.35}
 }
 
+.rx-v8 .v8-entry {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px) minmax(0,1fr);
+  align-items:center;justify-items:center;
+}
+.rx-v8 .v8-entry-start {
+  grid-column:1;justify-self:end;display:flex;align-items:center;min-width:0;
+}
+.rx-v8 .v8-entry-start .node {height:auto}
+.rx-v8 .v8-entry > .diamond-outer {grid-column:2;margin:0}
+.rx-v8 .diamond-inner,.rx-v8 .diamond-outer.wide .diamond-inner {
+  min-height:120px;padding:12px 21%;
+}
+.rx-v8 .diamond-inner > span {max-width:100%;text-wrap:balance}
+.rx-v8 .v8-wire {position:relative;isolation:isolate}
+.rx-v8 .v8-wire svg :is(path,line) {vector-effect:non-scaling-stroke}
+.rx-v8 .v8-wire-label {
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  background:var(--bg-card);color:var(--wire-color);padding:0 5px;
+  font-size:10px;line-height:1.2;font-weight:750;white-space:nowrap;
+}
+.rx-v8 .v8-wire-tip {
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);
+  border:5px solid transparent;border-bottom:0;border-top-color:var(--wire-color);
+}
+.rx-v8 .v8-mobile-label {display:none}
+.rx-v8 ul.pro-con-list {padding:0;list-style:none}
+@container (max-width:1230px) {
+  .rx-v8 .v8-drug-root,.rx-v8 .v8-drug-merge {display:none}
+  .rx-v8 #rx-phase-drug-choice .combo-section {margin-top:14px}
+}
+@container (max-width:850px) {
+  .rx-v8 .v8-entry {grid-template-columns:minmax(0,1fr);justify-items:center}
+  .rx-v8 .v8-entry-start {grid-column:1;justify-self:center;flex-direction:column}
+  .rx-v8 .v8-entry-start .h-arrow {transform:rotate(90deg);margin:4px 0}
+  .rx-v8 .v8-entry > .diamond-outer {grid-column:1}
+  .rx-v8 .v8-wire-label {display:none}
+  .rx-v8 .v8-mobile-label {display:block;font-size:11px;font-weight:750;margin:4px 0;text-align:center}
+  .rx-v8 .split-tier2 .v8-wire:has(+ .split-tier2) {display:none}
+}
+@container (max-width:540px) {
+  .rx-v8 .v8-wire:has(+ .split-2),.rx-v8 .split-2 + .v8-wire {display:none}
+  .rx-v8 .v8-wire + .split-2,.rx-v8 .split-2 + .v8-wire + .biopsy-hub {margin-top:9px}
+}
+
 </style>
 
   <div class="canvas">
 
     <nav class="rx-phase-nav" aria-label="Treatment decision phases"><a href="#insights/prescribing/before-biopsy" data-rx-phase="before-biopsy">Before biopsy</a><a href="#insights/prescribing/after-biopsy" data-rx-phase="after-biopsy">After biopsy</a><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Drug choice</a><a href="#insights/prescribing/combinations" data-rx-phase="combinations">Combinations &amp; switches</a></nav>
-      <div class="legend" aria-label="Treatment mechanisms">
-        <span class="leg leg-support">■ Hemodynamic Support (ACEi/ARB + SGLT2i)</span>
-        <span class="leg leg-steroid">■ Steroids (Generic Prednisone / Tarpeyo)</span>
-        <span class="leg leg-eta">■ Endothelin Pathway (Filspari / Vanrafia)</span>
-        <span class="leg leg-bio">■ B-Cell Biologics (Trutakna / Voyxact)</span>
-        <span class="leg leg-comp">■ Complement Factor B (Fabhalta)</span>
-      </div>
-
-    <!-- =================================================================== -->
+      <!-- =================================================================== -->
     <!-- TIER 1: FOUNDATIONAL LAYER                                          -->
     <!-- =================================================================== -->
     <div class="tier" id="rx-phase-before-biopsy" tabindex="-1" role="region" aria-label="Before biopsy">
       <span class="tier-title">Tier 1 · Low-Cost Foundational Layer (Pre-Biopsy, Low-Risk Post-Biopsy &amp; Coverage Bridges)</span>
 
       <!-- ENTRY -> DIAMOND 1 -->
-      <div class="h-flow">
+      <div class="h-flow v8-entry">
+        <div class="v8-entry-start">
         <div class="node m-support" style="min-width:175px; padding:10px 14px;">
           <h3 style="margin-bottom:2px;">Suspected IgAN</h3>
           <span class="mech-sub">Hematuria / Proteinuria</span>
@@ -797,6 +826,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </svg>
         </div>
 
+        </div>
         <div class="diamond-outer">
           <div class="diamond-inner">
             <span class="d-q">Rapid eGFR Drop?</span>
@@ -806,21 +836,21 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       </div>
 
       <!-- SPLIT ARROWS FROM DIAMOND 1 TO YES / NO -->
-      <svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
+      <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
         <path d="M 500 0 L 500 18 L 250 18 L 250 40" style="stroke:var(--v8-f87171)" stroke-width="2.2" fill="none" />
-        <polygon points="245,38 255,38 250,47" style="fill:var(--v8-f87171)" />
-        <rect x="295" y="7" width="160" height="20" rx="4" style="fill:var(--v8-0e131e)" />
-        <text x="375" y="21" text-anchor="middle" style="fill:var(--v8-fca5a5)" font-size="11" font-weight="800">YES · Acute Decline</text>
+        
+        
+        
 
         <path d="M 500 0 L 500 18 L 750 18 L 750 40" style="stroke:var(--v8-38bdf8)" stroke-width="2.2" fill="none" />
-        <polygon points="745,38 755,38 750,47" style="fill:var(--v8-38bdf8)" />
-        <rect x="545" y="7" width="165" height="20" rx="4" style="fill:var(--v8-0e131e)" />
-        <text x="627" y="21" text-anchor="middle" style="fill:var(--v8-7dd3fc)" font-size="11" font-weight="800">NO · Preserved Function</text>
-      </svg>
+        
+        
+        
+      </svg><span class="v8-wire-label" style="--x:37.5%;--y:35.416666666666664%;--wire-color:var(--v8-fca5a5)">YES · Acute Decline</span><span class="v8-wire-label" style="--x:62.7%;--y:35.416666666666664%;--wire-color:var(--v8-7dd3fc)">NO · Preserved Function</span><span class="v8-wire-tip" style="--x:25%;--y:97.91666666666667%;--wire-color:var(--v8-f87171)"></span><span class="v8-wire-tip" style="--x:75%;--y:97.91666666666667%;--wire-color:var(--v8-38bdf8)"></span></div>
 
       <!-- PRE-BIOPSY BRANCHES -->
       <div class="split-2">
-        <div class="branch-col">
+        <div class="branch-col"><div class="v8-mobile-label">Rapid decline</div>
           <div class="node m-steroid">
             <div class="node-head">
               <h3>Urgent nephrology workup</h3>
@@ -833,7 +863,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </div>
         </div>
 
-        <div class="branch-col">
+        <div class="branch-col"><div class="v8-mobile-label">Stable enough for outpatient workup</div>
           <div class="node m-support">
             <div class="node-head">
               <h3>Foundational Filter Support (Pre-Biopsy)</h3>
@@ -848,11 +878,11 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       </div>
 
       <!-- CONVERGENCE ARROWS INTO BIOPSY HUB -->
-      <svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
+      <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
         <path d="M 250 0 L 250 22 L 500 22 L 500 40" style="stroke:var(--v8-64748b)" stroke-width="2" fill="none" />
         <path d="M 750 0 L 750 22 L 500 22 L 500 40" style="stroke:var(--v8-38bdf8)" stroke-width="2" fill="none" />
-        <polygon points="495,38 505,38 500,47" style="fill:var(--v8-38bdf8)" />
-      </svg>
+        
+      </svg><span class="v8-wire-tip" style="--x:50%;--y:97.91666666666667%;--wire-color:var(--v8-38bdf8)"></span></div>
 
       <div class="biopsy-hub">
         <strong>DIAGNOSTIC RENAL BIOPSY</strong>
@@ -860,10 +890,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       </div>
 
       <!-- ARROW DOWN TO DIAMOND 2 -->
-      <svg class="connector-svg" style="height:32px;" viewBox="0 0 1000 32" preserveAspectRatio="none">
+      <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" style="height:32px;" viewBox="0 0 1000 32" preserveAspectRatio="none">
         <line x1="500" y1="0" x2="500" y2="24" style="stroke:var(--v8-38bdf8)" stroke-width="2.2" />
-        <polygon points="495,22 505,22 500,31" style="fill:var(--v8-38bdf8)" />
-      </svg>
+        
+      </svg><span class="v8-wire-tip" style="--x:50%;--y:96.875%;--wire-color:var(--v8-38bdf8)"></span></div>
 
       <!-- DIAMOND 2: POST-BIOPSY STRATIFICATION -->
       <div class="diamond-outer wide" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
@@ -874,21 +904,21 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       </div>
 
       <!-- SPLIT ARROWS FROM DIAMOND 2 -->
-      <svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
+      <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
         <path d="M 500 0 L 500 18 L 250 18 L 250 40" style="stroke:var(--v8-4ade80)" stroke-width="2.2" fill="none" />
-        <polygon points="245,38 255,38 250,47" style="fill:var(--v8-4ade80)" />
-        <rect x="275" y="7" width="200" height="20" rx="4" style="fill:var(--v8-0e131e)" />
-        <text x="375" y="21" text-anchor="middle" style="fill:var(--v8-86efac)" font-size="11" font-weight="800">NO · Lower proteinuria, stable eGFR</text>
+        
+        
+        
 
         <path d="M 500 0 L 500 18 L 750 18 L 750 40" style="stroke:var(--v8-fbbf24)" stroke-width="2.2" fill="none" />
-        <polygon points="745,38 755,38 750,47" style="fill:var(--v8-fbbf24)" />
-        <rect x="520" y="7" width="215" height="20" rx="4" style="fill:var(--v8-0e131e)" />
-        <text x="627" y="21" text-anchor="middle" style="fill:var(--v8-fde047)" font-size="11" font-weight="800">YES · Review progression risk</text>
-      </svg>
+        
+        
+        
+      </svg><span class="v8-wire-label" style="--x:37.5%;--y:35.416666666666664%;--wire-color:var(--v8-86efac)">NO · Lower proteinuria, stable eGFR</span><span class="v8-wire-label" style="--x:62.7%;--y:35.416666666666664%;--wire-color:var(--v8-fde047)">YES · Review progression risk</span><span class="v8-wire-tip" style="--x:25%;--y:97.91666666666667%;--wire-color:var(--v8-4ade80)"></span><span class="v8-wire-tip" style="--x:75%;--y:97.91666666666667%;--wire-color:var(--v8-fbbf24)"></span></div>
 
       <!-- POST-BIOPSY BRANCHES -->
       <div class="split-2">
-        <div class="branch-col">
+        <div class="branch-col"><div class="v8-mobile-label">Lower proteinuria and stable eGFR</div>
           <div class="node m-support">
             <div class="node-head">
               <h3>Continue kidney protection and monitor</h3>
@@ -901,7 +931,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </div>
         </div>
 
-        <div class="branch-col">
+        <div class="branch-col"><div class="v8-mobile-label">Review progression risk</div>
           <div class="node m-steroid">
             <div class="node-head">
               <h3>Consider treatment or intensification</h3>
@@ -919,19 +949,19 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- =================================================================== -->
     <!-- ARROWS FROM TIER 1 INTO MANDATORY SWAP GATE                         -->
     <!-- =================================================================== -->
-    <svg class="connector-svg tall" viewBox="0 0 1000 62" preserveAspectRatio="none">
+    <div class="v8-wire" aria-hidden="true"><svg class="connector-svg tall" viewBox="0 0 1000 62" preserveAspectRatio="none">
       <!-- Dashed escalation arrow from Low Risk if UPCR rises -->
       <path d="M 250 0 L 250 28 L 480 28 L 480 54" style="stroke:var(--v8-4ade80)" stroke-width="2" stroke-dasharray="5 3" fill="none" />
-      <polygon points="475,52 485,52 480,61" style="fill:var(--v8-4ade80)" />
-      <rect x="260" y="9" width="210" height="18" rx="4" style="fill:var(--v8-0b0f17)" />
-      <text x="365" y="21" text-anchor="middle" style="fill:var(--v8-86efac)" font-size="10.5" font-weight="700">Reassess if progression risk rises</text>
+      
+      
+      
 
       <!-- Solid arrow from High Risk Bridge -->
       <path d="M 750 0 L 750 28 L 520 28 L 520 54" style="stroke:var(--v8-fbbf24)" stroke-width="2.2" fill="none" />
-      <polygon points="515,52 525,52 520,61" style="fill:var(--v8-fbbf24)" />
-      <rect x="530" y="9" width="210" height="18" rx="4" style="fill:var(--v8-0b0f17)" />
-      <text x="635" y="21" text-anchor="middle" style="fill:var(--v8-fde047)" font-size="10.5" font-weight="700">Review treatment options</text>
-    </svg>
+      
+      
+      
+    </svg><span class="v8-wire-label" style="--x:36.5%;--y:27.419354838709676%;--wire-color:var(--v8-86efac)">Reassess if progression risk rises</span><span class="v8-wire-label" style="--x:63.5%;--y:27.419354838709676%;--wire-color:var(--v8-fde047)">Review treatment options</span><span class="v8-wire-tip" style="--x:48%;--y:98.38709677419355%;--wire-color:var(--v8-4ade80)"></span><span class="v8-wire-tip" style="--x:52%;--y:98.38709677419355%;--wire-color:var(--v8-fbbf24)"></span></div>
 
     <div class="swap-bar">
       <strong>Regimen checks before adding or switching</strong>
@@ -944,10 +974,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     </div>
 
     <!-- ARROW DOWN INTO TIER 2 PRIMARY DIAMOND -->
-    <svg class="connector-svg" style="height:34px;" viewBox="0 0 1000 34" preserveAspectRatio="none">
+    <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" style="height:34px;" viewBox="0 0 1000 34" preserveAspectRatio="none">
       <line x1="500" y1="0" x2="500" y2="26" style="stroke:var(--v8-a78bfa)" stroke-width="2.2" />
-      <polygon points="495,24 505,24 500,33" style="fill:var(--v8-a78bfa)" />
-    </svg>
+      
+    </svg><span class="v8-wire-tip" style="--x:50%;--y:97.05882352941177%;--wire-color:var(--v8-a78bfa)"></span></div>
 
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
@@ -956,7 +986,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <span class="tier-title">Tier 2 · High-Cost IgAN-Specific Therapies (Decision Diamonds, Pros/Cons &amp; List Cost)</span>
 
       <!-- DIAMOND 3: PRIMARY MECHANISM -->
-      <div class="diamond-outer wide">
+      <div class="diamond-outer wide v8-drug-root">
         <div class="diamond-inner">
           <span class="d-q">Primary Treatment Target?</span>
           <span class="d-crit">Filter Pressure (Non-Immune) vs. Gd-IgA1 / Complement</span>
@@ -964,17 +994,17 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       </div>
 
       <!-- SPLIT ARROWS FROM DIAMOND 3 TO LEFT WING (ENDOTHELIN) & RIGHT WING (IMMUNE) -->
-      <svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
+      <div class="v8-wire v8-drug-root" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 1000 48" preserveAspectRatio="none">
         <path d="M 500 0 L 500 18 L 210 18 L 210 40" style="stroke:var(--v8-f472b6)" stroke-width="2.2" fill="none" />
-        <polygon points="205,38 215,38 210,47" style="fill:var(--v8-f472b6)" />
-        <rect x="235" y="7" width="230" height="20" rx="4" style="fill:var(--v8-0e131e)" />
-        <text x="350" y="21" text-anchor="middle" style="fill:var(--v8-f9a8d4)" font-size="11" font-weight="800">HEMODYNAMIC · Non-Immunosuppressive</text>
+        
+        
+        
 
         <path d="M 500 0 L 500 18 L 740 18 L 740 40" style="stroke:var(--v8-a78bfa)" stroke-width="2.2" fill="none" />
-        <polygon points="735,38 745,38 740,47" style="fill:var(--v8-a78bfa)" />
-        <rect x="520" y="7" width="210" height="20" rx="4" style="fill:var(--v8-0e131e)" />
-        <text x="625" y="21" text-anchor="middle" style="fill:var(--v8-ddd6fe)" font-size="11" font-weight="800">IMMUNE / IgA1 · Targeted Blockade</text>
-      </svg>
+        
+        
+        
+      </svg><span class="v8-wire-label" style="--x:35%;--y:35.416666666666664%;--wire-color:var(--v8-f9a8d4)">HEMODYNAMIC · Non-Immunosuppressive</span><span class="v8-wire-label" style="--x:62.5%;--y:35.416666666666664%;--wire-color:var(--v8-ddd6fe)">IMMUNE / IgA1 · Targeted Blockade</span><span class="v8-wire-tip" style="--x:21%;--y:97.91666666666667%;--wire-color:var(--v8-f472b6)"></span><span class="v8-wire-tip" style="--x:74%;--y:97.91666666666667%;--wire-color:var(--v8-a78bfa)"></span></div>
 
       <div class="split-tier2">
 
@@ -985,24 +1015,24 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           <h3 class="v8-stacked-label">Endothelin pathway</h3>
           <div class="diamond-outer">
             <div class="diamond-inner">
-              <span class="d-q">Replace ARB + Accept Liver REMS?</span>
+              <span class="d-q">Replace ACE inhibitor or ARB?</span>
               <span class="d-crit">Liver tests at baseline and every 3 months</span>
             </div>
           </div>
 
-          <svg class="connector-svg" viewBox="0 0 400 46" preserveAspectRatio="none">
+          <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 400 46" preserveAspectRatio="none">
             <path d="M 200 0 L 200 18 L 95 18 L 95 38" style="stroke:var(--v8-f472b6)" stroke-width="2" fill="none" />
-            <polygon points="90,36 100,36 95,45" style="fill:var(--v8-f472b6)" />
-            <text x="145" y="13" text-anchor="middle" style="fill:var(--v8-f9a8d4)" font-size="10.5" font-weight="800">YES</text>
+            
+            
 
             <path d="M 200 0 L 200 18 L 305 18 L 305 38" style="stroke:var(--v8-f472b6)" stroke-width="2" fill="none" />
-            <polygon points="300,36 310,36 305,45" style="fill:var(--v8-f472b6)" />
-            <text x="255" y="13" text-anchor="middle" style="fill:var(--v8-f9a8d4)" font-size="10.5" font-weight="800">NO</text>
-          </svg>
+            
+            
+          </svg><span class="v8-wire-label" style="--x:36.25%;--y:19.565217391304348%;--wire-color:var(--v8-f9a8d4)">YES</span><span class="v8-wire-label" style="--x:63.75%;--y:19.565217391304348%;--wire-color:var(--v8-f9a8d4)">NO</span><span class="v8-wire-tip" style="--x:23.75%;--y:97.82608695652173%;--wire-color:var(--v8-f472b6)"></span><span class="v8-wire-tip" style="--x:76.25%;--y:97.82608695652173%;--wire-color:var(--v8-f472b6)"></span></div>
 
           <div class="split-2">
             <!-- FILSPARI -->
-            <div class="branch-col">
+            <div class="branch-col"><div class="v8-mobile-label">Replace ACE inhibitor / ARB</div>
               <div class="node m-eta">
                 <div>
                   <div class="node-head">
@@ -1021,7 +1051,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
 
             <!-- VANRAFIA -->
-            <div class="branch-col">
+            <div class="branch-col"><div class="v8-mobile-label">Keep ACE inhibitor / ARB</div>
               <div class="node m-eta">
                 <div>
                   <div class="node-head">
@@ -1048,24 +1078,24 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           <h3 class="v8-stacked-label">Other disease-targeted options</h3>
           <div class="diamond-outer">
             <div class="diamond-inner">
-              <span class="d-q">Finite 9-Mo Course / Payer Step-Edit?</span>
-              <span class="d-crit">Compare route, tolerability and coverage</span>
+              <span class="d-q">Consider a 9-month steroid course?</span>
+              <span class="d-crit">Route, tolerability and coverage</span>
             </div>
           </div>
 
-          <svg class="connector-svg" viewBox="0 0 700 46" preserveAspectRatio="none">
+          <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 700 46" preserveAspectRatio="none">
             <path d="M 350 0 L 350 18 L 125 18 L 125 38" style="stroke:var(--v8-fbbf24)" stroke-width="2" fill="none" />
-            <polygon points="120,36 130,36 125,45" style="fill:var(--v8-fbbf24)" />
-            <text x="235" y="13" text-anchor="middle" style="fill:var(--v8-fde047)" font-size="10.5" font-weight="800">YES · 9-Mo Mucosal</text>
+            
+            
 
             <path d="M 350 0 L 350 18 L 510 18 L 510 38" style="stroke:var(--v8-a78bfa)" stroke-width="2" fill="none" />
-            <polygon points="505,36 515,36 510,45" style="fill:var(--v8-a78bfa)" />
-            <text x="440" y="13" text-anchor="middle" style="fill:var(--v8-ddd6fe)" font-size="10.5" font-weight="800">Other targeted options</text>
-          </svg>
+            
+            
+          </svg><span class="v8-wire-label" style="--x:33.57142857142857%;--y:19.565217391304348%;--wire-color:var(--v8-fde047)">YES · 9-Mo Mucosal</span><span class="v8-wire-label" style="--x:62.857142857142854%;--y:19.565217391304348%;--wire-color:var(--v8-ddd6fe)">Other targeted options</span><span class="v8-wire-tip" style="--x:17.857142857142858%;--y:97.82608695652173%;--wire-color:var(--v8-fbbf24)"></span><span class="v8-wire-tip" style="--x:72.85714285714286%;--y:97.82608695652173%;--wire-color:var(--v8-a78bfa)"></span></div>
 
           <div class="split-tier2">
             <!-- YES -> TARPEYO -->
-            <div class="branch-col">
+            <div class="branch-col"><div class="v8-mobile-label">9-month steroid course</div>
               <div class="node m-steroid">
                 <div>
                   <div class="node-head">
@@ -1084,7 +1114,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
 
             <!-- NO / POST-TARPEYO -> 3 CHRONIC AGENTS -->
-            <div class="branch-col">
+            <div class="branch-col"><div class="v8-mobile-label">Other targeted options</div>
               <div class="split-chronic">
 
                 <!-- TRUTAKNA -->
@@ -1149,16 +1179,16 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <!-- =================================================================== -->
       <!-- ARROWS CONVERGING INTO DUAL-PATHWAY COMBINATION SECTION             -->
       <!-- =================================================================== -->
-      <svg class="connector-svg tall" viewBox="0 0 1000 62" preserveAspectRatio="none">
+      <div class="v8-wire v8-drug-merge" aria-hidden="true"><svg class="connector-svg tall" viewBox="0 0 1000 62" preserveAspectRatio="none">
         <path d="M 210 0 L 210 30 L 480 30 L 480 54" style="stroke:var(--v8-f472b6)" stroke-width="2.2" fill="none" />
-        <polygon points="475,52 485,52 480,61" style="fill:var(--v8-f472b6)" />
+        
 
         <path d="M 740 0 L 740 30 L 520 30 L 520 54" style="stroke:var(--v8-a78bfa)" stroke-width="2.2" fill="none" />
-        <polygon points="515,52 525,52 520,61" style="fill:var(--v8-a78bfa)" />
+        
 
-        <rect style="fill:var(--v8-0e131e);stroke:var(--v8-475569)" x="330" y="16" width="340" height="22" rx="4" stroke-width="1" />
-        <text x="500" y="31" text-anchor="middle" style="fill:var(--v8-e2e8f0)" font-size="10.5" font-weight="800">AT FOLLOW-UP → REVIEW ADDING OR SWITCHING</text>
-      </svg>
+        
+        
+      </svg><span class="v8-wire-label" style="--x:50%;--y:43.54838709677419%;--wire-color:var(--v8-e2e8f0)">AT FOLLOW-UP → REVIEW ADDING OR SWITCHING</span><span class="v8-wire-tip" style="--x:48%;--y:98.38709677419355%;--wire-color:var(--v8-f472b6)"></span><span class="v8-wire-tip" style="--x:52%;--y:98.38709677419355%;--wire-color:var(--v8-a78bfa)"></span></div>
 
       <!-- =================================================================== -->
       <!-- DUAL-PATHWAY COMBINATION SECTION ("RAIN BOOTS + UMBRELLA")          -->
