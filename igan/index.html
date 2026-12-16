@@ -849,16 +849,87 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   top:-6px;height:0;transform:translateX(-50%);border:4px solid transparent;
   border-top-color:var(--flow-wire);border-bottom:0;
 }
-.rx-v8 .v8-risk-card,.rx-v8 .v8-monitor-card {min-height:104px}
-.rx-v8 .v8-risk-card {background:var(--c-support-bg);border-color:var(--c-support-bd)}
-.rx-v8 .v8-risk-card > strong:first-child,.rx-v8 .v8-choice-card > strong:first-child {color:var(--v8-93c5fd)}
-.rx-v8 .v8-choice-card {min-height:100px}
-.rx-v8 .v8-target-flow {margin-top:22px}
-.rx-v8 .v8-target-flow > .split-tier2 {margin-top:0}
-@container (max-width:1230px) {
-  .rx-v8 .v8-target-flow > .split-tier2 {grid-template-columns:minmax(0,1fr);gap:18px}
+.rx-v8 .v8-monitor-card {min-height:108px}
+.rx-v8 .v8-target-flow {
+  --flow-wire:var(--v8-64748b);
+  --risk-x:calc(clamp(245px,27%,330px) + 34px + (100% - clamp(245px,27%,330px) - 34px) * .25 - 3px);
+  --endothelin-x:calc((100% - 18px) * .16);
+  --immune-x:calc(100% - (100% - 18px) * .34);
+}
+.rx-v8 .v8-decision-diamond {
+  position:relative;isolation:isolate;display:grid;place-content:center;gap:2px;
+  text-align:center;width:min(100%,310px);min-height:108px;margin-inline:auto;
+  padding:12px min(16%,56px);font-size:13px;line-height:1.25;
+}
+.rx-v8 .v8-decision-diamond::before,.rx-v8 .v8-decision-diamond::after {
+  content:"";position:absolute;z-index:-1;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.rx-v8 .v8-decision-diamond::before {inset:0;background:var(--v8-64748b)}
+.rx-v8 .v8-decision-diamond::after {inset:2px 4px;background:var(--bg-sub)}
+.rx-v8 .v8-decision-diamond span {font-size:11px;color:var(--text-muted)}
+.rx-v8 .v8-risk-origin {display:flex;flex-direction:column}
+.rx-v8 .v8-risk-origin .v8-decision-diamond {flex:1}
+.rx-v8 .v8-pathway-fork {height:29px;position:relative;color:var(--flow-wire)}
+.rx-v8 .v8-pathway-fork::before,.rx-v8 .v8-pathway-fork::after {
+  content:"";position:absolute;
+}
+.rx-v8 .v8-pathway-fork::before {
+  top:12px;left:var(--endothelin-x);right:calc(100% - var(--immune-x));border-top:1px solid currentColor;
+}
+.rx-v8 .v8-pathway-fork::after {left:var(--risk-x);top:0;height:13px;border-left:1px solid currentColor}
+.rx-v8 .v8-pathway-fork span {
+  position:absolute;top:12px;height:12px;border-left:1px solid currentColor;
+}
+.rx-v8 .v8-pathway-fork span:first-child {left:var(--endothelin-x)}
+.rx-v8 .v8-pathway-fork span:last-child {left:var(--immune-x)}
+.rx-v8 .v8-pathway-fork span::after,.rx-v8 .v8-drug-path::before {
+  content:"";position:absolute;left:-4px;top:100%;
+  border:4px solid transparent;border-bottom:0;border-top-color:var(--flow-wire);
+}
+.rx-v8 .v8-pathway-grid {display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:18px}
+.rx-v8 .v8-pathway {min-width:0}
+.rx-v8 .v8-drug-fan {
+  position:relative;display:grid;gap:9px;padding-top:23px;
+}
+.rx-v8 .v8-endothelin-fan {grid-template-columns:repeat(2,minmax(0,1fr))}
+.rx-v8 .v8-immune-fan {grid-template-columns:minmax(0,0.8fr) repeat(3,minmax(0,1.067fr))}
+.rx-v8 .v8-drug-fan::before {
+  content:"";position:absolute;top:0;left:50%;height:9px;border-left:1px solid var(--flow-wire);
+}
+.rx-v8 .v8-drug-destination {min-width:0;position:relative}
+.rx-v8 .v8-drug-destination::before {
+  content:"";position:absolute;left:-4.5px;right:-4.5px;top:-15px;border-top:1px solid var(--flow-wire);
+}
+.rx-v8 .v8-drug-destination:first-child::before {left:50%}
+.rx-v8 .v8-drug-destination:last-child::before {right:50%}
+.rx-v8 .v8-drug-path {
+  display:block;min-height:24px;margin-bottom:4px;text-align:center;font-size:10px;
+  line-height:1.2;font-weight:700;color:var(--v8-93c5fd);
+}
+.rx-v8 .v8-drug-path::before {top:-4px;left:calc(50% - 4px)}
+.rx-v8 .v8-drug-path::after {
+  content:"";position:absolute;top:-15px;left:50%;height:12px;border-left:1px solid var(--flow-wire);
+}
+.rx-v8 .v8-drug-destination .node {height:auto;overflow-wrap:break-word}
+.rx-v8 .v8-target-flow .combo-section {margin-top:18px}
+@container (max-width:900px) {
+  .rx-v8 .v8-target-flow {--risk-x:calc(clamp(245px,27%,330px) + 34px + (100% - clamp(245px,27%,330px) - 34px) * .25 - 3px)}
+  .rx-v8 .v8-pathway-grid {grid-template-columns:minmax(0,1fr);padding-left:14px;border-left:1px solid var(--flow-wire)}
+  .rx-v8 .v8-pathway {position:relative}
+  .rx-v8 .v8-pathway::before {
+    content:"";position:absolute;left:-14px;top:54px;
+    width:calc(max(0px,50% - 155px) + 14px);border-top:1px solid var(--flow-wire);
+  }
+  .rx-v8 .v8-pathway::after {
+    content:"";position:absolute;left:calc(max(0px,50% - 155px) - 4px);top:50px;
+    border:4px solid transparent;border-right:0;border-left-color:var(--flow-wire);
+  }
+  .rx-v8 .v8-pathway-fork {height:13px}
+  .rx-v8 .v8-pathway-fork::before {left:0;right:calc(100% - var(--risk-x))}
+  .rx-v8 .v8-pathway-fork span {display:none}
 }
 @container (max-width:720px) {
+  .rx-v8 .v8-target-flow {--risk-x:calc(25% - 3px)}
   .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:19px}
   .rx-v8 .v8-rapid-header::after {display:none}
   .rx-v8 .v8-rapid-panel {position:relative}
@@ -871,21 +942,23 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch,.rx-v8 .v8-rapid-panel {padding-inline:8px}
   .rx-v8 .v8-overview-branch {font-size:12px}
   .rx-v8 .v8-overview-branch span {font-size:11px}
-  .rx-v8 .v8-risk-card,.rx-v8 .v8-monitor-card {min-height:120px}
-  .rx-v8 .v8-risk-card + .v8-overview-branches {
-    grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 0 0 9px;
-    border-left:1px solid var(--flow-wire);
+  .rx-v8 .v8-decision-diamond {font-size:12px;min-height:120px}
+  .rx-v8 .v8-target-flow {--risk-x:calc(25% - 3px)}
+  .rx-v8 .v8-drug-fan {
+    grid-template-columns:minmax(0,1fr);gap:8px;padding:19px 0 0 13px;border-left:1px solid var(--flow-wire);
   }
-  .rx-v8 .v8-risk-card + .v8-overview-branches::before,
-  .rx-v8 .v8-risk-card + .v8-overview-branches::after {display:none}
-  .rx-v8 .v8-choice-card {grid-row:auto;min-height:0}
-  .rx-v8 .v8-choice-card::before {
-    top:15px;left:-10px;width:8px;height:0;border:0;border-top:1px solid var(--flow-wire);
+  .rx-v8 .v8-drug-fan::before {
+    top:0;left:0;right:50%;height:9px;border-left:0;
+    border-right:1px solid var(--flow-wire);border-bottom:1px solid var(--flow-wire);
   }
-  .rx-v8 .v8-choice-card::after {
-    left:-2px;top:12px;border-top-color:transparent;border-left-color:var(--flow-wire);border-bottom:4px solid transparent;
+  .rx-v8 .v8-drug-destination::before,.rx-v8 .v8-drug-destination:first-child::before,.rx-v8 .v8-drug-destination:last-child::before {
+    top:8px;left:-13px;right:auto;width:11px;
   }
-
+  .rx-v8 .v8-drug-path {text-align:left;min-height:0}
+  .rx-v8 .v8-drug-path::after {display:none}
+  .rx-v8 .v8-drug-path::before {
+    left:-5px;top:5px;border-top-color:transparent;border-left-color:var(--flow-wire);border-bottom:4px solid transparent;
+  }
 }
 </style>
 
@@ -924,23 +997,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <small>Assess progression risk using proteinuria and eGFR.</small>
           </div>
           <div class="v8-overview-branches">
-            <div>
-              <div class="v8-overview-branch v8-risk-card">
+            <div class="v8-risk-origin">
+              <div class="v8-decision-diamond">
                 <strong>≥0.5 g/day (or equivalent)</strong>
-                <span>Consider starting or intensifying treatment.</span>
-                <strong>Which treatment target fits?</strong>
-              </div>
-              <div class="v8-overview-branches">
-                <div class="v8-overview-branch v8-choice-card">
-                  <strong>Endothelin pathway</strong>
-                  <strong>Replace ACE inhibitor or ARB?</strong>
-                  <span>Filspari · Vanrafia</span>
-                </div>
-                <div class="v8-overview-branch v8-choice-card">
-                  <strong>Immune or complement</strong>
-                  <strong>Consider a 9-month steroid course?</strong>
-                  <span>Targeted steroid, APRIL / BAFF, or factor B inhibitor</span>
-                </div>
+                <span>Which treatment target fits?</span>
               </div>
             </div>
             <div class="v8-overview-branch v8-monitor-card">
@@ -957,17 +1017,15 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
     <div class="v8-target-flow" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
-
-      <div class="split-tier2">
-
-        <!-- =============================================================== -->
-        <!-- ENDOTHELIN TREATMENT CARDS           -->
-        <!-- =============================================================== -->
-        <div class="branch-col">
-          <div class="split-2">
-            <!-- FILSPARI -->
-            <div class="branch-col">
-              <div class="node m-eta">
+      <div class="v8-pathway-fork" aria-hidden="true"><span></span><span></span></div>
+      <div class="v8-pathway-grid">
+        <div class="v8-pathway">
+          <div class="v8-decision-diamond">
+            <strong>Endothelin pathway</strong>
+            <span>Replace ACE inhibitor or ARB?</span>
+          </div>
+          <div class="v8-drug-fan v8-endothelin-fan">
+            <div class="v8-drug-destination"><span class="v8-drug-path">Replace ACE inhibitor / ARB</span><div class="node m-eta">
                 <div>
                   <div class="node-head">
                     <h3>Filspari</h3>
@@ -981,12 +1039,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                 <div class="card-bottom">
                   <div class="cost-bar"><span>~$119k/yr</span><span class="access-tag">REMS</span></div>
                 </div>
-              </div>
-            </div>
-
-            <!-- VANRAFIA -->
-            <div class="branch-col">
-              <div class="node m-eta">
+              </div></div>
+            <div class="v8-drug-destination"><span class="v8-drug-path">Keep ACE inhibitor / ARB</span><div class="node m-eta">
                 <div>
                   <div class="node-head">
                     <h3>Vanrafia</h3>
@@ -1000,19 +1054,16 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                 <div class="card-bottom">
                   <div class="cost-bar"><span>~$163k/yr</span><span class="access-tag">No liver REMS</span></div>
                 </div>
-              </div>
-            </div>
+              </div></div>
           </div>
         </div>
-
-        <!-- =============================================================== -->
-        <!-- IMMUNE AND COMPLEMENT TREATMENT CARDS     -->
-        <!-- =============================================================== -->
-        <div class="branch-col">
-          <div class="split-tier2">
-            <!-- YES -> TARPEYO -->
-            <div class="branch-col">
-              <div class="node m-steroid">
+        <div class="v8-pathway">
+          <div class="v8-decision-diamond">
+            <strong>Immune or complement</strong>
+            <span>Consider a 9-month steroid course?</span>
+          </div>
+          <div class="v8-drug-fan v8-immune-fan">
+            <div class="v8-drug-destination"><span class="v8-drug-path">9-month steroid course</span><div class="node m-steroid">
                 <div>
                   <div class="node-head">
                     <h3>Tarpeyo</h3>
@@ -1026,15 +1077,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                 <div class="card-bottom">
                   <div class="cost-bar"><span>~$181k/yr</span><span class="access-tag">Annualized estimate</span></div>
                 </div>
-              </div>
-            </div>
-
-            <!-- NO / POST-TARPEYO -> 3 CHRONIC AGENTS -->
-            <div class="branch-col">
-              <div class="split-chronic">
-
-                <!-- TRUTAKNA -->
-                <div class="node m-bio">
+              </div></div>
+            <div class="v8-drug-destination"><span class="v8-drug-path">BAFF + APRIL</span><div class="node m-bio">
                   <div>
                     <div class="node-head">
                       <h3>Trutakna</h3>
@@ -1049,10 +1093,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div class="card-bottom">
                     <div class="cost-bar"><span>~$425k/yr</span><span class="access-tag">Active launch bridge</span></div>
                   </div>
-                </div>
-
-                <!-- VOYXACT -->
-                <div class="node m-bio">
+                </div></div>
+            <div class="v8-drug-destination"><span class="v8-drug-path">APRIL</span><div class="node m-bio">
                   <div>
                     <div class="node-head">
                       <h3>Voyxact</h3>
@@ -1066,10 +1108,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div class="card-bottom">
                     <div class="cost-bar"><span>~$390k/yr</span><span class="access-tag">Every 4 weeks</span></div>
                   </div>
-                </div>
-
-                <!-- FABHALTA -->
-                <div class="node m-comp">
+                </div></div>
+            <div class="v8-drug-destination"><span class="v8-drug-path">Complement factor B</span><div class="node m-comp">
                   <div>
                     <div class="node-head">
                       <h3>Fabhalta</h3>
@@ -1083,32 +1123,11 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div class="card-bottom">
                     <div class="cost-bar"><span>~$550k/yr</span><span class="access-tag">Highest list · REMS · Bridge</span></div>
                   </div>
-                </div>
-
-              </div>
-            </div>
+                </div></div>
           </div>
         </div>
-
       </div>
 
-      <!-- =================================================================== -->
-      <!-- ARROWS CONVERGING INTO DUAL-PATHWAY COMBINATION SECTION             -->
-      <!-- =================================================================== -->
-      <div class="v8-wire v8-drug-merge" aria-hidden="true"><svg class="connector-svg tall" viewBox="0 0 1000 62" preserveAspectRatio="none">
-        <path d="M 210 0 L 210 30 L 480 30 L 480 54" style="stroke:var(--v8-f472b6)" stroke-width="2.2" fill="none" />
-        
-
-        <path d="M 740 0 L 740 30 L 520 30 L 520 54" style="stroke:var(--v8-a78bfa)" stroke-width="2.2" fill="none" />
-        
-
-        
-        
-      </svg><span class="v8-wire-label" style="--x:50%;--y:43.54838709677419%;--wire-color:var(--v8-e2e8f0)">AT FOLLOW-UP → REVIEW ADDING OR SWITCHING</span><span class="v8-wire-tip" style="--x:48%;--y:98.38709677419355%;--wire-color:var(--v8-f472b6)"></span><span class="v8-wire-tip" style="--x:52%;--y:98.38709677419355%;--wire-color:var(--v8-a78bfa)"></span></div>
-
-      <!-- =================================================================== -->
-      <!-- DUAL-PATHWAY COMBINATION SECTION ("RAIN BOOTS + UMBRELLA")          -->
-      <!-- =================================================================== -->
       <div class="combo-section" id="rx-phase-combinations" tabindex="-1" role="region" aria-label="Combinations and switches">
         <div class="combo-header">
           <h3>Dual-Pathway Combination Strategy ("Rain Boots + Umbrella") · Exact Pairings &amp; Observed Regimens</h3>
