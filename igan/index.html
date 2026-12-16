@@ -802,29 +802,59 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 }
 
 .rx-v8 .v8-overview {
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(126px,.48fr) minmax(0,1fr);
-  gap:20px;align-items:center;max-width:1100px;
+  --flow-gap:22px;
+  --flow-wire:var(--v8-64748b);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(128px,.44fr) minmax(0,1.12fr);
+  gap:var(--flow-gap);align-items:start;max-width:1120px;
 }
-.rx-v8 .v8-overview-row {min-width:0;position:relative}
-.rx-v8 .v8-overview-row:not(:last-child)::after {
-  content:"→";position:absolute;left:100%;width:20px;top:50%;transform:translateY(-50%);
-  text-align:center;color:var(--v8-64748b);font-size:14px;
+.rx-v8 .v8-overview-row {min-width:0}
+.rx-v8 .v8-overview-step,.rx-v8 .v8-overview-branch {
+  display:grid;align-content:start;gap:3px;padding:8px 9px;
+  border:1px solid var(--border-base);border-radius:6px;background:var(--bg-card);
+  font-size:12px;line-height:1.35;
 }
-.rx-v8 .v8-overview-step {
-  display:grid;gap:2px;padding:7px 9px;border:1px solid var(--border-base);border-radius:6px;
-  background:var(--bg-card);font-size:12px;line-height:1.3;
+.rx-v8 .v8-overview-step {position:relative;align-content:center;min-height:64px}
+.rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {
+  content:"→";position:absolute;left:100%;width:var(--flow-gap);top:50%;
+  transform:translateY(-50%);text-align:center;color:var(--flow-wire);font-size:16px;
 }
-.rx-v8 .v8-overview-step small,.rx-v8 .v8-overview-case {font-size:11px;color:var(--text-muted)}
-.rx-v8 .v8-overview-notes {display:grid;gap:3px;margin-top:5px;font-size:12px;line-height:1.35;color:var(--text-muted)}
-.rx-v8 .v8-overview-notes p {display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px}
-.rx-v8 .v8-overview-answer {color:var(--text-main)}
+.rx-v8 .v8-overview-step small,.rx-v8 .v8-overview-branch span {font-size:11px;color:var(--text-muted)}
 .rx-v8 .v8-overview-intro {margin-bottom:8px;font-size:11px;color:var(--text-muted)}
-.rx-v8 p.v8-overview-case {margin-top:6px;line-height:1.35}
-.rx-v8 .v8-treatment-link {text-align:left;margin:7px 0 9px;font-size:12px}
-.rx-v8 .v8-treatment-link a {display:inline-flex;gap:6px}
-@container (max-width:750px) {
-  .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);gap:17px}
-  .rx-v8 .v8-overview-row:not(:last-child)::after {content:"↓";left:0;top:100%;transform:none;line-height:17px}
+.rx-v8 .v8-overview-branches {
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:1fr auto;column-gap:10px;padding-top:21px;
+}
+.rx-v8 .v8-overview-branches::before,.rx-v8 .v8-overview-branches::after {
+  content:"";position:absolute;top:0;left:50%;height:8px;border-left:1px solid var(--flow-wire);
+}
+.rx-v8 .v8-overview-branches::after {
+  top:8px;left:calc(25% - 2.5px);right:calc(25% - 2.5px);height:0;
+  border-left:0;border-top:1px solid var(--flow-wire);
+}
+.rx-v8 .v8-overview-branch {
+  position:relative;grid-row:1;min-width:0;overflow-wrap:break-word;
+}
+.rx-v8 .v8-overview-branch::before,.rx-v8 .v8-overview-branch::after {
+  content:"";position:absolute;left:50%;top:-13px;height:8px;border-left:1px solid var(--flow-wire);
+}
+.rx-v8 .v8-overview-branch::after {
+  top:-6px;height:0;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--flow-wire);border-bottom:0;
+}
+.rx-v8 .v8-branch-answer {color:var(--v8-93c5fd);font-size:10px;text-transform:uppercase}
+.rx-v8 .v8-tier2-link {
+  position:relative;grid-column:1;grid-row:2;display:block;margin-top:16px;
+  padding:6px 5px;border:1px solid var(--v8-93c5fd);border-radius:6px;
+  font-size:11px;text-align:center;font-weight:750;color:var(--v8-93c5fd);
+}
+.rx-v8 .v8-tier2-link::before {
+  content:"↓";position:absolute;bottom:100%;left:0;right:0;line-height:16px;color:var(--flow-wire);
+}
+@container (max-width:680px) {
+  .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:18px}
+  .rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {display:none}
+  .rx-v8 .v8-overview-row:not(:last-child)::after {
+    content:"↓";display:block;height:0;text-align:center;color:var(--flow-wire);line-height:18px;
+  }
 }
 
 </style>
@@ -841,36 +871,47 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <div class="v8-overview">
         <div class="v8-overview-row">
           <div class="v8-overview-step">
-            <strong>Rapid eGFR Drop?</strong>
+            <strong>Rapid eGFR drop?</strong>
             <small>≥50% decline in ≤3 months</small>
           </div>
-          <div class="v8-overview-notes">
-            <p><strong class="v8-overview-answer">Yes</strong><span>Urgent workup. If rapidly progressive IgAN is confirmed after other causes are excluded, systemic glucocorticoids + cyclophosphamide.</span></p>
-            <p><strong class="v8-overview-answer">No</strong><span>Outpatient workup. ACE inhibitor or ARB, with an SGLT2 inhibitor as appropriate.</span></p>
+          <div class="v8-overview-branches">
+            <div class="v8-overview-branch">
+              <strong class="v8-branch-answer">Yes</strong>
+              <strong>Urgent nephrology workup</strong>
+              <span>Confirmed rapidly progressive IgAN after excluding other causes: prednisone or equivalent + cyclophosphamide.</span>
+            </div>
+            <div class="v8-overview-branch">
+              <strong class="v8-branch-answer">No</strong>
+              <strong>Outpatient workup</strong>
+              <span>ACE inhibitor or ARB, with an SGLT2 inhibitor when appropriate.</span>
+            </div>
           </div>
-          <p class="v8-overview-case"><a href="https://www.reddit.com/r/IgANephropathy/comments/1wuqfvq/28f_igan/">R10 after biopsy</a> · Prednisone/prednisolone + cyclophosphamide, then mycophenolate. Reported eGFR 23 → 63 → 72.</p>
         </div>
         <div class="v8-overview-row">
           <div class="v8-overview-step">
-            <strong>Diagnostic Renal Biopsy</strong>
+            <strong>Diagnostic renal biopsy</strong>
             <small>Confirm IgAN. Record MEST-C and baseline UPCR and eGFR.</small>
           </div>
         </div>
         <div class="v8-overview-row" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
           <div class="v8-overview-step">
-            <strong>Proteinuria ≥0.5 g/day</strong>
-            <small>(or equivalent) or falling eGFR?</small>
+            <strong>Post-biopsy proteinuria</strong>
+            <small>Assess alongside the eGFR trend.</small>
           </div>
-          <div class="v8-overview-notes">
-            <p><strong class="v8-overview-answer">Yes</strong><span>Review progression risk and consider treatment or intensification.</span></p>
-            <p><strong class="v8-overview-answer">No</strong><span>Continue kidney protection and monitoring. Targeted-therapy decisions also account for treatment history.</span></p>
+          <div class="v8-overview-branches">
+            <div class="v8-overview-branch">
+              <strong>≥0.5 g/day (or equivalent)</strong>
+              <span>Review progression risk and consider starting or intensifying treatment.</span>
+            </div>
+            <div class="v8-overview-branch">
+              <strong>&lt;0.5 g/day with stable eGFR</strong>
+              <span>Continue kidney protection and monitoring. Reassess if eGFR falls.</span>
+            </div>
+            <a class="v8-tier2-link" href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Tier 2 · Review targeted options</a>
           </div>
-          <p class="v8-overview-case"><a href="https://www.reddit.com/r/IgANephropathy/comments/1s723jj/">R03</a> · Voyxact started after Tarpeyo. Last reported pre-start UPCR: 0.125 g/g.</p>
         </div>
       </div>
     </div>
-
-    <div class="v8-treatment-link"><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Review treatment options <span aria-hidden="true">↓</span></a></div>
 
     <!-- =================================================================== -->
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
