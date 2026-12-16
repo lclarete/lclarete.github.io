@@ -960,6 +960,39 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     left:-5px;top:5px;border-top-color:transparent;border-left-color:var(--flow-wire);border-bottom:4px solid transparent;
   }
 }
+.rx-v8 .v8-target-flow {position:relative}
+.rx-v8 .v8-cascade-wires {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rx-v8 .v8-cascade-items {display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.rx-v8 .v8-cascade {padding-top:47px;position:relative}
+.rx-v8 .v8-cascade-case {
+  box-sizing:border-box;display:grid;gap:3px;width:min(100%,440px);padding:8px 11px;
+  border:1px solid var(--border-base);border-radius:8px;background:var(--bg-sub);
+  color:var(--text-main);font-size:13px;line-height:1.35;
+}
+.rx-v8 .v8-cascade-case[data-cascade-status="reported"] {border-color:var(--c-support-bd);background:var(--c-support-bg)}
+.rx-v8 .v8-cascade-case p,.rx-v8 .v8-cascade-legend,.rx-v8 .v8-cascade-rationale p {
+  font-size:12px;color:var(--text-muted);
+}
+.rx-v8 .v8-cascade-status {font-size:10px;text-transform:uppercase;color:var(--v8-93c5fd);font-weight:750}
+.rx-v8 .v8-cascade-legend {display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+.rx-v8 .v8-cascade-rationale {border-top:1px solid var(--border-base);margin-top:12px;padding-top:9px}
+.rx-v8 .v8-cascade-rationale h3 {font-size:14px;margin-bottom:4px}
+.rx-v8 .v8-cascade-rationale p + p {margin-top:5px}
+.rx-v8 .v8-cascade-wires path {fill:none;stroke:var(--v8-93c5fd);stroke-width:1.25}
+.rx-v8 .v8-cascade-wires .v8-cascade-stem {stroke:var(--v8-64748b);opacity:.62}
+.rx-v8 .v8-cascade-wires .v8-cascade-dash {stroke-dasharray:5 4}
+.rx-v8 .v8-cascade-wires :is(circle,polygon) {fill:var(--v8-93c5fd)}
+@container (min-width:901px) {
+  .rx-v8 .v8-cascade-case {
+    margin-left:var(--cascade-position);width:min(440px,calc(100% - var(--cascade-position)));
+  }
+}
+@container (max-width:900px) {
+  .rx-v8 .v8-cascade {padding-top:16px}
+  .rx-v8 .v8-cascade-wires,.rx-v8 .v8-cascade-legend {display:none}
+  .rx-v8 .v8-cascade-case:not([data-cascade-status="reported"]) {border-style:dashed}
+}
+
 </style>
 
   <div class="canvas">
@@ -1017,6 +1050,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     <!-- TIER 2: HIGH-COST TARGETED THERAPIES                                -->
     <!-- =================================================================== -->
     <div class="v8-target-flow" id="rx-phase-drug-choice" tabindex="-1" role="region" aria-label="Drug choice">
+      <svg class="v8-cascade-wires" aria-hidden="true" focusable="false"></svg>
       <div class="v8-pathway-fork" aria-hidden="true"><span></span><span></span></div>
       <div class="v8-pathway-grid">
         <div class="v8-pathway">
@@ -1025,7 +1059,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <span>Replace ACE inhibitor or ARB?</span>
           </div>
           <div class="v8-drug-fan v8-endothelin-fan">
-            <div class="v8-drug-destination"><span class="v8-drug-path">Replace ACE inhibitor / ARB</span><div class="node m-eta">
+            <div class="v8-drug-destination" data-cascade-drug="Filspari"><span class="v8-drug-path">Replace ACE inhibitor / ARB</span><div class="node m-eta">
                 <div>
                   <div class="node-head">
                     <h3>Filspari</h3>
@@ -1040,7 +1074,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div class="cost-bar"><span>~$119k/yr</span><span class="access-tag">REMS</span></div>
                 </div>
               </div></div>
-            <div class="v8-drug-destination"><span class="v8-drug-path">Keep ACE inhibitor / ARB</span><div class="node m-eta">
+            <div class="v8-drug-destination" data-cascade-drug="Vanrafia"><span class="v8-drug-path">Keep ACE inhibitor / ARB</span><div class="node m-eta">
                 <div>
                   <div class="node-head">
                     <h3>Vanrafia</h3>
@@ -1063,7 +1097,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <span>Consider a 9-month steroid course?</span>
           </div>
           <div class="v8-drug-fan v8-immune-fan">
-            <div class="v8-drug-destination"><span class="v8-drug-path">9-month steroid course</span><div class="node m-steroid">
+            <div class="v8-drug-destination" data-cascade-drug="Tarpeyo"><span class="v8-drug-path">9-month steroid course</span><div class="node m-steroid">
                 <div>
                   <div class="node-head">
                     <h3>Tarpeyo</h3>
@@ -1078,7 +1112,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                   <div class="cost-bar"><span>~$181k/yr</span><span class="access-tag">Annualized estimate</span></div>
                 </div>
               </div></div>
-            <div class="v8-drug-destination"><span class="v8-drug-path">BAFF + APRIL</span><div class="node m-bio">
+            <div class="v8-drug-destination" data-cascade-drug="Trutakna"><span class="v8-drug-path">BAFF + APRIL</span><div class="node m-bio">
                   <div>
                     <div class="node-head">
                       <h3>Trutakna</h3>
@@ -1094,7 +1128,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                     <div class="cost-bar"><span>~$425k/yr</span><span class="access-tag">Active launch bridge</span></div>
                   </div>
                 </div></div>
-            <div class="v8-drug-destination"><span class="v8-drug-path">APRIL</span><div class="node m-bio">
+            <div class="v8-drug-destination" data-cascade-drug="Voyxact"><span class="v8-drug-path">APRIL</span><div class="node m-bio">
                   <div>
                     <div class="node-head">
                       <h3>Voyxact</h3>
@@ -1109,7 +1143,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
                     <div class="cost-bar"><span>~$390k/yr</span><span class="access-tag">Every 4 weeks</span></div>
                   </div>
                 </div></div>
-            <div class="v8-drug-destination"><span class="v8-drug-path">Complement factor B</span><div class="node m-comp">
+            <div class="v8-drug-destination" data-cascade-drug="Fabhalta"><span class="v8-drug-path">Complement factor B</span><div class="node m-comp">
                   <div>
                     <div class="node-head">
                       <h3>Fabhalta</h3>
@@ -1128,161 +1162,41 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
       </div>
 
-      <div class="combo-section" id="rx-phase-combinations" tabindex="-1" role="region" aria-label="Combinations and switches">
-        <div class="combo-header">
-          <h3>Dual-Pathway Combination Strategy ("Rain Boots + Umbrella") · Exact Pairings &amp; Observed Regimens</h3>
-          <p>Cases below show reported and proposed combinations. Review proteinuria, eGFR, tolerability and access before changing treatment.</p>
-        </div>
-
-        <!-- Step 1: Visual Box-to-Box Pairing with Explicit SVG Plus & Arrow -->
-        <div class="pairing-arch">
-          <div class="arch-box m-eta" style="border-top-width: 2.5px;">
-            <div>
-              <strong style="color:var(--c-eta); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">1. Hemodynamic Base ("Rain Boots")</strong>
-              <div style="margin-bottom:6px;">
-                <span class="pill p-eta">Filspari</span> <span style="font-size:10.5px; color:var(--v8-94a3b8);">OR</span> <span class="pill p-eta">Vanrafia</span> + <span class="pill p-support">SGLT2i</span>
-              </div>
-              <ul class="pro-con-list" style="margin-bottom:0;">
-                <li><span class="ic ic-pro">✓</span><span>Lowers intraglomerular pressure &amp; seals protein leakage ("plugs the holes")</span></li>
-                <li><span class="ic ic-con">!</span><span>Does not stop new Gd-IgA1 immune complexes from forming</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="arch-op">
-            <svg width="32" height="32" viewBox="0 0 32 32">
-              <circle style="fill:var(--v8-172033);stroke:var(--v8-64748b)" cx="16" cy="16" r="14" stroke-width="1.5" />
-              <line x1="16" y1="9" x2="16" y2="23" style="stroke:var(--v8-f8fafc)" stroke-width="2.5" />
-              <line x1="9" y1="16" x2="23" y2="16" style="stroke:var(--v8-f8fafc)" stroke-width="2.5" />
-            </svg>
-          </div>
-
-          <div class="arch-box m-bio" style="border-top-width: 2.5px;">
-            <div>
-              <strong style="color:var(--c-bio); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">2. Immune / Upstream Layer ("Umbrella")</strong>
-              <div style="margin-bottom:6px;">
-                <span class="pill p-steroid">Tarpeyo</span> <span style="font-size:10.5px; color:var(--v8-94a3b8);">OR</span> <span class="pill p-bio">Trutakna / Voyxact</span> <span style="font-size:10.5px; color:var(--v8-94a3b8);">OR</span> <span class="pill p-comp">Fabhalta</span>
-              </div>
-              <ul class="pro-con-list" style="margin-bottom:0;">
-                <li><span class="ic ic-pro">✓</span><span>Targets IgA-related immune processes or the complement pathway.</span></li>
-                <li><span class="ic ic-con">!</span><span>Leaves existing hyperfiltration stress unaddressed without ERA/SGLT2i</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="arch-op">
-            <svg width="42" height="24" viewBox="0 0 42 24">
-              <line x1="2" y1="12" x2="32" y2="12" style="stroke:var(--v8-a78bfa)" stroke-width="2.5" />
-              <polygon points="30,6 41,12 30,18" style="fill:var(--v8-a78bfa)" />
-            </svg>
-          </div>
-
-          <div class="arch-box" style="border-color:var(--v8-475569); background:var(--v8-141a29);">
-            <div>
-              <strong style="color:var(--v8-f8fafc); font-size:11.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Clinical Rationale for Dual Layering</strong>
-              <ul class="pro-con-list" style="margin-bottom:0;">
-                <li><span class="ic ic-pro">✓</span><span><strong>Non-overlapping targets:</strong> Kidney-protective and immune-targeted treatments can address different parts of the disease process.</span></li>
-                <li><span class="ic ic-pro">✓</span><span><strong>Sequential build:</strong> Review what remains in the regimen and whether the patient started the next treatment.</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: 4 Concrete Observed Combination Regimens Side-by-Side -->
-        <div class="combo-grid-4">
-
-          <div class="recipe-card">
-            <div>
-              <div class="recipe-head">
-                <span class="recipe-title">1. Post-Biopsy Mucosal + ERA</span>
-                <span class="recipe-id">C05</span>
-              </div>
-              <div class="recipe-stack" style="margin-top:8px;">
-                <span class="pill p-eta">Filspari</span>
-                <span>+</span>
-                <span class="pill p-steroid">Tarpeyo (9m)</span>
-                <span>+</span>
-                <span class="pill p-support">SGLT2i</span>
-              </div>
-            </div>
-            <div class="recipe-meta">
-              <div><strong>When used:</strong> C05 reported UACR 2,600 → 1,500 on losartan (units unreported). Filspari and Tarpeyo were ordered after biopsy.</div>
-              <div><strong>Practical note:</strong> Both starts were unconfirmed.</div>
-            </div>
-          </div>
-
-          <div class="recipe-card">
-            <div>
-              <div class="recipe-head">
-                <span class="recipe-title">2. ERA + Weekly BAFF/APRIL</span>
-                <span class="recipe-id">T02 · C20</span>
-              </div>
-              <div class="recipe-stack" style="margin-top:8px;">
-                <span class="pill p-eta">Filspari</span>
-                <span>+</span>
-                <span class="pill p-support">Jardiance</span>
-                <span>+</span>
-                <span class="pill p-bio">Trutakna</span>
-              </div>
-            </div>
-            <div class="recipe-meta">
-              <div><strong>When used:</strong> In T02, reported eGFR was 42 on Filspari and Jardiance when weekly Trutakna was proposed.</div>
-              <div><strong>Practical note:</strong> First dose was unconfirmed.</div>
-            </div>
-          </div>
-
-          <div class="recipe-card">
-            <div>
-              <div class="recipe-head">
-                <span class="recipe-title">3. Post-Tarpeyo Triple Maint.</span>
-                <span class="recipe-id"><a href="https://www.reddit.com/r/IgANephropathy/comments/1s723jj/">R03 · Patient report</a></span>
-              </div>
-              <div class="recipe-stack" style="margin-top:8px;">
-                <span class="pill p-eta">Filspari</span>
-                <span>+</span>
-                <span class="pill p-support">Farxiga</span>
-                <span>+</span>
-                <span class="pill p-bio">Voyxact</span>
-              </div>
-            </div>
-            <div class="recipe-meta">
-              <div><strong>When used:</strong> Voyxact started Jan 22, 2026, three days after Tarpeyo ended. Filspari and Farxiga continued.</div>
-              <div><strong>Observed outcome:</strong> Reported Dec 2025 to Mar 2026: UPCR 0.125 → 0.087 g/g and eGFR 29 → 31.</div>
-            </div>
-          </div>
-
-          <div class="recipe-card">
-            <div>
-              <div class="recipe-head">
-                <span class="recipe-title">4. Refractory Triple-Pathway</span>
-                <span class="recipe-id">R08</span>
-              </div>
-              <div class="recipe-stack" style="margin-top:8px;">
-                <span class="pill p-eta">Filspari</span>
-                <span>+</span>
-                <span class="pill p-bio">Voyxact</span>
-                <span>+</span>
-                <span class="pill p-comp">Fabhalta</span>
-              </div>
-            </div>
-            <div class="recipe-meta">
-              <div><strong>When used:</strong> Fabhalta was considered while the patient was taking Filspari and Voyxact.</div>
-              <div><strong>Access note:</strong> Enrolled in a Fabhalta bridge program after insurance denial. First dose was unconfirmed.</div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Prohibited Pairings Footer -->
-        <div class="rule-strip">
-          <span><strong>Regimen checks before adding or switching</strong></span>
-          <span>• Filspari + Vanrafia (duplicate ET-A blockade)</span>
-          <span>• Filspari + ACEi/ARB (duplicate AT1 blockade)</span>
-          <span>• Review overlap between Tarpeyo and systemic steroids</span>
-          <span>• Continue an SGLT2 inhibitor when appropriate</span>
-          <span>• Use of Trutakna with other immunomodulators has not been evaluated</span>
-        </div>
-      </div>
+      <section class="v8-cascade" id="rx-phase-combinations" tabindex="-1" aria-label="Combinations and switches">
+        <ol class="v8-cascade-items">
+          <li class="v8-cascade-case" data-cascade-inputs="Filspari Tarpeyo" data-cascade-status="reported" style="--cascade-position:32%">
+            <span class="v8-cascade-status">Reported use</span>
+            <strong>Filspari + Tarpeyo</strong>
+            <p>Farxiga was also in use before Tarpeyo ended.</p>
+          </li>
+          <li class="v8-cascade-case" data-cascade-inputs="Filspari Trutakna" data-cascade-status="proposed" style="--cascade-position:40%">
+            <span class="v8-cascade-status">Proposed</span>
+            <strong>Filspari + Trutakna</strong>
+            <p>Jardiance in use. First Trutakna dose unconfirmed.</p>
+          </li>
+          <li class="v8-cascade-case" data-cascade-inputs="Filspari Voyxact" data-cascade-status="reported" style="--cascade-position:48%">
+            <span class="v8-cascade-status">Reported use</span>
+            <strong>Filspari + Voyxact</strong>
+            <p>Farxiga continued. Voyxact started after Tarpeyo ended.</p>
+          </li>
+          <li class="v8-cascade-case" data-cascade-inputs="Filspari Voyxact Fabhalta" data-cascade-status="access" style="--cascade-position:56%">
+            <span class="v8-cascade-status">Access only</span>
+            <strong>Filspari + Voyxact + Fabhalta</strong>
+            <p>Fabhalta bridge enrollment. First dose unconfirmed.</p>
+          </li>
+          <li class="v8-cascade-case" data-cascade-inputs="Trutakna Fabhalta" data-cascade-status="unevaluated" style="--cascade-position:64%">
+            <span class="v8-cascade-status">Not evaluated</span>
+            <strong>Trutakna + Fabhalta</strong>
+            <p>The Trutakna label states that use with other immune-modulating therapies has not been evaluated.</p>
+          </li>
+        </ol>
+        <p class="v8-cascade-legend"><span>● Medication on that line</span><span>Solid: reported use</span><span>Dashed: proposed, access only, or not evaluated</span></p>
+        <footer class="v8-cascade-rationale">
+          <h3>Treatment rationale</h3>
+          <p>Filspari replaces an ACE inhibitor or ARB and cannot be combined with another endothelin receptor antagonist such as Vanrafia. Vanrafia was studied on stable ACE inhibitor or ARB therapy. An SGLT2 inhibitor can be considered when appropriate. Review steroid overlap if considering Tarpeyo.</p>
+          <p>One report attributed a proposed Trutakna add-on to a preference for weekly dosing. The Voyxact and Fabhalta cases document timing and access. The clinician’s reason for those choices remains unclear.</p>
+        </footer>
+      </section>
 
     </div>
 
@@ -1364,6 +1278,58 @@ function showPrescribingPhase(phase) {
   target.scrollIntoView({block:'start',behavior:'instant'});
   return true;
 }
+let prescribingCascadeObserver;
+function setupPrescribingCascade(root) {
+  prescribingCascadeObserver?.disconnect();
+  const flow = root.querySelector('.v8-target-flow');
+  if (!flow) return;
+
+  const svg = flow.querySelector('.v8-cascade-wires');
+  const cards = [...flow.querySelectorAll('[data-cascade-drug]')].map(
+    wrapper => ({name: wrapper.dataset.cascadeDrug, card: wrapper.querySelector('.node')})
+  );
+  const cases = [...flow.querySelectorAll('[data-cascade-inputs]')].map(
+    card => ({card, inputs: card.dataset.cascadeInputs.split(' '), status: card.dataset.cascadeStatus})
+  );
+  const add = (tag, attributes) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    svg.append(node);
+  };
+  const draw = () => {
+    svg.replaceChildren();
+    if (getComputedStyle(svg).display === 'none') return;
+    const bounds = flow.getBoundingClientRect();
+    const top = flow.querySelector('.v8-cascade').getBoundingClientRect().top - bounds.top;
+    const tracks = new Map(cards.map(({name}, index) => [name, bounds.width * (.075 + index * .095)]));
+    const rows = cases.map(({card, inputs, status}) => {
+      const box = card.getBoundingClientRect();
+      return {inputs, status, x:box.left - bounds.left, y:box.top + box.height / 2 - bounds.top};
+    });
+    for (const [index, {name, card}] of cards.entries()) {
+      const endpoints = rows.filter(row => row.inputs.includes(name));
+      if (!endpoints.length) continue;
+      const box = card.getBoundingClientRect();
+      const x = box.left + box.width / 2 - bounds.left;
+      const y = box.bottom - bounds.top;
+      const track = tracks.get(name);
+      const elbow = top + 7 + index * 5;
+      const end = endpoints[endpoints.length - 1].y;
+      add('path', {class:'v8-cascade-stem', d:'M '+x+' '+y+' V '+elbow+' H '+track+' V '+end});
+    }
+    for (const row of rows) {
+      const xs = row.inputs.map(name => tracks.get(name));
+      add('path', {class:row.status === 'reported' ? '' : 'v8-cascade-dash',
+        d:'M '+Math.min(...xs)+' '+row.y+' H '+(row.x-6)});
+      for (const x of xs) add('circle', {cx:x, cy:row.y, r:3});
+      add('polygon', {points:(row.x-7)+','+(row.y-4)+' '+(row.x-7)+','+(row.y+4)+' '+row.x+','+row.y});
+    }
+  };
+  prescribingCascadeObserver = new ResizeObserver(draw);
+  prescribingCascadeObserver.observe(flow);
+  for (const {card} of cards) prescribingCascadeObserver.observe(card);
+  draw();
+}
 function render(id = location.hash.slice(1) || 'intro') {
   renderedLocation = location.href;
   epidemiologyThemeObserver?.disconnect();
@@ -1410,6 +1376,7 @@ function render(id = location.hash.slice(1) || 'intro') {
     else link.removeAttribute('aria-current');
   }
   root.innerHTML = (patientJourney ? '<section class="patient-journey2"><iframe id="patient-journey2-frame" title="Patient Journey" src="/igan/patient-journey-2.html?v=black-surfaces" loading="eager"></iframe></section>' : dashboard ? '' : C[id].body);
+  setupPrescribingCascade(root);
   for (const link of root.querySelectorAll('a[data-rx-phase]')) {
     link.href = location.pathname + location.search + link.getAttribute('href');
   }
