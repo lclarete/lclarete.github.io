@@ -1321,6 +1321,9 @@ function render(id = location.hash.slice(1) || 'intro') {
     else link.removeAttribute('aria-current');
   }
   root.innerHTML = (patientJourney ? '<section class="patient-journey2"><iframe id="patient-journey2-frame" title="Patient Journey" src="/igan/patient-journey-2.html?v=black-surfaces" loading="eager"></iframe></section>' : dashboard ? '' : C[id].body);
+  for (const link of root.querySelectorAll('.rx-phase-nav a')) {
+    link.href = location.pathname + location.search + link.getAttribute('href');
+  }
   root.querySelector('[data-prescribing-jump]')?.addEventListener('click', () => {
     const section = root.querySelector('.rx-algorithms');
     section.querySelector('h2').focus({preventScroll:true});
