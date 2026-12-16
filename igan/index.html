@@ -822,7 +822,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-overview-intro {margin-bottom:8px;font-size:11px;color:var(--text-muted)}
 .rx-v8 .v8-overview-branches {
   position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-template-rows:1fr auto;column-gap:10px;padding-top:21px;
+  column-gap:10px;padding-top:21px;
 }
 .rx-v8 .v8-overview-branches::before,.rx-v8 .v8-overview-branches::after {
   content:"";position:absolute;top:0;left:50%;height:8px;border-left:1px solid var(--flow-wire);
@@ -841,14 +841,11 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   top:-6px;height:0;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--flow-wire);border-bottom:0;
 }
 .rx-v8 .v8-branch-answer {color:var(--v8-93c5fd);font-size:10px;text-transform:uppercase}
-.rx-v8 .v8-tier2-link {
-  position:relative;grid-column:1;grid-row:2;display:block;margin-top:16px;
-  padding:6px 5px;border:1px solid var(--v8-93c5fd);border-radius:6px;
-  font-size:11px;text-align:center;font-weight:750;color:var(--v8-93c5fd);
+.rx-v8 .v8-therapy-classes {
+  list-style:disc;display:grid;gap:2px;margin:2px 0 0;padding-left:14px;
+  font-size:11px;color:var(--text-main);
 }
-.rx-v8 .v8-tier2-link::before {
-  content:"↓";position:absolute;bottom:100%;left:0;right:0;line-height:16px;color:var(--flow-wire);
-}
+.rx-v8 .v8-tier2-link {justify-self:start;margin-top:3px;font-size:11px;font-weight:750}
 @container (max-width:680px) {
   .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:18px}
   .rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {display:none}
@@ -861,7 +858,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
   <div class="canvas">
 
-    <nav class="rx-phase-nav" aria-label="Treatment decision phases"><a href="#insights/prescribing/before-biopsy" data-rx-phase="before-biopsy">Before biopsy</a><a href="#insights/prescribing/after-biopsy" data-rx-phase="after-biopsy">After biopsy</a><a href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Drug choice</a><a href="#insights/prescribing/combinations" data-rx-phase="combinations">Combinations &amp; switches</a></nav>
       <!-- =================================================================== -->
     <!-- TIER 1: FOUNDATIONAL LAYER                                          -->
     <!-- =================================================================== -->
@@ -877,13 +873,14 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           <div class="v8-overview-branches">
             <div class="v8-overview-branch">
               <strong class="v8-branch-answer">Yes</strong>
-              <strong>Urgent nephrology workup</strong>
-              <span>Confirmed rapidly progressive IgAN after excluding other causes: prednisone or equivalent + cyclophosphamide.</span>
+              <strong>Urgent nephrology evaluation</strong>
+              <span>Confirmed rapidly progressive IgAN</span>
+              <span><b>Systemic glucocorticoid</b> + <b>cyclophosphamide</b> (alkylating immunosuppressant)</span>
             </div>
             <div class="v8-overview-branch">
               <strong class="v8-branch-answer">No</strong>
               <strong>Outpatient workup</strong>
-              <span>ACE inhibitor or ARB, with an SGLT2 inhibitor when appropriate.</span>
+              <span><b>ACE inhibitor or ARB</b> ± <b>SGLT2 inhibitor</b></span>
             </div>
           </div>
         </div>
@@ -901,13 +898,19 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           <div class="v8-overview-branches">
             <div class="v8-overview-branch">
               <strong>≥0.5 g/day (or equivalent)</strong>
-              <span>Review progression risk and consider starting or intensifying treatment.</span>
+              <span>Consider starting or intensifying treatment based on progression risk.</span>
+              <ul class="v8-therapy-classes">
+                <li>Targeted-release corticosteroid</li>
+                <li>Endothelin receptor antagonists</li>
+                <li>Complement factor B inhibitor</li>
+                <li>APRIL or dual BAFF/APRIL inhibitors</li>
+              </ul>
+              <a class="v8-tier2-link" href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Compare therapies <span aria-hidden="true">↓</span></a>
             </div>
             <div class="v8-overview-branch">
               <strong>&lt;0.5 g/day with stable eGFR</strong>
               <span>Continue kidney protection and monitoring. Reassess if eGFR falls.</span>
             </div>
-            <a class="v8-tier2-link" href="#insights/prescribing/drug-choice" data-rx-phase="drug-choice">Tier 2 · Review targeted options</a>
           </div>
         </div>
       </div>
