@@ -1000,6 +1000,25 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .v8-cascade-case:not([data-cascade-status="reported"]) {border-style:dashed}
 }
 
+.rx-v8 .v8-drug-destination .node {justify-content:start;gap:8px;padding:10px 9px}
+.rx-v8 .v8-med-heading {display:grid;gap:4px}
+.rx-v8 .v8-med-title {display:flex;gap:2px 6px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.rx-v8 .v8-med-title h3 {margin:0}
+.rx-v8 .v8-med-title span {font-size:10px;font-weight:700;white-space:nowrap;color:var(--text-muted)}
+.rx-v8 .v8-med-meta {font-size:11px;line-height:1.3;color:var(--text-muted)}
+.rx-v8 .v8-med-meta b {color:var(--text-main);margin-right:3px}
+.rx-v8 .v8-med-notes {display:grid;align-content:start;gap:5px;margin:0;padding-left:13px;font-size:11px;line-height:1.38}
+.rx-v8 .v8-cascade-title {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+.rx-v8 .v8-trace-button {
+  font:inherit;font-size:11px;font-weight:700;color:var(--v8-93c5fd);background:transparent;
+  border:0;padding:1px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+}
+.rx-v8 .v8-trace-button:focus-visible {outline:2px solid var(--v8-93c5fd);outline-offset:2px}
+.rx-v8 .v8-cascade-case[data-traced],.rx-v8 [data-cascade-drug][data-traced] .node {
+  outline:2px solid var(--v8-93c5fd);outline-offset:2px;
+}
+@container (max-width:900px) {.rx-v8 .v8-trace-button {display:none}}
+
 </style>
 
   <div class="canvas">
@@ -1067,35 +1086,21 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </div>
           <div class="v8-drug-fan v8-endothelin-fan">
             <div class="v8-drug-destination" data-cascade-drug="Filspari"><span class="v8-drug-path">Replace ACE inhibitor / ARB</span><div class="node m-eta">
-                <div>
-                  <div class="node-head">
-                    <h3>Filspari</h3>
-                    <span class="mech-sub">ET-A + AT1</span>
+                  <div class="v8-med-heading">
+                    <div class="v8-med-title"><h3>Filspari</h3><span>~$119k/yr</span></div>
+                    <div class="v8-med-meta"><b>Class</b> Dual ETA / AT1 antagonist</div>
+                    <div class="v8-med-meta"><b>Dosing</b> Oral, once daily</div>
                   </div>
-                  <ul class="pro-con-list">
-                    <li><span class="ic ic-pro">+</span><span>Single-pill dual blockade (<span class="pill p-stop">STOP ARB</span> · <span class="pill p-keep">KEEP SGLT2i</span>)</span></li>
-                    <li><span class="ic ic-con">−</span><span>Liver tests at baseline and every 3 months. Monitor for low blood pressure.</span></li>
-                  </ul>
-                </div>
-                <div class="card-bottom">
-                  <div class="cost-bar"><span>~$119k/yr</span><span class="access-tag">REMS</span></div>
-                </div>
-              </div></div>
+                  <ul class="v8-med-notes"><li>Replaces ACE inhibitor or ARB. Continue SGLT2i when appropriate.</li><li>REMS required. Liver tests at baseline and every 3 months. Monitor blood pressure.</li></ul>
+                </div></div>
             <div class="v8-drug-destination" data-cascade-drug="Vanrafia"><span class="v8-drug-path">Keep ACE inhibitor / ARB</span><div class="node m-eta">
-                <div>
-                  <div class="node-head">
-                    <h3>Vanrafia</h3>
-                    <span class="mech-sub">Selective ET-A</span>
+                  <div class="v8-med-heading">
+                    <div class="v8-med-title"><h3>Vanrafia</h3><span>~$163k/yr</span></div>
+                    <div class="v8-med-meta"><b>Class</b> Selective ETA antagonist</div>
+                    <div class="v8-med-meta"><b>Dosing</b> Oral, once daily</div>
                   </div>
-                  <ul class="pro-con-list">
-                    <li><span class="ic ic-pro">+</span><span><strong>No liver REMS</strong>; layers onto stable <span class="pill p-keep">ARB + SGLT2i</span></span></li>
-                    <li><span class="ic ic-con">−</span><span>Monitor for edema and anemia. Check liver enzymes at baseline.</span></li>
-                  </ul>
-                </div>
-                <div class="card-bottom">
-                  <div class="cost-bar"><span>~$163k/yr</span><span class="access-tag">No liver REMS</span></div>
-                </div>
-              </div></div>
+                  <ul class="v8-med-notes"><li>Studied on stable ACE inhibitor or ARB therapy.</li><li>No REMS. Check liver enzymes at baseline. Monitor for edema and anemia.</li></ul>
+                </div></div>
           </div>
         </div>
         <div class="v8-pathway">
@@ -1105,65 +1110,36 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </div>
           <div class="v8-drug-fan v8-immune-fan">
             <div class="v8-drug-destination" data-cascade-drug="Tarpeyo"><span class="v8-drug-path">9-month steroid course</span><div class="node m-steroid">
-                <div>
-                  <div class="node-head">
-                    <h3>Tarpeyo</h3>
-                    <span class="mech-sub">Budesonide · 9m</span>
+                  <div class="v8-med-heading">
+                    <div class="v8-med-title"><h3>Tarpeyo</h3><span title="Annualized estimate">~$181k/yr</span></div>
+                    <div class="v8-med-meta"><b>Class</b> Targeted-release corticosteroid</div>
+                    <div class="v8-med-meta"><b>Dosing</b> Oral, once daily for 9 months</div>
                   </div>
-                  <ul class="pro-con-list">
-                    <li><span class="ic ic-pro">+</span><span>9-month course. In A07 (eGFR 27–32), liver history led to deferring Filspari and recommending Tarpeyo.</span></li>
-                    <li><span class="ic ic-con">−</span><span>Review steroid side effects and reassess proteinuria after the course.</span></li>
-                  </ul>
-                </div>
-                <div class="card-bottom">
-                  <div class="cost-bar"><span>~$181k/yr</span><span class="access-tag">Annualized estimate</span></div>
-                </div>
-              </div></div>
+                  <ul class="v8-med-notes"><li>A07 reported a recommendation for Tarpeyo after Filspari was deferred due to liver history.</li><li>Review steroid side effects and reassess proteinuria after the course.</li></ul>
+                </div></div>
             <div class="v8-drug-destination" data-cascade-drug="Trutakna"><span class="v8-drug-path">BAFF + APRIL</span><div class="node m-bio">
-                  <div>
-                    <div class="node-head">
-                      <h3>Trutakna</h3>
-                      <span class="mech-sub">Weekly SC · BAFF+APRIL</span>
-                    </div>
-                    <ul class="pro-con-list">
-                      <li><span class="ic ic-pro">+</span><span><strong>Weekly dosing preference (C20):</strong> The patient attributed the proposed add-on to the clinician’s preference for weekly dosing.</span></li>
-                      <li><span class="ic ic-path">⇄</span><span><strong>Intolerance &amp; Bridge:</strong> Coverage pursued after a Voyxact injection-site reaction (C36). A bridge program enabled access in C32.</span></li>
-                      <li><span class="ic ic-con">−</span><span>52 injections/yr (weekly); injection-site itching/bumps; infection risk</span></li>
-                    </ul>
+                  <div class="v8-med-heading">
+                    <div class="v8-med-title"><h3>Trutakna</h3><span>~$425k/yr</span></div>
+                    <div class="v8-med-meta"><b>Class</b> BAFF + APRIL inhibitor</div>
+                    <div class="v8-med-meta"><b>Dosing</b> Subcutaneous, once weekly</div>
                   </div>
-                  <div class="card-bottom">
-                    <div class="cost-bar"><span>~$425k/yr</span><span class="access-tag">Active launch bridge</span></div>
-                  </div>
+                  <ul class="v8-med-notes"><li>C20 reported a weekly dosing preference. C32 reported bridge access.</li><li>Review infection risk and injection-site reactions.</li></ul>
                 </div></div>
             <div class="v8-drug-destination" data-cascade-drug="Voyxact"><span class="v8-drug-path">APRIL</span><div class="node m-bio">
-                  <div>
-                    <div class="node-head">
-                      <h3>Voyxact</h3>
-                      <span class="mech-sub">Every 4 Wks SC · APRIL</span>
-                    </div>
-                    <ul class="pro-con-list">
-                      <li><span class="ic ic-pro">+</span><span><strong>Once-every-4-weeks</strong> convenience (about 13 doses in 52 weeks)</span></li>
-                      <li><span class="ic ic-con">−</span><span>C36 reported an injection-site reaction. Review infection risk and access.</span></li>
-                    </ul>
+                  <div class="v8-med-heading">
+                    <div class="v8-med-title"><h3>Voyxact</h3><span>~$390k/yr</span></div>
+                    <div class="v8-med-meta"><b>Class</b> APRIL blocker</div>
+                    <div class="v8-med-meta"><b>Dosing</b> Subcutaneous, every 4 weeks</div>
                   </div>
-                  <div class="card-bottom">
-                    <div class="cost-bar"><span>~$390k/yr</span><span class="access-tag">Every 4 weeks</span></div>
-                  </div>
+                  <ul class="v8-med-notes"><li>C36 reported an injection-site reaction.</li><li>Review infection risk and access.</li></ul>
                 </div></div>
             <div class="v8-drug-destination" data-cascade-drug="Fabhalta"><span class="v8-drug-path">Complement factor B</span><div class="node m-comp">
-                  <div>
-                    <div class="node-head">
-                      <h3>Fabhalta</h3>
-                      <span class="mech-sub">Oral 2x/day · Factor B</span>
-                    </div>
-                    <ul class="pro-con-list">
-                      <li><span class="ic ic-pro">+</span><span><strong>Oral twice-daily pill</strong> (no injections); distinct complement Factor B pathway</span></li>
-                      <li><span class="ic ic-con">−</span><span>Highest list price (~$550k/yr); REMS vaccination rules &amp; infection risk</span></li>
-                    </ul>
+                  <div class="v8-med-heading">
+                    <div class="v8-med-title"><h3>Fabhalta</h3><span>~$550k/yr</span></div>
+                    <div class="v8-med-meta"><b>Class</b> Complement factor B inhibitor</div>
+                    <div class="v8-med-meta"><b>Dosing</b> Oral, twice daily</div>
                   </div>
-                  <div class="card-bottom">
-                    <div class="cost-bar"><span>~$550k/yr</span><span class="access-tag">Highest list · REMS · Bridge</span></div>
-                  </div>
+                  <ul class="v8-med-notes"><li>REMS required. Review vaccination and serious infection risk.</li></ul>
                 </div></div>
           </div>
         </div>
@@ -1173,31 +1149,31 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <ol class="v8-cascade-items">
           <li class="v8-cascade-case" data-cascade-inputs="Filspari Tarpeyo" data-cascade-status="reported" style="--cascade-position:32%">
             <span class="v8-cascade-status">Reported use</span>
-            <strong>Filspari + Tarpeyo</strong>
+            <div class="v8-cascade-title"><strong>Filspari + Tarpeyo</strong><button class="v8-trace-button" type="button" aria-pressed="false" aria-label="Trace Filspari + Tarpeyo">Trace</button></div>
             <p>Farxiga was also in use before Tarpeyo ended.</p>
           </li>
           <li class="v8-cascade-case" data-cascade-inputs="Filspari Trutakna" data-cascade-status="proposed" style="--cascade-position:40%">
             <span class="v8-cascade-status">Proposed</span>
-            <strong>Filspari + Trutakna</strong>
+            <div class="v8-cascade-title"><strong>Filspari + Trutakna</strong><button class="v8-trace-button" type="button" aria-pressed="false" aria-label="Trace Filspari + Trutakna">Trace</button></div>
             <p>Jardiance in use. First Trutakna dose unconfirmed.</p>
           </li>
           <li class="v8-cascade-case" data-cascade-inputs="Filspari Voyxact" data-cascade-status="reported" style="--cascade-position:48%">
             <span class="v8-cascade-status">Reported use</span>
-            <strong>Filspari + Voyxact</strong>
+            <div class="v8-cascade-title"><strong>Filspari + Voyxact</strong><button class="v8-trace-button" type="button" aria-pressed="false" aria-label="Trace Filspari + Voyxact">Trace</button></div>
             <p>Farxiga continued. Voyxact started after Tarpeyo ended.</p>
           </li>
           <li class="v8-cascade-case" data-cascade-inputs="Filspari Voyxact Fabhalta" data-cascade-status="access" style="--cascade-position:56%">
             <span class="v8-cascade-status">Access only</span>
-            <strong>Filspari + Voyxact + Fabhalta</strong>
+            <div class="v8-cascade-title"><strong>Filspari + Voyxact + Fabhalta</strong><button class="v8-trace-button" type="button" aria-pressed="false" aria-label="Trace Filspari + Voyxact + Fabhalta">Trace</button></div>
             <p>Fabhalta bridge enrollment. First dose unconfirmed.</p>
           </li>
           <li class="v8-cascade-case" data-cascade-inputs="Trutakna Fabhalta" data-cascade-status="unevaluated" style="--cascade-position:64%">
             <span class="v8-cascade-status">Not evaluated</span>
-            <strong>Trutakna + Fabhalta</strong>
+            <div class="v8-cascade-title"><strong>Trutakna + Fabhalta</strong><button class="v8-trace-button" type="button" aria-pressed="false" aria-label="Trace Trutakna + Fabhalta">Trace</button></div>
             <p>The Trutakna label states that use with other immune-modulating therapies has not been evaluated.</p>
           </li>
         </ol>
-        <p class="v8-cascade-legend"><span>● Medication on that line</span><span>Solid: reported use</span><span>Dashed: proposed, access only, or not evaluated</span></p>
+        <p class="v8-cascade-legend">Trace highlights the medications in one combination.</p>
         <footer class="v8-cascade-rationale">
           <h3>Treatment rationale</h3>
           <p>Filspari replaces an ACE inhibitor or ARB and cannot be combined with another endothelin receptor antagonist such as Vanrafia. Vanrafia was studied on stable ACE inhibitor or ARB therapy. An SGLT2 inhibitor can be considered when appropriate. Review steroid overlap if considering Tarpeyo.</p>
@@ -1303,9 +1279,10 @@ function setupPrescribingCascade(root) {
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
     svg.append(node);
   };
+  let selected;
   const draw = () => {
     svg.replaceChildren();
-    if (getComputedStyle(svg).display === 'none') return;
+    if (!selected || getComputedStyle(svg).display === 'none') return;
     const bounds = flow.getBoundingClientRect();
     const top = flow.querySelector('.v8-cascade').getBoundingClientRect().top - bounds.top;
     const tracks = new Map(cards.map(({name}, index) => [name, bounds.width * (.075 + index * .095)]));
@@ -1317,15 +1294,16 @@ function setupPrescribingCascade(root) {
         y:box.top + box.height / 2 - bounds.top
       };
     });
+    const active = rows[cases.indexOf(selected)];
     for (const [index, {name, card}] of cards.entries()) {
-      const endpoints = rows.filter(row => row.inputs.includes(name));
+      if (!active.inputs.includes(name)) continue;
       if (!endpoints.length) continue;
       const box = card.getBoundingClientRect();
       const x = box.left + box.width / 2 - bounds.left;
       const y = box.bottom - bounds.top;
       const track = tracks.get(name);
       const elbow = top + 7 + index * 5;
-      const end = endpoints[endpoints.length - 1].y;
+      const end = active.y;
       add('path', {class:'v8-cascade-stem', d:'M '+x+' '+y+' V '+elbow+' H '+track});
       let from = elbow;
       for (const row of rows) {
@@ -1338,14 +1316,27 @@ function setupPrescribingCascade(root) {
       }
       if (end > from) add('path', {class:'v8-cascade-stem', d:'M '+track+' '+from+' V '+end});
     }
-    for (const row of rows) {
-      const xs = row.inputs.map(name => tracks.get(name));
-      add('path', {class:row.status === 'reported' ? '' : 'v8-cascade-dash',
-        d:'M '+Math.min(...xs)+' '+row.y+' H '+(row.x-6)});
-      for (const x of xs) add('circle', {cx:x, cy:row.y, r:3});
-      add('polygon', {points:(row.x-7)+','+(row.y-4)+' '+(row.x-7)+','+(row.y+4)+' '+row.x+','+row.y});
-    }
+    const xs = active.inputs.map(name => tracks.get(name));
+    const {x, y} = active;
+    add('path', {class:active.status === 'reported' ? '' : 'v8-cascade-dash',
+      d:'M '+Math.min(...xs)+' '+y+' H '+(x-6)});
+    for (const track of xs) add('circle', {cx:track, cy:y, r:3});
+    add('polygon', {points:(x-7)+','+(y-4)+' '+(x-7)+','+(y+4)+' '+x+','+y});
   };
+  for (const item of cases) {
+    item.card.querySelector('.v8-trace-button').addEventListener('click', () => {
+      selected = selected === item ? undefined : item;
+      for (const candidate of cases) {
+        const traced = selected === candidate;
+        candidate.card.toggleAttribute('data-traced', traced);
+        candidate.card.querySelector('button').setAttribute('aria-pressed', String(traced));
+      }
+      for (const {name, card} of cards) {
+        card.parentElement.toggleAttribute('data-traced', Boolean(selected?.inputs.includes(name)));
+      }
+      draw();
+    });
+  }
   prescribingCascadeObserver = new ResizeObserver(draw);
   prescribingCascadeObserver.observe(flow);
   for (const {card} of cards) prescribingCascadeObserver.observe(card);
