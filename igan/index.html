@@ -233,44 +233,10 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .prescribing{margin:0}
 .prescribing #prescribing-heading{font:680 clamp(28px,4vw,43px)/1.04 system-ui,sans-serif;letter-spacing:-.043em;color:#03196b;margin:0 0 10px}
 [data-theme=dark] .prescribing #prescribing-heading{color:#d9e7ff}
-.prescribing .rx-flow{display:flex;align-items:stretch;gap:18px;list-style:none;padding:0;margin:0 0 12px;font-size:13px}
-.prescribing .rx-step{display:grid;align-content:center;gap:2px;min-height:52px;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);position:relative;line-height:1.25;flex:0 1 132px}
-.prescribing .rx-step small{font-size:11px;color:var(--muted)}
-.prescribing .rx-step:not(:first-child)::before{content:"→";position:absolute;right:calc(100% + 3px);top:50%;transform:translateY(-50%);color:var(--muted)}
 
 
-.prescribing .rx-review{display:flex;align-items:center;gap:21px;position:relative;min-width:0}
-.prescribing .rx-review>.rx-step{border-color:var(--accent);flex:none}
-.prescribing .rx-review-actions{position:relative;display:grid;gap:3px;list-style:none;margin:0;padding:0}
-.prescribing .rx-review-actions li{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;line-height:1.2}
-.prescribing .rx-review-actions strong{color:var(--accent);font-size:12px}
-.prescribing .rx-review-actions::before{content:"";position:absolute;left:-13px;top:50%;width:12px;border-top:1px solid var(--accent)}
-.prescribing .rx-review-actions li::before{content:"→";position:absolute;right:100%;width:13px;color:var(--accent);text-align:center}
-.prescribing .rx-review-actions li:first-child::after,.prescribing .rx-review-actions li:last-child::after{content:"";position:absolute;right:calc(100% + 12px);height:calc(50% + 3px);border-left:1px solid var(--accent)}
-.prescribing .rx-review-actions li:first-child::after{top:50%}
-.prescribing .rx-review-actions li:last-child::after{bottom:50%}
-@media(max-width:850px){.prescribing .rx-flow{flex-wrap:wrap}.prescribing .rx-review{flex-basis:100%}.prescribing .rx-review::before{content:none}}
-@media(max-width:500px){.prescribing .rx-flow{gap:6px 18px}.prescribing .rx-flow>.rx-step{flex:0 0 calc((100% - 18px)/2)}.prescribing .rx-flow>.rx-step:nth-child(odd)::before{content:none}.prescribing .rx-review{margin-top:3px}}
-.prescribing .rx-step { flex: 0 1 148px; }
-.prescribing .rx-review { flex: 0 1 auto; }
-.prescribing .rx-phase-nav { display:flex; flex-wrap:wrap; gap:6px; margin: 12px 0; }
-.prescribing .rx-phase-nav a { display:inline-flex; align-items:center; min-height:32px; padding:4px 10px; border:1px solid var(--line); border-radius:5px; color:var(--ink); background:var(--paper); font-size:12px; font-weight:670; text-decoration:none; }
-.prescribing .rx-phase-nav a:hover, .prescribing .rx-phase-nav a[aria-current="location"] { border-color:var(--accent); background:var(--soft); }
-.prescribing .rx-phase-nav a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 </style>
 <h1 id="prescribing-heading">IgAN Treatment Decisions</h1>
-<ol class="rx-flow" aria-label="Prescribing journey">
-<li class="rx-step"><strong>Awareness</strong><small>Know the options</small></li>
-<li class="rx-step"><strong>Consideration</strong><small>Assess patient fit</small></li>
-<li class="rx-step"><strong>First order</strong><small>Prescribe and arrange access</small></li>
-<li class="rx-step"><strong>First dose</strong><small>Confirm treatment started</small></li>
-<li class="rx-review"><div class="rx-step"><strong>Review</strong><small>Response and tolerability</small></div>
-<ul class="rx-review-actions" aria-label="Options at review">
-<li><strong>Maintain</strong><small>Keep the regimen</small></li>
-<li><strong>Switch</strong><small>Replace a therapy</small></li>
-<li><strong>Layer</strong><small>Add to the regimen</small></li>
-</ul></li>
-</ol>
 <section class="rx-v8" aria-label="IgAN treatment algorithm">
 <style>
 .rx-v8 {min-width:0;container-type:inline-size}
@@ -313,9 +279,9 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   <div class="v8-supplied-content">
     <span class="v8-chart-anchor" id="rx-phase-before-biopsy" tabindex="-1" style="--anchor-top:2%"></span>
     <span class="v8-chart-anchor" id="rx-phase-after-biopsy" tabindex="-1" style="--anchor-top:3.2%"></span>
-    <span class="v8-chart-anchor" id="rx-phase-drug-choice" tabindex="-1" style="--anchor-top:34%"></span>
-    <span class="v8-chart-anchor" id="rx-phase-combinations" tabindex="-1" style="--anchor-top:78%"></span>
-    <svg role="group" aria-labelledby="rx-supplied-title" viewBox="0 0 1380 825" xmlns="http://www.w3.org/2000/svg">
+    <span class="v8-chart-anchor" id="rx-phase-drug-choice" tabindex="-1" style="--anchor-top:28.8%"></span>
+    <span class="v8-chart-anchor" id="rx-phase-combinations" tabindex="-1" style="--anchor-top:73.8%"></span>
+    <svg role="group" aria-labelledby="rx-supplied-title" viewBox="0 0 1380 690" xmlns="http://www.w3.org/2000/svg">
       <title id="rx-supplied-title">IgAN treatment decisions after initial assessment</title>
       <defs>
         <marker id="rx-supplied-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -367,85 +333,86 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <text x="830" y="70" text-anchor="middle" fill="#475569" font-size="12">Assess progression risk using proteinuria and eGFR.</text>
 
       <!-- Split Arrows from Stage 2 Header (x=830) to Diamond (x=645) & Box (x=1140) -->
-      <line x1="830" y1="86" x2="830" y2="104" stroke="#475569" stroke-width="1.6" />
-      <line x1="645" y1="104" x2="1140" y2="104" stroke="#475569" stroke-width="1.6" />
-      <line x1="645" y1="104" x2="645" y2="122" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="1140" y1="104" x2="1140" y2="126" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="830" y1="86" x2="830" y2="97" stroke="#475569" stroke-width="1.6" />
+      <line x1="645" y1="97" x2="1140" y2="97" stroke="#475569" stroke-width="1.6" />
+      <line x1="645" y1="97" x2="645" y2="106" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="1140" y1="97" x2="1140" y2="110" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
 
       <!-- =================================================================== -->
       <!-- DIAMOND 1: >= 0.5 g/day (centered at x=645, y=125..225)             -->
       <!-- =================================================================== -->
-      <polygon points="645,125 825,175 645,225 465,175" fill="#ffffff" stroke="#334155" stroke-width="2" />
-      <text x="645" y="171" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">&ge;0.5 g/day (or equivalent)</text>
-      <text x="645" y="189" text-anchor="middle" fill="#475569" font-size="11.5">Which treatment target fits?</text>
+      <polygon points="645,109 783,141 645,173 507,141" fill="#ffffff" stroke="#334155" stroke-width="2" />
+      <text x="645" y="137" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">&ge;0.5 g/day (or equivalent)</text>
+      <text x="645" y="152" text-anchor="middle" fill="#475569" font-size="11.5">Which treatment target fits?</text>
 
       <!-- =================================================================== -->
       <!-- RIGHT BOX: < 0.5 g/day (TIGHT FIT: x=980..1300, y=129..221)         -->
       <!-- =================================================================== -->
-      <rect x="980" y="129" width="320" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-      <text x="1000" y="156" fill="#0f172a" font-size="13.5" font-weight="800">&lt;0.5 g/day with stable eGFR</text>
-      <text x="1000" y="176" fill="#334155" font-size="12">Continue kidney protection and monitoring.</text>
-      <text x="1000" y="195" fill="#64748b" font-size="11.5">Reassess if eGFR falls.</text>
+      <rect x="980" y="113" width="320" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="1000" y="140" fill="#0f172a" font-size="13.5" font-weight="800">&lt;0.5 g/day with stable eGFR</text>
+      <text x="1000" y="160" fill="#334155" font-size="12">Continue kidney protection and monitoring.</text>
+      <text x="1000" y="179" fill="#64748b" font-size="11.5">Reassess if eGFR falls.</text>
 
       <!-- =================================================================== -->
       <!-- DISTRIBUTOR ARROWS FROM >= 0.5 g/day DIAMOND TO TWO TARGETS         -->
       <!-- =================================================================== -->
-      <line x1="645" y1="225" x2="645" y2="254" stroke="#475569" stroke-width="1.8" />
-      <line x1="226" y1="254" x2="922" y2="254" stroke="#475569" stroke-width="1.8" />
-      <line x1="226" y1="254" x2="226" y2="278" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="922" y1="254" x2="922" y2="278" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="645" y1="173" x2="645" y2="185" stroke="#475569" stroke-width="1.8" />
+      <line x1="226" y1="185" x2="922" y2="185" stroke="#475569" stroke-width="1.8" />
+      <line x1="226" y1="185" x2="226" y2="196" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="922" y1="185" x2="922" y2="196" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-supplied-arr-slate)" />
 
       <!-- =================================================================== -->
       <!-- LEFT TARGET DIAMOND: ENDOTHELIN PATHWAY (centered at x=226)         -->
       <!-- =================================================================== -->
-      <polygon points="226,281 405,332 226,383 47,332" fill="#ffffff" stroke="#334155" stroke-width="2" />
-      <text x="226" y="328" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Endothelin pathway</text>
-      <text x="226" y="346" text-anchor="middle" fill="#475569" font-size="11.5">Replace ACE inhibitor or ARB?</text>
+      <polygon points="226,199 359,230 226,261 93,230" fill="#ffffff" stroke="#334155" stroke-width="2" />
+      <text x="226" y="226" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Endothelin pathway</text>
+      <text x="226" y="241" text-anchor="middle" fill="#475569" font-size="11.5">Replace ACE inhibitor or ARB?</text>
 
       <!-- Split Arrows to Card 1 (x=112) & Card 2 (x=340) -->
-      <line x1="226" y1="383" x2="226" y2="402" stroke="#475569" stroke-width="1.6" />
-      <line x1="112" y1="402" x2="340" y2="402" stroke="#475569" stroke-width="1.6" />
-      <line x1="112" y1="402" x2="112" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="340" y1="402" x2="340" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="226" y1="261" x2="226" y2="270" stroke="#475569" stroke-width="1.6" />
+      <line x1="112" y1="270" x2="340" y2="270" stroke="#475569" stroke-width="1.6" />
+      <line x1="112" y1="270" x2="112" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="340" y1="270" x2="340" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
 
-      <rect x="34" y="408" width="156" height="15" rx="3" fill="#ffffff" />
-      <text x="112" y="419" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Replace ACE inhibitor / ARB</text>
+      <rect x="34" y="275" width="156" height="15" rx="3" fill="#ffffff" />
+      <text x="112" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Replace ACE inhibitor / ARB</text>
 
-      <rect x="268" y="408" width="144" height="15" rx="3" fill="#ffffff" />
-      <text x="340" y="419" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Keep ACE inhibitor / ARB</text>
+      <rect x="268" y="275" width="144" height="15" rx="3" fill="#ffffff" />
+      <text x="340" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Keep ACE inhibitor / ARB</text>
 
       <!-- =================================================================== -->
       <!-- RIGHT TARGET DIAMOND: IMMUNE OR COMPLEMENT (centered at x=922)      -->
       <!-- =================================================================== -->
-      <polygon points="922,281 1108,332 922,383 736,332" fill="#ffffff" stroke="#334155" stroke-width="2" />
-      <text x="922" y="328" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Immune or complement</text>
-      <text x="922" y="346" text-anchor="middle" fill="#475569" font-size="11.5">Consider a 9-month steroid course?</text>
+      <polygon points="922,199 1063,230 922,261 781,230" fill="#ffffff" stroke="#334155" stroke-width="2" />
+      <text x="922" y="226" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">Immune or complement</text>
+      <text x="922" y="241" text-anchor="middle" fill="#475569" font-size="11.5">Consider a 9-month steroid course?</text>
 
       <!-- 4-Way Split Arrows to Cards 3 (580), 4 (808), 5 (1036), 6 (1264) -->
-      <line x1="922" y1="383" x2="922" y2="402" stroke="#475569" stroke-width="1.6" />
-      <line x1="580" y1="402" x2="1264" y2="402" stroke="#475569" stroke-width="1.6" />
+      <line x1="922" y1="261" x2="922" y2="270" stroke="#475569" stroke-width="1.6" />
+      <line x1="580" y1="270" x2="1264" y2="270" stroke="#475569" stroke-width="1.6" />
 
-      <line x1="580" y1="402" x2="580" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="808" y1="402" x2="808" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="1036" y1="402" x2="1036" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
-      <line x1="1264" y1="402" x2="1264" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="580" y1="270" x2="580" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="808" y1="270" x2="808" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="1036" y1="270" x2="1036" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
+      <line x1="1264" y1="270" x2="1264" y2="303" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-supplied-arr-slate)" />
 
-      <rect x="510" y="408" width="140" height="15" rx="3" fill="#ffffff" />
-      <text x="580" y="419" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">9-month steroid course</text>
+      <rect x="510" y="275" width="140" height="15" rx="3" fill="#ffffff" />
+      <text x="580" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">9-month steroid course</text>
 
-      <rect x="762" y="408" width="92" height="15" rx="3" fill="#ffffff" />
-      <text x="808" y="419" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">BAFF + APRIL</text>
+      <rect x="762" y="275" width="92" height="15" rx="3" fill="#ffffff" />
+      <text x="808" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">BAFF + APRIL</text>
 
-      <rect x="1008" y="408" width="56" height="15" rx="3" fill="#ffffff" />
-      <text x="1036" y="419" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">APRIL</text>
+      <rect x="1008" y="275" width="56" height="15" rx="3" fill="#ffffff" />
+      <text x="1036" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">APRIL</text>
 
-      <rect x="1196" y="408" width="136" height="15" rx="3" fill="#ffffff" />
-      <text x="1264" y="419" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Complement factor B</text>
+      <rect x="1196" y="275" width="136" height="15" rx="3" fill="#ffffff" />
+      <text x="1264" y="286" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="800">Complement factor B</text>
 
       <!-- =================================================================== -->
       <!-- 6 COMPACT, PROPORTIONAL DRUG CARDS (y=442..624, height=182px)       -->
       <!-- =================================================================== -->
 
+      <g transform="translate(0 -135)">
       <!-- CARD 1: FILSPARI -->
       <g data-cascade-drug="Filspari">
       <rect x="4" y="442" width="216" height="182" rx="10" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" />
@@ -571,6 +538,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <line x1="322" y1="799" x2="352" y2="799" stroke="#1e3a8a" stroke-width="1.6" marker-end="url(#rx-supplied-arr-blue)" />
       <text x="362" y="803" fill="#334155" font-size="11.5">The patient said the nephrologist considered adding Fabhalta to help slow progressive kidney scarring.</text>
 
+      </g>
     </svg>
   </div>
 </div>
