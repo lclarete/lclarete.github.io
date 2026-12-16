@@ -874,6 +874,20 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .v8-overview-branch {font-size:12px}
   .rx-v8 .v8-overview-branch span {font-size:11px}
   .rx-v8 .v8-risk-card,.rx-v8 .v8-monitor-card {min-height:120px}
+  .rx-v8 .v8-risk-card + .v8-overview-branches {
+    grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 0 0 9px;
+    border-left:1px solid var(--flow-wire);
+  }
+  .rx-v8 .v8-risk-card + .v8-overview-branches::before,
+  .rx-v8 .v8-risk-card + .v8-overview-branches::after {display:none}
+  .rx-v8 .v8-choice-card {grid-row:auto;min-height:0}
+  .rx-v8 .v8-choice-card::before {
+    top:15px;left:-10px;width:8px;height:0;border:0;border-top:1px solid var(--flow-wire);
+  }
+  .rx-v8 .v8-choice-card::after {
+    left:-2px;top:12px;border-top-color:transparent;border-left-color:var(--flow-wire);border-bottom:4px solid transparent;
+  }
+
 }
 </style>
 
