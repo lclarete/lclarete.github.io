@@ -801,64 +801,89 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
   .rx-v8 .v8-wire + .split-2,.rx-v8 .split-2 + .v8-wire + .biopsy-hub {margin-top:9px}
 }
 
-.rx-v8 .v8-initial-grid,.rx-v8 .v8-initial-merge {
-  --decision-width:clamp(235px,27%,340px);
-  --branch-gap:24px;
+.rx-v8 .v8-initial-grid {
+  --branch-gap:32px;
+  --join-gap:18px;
+  --row-gap:9px;
+  --wire:var(--v8-64748b);
   display:grid;
-  grid-template-columns:minmax(0,1fr) var(--decision-width) minmax(0,1fr);
-  column-gap:var(--branch-gap);
+  grid-template-columns:minmax(200px,27%) minmax(0,1fr);
+  gap:var(--row-gap) var(--branch-gap);
+  padding-inline-end:var(--join-gap);
 }
-.rx-v8 .v8-initial-grid {margin-top:30px}
-.rx-v8 .v8-initial-decision {grid-column:2;grid-row:1;align-self:center;position:relative}
-.rx-v8 .v8-entry-clue {position:absolute;bottom:calc(100% + 14px);width:100%;font-size:11px;text-align:center;color:var(--text-muted)}
-.rx-v8 .v8-entry-down {position:absolute;bottom:100%;width:100%;font-size:15px;line-height:1;text-align:center;color:var(--v8-64748b)}
+.rx-v8 .v8-initial-decision {
+  grid-column:1;grid-row:1/3;align-self:start;position:relative;
+}
+.rx-v8 .v8-entry-clue {
+  width:100%;
+  font-size:11px;text-align:center;color:var(--text-muted);
+}
+.rx-v8 .v8-entry-down {
+  width:100%;
+  font-size:15px;line-height:1;text-align:center;color:var(--v8-64748b);
+}
 .rx-v8 .v8-initial-decision .diamond-outer {width:100%;margin:0}
-.rx-v8 .v8-initial-grid > .branch-col {grid-row:1;align-self:stretch;position:relative}
-.rx-v8 .v8-acute {grid-column:1;--entry-line:var(--v8-f87171)}
-.rx-v8 .v8-preserved {grid-column:3;--entry-line:var(--v8-38bdf8)}
+.rx-v8 .v8-initial-decision::after {
+  content:"";position:absolute;bottom:60px;left:100%;width:calc(var(--branch-gap)/2);
+  border-top:1px solid var(--wire);
+}
+.rx-v8 .v8-initial-grid > .branch-col {grid-column:2;position:relative}
+.rx-v8 .v8-acute {grid-row:1;--entry-line:var(--v8-f87171)}
+.rx-v8 .v8-preserved {grid-row:2;--entry-line:var(--v8-38bdf8)}
 .rx-v8 .v8-entry-branch-label {
-  position:absolute;bottom:100%;width:100%;margin-bottom:5px;text-align:center;color:var(--entry-line);
-  font-size:11px;font-weight:750;
+  margin-bottom:3px;color:var(--entry-line);font-size:11px;font-weight:750;
 }
-.rx-v8 .v8-initial-grid .node {position:relative;flex:1;height:auto}
-.rx-v8 .v8-initial-grid .node::before {
-  content:"";position:absolute;top:50%;width:var(--branch-gap);border-top:1px solid var(--entry-line);
+.rx-v8 .v8-initial-grid .node {height:auto}
+.rx-v8 .v8-input-wire,.rx-v8 .v8-output-wire {
+  position:absolute;top:50%;height:0;pointer-events:none;
 }
-.rx-v8 .v8-acute .node::before {left:100%}
-.rx-v8 .v8-preserved .node::before {right:100%}
-.rx-v8 .v8-initial-grid .node::after {
-  content:"";position:absolute;top:calc(50% - 4px);border:4px solid transparent;
+.rx-v8 .v8-input-wire {
+  left:calc(-1 * var(--branch-gap)/2);width:calc(var(--branch-gap)/2);
+  border-top:1px solid var(--entry-line);
 }
-.rx-v8 .v8-acute .node::after {left:100%;border-right-color:var(--entry-line)}
-.rx-v8 .v8-preserved .node::after {right:100%;border-left-color:var(--entry-line)}
-.rx-v8 .v8-initial-merge {height:27px;color:var(--v8-64748b)}
-.rx-v8 .v8-initial-merge span {height:11px;border-bottom:1px solid currentColor;position:relative}
-.rx-v8 .v8-initial-merge span:first-child {margin-left:50%;margin-right:calc(-1 * var(--branch-gap));border-left:1px solid currentColor}
-.rx-v8 .v8-initial-merge span:last-child {margin-right:50%;margin-left:calc(-1 * var(--branch-gap));border-right:1px solid currentColor}
-.rx-v8 .v8-initial-merge span:nth-child(2)::before {
-  content:"";position:absolute;top:100%;left:50%;height:10px;border-left:1px solid currentColor;
+.rx-v8 .v8-input-wire::after {
+  content:"";position:absolute;right:0;top:-4px;
+  border:4px solid transparent;border-right:0;border-left-color:var(--entry-line);
 }
-.rx-v8 .v8-initial-merge span:nth-child(2)::after {
-  content:"";position:absolute;top:calc(100% + 10px);left:calc(50% - 4px);
-  border:4px solid transparent;border-top-color:currentColor;
+.rx-v8 .v8-acute::before,.rx-v8 .v8-preserved::before {
+  content:"";position:absolute;left:calc(-1 * var(--branch-gap)/2);
+  border-inline-start:1px solid var(--wire);
+}
+.rx-v8 .v8-acute::before {top:50%;bottom:calc(-1 * var(--row-gap))}
+.rx-v8 .v8-preserved::before {top:0;bottom:50%}
+.rx-v8 .v8-output-wire {right:calc(-1 * var(--join-gap));width:var(--join-gap);border-top:1px solid var(--v8-64748b)}
+.rx-v8 .v8-initial-grid > .branch-col::after {
+  content:"";position:absolute;right:calc(-1 * var(--join-gap));
+  border-inline-end:1px solid var(--wire);
+}
+.rx-v8 .v8-acute::after {top:50%;bottom:calc(-1 * var(--row-gap))}
+.rx-v8 .v8-preserved::after {top:0;bottom:0}
+.rx-v8 .v8-initial-merge {height:28px;position:relative;color:var(--v8-64748b)}
+.rx-v8 .v8-initial-merge::before {
+  content:"";position:absolute;inset:0 0 14px 50%;border-bottom:1px solid currentColor;border-right:1px solid currentColor;
+}
+.rx-v8 .v8-initial-merge::after {
+  content:"";position:absolute;top:14px;bottom:0;left:50%;border-left:1px solid currentColor;
+}
+.rx-v8 .v8-initial-merge span {
+  position:absolute;z-index:1;bottom:0;left:calc(50% - 4px);
+  border:4px solid transparent;border-bottom:0;border-top-color:currentColor;
 }
 .rx-v8 .v8-treatment-link {text-align:center;margin:6px 0;font-size:12px}
 .rx-v8 .v8-treatment-link a {display:inline-flex;gap:6px}
-@container (max-width:850px) {
-  .rx-v8 .v8-initial-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:0}
-  .rx-v8 .v8-entry-clue,.rx-v8 .v8-entry-down,.rx-v8 .v8-entry-branch-label {position:static}
-  .rx-v8 .v8-initial-decision {grid-column:1/-1;justify-self:center;width:min(100%,310px)}
-  .rx-v8 .v8-initial-grid > .branch-col {grid-column:auto;grid-row:2}
-  .rx-v8 .v8-initial-grid .node::before,.rx-v8 .v8-initial-grid .node::after {display:none}
-  .rx-v8 .v8-initial-merge {grid-template-columns:1fr 0 1fr;--branch-gap:0px}
+@container (max-width:650px) {
+  .rx-v8 .v8-initial-grid {--branch-gap:24px;--join-gap:12px;grid-template-columns:minmax(0,1fr);padding-inline-start:12px}
+  .rx-v8 .v8-initial-decision {grid-column:1;grid-row:1;width:min(100%,280px)}
+  .rx-v8 .v8-entry-clue,.rx-v8 .v8-entry-down {position:static}
+  .rx-v8 .v8-initial-grid > .branch-col {grid-column:1}
+  .rx-v8 .v8-initial-grid > .v8-acute {grid-row:2}
+  .rx-v8 .v8-initial-grid > .v8-preserved {grid-row:3}
+  .rx-v8 .v8-initial-decision::after {
+    width:calc(50% + 12px);height:var(--row-gap);top:100%;bottom:auto;left:-12px;border:0;
+    border-top:1px solid var(--wire);border-left:1px solid var(--wire);
+  }
+  .rx-v8 .v8-acute::before {top:0}
 }
-@container (max-width:540px) {
-  .rx-v8 .v8-initial-grid {grid-template-columns:minmax(0,1fr)}
-  .rx-v8 .v8-initial-grid > .branch-col {grid-row:auto}
-  .rx-v8 .v8-initial-merge span:first-child,.rx-v8 .v8-initial-merge span:last-child {visibility:hidden}
-  .rx-v8 .v8-initial-merge span:nth-child(2)::before {top:0;height:20px}
-}
-
 </style>
 
   <div class="canvas">
@@ -881,7 +906,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
           </div>
         </div>
-        <div class="branch-col v8-acute"><span class="v8-entry-branch-label">Yes · Acute decline</span>
+        <div class="branch-col v8-acute"><span class="v8-input-wire" aria-hidden="true"></span><span class="v8-output-wire" aria-hidden="true"></span><span class="v8-entry-branch-label">Yes · Acute decline</span>
           <div class="node m-steroid">
             <div class="node-head">
               <h3>Urgent nephrology workup</h3>
@@ -893,7 +918,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </ul>
           </div>
         </div>
-        <div class="branch-col v8-preserved"><span class="v8-entry-branch-label">No · Preserved function</span>
+        <div class="branch-col v8-preserved"><span class="v8-input-wire" aria-hidden="true"></span><span class="v8-output-wire" aria-hidden="true"></span><span class="v8-entry-branch-label">No · Preserved function</span>
           <div class="node m-support">
             <div class="node-head">
               <h3>Foundational Filter Support (Pre-Biopsy)</h3>
@@ -907,7 +932,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
       </div>
       <div class="v8-initial-merge" aria-hidden="true">
-        <span></span><span></span><span></span>
+        <span></span>
       </div>
 
       <div class="biopsy-hub">
