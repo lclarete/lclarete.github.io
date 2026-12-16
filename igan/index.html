@@ -802,33 +802,29 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 }
 
 .rx-v8 .v8-overview {
-  display:grid;gap:12px;max-width:780px;
-  --overview-line:var(--v8-64748b);
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(126px,.48fr) minmax(0,1fr);
+  gap:20px;align-items:center;max-width:1100px;
 }
-.rx-v8 .v8-overview-row {
-  display:grid;grid-template-columns:minmax(185px,230px) minmax(0,1fr);
-  align-items:center;column-gap:20px;
+.rx-v8 .v8-overview-row {min-width:0;position:relative}
+.rx-v8 .v8-overview-row:not(:last-child)::after {
+  content:"→";position:absolute;left:100%;width:20px;top:50%;transform:translateY(-50%);
+  text-align:center;color:var(--v8-64748b);font-size:14px;
 }
 .rx-v8 .v8-overview-step {
-  position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
-  gap:2px;padding:7px 10px;border:1px solid var(--border-base);border-radius:6px;
+  display:grid;gap:2px;padding:7px 9px;border:1px solid var(--border-base);border-radius:6px;
   background:var(--bg-card);font-size:12px;line-height:1.3;
 }
-.rx-v8 .v8-overview-step small {font-size:11px;color:var(--text-muted)}
-.rx-v8 .v8-overview-row:not(:last-child) .v8-overview-step::after {
-  content:"↓";position:absolute;top:100%;left:50%;transform:translateX(-50%);
-  color:var(--overview-line);font-size:13px;line-height:13px;
-}
-.rx-v8 .v8-overview-notes {display:grid;gap:3px;font-size:12px;line-height:1.35;color:var(--text-muted)}
-.rx-v8 .v8-overview-notes p {display:flex;align-items:baseline;gap:6px}
-.rx-v8 .v8-overview-answer {min-width:24px;color:var(--text-main)}
+.rx-v8 .v8-overview-step small,.rx-v8 .v8-overview-case {font-size:11px;color:var(--text-muted)}
+.rx-v8 .v8-overview-notes {display:grid;gap:3px;margin-top:5px;font-size:12px;line-height:1.35;color:var(--text-muted)}
+.rx-v8 .v8-overview-notes p {display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px}
+.rx-v8 .v8-overview-answer {color:var(--text-main)}
 .rx-v8 .v8-overview-intro {margin-bottom:8px;font-size:11px;color:var(--text-muted)}
+.rx-v8 p.v8-overview-case {margin-top:6px;line-height:1.35}
 .rx-v8 .v8-treatment-link {text-align:left;margin:7px 0 9px;font-size:12px}
 .rx-v8 .v8-treatment-link a {display:inline-flex;gap:6px}
-@container (max-width:540px) {
-  .rx-v8 .v8-overview-row {grid-template-columns:minmax(111px,42%) minmax(0,1fr);column-gap:10px}
-  .rx-v8 .v8-overview-step {padding-inline:7px}
-  .rx-v8 .v8-overview-notes {font-size:11px}
+@container (max-width:750px) {
+  .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);gap:17px}
+  .rx-v8 .v8-overview-row:not(:last-child)::after {content:"↓";left:0;top:100%;transform:none;line-height:17px}
 }
 
 </style>
@@ -849,16 +845,16 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             <small>≥50% decline in ≤3 months</small>
           </div>
           <div class="v8-overview-notes">
-            <p><strong class="v8-overview-answer">Yes</strong><span>Urgent nephrology workup. Evaluate other causes of the decline.</span></p>
-            <p><strong class="v8-overview-answer">No</strong><span>Outpatient workup and kidney protection as appropriate.</span></p>
+            <p><strong class="v8-overview-answer">Yes</strong><span>Urgent workup. If rapidly progressive IgAN is confirmed after other causes are excluded, systemic glucocorticoids + cyclophosphamide.</span></p>
+            <p><strong class="v8-overview-answer">No</strong><span>Outpatient workup. ACE inhibitor or ARB, with an SGLT2 inhibitor as appropriate.</span></p>
           </div>
+          <p class="v8-overview-case"><a href="https://www.reddit.com/r/IgANephropathy/comments/1wuqfvq/28f_igan/">R10 after biopsy</a> · Prednisone/prednisolone + cyclophosphamide, then mycophenolate. Reported eGFR 23 → 63 → 72.</p>
         </div>
         <div class="v8-overview-row">
           <div class="v8-overview-step">
             <strong>Diagnostic Renal Biopsy</strong>
-            <small>Confirm IgAN</small>
+            <small>Confirm IgAN. Record MEST-C and baseline UPCR and eGFR.</small>
           </div>
-          <div class="v8-overview-notes"><p>Record the Oxford MEST-C score and baseline UPCR and eGFR.</p></div>
         </div>
         <div class="v8-overview-row" id="rx-phase-after-biopsy" tabindex="-1" role="region" aria-label="After biopsy">
           <div class="v8-overview-step">
@@ -867,8 +863,9 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
           </div>
           <div class="v8-overview-notes">
             <p><strong class="v8-overview-answer">Yes</strong><span>Review progression risk and consider treatment or intensification.</span></p>
-            <p><strong class="v8-overview-answer">No</strong><span>Continue kidney protection and monitor proteinuria and eGFR.</span></p>
+            <p><strong class="v8-overview-answer">No</strong><span>Continue kidney protection and monitoring. Targeted-therapy decisions also account for treatment history.</span></p>
           </div>
+          <p class="v8-overview-case"><a href="https://www.reddit.com/r/IgANephropathy/comments/1s723jj/">R03</a> · Voyxact started after Tarpeyo. Last reported pre-start UPCR: 0.125 g/g.</p>
         </div>
       </div>
     </div>
