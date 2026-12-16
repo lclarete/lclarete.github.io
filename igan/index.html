@@ -855,10 +855,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 .rx-v8 .v8-choice-card {min-height:100px}
 .rx-v8 .v8-target-flow {margin-top:22px}
 .rx-v8 .v8-target-flow > .split-tier2 {margin-top:0}
-.rx-v8 .v8-target-label {margin:0 0 5px;text-align:center;font-size:12px}
 @container (max-width:1230px) {
   .rx-v8 .v8-target-flow > .split-tier2 {grid-template-columns:minmax(0,1fr);gap:18px}
-  .rx-v8 .v8-target-label {text-align:left}
 }
 @container (max-width:720px) {
   .rx-v8 .v8-overview {grid-template-columns:minmax(0,1fr);row-gap:19px}
@@ -963,30 +961,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       <div class="split-tier2">
 
         <!-- =============================================================== -->
-        <!-- LEFT WING: ENDOTHELIN DIAMOND -> FILSPARI VS VANRAFIA           -->
+        <!-- ENDOTHELIN TREATMENT CARDS           -->
         <!-- =============================================================== -->
         <div class="branch-col">
-          <h3 class="v8-target-label">Kidney protection · Endothelin pathway</h3>
-          <div class="diamond-outer">
-            <div class="diamond-inner">
-              <span class="d-q">Replace ACE inhibitor or ARB?</span>
-              <span class="d-crit">Liver tests at baseline and every 3 months</span>
-            </div>
-          </div>
-
-          <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 400 46" preserveAspectRatio="none">
-            <path d="M 200 0 L 200 18 L 95 18 L 95 38" style="stroke:var(--v8-f472b6)" stroke-width="2" fill="none" />
-            
-            
-
-            <path d="M 200 0 L 200 18 L 305 18 L 305 38" style="stroke:var(--v8-f472b6)" stroke-width="2" fill="none" />
-            
-            
-          </svg><span class="v8-wire-label" style="--x:36.25%;--y:19.565217391304348%;--wire-color:var(--v8-f9a8d4)">YES</span><span class="v8-wire-label" style="--x:63.75%;--y:19.565217391304348%;--wire-color:var(--v8-f9a8d4)">NO</span><span class="v8-wire-tip" style="--x:23.75%;--y:97.82608695652173%;--wire-color:var(--v8-f472b6)"></span><span class="v8-wire-tip" style="--x:76.25%;--y:97.82608695652173%;--wire-color:var(--v8-f472b6)"></span></div>
-
           <div class="split-2">
             <!-- FILSPARI -->
-            <div class="branch-col"><div class="v8-mobile-label">Replace ACE inhibitor / ARB</div>
+            <div class="branch-col">
               <div class="node m-eta">
                 <div>
                   <div class="node-head">
@@ -1005,7 +985,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
 
             <!-- VANRAFIA -->
-            <div class="branch-col"><div class="v8-mobile-label">Keep ACE inhibitor / ARB</div>
+            <div class="branch-col">
               <div class="node m-eta">
                 <div>
                   <div class="node-head">
@@ -1026,30 +1006,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
 
         <!-- =============================================================== -->
-        <!-- RIGHT WING: DURATION DIAMOND -> TARPEYO VS 3 CHRONIC AGENTS     -->
+        <!-- IMMUNE AND COMPLEMENT TREATMENT CARDS     -->
         <!-- =============================================================== -->
         <div class="branch-col">
-          <h3 class="v8-target-label">Immune or complement targeting</h3>
-          <div class="diamond-outer">
-            <div class="diamond-inner">
-              <span class="d-q">Consider a 9-month steroid course?</span>
-              <span class="d-crit">Route, tolerability and coverage</span>
-            </div>
-          </div>
-
-          <div class="v8-wire" aria-hidden="true"><svg class="connector-svg" viewBox="0 0 700 46" preserveAspectRatio="none">
-            <path d="M 350 0 L 350 18 L 125 18 L 125 38" style="stroke:var(--v8-fbbf24)" stroke-width="2" fill="none" />
-            
-            
-
-            <path d="M 350 0 L 350 18 L 510 18 L 510 38" style="stroke:var(--v8-a78bfa)" stroke-width="2" fill="none" />
-            
-            
-          </svg><span class="v8-wire-label" style="--x:33.57142857142857%;--y:19.565217391304348%;--wire-color:var(--v8-fde047)">YES · 9-Mo Mucosal</span><span class="v8-wire-label" style="--x:62.857142857142854%;--y:19.565217391304348%;--wire-color:var(--v8-ddd6fe)">Other targeted options</span><span class="v8-wire-tip" style="--x:17.857142857142858%;--y:97.82608695652173%;--wire-color:var(--v8-fbbf24)"></span><span class="v8-wire-tip" style="--x:72.85714285714286%;--y:97.82608695652173%;--wire-color:var(--v8-a78bfa)"></span></div>
-
           <div class="split-tier2">
             <!-- YES -> TARPEYO -->
-            <div class="branch-col"><div class="v8-mobile-label">9-month steroid course</div>
+            <div class="branch-col">
               <div class="node m-steroid">
                 <div>
                   <div class="node-head">
@@ -1068,7 +1030,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
             </div>
 
             <!-- NO / POST-TARPEYO -> 3 CHRONIC AGENTS -->
-            <div class="branch-col"><div class="v8-mobile-label">Other targeted options</div>
+            <div class="branch-col">
               <div class="split-chronic">
 
                 <!-- TRUTAKNA -->
