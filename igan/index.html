@@ -258,20 +258,17 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       border: 1px solid #cbd5e1;
       background: #ffffff;
     }
-    .rx-pillars .pillars-roof {
-      height: 6px;
-      background: #334155;
-    }
     .rx-pillars .pillars-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
     }
     .rx-pillars .pillar {
-      padding: 14px 16px;
+      padding: 9px 12px;
+      min-width: 0;
       border-right: 1px solid #e2e8f0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 3px;
     }
     .rx-pillars .pillar:last-child { border-right: none; }
     .rx-pillars .pillar-1 { background: #fdf2f8; border-bottom: 3px solid #be185d; }
@@ -280,10 +277,8 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     .rx-pillars .pillar-4 { background: #f8fafc; border-bottom: 3px solid #94a3b8; }
 
     .rx-pillars .pillar-kicker {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
     .rx-pillars .pillar-1 .pillar-kicker { color: #9d174d; }
     .rx-pillars .pillar-2 .pillar-kicker { color: #c2410c; }
@@ -291,17 +286,26 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
     .rx-pillars .pillar-4 .pillar-kicker { color: #475569; }
 
     .rx-pillars .pillar-title {
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #0f172a;
       line-height: 1.2;
     }
     .rx-pillars .pillar-sub {
-      font-size: 11px;
+      font-size: 10.5px;
+      line-height: 1.25;
       color: #475569;
       font-weight: 600;
     }
-    .pillar-
+    .rx-pillars .pillar-body {
+      margin-top: 2px;
+      padding-top: 4px;
+      border-top: 1px solid currentColor;
+      border-top-color: var(--line);
+      font-size: 11px;
+      line-height: 1.35;
+      color: #334155;
+    }
     .rx-pillars .pillar-body strong { color: #0f172a; font-weight: 700; }
 
     /* Section Divider */
@@ -455,11 +459,9 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
     <!-- 4 PILLARS BANNER -->
     <section class="pillars-shell" aria-label="Four Pillars of IgAN Treatment">
-      <div class="pillars-roof"></div>
       <div class="pillars-grid">
         <div class="pillar pillar-1">
-          <div class="pillar-kicker">Pillar 1</div>
-          <div class="pillar-title">Filter Protection</div>
+          <div class="pillar-title"><span class="pillar-kicker">Pillar 1:</span> Filter Protection</div>
           <div class="pillar-sub">(Bucket 1 · Rain Boots)</div>
           <div class="pillar-body">
             <strong>ACEi/ARB, SGLT2i, Filspari, Vanrafia</strong><br />
@@ -468,8 +470,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
 
         <div class="pillar pillar-2">
-          <div class="pillar-kicker">Pillar 2</div>
-          <div class="pillar-title">Halt Inflammation</div>
+          <div class="pillar-title"><span class="pillar-kicker">Pillar 2:</span> Halt Inflammation</div>
           <div class="pillar-sub">(Bucket 2 · Line 3+)</div>
           <div class="pillar-body">
             <strong>Systemic Steroids, Fabhalta</strong><br />
@@ -478,8 +479,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
 
         <div class="pillar pillar-3">
-          <div class="pillar-kicker">Pillar 3</div>
-          <div class="pillar-title">Reduce Gd-IgA1</div>
+          <div class="pillar-title"><span class="pillar-kicker">Pillar 3:</span> Reduce Gd-IgA1</div>
           <div class="pillar-sub">(Bucket 2 · Lines 2B &amp; 2C)</div>
           <div class="pillar-body">
             <strong>Tarpeyo, Trutakna, Voyxact</strong><br />
@@ -488,8 +488,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         </div>
 
         <div class="pillar pillar-4">
-          <div class="pillar-kicker">Pillar 4</div>
-          <div class="pillar-title">Anti-Fibrotic</div>
+          <div class="pillar-title"><span class="pillar-kicker">Pillar 4:</span> Anti-Fibrotic</div>
           <div class="pillar-sub">(Pipeline / In Development)</div>
           <div class="pillar-body">
             Ongoing research for T1/T2 scarring<br />
@@ -672,13 +671,13 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
         <text x="797" y="382" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="600">Patient Profile, Route &amp; Payer Criteria?</text>
 
         <!-- 3 Branch Arrows to 2B / 2C / 3+ -->
-        <line x1="797" y1="406" x2="797" y2="438" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
-        <path d="M 797 418 L 586 418 L 586 438" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
-        <path d="M 797 418 L 1008 418 L 1008 438" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
+        <line x1="797" y1="406" x2="797" y2="440" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
+        <path d="M 797 418 H 586 V 440" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
+        <path d="M 797 418 H 1008 V 440" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
 
         <!-- Routing Labels with Rationale -->
-        <text x="586" y="432" text-anchor="middle" fill="#92400e" font-size="8.4" font-weight="800">Steroid OK / PBM Step</text>
-        <text x="1008" y="432" text-anchor="middle" fill="#c2410c" font-size="8.4" font-weight="800">Oral / Refractory / No SC</text>
+        <text x="594" y="432" fill="#92400e" font-size="8.4" font-weight="800">Steroid OK / PBM Step</text>
+        <text x="1016" y="432" fill="#c2410c" font-size="8.4" font-weight="800">Oral / Refractory / No SC</text>
 
         <!-- COLUMN LINE 2B: TARPEYO (Unfilled body, colored header) -->
         <rect x="486" y="442" width="200" height="232" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
