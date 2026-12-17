@@ -547,6 +547,578 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 </div>
 <p class="v8-source">Clinical context · <a href="https://kdigo.org/guidelines/iga-nephropathy/">KDIGO 2025</a> · <a href="/igan/prescribing-cases.html">Patient case archive</a> · <a href="https://www.cumulant.org/articles/igan-425k-newcomer-price-not-proof">Annualized list-price estimates, July 2026</a></p>
 </section>
+<section class="rx-pillars" aria-labelledby="rx-pillars-heading">
+<style>
+
+    .rx-pillars .page-sheet {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 32px 34px 28px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Header */
+    .rx-pillars .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .rx-pillars .header h2 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    /* Top 4 Pillars Roof Banner */
+    .rx-pillars .pillars-shell {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .rx-pillars .pillars-roof {
+      height: 6px;
+      background: #334155;
+    }
+    .rx-pillars .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .rx-pillars .pillar {
+      padding: 14px 16px;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rx-pillars .pillar:last-child { border-right: none; }
+    .rx-pillars .pillar-1 { background: #fdf2f8; border-bottom: 3px solid #be185d; }
+    .rx-pillars .pillar-2 { background: #fff7ed; border-bottom: 3px solid #ea580c; }
+    .rx-pillars .pillar-3 { background: #f5f3ff; border-bottom: 3px solid #7c3aed; }
+    .rx-pillars .pillar-4 { background: #f8fafc; border-bottom: 3px solid #94a3b8; }
+
+    .rx-pillars .pillar-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .rx-pillars .pillar-1 .pillar-kicker { color: #9d174d; }
+    .rx-pillars .pillar-2 .pillar-kicker { color: #c2410c; }
+    .rx-pillars .pillar-3 .pillar-kicker { color: #6d28d9; }
+    .rx-pillars .pillar-4 .pillar-kicker { color: #475569; }
+
+    .rx-pillars .pillar-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .rx-pillars .pillar-sub {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+    }
+    .pillar-
+    .rx-pillars .pillar-body strong { color: #0f172a; font-weight: 700; }
+
+    /* Section Divider */
+    .rx-pillars .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 26px 0 14px;
+    }
+    .section-divider::before,
+    .rx-pillars .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #cbd5e1;
+    }
+    .rx-pillars .section-divider span {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    /* Full Vector Flowchart */
+    .rx-pillars .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .rx-pillars .svg-wrap svg {
+      width: 100%;
+      min-width: 1020px;
+      height: auto;
+      display: block;
+    }
+    .rx-pillars svg text {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Bottom Re-evaluate Bar */
+    .rx-pillars .reeval-bar {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px 18px;
+    }
+    .rx-pillars .reeval-title {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #0f172a;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .rx-pillars .reeval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .rx-pillars .reeval-item {
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .rx-pillars .reeval-item:first-child {
+      border-right: 1px solid #cbd5e1;
+      padding-right: 16px;
+    }
+    .rx-pillars .reeval-item strong { color: #0f172a; }
+
+    /* Exclusion Bar */
+    .rx-pillars .exclusion-bar {
+      margin-top: 12px;
+      background: #fef2f2;
+      border: 1.3px solid #fca5a5;
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #991b1b;
+      font-weight: 600;
+    }
+    .rx-pillars .exclusion-bar strong {
+      color: #7f1d1d;
+      font-weight: 800;
+    }
+
+   .rx-pillars @media (max-width: 900px) {
+      .rx-pillars .pillars-grid { grid-template-columns: 1fr 1fr; }
+      .rx-pillars .reeval-grid { grid-template-columns: 1fr; }
+      .rx-pillars .reeval-item:first-child { border-right: none; border-bottom: 1px solid #cbd5e1; padding: 0 0 10px; }
+    }
+   .rx-pillars @media print {
+      .rx-pillars .page-sheet { box-shadow: none; border: none; padding: 10px; max-width: 100%; }
+    }
+  
+.rx-pillars {margin-top:32px; min-width:0; container-type:inline-size}
+.rx-pillars *, .rx-pillars *::before, .rx-pillars *::after {box-sizing:border-box}
+.rx-pillars .page-sheet {padding:clamp(12px, 3cqw, 34px); max-width:none}
+.rx-pillars .header h2 {margin:0}
+.rx-pillars .model-note {max-width:78ch; margin:8px auto 0; color:#475569; font-size:12px; line-height:1.5}
+.rx-pillars .model-sources {margin:10px 0 0; font-size:12px}
+@container (max-width: 740px) {.rx-pillars .pillars-grid {grid-template-columns:repeat(2, minmax(0, 1fr))}}
+[data-theme="dark"] .rx-pillars .page-sheet, [data-theme="dark"] .rx-pillars .pillars-shell {background:#000; border-color:#555; box-shadow:none}
+[data-theme="dark"] .rx-pillars .pillar {border-right-color:#444}
+[data-theme="dark"] .rx-pillars .pillar-1 {background:#251820}
+[data-theme="dark"] .rx-pillars .pillar-2 {background:#271e15}
+[data-theme="dark"] .rx-pillars .pillar-3 {background:#231c31}
+[data-theme="dark"] .rx-pillars .pillar-4, [data-theme="dark"] .rx-pillars .reeval-bar {background:#1b1b1b}
+[data-theme="dark"] .rx-pillars :is(.header h2,.pillar-title,.pillar-body strong,.reeval-title,.reeval-item strong) {color:#f4f4f4}
+[data-theme="dark"] .rx-pillars :is(.model-note,.pillar-body,.pillar-sub,.pillar-4 .pillar-kicker,.section-divider span,.reeval-item) {color:#cbd5e1}
+[data-theme="dark"] .rx-pillars .pillar-1 .pillar-kicker {color:#fda9c7}
+[data-theme="dark"] .rx-pillars .pillar-2 .pillar-kicker {color:#ffce98}
+[data-theme="dark"] .rx-pillars .pillar-3 .pillar-kicker {color:#d9c4ff}
+[data-theme="dark"] .rx-pillars .exclusion-bar {background:#281717; border-color:#784545}
+[data-theme="dark"] .rx-pillars .exclusion-bar, [data-theme="dark"] .rx-pillars .exclusion-bar strong {color:#ffc6c6}
+@media print {.rx-pillars .svg-wrap {overflow:visible} .rx-pillars .svg-wrap svg {min-width:0}}
+[data-theme="dark"] .rx-pillars svg [fill="#ffffff"] {fill:#141414}
+[data-theme="dark"] .rx-pillars svg [fill="#f1f5f9"] {fill:#242424}
+[data-theme="dark"] .rx-pillars svg [fill="#fce7f3"] {fill:#311a26}
+[data-theme="dark"] .rx-pillars svg [fill="#ede9fe"] {fill:#272034}
+[data-theme="dark"] .rx-pillars svg [fill="#fef3c7"] {fill:#302613}
+[data-theme="dark"] .rx-pillars svg [fill="#ffedd5"] {fill:#332117}
+[data-theme="dark"] .rx-pillars svg [stroke="#f1f5f9"] {stroke:#414141}
+[data-theme="dark"] .rx-pillars svg text[fill="#0f172a"],
+[data-theme="dark"] .rx-pillars svg text[fill="#1e293b"] {fill:#eceff4}
+[data-theme="dark"] .rx-pillars svg text[fill="#334155"],
+[data-theme="dark"] .rx-pillars svg text[fill="#475569"],
+[data-theme="dark"] .rx-pillars svg text[fill="#64748b"] {fill:#c8d2e1}
+[data-theme="dark"] .rx-pillars svg text[fill="#0369a1"] {fill:#94d4ff}
+[data-theme="dark"] .rx-pillars svg text[fill="#047857"],
+[data-theme="dark"] .rx-pillars svg text[fill="#0f766e"] {fill:#86e1c8}
+[data-theme="dark"] .rx-pillars svg text[fill="#881337"],
+[data-theme="dark"] .rx-pillars svg text[fill="#831843"],
+[data-theme="dark"] .rx-pillars svg text[fill="#9d174d"],
+[data-theme="dark"] .rx-pillars svg text[fill="#be185d"] {fill:#fda9c7}
+[data-theme="dark"] .rx-pillars svg text[fill="#312e81"],
+[data-theme="dark"] .rx-pillars svg text[fill="#4c1d95"],
+[data-theme="dark"] .rx-pillars svg text[fill="#5b21b6"],
+[data-theme="dark"] .rx-pillars svg text[fill="#6d28d9"] {fill:#d9c4ff}
+[data-theme="dark"] .rx-pillars svg text[fill="#78350f"],
+[data-theme="dark"] .rx-pillars svg text[fill="#7c2d12"],
+[data-theme="dark"] .rx-pillars svg text[fill="#92400e"],
+[data-theme="dark"] .rx-pillars svg text[fill="#9a3412"],
+[data-theme="dark"] .rx-pillars svg text[fill="#c2410c"] {fill:#ffce98}
+[data-theme="dark"] .rx-pillars svg text[fill="#b91c1c"] {fill:#ffabab}
+</style>
+<div class="page-sheet">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h2 id="rx-pillars-heading">IgAN Treatment · 4 Pillars &amp; Two-Bucket Model</h2>
+      <p class="model-note">Illustrative framework, 2025–2026. The paths group treatment mechanisms for discussion. KDIGO uses proteinuria to assess risk, and neither biopsy scores nor hematuria alone establish which drug to use. The numbered lines illustrate options and do not establish a treatment sequence.</p>
+    </header>
+
+    <!-- 4 PILLARS BANNER -->
+    <section class="pillars-shell" aria-label="Four Pillars of IgAN Treatment">
+      <div class="pillars-roof"></div>
+      <div class="pillars-grid">
+        <div class="pillar pillar-1">
+          <div class="pillar-kicker">Pillar 1</div>
+          <div class="pillar-title">Filter Protection</div>
+          <div class="pillar-sub">(Bucket 1 · Rain Boots)</div>
+          <div class="pillar-body">
+            <strong>ACEi/ARB, SGLT2i, Filspari, Vanrafia</strong><br />
+            Goal: UPCR &lt;0.5 g/g, stable eGFR
+          </div>
+        </div>
+
+        <div class="pillar pillar-2">
+          <div class="pillar-kicker">Pillar 2</div>
+          <div class="pillar-title">Halt Inflammation</div>
+          <div class="pillar-sub">(Bucket 2 · Line 3+)</div>
+          <div class="pillar-body">
+            <strong>Systemic Steroids, Fabhalta</strong><br />
+            Inflammation and complement pathways
+          </div>
+        </div>
+
+        <div class="pillar pillar-3">
+          <div class="pillar-kicker">Pillar 3</div>
+          <div class="pillar-title">Reduce Gd-IgA1</div>
+          <div class="pillar-sub">(Bucket 2 · Lines 2B &amp; 2C)</div>
+          <div class="pillar-body">
+            <strong>Tarpeyo, Trutakna, Voyxact</strong><br />
+            IgA-related immune pathways
+          </div>
+        </div>
+
+        <div class="pillar pillar-4">
+          <div class="pillar-kicker">Pillar 4</div>
+          <div class="pillar-title">Anti-Fibrotic</div>
+          <div class="pillar-sub">(Pipeline / In Development)</div>
+          <div class="pillar-body">
+            Ongoing research for T1/T2 scarring<br />
+            (No FDA-approved drugs yet)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAR SECTION DIVIDER -->
+    <div class="section-divider">
+      <span>Two-Bucket Clinical Decision Flowchart</span>
+    </div>
+
+    <!-- SINGLE UNIFIED SVG FLOWCHART -->
+    <div class="svg-wrap" tabindex="0" role="region" aria-label="Two-bucket treatment flowchart">
+      <svg role="img" aria-label="Illustrative IgAN treatment mechanism pathways" viewBox="0 0 1132 820" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="rx-pillars-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+          </marker>
+          <marker id="rx-pillars-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d" />
+          </marker>
+          <marker id="rx-pillars-arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9" />
+          </marker>
+          <marker id="rx-pillars-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+          </marker>
+          <marker id="rx-pillars-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+          </marker>
+        </defs>
+
+        <!-- =============================================================== -->
+        <!-- TOP ROW: LINE 1 SUPPORT -> UPCR >= 0.5 DIAMOND -> LOW RISK      -->
+        <!-- =============================================================== -->
+        <rect x="8" y="14" width="330" height="68" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" />
+        <text x="24" y="35" fill="#0369a1" font-size="10.5" font-weight="800" letter-spacing="0.04em">LINE 1 · FIRST-LINE SUPPORT</text>
+        <text x="24" y="53" fill="#0f172a" font-size="12.5" font-weight="700">ACEi/ARB + SGLT2i (Jardiance / Farxiga)</text>
+        <text x="24" y="69" fill="#334155" font-size="10.8">Optimize supportive care as tolerated</text>
+
+        <!-- Arrow Line 1 -> Diamond 1 -->
+        <line x1="338" y1="48" x2="386" y2="48" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-pillars-arr-slate)" />
+
+        <!-- Diamond 1 (Neutral Gray Criteria) -->
+        <polygon points="560,6 734,48 560,90 386,48" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" />
+        <text x="560" y="44" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Proteinuria Threshold Check:</text>
+        <text x="560" y="60" text-anchor="middle" fill="#334155" font-size="12" font-weight="800">UPCR ≥ 0.5 g/g?</text>
+
+        <!-- NO Branch -> Low Risk -->
+        <line x1="734" y1="48" x2="808" y2="48" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-pillars-arr-slate)" />
+        <rect x="752" y="34" width="32" height="16" rx="3" fill="#ffffff" />
+        <text x="768" y="46" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="800">NO</text>
+
+        <rect x="812" y="16" width="312" height="64" rx="8" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.4" />
+        <text x="968" y="38" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">UPCR &lt; 0.5 g/g · STABLE eGFR</text>
+        <text x="968" y="55" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600">Maintain Line 1 (ACEi/ARB + SGLT2i)</text>
+        <text x="968" y="70" text-anchor="middle" fill="#475569" font-size="10.5">Monitor every 3–6 months</text>
+
+        <!-- YES Arrow Down -> Diamond 2 -->
+        <line x1="560" y1="90" x2="560" y2="120" stroke="#475569" stroke-width="1.8" marker-end="url(#rx-pillars-arr-slate)" />
+        <rect x="568" y="96" width="34" height="16" rx="3" fill="#ffffff" />
+        <text x="585" y="108" fill="#047857" font-size="10.5" font-weight="800">YES</text>
+
+        <!-- =============================================================== -->
+        <!-- SECOND ROW: BIOPSY INFLAMMATION DIAMOND (Neutral Gray Criteria)  -->
+        <!-- =============================================================== -->
+        <polygon points="560,122 762,166 560,210 358,166" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" />
+        <text x="560" y="158" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Active inflammation on biopsy?</text>
+        <text x="560" y="174" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">Interpret biopsy findings with eGFR trend</text>
+
+        <!-- Note below Diamond 2 -->
+        <rect x="382" y="220" width="356" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="560" y="234" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">With high proteinuria or declining eGFR:</text>
+        <text x="560" y="246" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">Reassess risk and which mechanisms to address</text>
+
+        <!-- Left NO Branch -> Bucket 1 -->
+        <path d="M 358 166 L 200 166 L 200 268" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#rx-pillars-arr-rose)" />
+        <rect x="262" y="150" width="34" height="16" rx="3" fill="#ffffff" />
+        <text x="279" y="162" text-anchor="middle" fill="#be185d" font-size="10.5" font-weight="800">NO</text>
+        <text x="212" y="204" fill="#9d174d" font-size="11.2" font-weight="800">Chronic / Fibrotic</text>
+        <text x="212" y="218" fill="#475569" font-size="10.2">(C0, E0, S1/T1+)</text>
+        <text x="212" y="233" fill="#be185d" font-size="10.2" font-weight="800">→ REVIEW BUCKET 1</text>
+
+        <!-- Right YES Branch -> Bucket 2 -->
+        <path d="M 762 166 L 792 166 L 792 268" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#rx-pillars-arr-violet)" />
+        <rect x="760" y="150" width="36" height="16" rx="3" fill="#ffffff" />
+        <text x="778" y="162" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">YES</text>
+        <text x="806" y="204" fill="#5b21b6" font-size="11.2" font-weight="800">Active Immune Lesions</text>
+        <text x="806" y="218" fill="#475569" font-size="10.2">(Findings interpreted in context)</text>
+        <text x="806" y="233" fill="#6d28d9" font-size="10.2" font-weight="800">→ REVIEW BUCKET 2</text>
+
+        <!-- =============================================================== -->
+        <!-- BUCKET 1: HEMODYNAMIC / FILTER PROTECTION (UNFILLED BODY)       -->
+        <!-- =============================================================== -->
+        <rect x="8" y="272" width="384" height="532" rx="12" fill="#ffffff" stroke="#be185d" stroke-width="1.8" />
+        <!-- Colored Bucket 1 Header Box Only -->
+        <path d="M 8 284 Q 8 272 20 272 L 380 272 Q 392 272 392 284 L 392 322 L 8 322 Z" fill="#fce7f3" />
+        <line x1="8" y1="322" x2="392" y2="322" stroke="#f472b6" stroke-width="1.2" />
+        <text x="200" y="294" text-anchor="middle" fill="#9d174d" font-size="12.5" font-weight="800" letter-spacing="0.03em">BUCKET 1 · HEMODYNAMIC / FILTER</text>
+        <text x="200" y="311" text-anchor="middle" fill="#831843" font-size="11" font-weight="600">Goal: UPCR &lt;0.5 g/g, stable eGFR</text>
+
+        <!-- Line 1 Baseline Box (Neutral White) -->
+        <rect x="44" y="338" width="312" height="58" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" />
+        <text x="200" y="357" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="800">LINE 1 BASELINE (INSIDE BUCKET 1)</text>
+        <text x="200" y="373" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">SGLT2i (Jardiance/Farxiga), as appropriate</text>
+        <text x="200" y="387" text-anchor="middle" fill="#334155" font-size="10.5">+ ACEi/ARB (movable)</text>
+
+        <line x1="200" y1="396" x2="200" y2="416" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-pillars-arr-slate)" />
+
+        <!-- Liver Diamond (Neutral Gray Criteria) -->
+        <polygon points="200,418 342,452 200,486 58,452" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+        <text x="200" y="449" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">ALT/AST &amp; Bilirubin normal?</text>
+        <text x="200" y="464" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="600">q3m liver REMS OK?</text>
+
+        <!-- YES / NO split to Filspari & Vanrafia -->
+        <path d="M 200 486 L 200 502 L 106 502 L 106 528" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-pillars-arr-slate)" />
+        <path d="M 200 502 L 294 502 L 294 528" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#rx-pillars-arr-slate)" />
+        <rect x="86" y="494" width="38" height="15" rx="3" fill="#ffffff" />
+        <text x="105" y="505" text-anchor="middle" fill="#047857" font-size="10" font-weight="800">YES</text>
+        <rect x="277" y="494" width="34" height="15" rx="3" fill="#ffffff" />
+        <text x="294" y="505" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="800">NO</text>
+
+        <!-- FILSPARI Card -->
+        <rect x="22" y="532" width="168" height="132" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1.4" />
+        <text x="106" y="553" text-anchor="middle" fill="#881337" font-size="12.5" font-weight="800">FILSPARI</text>
+        <text x="106" y="567" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">(Sparsentan)</text>
+        <line x1="34" y1="576" x2="178" y2="576" stroke="#f1f5f9" stroke-width="1" />
+        <text x="34" y="593" fill="#1e293b" font-size="10.2">• Replaces ACEi/ARB</text>
+        <text x="34" y="609" fill="#1e293b" font-size="10.2">• Dual ET<tspan baseline-shift="sub" font-size="7.5">A</tspan> / AT1 blocker</text>
+        <text x="34" y="625" fill="#1e293b" font-size="10.2">• Oral 1x/day, ~$119k/yr</text>
+        <text x="34" y="641" fill="#1e293b" font-size="10.2">• q3m REMS liver labs</text>
+
+        <!-- VANRAFIA Card -->
+        <rect x="210" y="532" width="168" height="132" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1.4" />
+        <text x="294" y="553" text-anchor="middle" fill="#9d174d" font-size="12.5" font-weight="800">VANRAFIA</text>
+        <text x="294" y="567" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">(Atrasentan)</text>
+        <line x1="222" y1="576" x2="366" y2="576" stroke="#f1f5f9" stroke-width="1" />
+        <text x="222" y="593" fill="#1e293b" font-size="10.2">• Keeps ACEi/ARB</text>
+        <text x="222" y="609" fill="#1e293b" font-size="10.2">• Selective ET<tspan baseline-shift="sub" font-size="7.5">A</tspan> blocker</text>
+        <text x="222" y="625" fill="#1e293b" font-size="10.2">• Oral 1x/day, ~$163k/yr</text>
+        <text x="222" y="641" fill="#1e293b" font-size="10.2">• No ongoing REMS</text>
+
+        <!-- Reassessment Box at Bottom of Bucket 1 -->
+        <line x1="106" y1="664" x2="106" y2="678" stroke="#475569" stroke-width="1.4" />
+        <line x1="294" y1="664" x2="294" y2="678" stroke="#475569" stroke-width="1.4" />
+        <line x1="106" y1="678" x2="294" y2="678" stroke="#475569" stroke-width="1.4" />
+        <line x1="200" y1="678" x2="200" y2="692" stroke="#0f766e" stroke-width="1.6" marker-end="url(#rx-pillars-arr-teal)" />
+
+        <rect x="24" y="694" width="352" height="92" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3" />
+        <text x="200" y="712" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">REASSESSMENT (3–6 MONTHS)</text>
+        <text x="200" y="728" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="600">Persistent proteinuria or falling eGFR?</text>
+        <text x="200" y="744" text-anchor="middle" fill="#334155" font-size="9.6">Why add Bucket 2: filter pressure alone is not</text>
+        <text x="200" y="757" text-anchor="middle" fill="#334155" font-size="9.6">enough when active immune/complement injury persists.</text>
+        <text x="200" y="774" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">Review need for Bucket 2 →</text>
+
+        <!-- =============================================================== -->
+        <!-- EXPLICIT BRIDGE ARROW: BUCKET 1 -> BUCKET 2 (WITH RATIONALE)    -->
+        <!-- =============================================================== -->
+        <line x1="392" y1="740" x2="466" y2="740" stroke="#0f766e" stroke-width="2.4" marker-end="url(#rx-pillars-arr-teal)" />
+        <rect x="398" y="698" width="64" height="34" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.2" />
+        <text x="430" y="712" text-anchor="middle" fill="#0f766e" font-size="8.4" font-weight="800">REVIEW</text>
+        <text x="430" y="724" text-anchor="middle" fill="#0f766e" font-size="8.4" font-weight="800">BUCKET 2</text>
+
+        <!-- =============================================================== -->
+        <!-- BUCKET 2: IMMUNE & COMPLEMENT CONTROL (UNFILLED BODY)          -->
+        <!-- =============================================================== -->
+        <rect x="470" y="272" width="654" height="532" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+        <!-- Colored Bucket 2 Header Box Only -->
+        <path d="M 470 284 Q 470 272 482 272 L 1112 272 Q 1124 272 1124 284 L 1124 322 L 470 322 Z" fill="#ede9fe" />
+        <line x1="470" y1="322" x2="1124" y2="322" stroke="#a78bfa" stroke-width="1.2" />
+        <text x="797" y="294" text-anchor="middle" fill="#5b21b6" font-size="12.5" font-weight="800" letter-spacing="0.03em">BUCKET 2 · IMMUNE &amp; COMPLEMENT CONTROL</text>
+        <text x="797" y="311" text-anchor="middle" fill="#4c1d95" font-size="11" font-weight="600">Goal: Resolution of hematuria, UPCR &lt;0.5 g/g</text>
+
+        <!-- Initial Immunotherapy Selection Diamond (Neutral Gray Criteria) -->
+        <polygon points="797,334 985,370 797,406 609,370" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" />
+        <text x="797" y="367" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="800">Initial Immunotherapy Selection:</text>
+        <text x="797" y="382" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="600">Patient Profile, Route &amp; Payer Criteria?</text>
+
+        <!-- 3 Branch Arrows to 2B / 2C / 3+ -->
+        <line x1="797" y1="406" x2="797" y2="438" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
+        <path d="M 797 418 L 586 418 L 586 438" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
+        <path d="M 797 418 L 1008 418 L 1008 438" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#rx-pillars-arr-violet)" />
+
+        <!-- Routing Labels with Rationale -->
+        <text x="586" y="432" text-anchor="middle" fill="#92400e" font-size="8.4" font-weight="800">Steroid OK / PBM Step</text>
+        <text x="1008" y="432" text-anchor="middle" fill="#c2410c" font-size="8.4" font-weight="800">Oral / Refractory / No SC</text>
+
+        <!-- COLUMN LINE 2B: TARPEYO (Unfilled body, colored header) -->
+        <rect x="486" y="442" width="200" height="232" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+        <path d="M 486 451 Q 486 442 495 442 L 677 442 Q 686 442 686 451 L 686 478 L 486 478 Z" fill="#fef3c7" />
+        <line x1="486" y1="478" x2="686" y2="478" stroke="#f59e0b" stroke-width="1" />
+        <text x="586" y="458" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="800">LINE 2B</text>
+        <text x="586" y="471" text-anchor="middle" fill="#78350f" font-size="9.2" font-weight="700">FINITE INDUCTION (9 MOS)</text>
+
+        <rect x="498" y="490" width="176" height="120" rx="7" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+        <text x="586" y="510" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">TARPEYO</text>
+        <text x="586" y="523" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">(budesonide delayed-release)</text>
+        <line x1="508" y1="531" x2="664" y2="531" stroke="#f1f5f9" stroke-width="1" />
+        <text x="508" y="547" fill="#1e293b" font-size="9.8">• 9-mo mucosal steroid</text>
+        <text x="508" y="562" fill="#1e293b" font-size="9.8">• Oral 1x/day, ~$181k/yr</text>
+        <text x="508" y="577" fill="#1e293b" font-size="9.8">• Check hepatic precautions</text>
+        <text x="508" y="592" fill="#1e293b" font-size="9.8">• Coverage varies by plan</text>
+
+        <rect x="498" y="620" width="176" height="42" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1" />
+        <text x="586" y="637" text-anchor="middle" fill="#78350f" font-size="9.2" font-weight="700">Mo 9 finish / rebound /</text>
+        <text x="586" y="651" text-anchor="middle" fill="#78350f" font-size="9.2" font-weight="700">steroid intolerance →</text>
+
+        <!-- COLUMN LINE 2C: TRUTAKNA & VOYXACT (Unfilled body, colored header) -->
+        <rect x="698" y="442" width="198" height="232" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" />
+        <path d="M 698 451 Q 698 442 707 442 L 887 442 Q 896 442 896 451 L 896 478 L 698 478 Z" fill="#ede9fe" />
+        <line x1="698" y1="478" x2="896" y2="478" stroke="#a78bfa" stroke-width="1" />
+        <text x="797" y="458" text-anchor="middle" fill="#5b21b6" font-size="10.2" font-weight="800">LINE 2C</text>
+        <text x="797" y="471" text-anchor="middle" fill="#4c1d95" font-size="9.1" font-weight="700">UPSTREAM B-CELL (Gd-IgA1)</text>
+
+        <rect x="709" y="488" width="176" height="84" rx="7" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.2" />
+        <text x="797" y="507" text-anchor="middle" fill="#5b21b6" font-size="11.8" font-weight="800">TRUTAKNA</text>
+        <text x="797" y="520" text-anchor="middle" fill="#64748b" font-size="9.4" font-weight="600">(atacicept-vymj)</text>
+        <text x="719" y="537" fill="#1e293b" font-size="9.7">• SC weekly (BAFF+APRIL)</text>
+        <text x="719" y="551" fill="#1e293b" font-size="9.7">• ~$425k/yr · infection risk</text>
+
+        <rect x="709" y="582" width="176" height="80" rx="7" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.2" />
+        <text x="797" y="601" text-anchor="middle" fill="#312e81" font-size="11.8" font-weight="800">VOYXACT</text>
+        <text x="797" y="614" text-anchor="middle" fill="#64748b" font-size="9.4" font-weight="600">(sibeprenlimab)</text>
+        <text x="719" y="631" fill="#1e293b" font-size="9.7">• SC q4w (Anti-APRIL)</text>
+        <text x="719" y="645" fill="#1e293b" font-size="9.7">• ~$390k/yr</text>
+
+        <!-- COLUMN LINE 3+: FABHALTA (Unfilled body, colored header) -->
+        <rect x="908" y="442" width="200" height="232" rx="9" fill="#ffffff" stroke="#ea580c" stroke-width="1.5" />
+        <path d="M 908 451 Q 908 442 917 442 L 1099 442 Q 1108 442 1108 451 L 1108 478 L 908 478 Z" fill="#ffedd5" />
+        <line x1="908" y1="478" x2="1108" y2="478" stroke="#fb923c" stroke-width="1" />
+        <text x="1008" y="458" text-anchor="middle" fill="#9a3412" font-size="10.2" font-weight="800">LINE 3+</text>
+        <text x="1008" y="471" text-anchor="middle" fill="#7c2d12" font-size="9.1" font-weight="700">COMPLEMENT CASCADE</text>
+
+        <rect x="920" y="490" width="176" height="120" rx="7" fill="#ffffff" stroke="#fdba74" stroke-width="1.2" />
+        <text x="1008" y="510" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="800">FABHALTA</text>
+        <text x="1008" y="523" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="600">(iptacopan)</text>
+        <line x1="930" y1="531" x2="1086" y2="531" stroke="#f1f5f9" stroke-width="1" />
+        <text x="930" y="547" fill="#1e293b" font-size="9.8">• Factor B inhibitor</text>
+        <text x="930" y="562" fill="#1e293b" font-size="9.8">• Oral 2x/day, ~$550k/yr</text>
+        <text x="930" y="577" fill="#1e293b" font-size="9.8">• 100% oral (no shots)</text>
+        <text x="930" y="592" fill="#1e293b" font-size="9.8">• Review combination evidence</text>
+
+        <rect x="920" y="620" width="176" height="42" rx="6" fill="#ffffff" stroke="#fb923c" stroke-width="1" />
+        <text x="1008" y="637" text-anchor="middle" fill="#9a3412" font-size="9.2" font-weight="700">REMS vaccines required</text>
+        <text x="1008" y="651" text-anchor="middle" fill="#9a3412" font-size="9.2" font-weight="700">Review infection risk</text>
+
+        <!-- =============================================================== -->
+        <!-- EXPLICIT TRANSITION & ADD-ON RATIONALES INSIDE BUCKET 2         -->
+        <!-- =============================================================== -->
+        <!-- 2B -> 2C -->
+        <path d="M 586 674 L 586 700 L 740 700 L 740 678" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#rx-pillars-arr-amber)" />
+        <rect x="492" y="707" width="286" height="82" rx="7" fill="#ffffff" stroke="#f59e0b" stroke-width="1.3" />
+        <text x="635" y="723" text-anchor="middle" fill="#92400e" font-size="9.6" font-weight="800">2B → 2C TRANSITION / ESCALATE</text>
+        <text x="635" y="737" text-anchor="middle" fill="#334155" font-size="9.1">After the 9-month course, reassess response</text>
+        <text x="635" y="749" text-anchor="middle" fill="#334155" font-size="9.1">and tolerability. APRIL-targeted options differ</text>
+        <text x="635" y="761" text-anchor="middle" fill="#334155" font-size="9.1">in dosing frequency, safety considerations,</text>
+        <text x="635" y="773" text-anchor="middle" fill="#334155" font-size="9.1">and coverage.</text>
+
+        <!-- 2C <-> 3+ -->
+        <path d="M 848 674 L 848 700 L 1008 700 L 1008 678" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#rx-pillars-arr-violet)" />
+        <rect x="790" y="707" width="322" height="82" rx="7" fill="#ffffff" stroke="#a78bfa" stroke-width="1.3" />
+        <text x="951" y="723" text-anchor="middle" fill="#5b21b6" font-size="9.6" font-weight="800">ORAL OPTION / COMBINATION EVIDENCE</text>
+        <text x="951" y="737" text-anchor="middle" fill="#334155" font-size="9.1">Fabhalta offers an oral complement option.</text>
+        <text x="951" y="749" text-anchor="middle" fill="#334155" font-size="9.1">The Trutakna label states that use with</text>
+        <text x="951" y="761" text-anchor="middle" fill="#334155" font-size="9.1">other immune-modulating therapies has</text>
+        <text x="951" y="773" text-anchor="middle" fill="#334155" font-size="9.1">not been evaluated.</text>
+
+      </svg>
+    </div>
+
+    <!-- RE-EVALUATE BAR -->
+    <section class="reeval-bar">
+      <div class="reeval-title">Re-Evaluate Every 3–6 Months / Month 9 Post-Tarpeyo</div>
+      <div class="reeval-grid">
+        <div class="reeval-item">
+          Persistent proteinuria or declining kidney function on supportive therapy<br />
+          <strong>→ Reassess progression risk and discuss additional options</strong>
+        </div>
+        <div class="reeval-item">
+          Tarpeyo Month 9 completion or rebound / steroid intolerance<br />
+          <strong>→ Review response and discuss next options if needed</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCLUSION RULE BAR -->
+    <footer class="exclusion-bar">
+      <strong>Regimen overlap to review:</strong> &nbsp;
+      Filspari ≠ ACEi/ARB &nbsp;·&nbsp;
+      Filspari ≠ Vanrafia &nbsp;·&nbsp;
+      Tarpeyo ≠ Prednisone &nbsp;·&nbsp;
+      Trutakna ≠ Voyxact
+    </footer>
+    <p class="model-sources"><a href="https://kdigo.org/guidelines/iga-nephropathy/">KDIGO 2025</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215935s005lbl.pdf">Tarpeyo prescribing information</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf">Trutakna prescribing information</a></p>
+
+  </div>
+</section>
 </article>`};
 const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/prescribing","IgAN Treatment Decisions"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
