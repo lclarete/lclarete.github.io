@@ -1014,7 +1014,7 @@ C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="sec
 /* Regimen paths are content grids; the site uses .track for short metric bars. */
 .rwe-cases .track{height:auto;min-height:0;overflow:visible;background:none;border-radius:0}
 .rwe-cases{--phase:#e7f0fb;--ref:#175288;--ink:#142840;--muted:#41556b;--rule:#d5e0ed;--actual:#245e93}
-[data-theme=dark] .rwe-cases{--phase:#14243a;--ref:#a9ccff;--ink:#e7effc;--muted:#b9c8db;--rule:#304057;--actual:#9cc8fb}
+:root[data-theme=dark] .rwe-cases{--phase:#14243a;--ref:#a9ccff;--ink:#e7effc;--muted:#b9c8db;--rule:#304057;--actual:#9cc8fb}
 .rwe-cases .phase h2{color:#123d6d}
 [data-theme=dark] .rwe-cases .phase h2{color:#c2dbff}
 </style>
@@ -1272,7 +1272,7 @@ C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="sec
 const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/treatment-algorithm","Treatment Algorithm"],["insights/rwe-treatment","RWE Treatment"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
-  const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/#${id}`}" data-id="${id}">${label}</a>`;
+  const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/${location.search}#${id}`}" data-id="${id}">${label}</a>`;
   document.getElementById('nav').innerHTML = groups.map(([heading, items, route]) =>
     `<h2>${route ? link([route, heading]) : heading}</h2>${items.map(item => item[2]
       ? `<details class="nav-subgroup" open><summary>${item[1]}</summary>${item[2].map(link).join('')}</details>`
