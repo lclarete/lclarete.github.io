@@ -226,7 +226,7 @@ C['forecasting']={title:'Forecasting',body:`<article class="forecast-panel" styl
 <tr><td>Trutakna</td><td>US</td><td>—</td><td>—</td><td>—</td><td>—</td><td>10.277</td></tr>
 <tr><td>Fabhalta</td><td>US</td><td>—</td><td>—</td><td>—</td><td>317</td><td>143</td></tr><tr><td>Fabhalta</td><td>Global</td><td>—</td><td>—</td><td>129</td><td>505</td><td>237</td></tr>
 <tr><td>Vanrafia</td><td>Global</td><td>—</td><td>—</td><td>—</td><td>—</td><td>31</td></tr></tbody></table></div><p style="font-size:12px">Net sales in USD millions. The final column covers one quarter. Dashes indicate unavailable or inapplicable values. Asahi Kasei reported US Tarpeyo sales of $175M for April–September 2026. Otsuka reported Voyxact product revenue of ¥35.465B for the first nine months of 2026.</p><h2>Medicaid crossover</h2><p>Filspari rose from 794 to 839 prescriptions between Q3 and Q4 2025 while Tarpeyo fell from 795 to 747. The gap widened by 93 prescriptions. Fee-for-service accounted for 69 of that change. Tarpeyo fell from 391 to 331 in fee-for-service but rose from 404 to 416 in managed care.The August 27 REMS change reduced early liver monitoring. KDIGO published its guideline on September 18. These dates suggest hypotheses. Aggregate data cannot identify switching or isolate the effect of either event.</p><h2>Model specification</h2><p>Target: observed fills per product and payer. Predictors: lagged fills, time since launch (when verified), product, payer, period length, label changes and dated formulary changes (when acquired). Start with naive and drift benchmarks; compare pooled count regression with exposure offsets when sufficient comparable periods exist. Missing observations are not zeros. Do not estimate seasonality from sparse annual data.</p><h2>Patient-based model</h2><p>Active patients = retained patients + new starts + switch-ins − switch-outs, with mutually exclusive transitions. Estimate initiation and persistence by payer and clinical eligibility. Validate with rolling-origin holdouts, MAE, WAPE and bias.</p><h2>Current limitations</h2><p>No fitted model yet. Monthly observations, national commercial utilization and broader payer policy histories remain to be acquired. Public drug claims include all indications.</p><h2 id="forecast-data-sources">Data sources</h2><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th>Dataset</th><th>Period / availability</th><th>Variables</th></tr></thead><tbody><tr><td style="padding:9px"><a href="https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536">Medicaid SDUD</a></td><td style="padding:9px">2021–2026 acquired; 2026 through Q2</td><td style="padding:9px">Quarterly prescriptions, units, reimbursement, state, FFS/MCO</td></tr><tr><td style="padding:9px"><a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug">Medicare annual Part D</a></td><td style="padding:9px">2020–2024 acquired</td><td style="padding:9px">Annual beneficiaries, fills, units, spending</td></tr><tr><td style="padding:9px"><a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-quarterly-part-d-spending-by-drug">Medicare quarterly Part D</a></td><td style="padding:9px">2025 and H1 2026 acquired</td><td style="padding:9px">Beneficiaries, claims, spending; cumulative periods</td></tr><tr><td style="padding:9px"><a href="https://health.data.ny.gov/">NY All Payer Database</a></td><td style="padding:9px">2022–2023 uploaded detail and summary extracts acquired</td><td style="padding:9px">Commercial fills, members; search prescription drug utilization</td></tr><tr><td style="padding:9px"><a href="https://www.iqvia.com/">IQVIA National Prescription Audit</a></td><td style="padding:9px">Licensed; not acquired</td><td style="padding:9px">National prescription volumes; fields depend on license</td></tr><tr><td style="padding:9px"><a href="https://www.komodohealth.com/">Komodo Healthcare Map</a></td><td style="padding:9px">Licensed; not acquired</td><td style="padding:9px">Diagnosis, patient-level utilization, payer, longitudinal treatment</td></tr><tr><td style="padding:9px"><a href="https://www.optum.com/">Optum Market Clarity</a></td><td style="padding:9px">Licensed; published cohorts only</td><td style="padding:9px">Linked claims/EHR, diagnosis, eligibility</td></tr><tr><td style="padding:9px"><a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a></td><td style="padding:9px">2022–2026 filings and exhibits · US and global series separated</td><td style="padding:9px">Reported product sales and launch metrics</td></tr><tr><td style="padding:9px"><a href="https://www.accessdata.fda.gov/scripts/cder/daf/">Drugs@FDA</a></td><td style="padding:9px">Approval history</td><td style="padding:9px">Approval and label changes</td></tr></tbody></table></div><p>Medicare and Medicaid enrollment through August 2026. The latest Medicaid months may be preliminary. NIS diagnosis counts represent discharges. USRDS A.7 covers incident ESRD in 2017–2021 and B.7 covers prevalent ESRD in 2021. <a href="./data/master/sources.csv">Source inventory</a></p><h3>Treatment evidence and prescription share</h3><ul id="forecast-evidence-source-list"></ul><p><a href="./data/master/treatment-starts-evidence.csv">Treatment-start evidence CSV</a></p><h3>Patient support and payer approval</h3><ul><li><a href="https://www.tarpeyo.com/savings-and-support">Tarpeyo Touchpoints · patient support program</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465922118763/tm2230450d1_ex99-1.htm">Calliditas Q3 2022 SEC filing · Tarpeyo reimbursement approval</a></li><li><a href="https://traveretotalcare.com/filsparihcp/">Filspari · Travere TotalCare</a></li><li><a href="https://www.fabhalta-hcp.com/igan/faqs">Fabhalta IgAN FAQ · Novartis Patient Support and claims-based PA approval</a></li><li><a href="https://www.vanrafia-hcp.com/novartis-patient-support">Vanrafia · Novartis Patient Support</a></li><li><a href="https://www.voyxacthcp.com/psf-standard.pdf">Voyxact start form · Otsuka Patient Services</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm">Vera Q3 2026 SEC filing · Trutakna Tru Support</a></li></ul><h3>Reports and datasets</h3><ul><li><a href="./data/master/total.csv">Total and components</a></li><li><a href="./data/master/public-market-total.csv">Public totals</a></li><li><a href="./data/igan-master.zip">All tables</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057824001370/calt-20240630xex99d1.htm">Tarpeyo · 2024 Q2 / Tarpeyo · — · 750</a></li><li><a href="https://www.asahi-kasei.com/content/dam/asahi-kasei/us/en/ir/library/financial-briefing/pdf/2609supplement.pdf">Tarpeyo · — · US$175M</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000041/a2026q1_8-kxex991.htm">2026 Q1 · IgAN · Results / Filspari · — · First FSGS starts within 1 week / more than 100,000 for IgAN and FSGS combined</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000074/a2026q3_8-kxex991.htm">2026 Q3 · IgAN + FSGS · Results / Filspari · — · 1,932 / Filspari · — · US$200.192M</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1114448/000111444826000014/a261027-99_2.htm">Fabhalta · — · US$143M / Vanrafia · — · US$31M</a></li><li><a href="https://earningscalls.dev/transcripts/otsuka-holdings-co-ltd_4578_earnings_call_transcript_2026-02-13">Voyxact · Reported Feb 13, 2026 · Otsuka earnings call / Voyxact · — · ≈500</a></li><li><a href="https://www2.jpx.co.jp/disc/45780/140120261029559123.pdf">Voyxact · — · ¥35.465B</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm">Trutakna · 2026-07-07 / 2026-11-05 / Trutakna · — · US$10.277M / Trutakna · — · ≈700</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/2024-10-novartis-renal-portfolio-presentation.pdf#page=20">Fabhalta · Oct 2024 · Novartis renal investor day</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/2024-10-novartis-renal-portfolio-presentation.pdf#page=21">Fabhalta · Through Oct 15, 2024 · Novartis renal investor day</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/q1-2025-investor-presentation.pdf#page=14">Fabhalta · Q1 2025 · Novartis Q1 2025</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/q3-2025-investor-presentation.pdf#page=15">Fabhalta · Sep 2025 · Novartis Q3 2025 / Vanrafia · Sep 2025 · Novartis Q3 2025</a></li><li><a href="https://www.novartis.com/sites/novartis_com/files/q1-2026-investor-presentation.pdf#page=12">Vanrafia · Three months to Jan 2026 · Novartis Q1 2026</a></li><li><a href="./data/master/manufacturer-adoption.csv">Adoption, payer mix and manufacturer estimates / Download all adoption and access records</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000077/tvtx-20260930.htm">2026 Q3 · IgAN + FSGS · 10-Q / more than 70,000 for IgAN</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000062/a2026q2_8-kxex991.htm">2026 Q2 · IgAN + FSGS · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000063/tvtx-20260630.htm">2026 Q2 · IgAN + FSGS · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000042/tvtx-20260331.htm">2026 Q1 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000013/aex991_2025q4x10xkearnings.htm">2025 Q4 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853326000014/tvtx-20251231.htm">2025 Q4 · IgAN · 10-K</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000055/a2025q3_8-kxex991.htm">2025 Q3 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000056/tvtx-20250930.htm">2025 Q3 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000045/a2025q2_8-kxex991.htm">2025 Q2 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000046/tvtx-20250630.htm">2025 Q2 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000025/a2025q1_8-kxex991.htm">2025 Q1 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000026/tvtx-20250331.htm">2025 Q1 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000008/aex991_2024q4x10xkearnings.htm">2024 Q4 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853325000010/tvtx-20241231.htm">2024 Q4 · IgAN · 10-K</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000046/a2024q3_8-kxex991.htm">2024 Q3 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000048/tvtx-20240930.htm">2024 Q3 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000030/a2024q2_8-kxex991.htm">2024 Q2 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000031/tvtx-20240630.htm">2024 Q2 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000019/a2024q1_8-kxex991.htm">2024 Q1 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000020/tvtx-20240331.htm">2024 Q1 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000003/aex991_2023q4x10xkearnings.htm">2023 Q4 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853324000005/tvtx-20231231.htm">2023 Q4 · IgAN · 10-K</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000046/a2023q3_8-kxex991.htm">2023 Q3 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000048/tvtx-20230930.htm">2023 Q3 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000036/a2023q2_8-kxex991.htm">2023 Q2 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000039/tvtx-20230630.htm">2023 Q2 · IgAN · 10-Q</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000023/a2023q1_8-kxex991.htm">2023 Q1 · IgAN · Results</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1438533/000143853323000024/tvtx-20230331.htm">2023 Q1 · IgAN · 10-Q</a></li><li><a href="./data/master/filspari-quarters.csv">Quarterly Filspari data</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526391280/d32300dex991.htm">Trutakna · 2026-07-07 / 2026-09-15</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465924064706/tm2415442d1_ex99-1.htm">Tarpeyo · 2024 Q1</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465924026016/tm246808d1_ex99-2.htm">Tarpeyo · 2023 Q4</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465924051960/tm2412634d1_ex99-1.htm">Tarpeyo · 2023</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465923115227/tm2330083d1_ex99-1.htm">Tarpeyo · 2023 Q3</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057823001980/calt-20230630xex99d1.htm">Tarpeyo · 2023 Q2</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465923061373/tm2315949d1_ex99-2.htm">Tarpeyo · 2023 Q1</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465923024759/tm237694d1_ex99-1.htm">Tarpeyo · 2022 / Tarpeyo · 2022 Q4</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000110465922118763/tm2230450d1_ex99-1.htm">Tarpeyo · 2022 Q3</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057822002673/calt-20220630xex99d2.htm">Tarpeyo · 2022 Q2</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1795579/000141057822001814/calt-20220331xex99d3.htm">Tarpeyo · 2022 Q1</a></li><li><a href="./data/master/industry-disclosures.csv">Disclosure notes and sources</a></li><li><a href="./data/master/edgar-audit.csv">EDGAR review by document</a></li><li><a href="./data/master/pharmaceutical-sales.csv">Sales and sources</a></li><li><a href="./data/master/crossover.csv">Compare channels</a></li><li><a href="./data/master/events.csv">Event dates</a></li><li><a href="./data/master/sdud-revisions.csv">Q1 revisions</a></li></ul></article>`};
-C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class="section prescribing" aria-labelledby="prescribing-heading">
+C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="section prescribing" aria-labelledby="prescribing-heading">
 <style>
 .main:has(>.content[data-page="insights/prescribing"])>.top{display:none}
 #content[data-page="insights/prescribing"]{width:auto;margin-inline:clamp(12px,2vw,32px);padding:18px 0 28px}
@@ -236,7 +236,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
 
 </style>
-<h1 id="prescribing-heading">IgAN Treatment Decisions</h1>
+<h1 id="prescribing-heading" tabindex="-1">Treatment Algorithm</h1>
 <section class="rx-pillars" aria-label="Four Pillars and Two-Bucket Model">
 <style>
 
@@ -788,8 +788,423 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 
   </div>
 </section>
-</article>`};
-const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/prescribing","IgAN Treatment Decisions"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+</article>
+<section class="rwe-cases" aria-labelledby="rwe-heading">
+<style>
+.rwe-cases{color-scheme:light;--canvas:#edf2ef;--paper:#fff;--ink:#17332a;--muted:#465c53;--tint:#f7f9f8;--rule:#dce5df;--phase:#e7efea;--actual:#356d59;--pending:#7b5529;--ref:#266653;--steroid:#7f4227;--steroid-bg:#f9eee7;--bp:#275b52;--bp-bg:#eaf3ef;--sglt:#3e622c;--sglt-bg:#edf4e6;--endo:#5f4883;--endo-bg:#f1edf7;--complement:#305a80;--complement-bg:#eaf2fa;--immune:#87395c;--immune-bg:#faedf3}
+:root[data-theme=dark] .rwe-cases{color-scheme:dark;--canvas:#111d18;--paper:#1b2a23;--ink:#ebf4ee;--muted:#bed1c5;--tint:#1e2f26;--rule:#3f5549;--phase:#2b4034;--actual:#a6d8c3;--pending:#eac493;--ref:#b8e6d6;--steroid:#f1c4ab;--steroid-bg:#3a2e24;--bp:#a4dbce;--bp-bg:#243830;--sglt:#c1dfaa;--sglt-bg:#293927;--endo:#d9c7f9;--endo-bg:#372e46;--complement:#b7daf7;--complement-bg:#233746;--immune:#f7bbd7;--immune-bg:#432d38}
+.rwe-cases *{box-sizing:border-box}
+.rwe-cases{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.rwe-cases figure{margin:0;padding:clamp(16px,3vw,35px);background:var(--paper);border:1px solid var(--rule);border-radius:21px}
+.rwe-cases h1,.rwe-cases h2,.rwe-cases h3,.rwe-cases p{margin:0}
+.rwe-cases h1{font-size:clamp(27px,4vw,45px);letter-spacing:-.05em;line-height:1.1}
+.rwe-cases .sub{color:var(--muted);margin:6px 0 13px}
+.rwe-cases a{color:var(--ref);text-underline-offset:2px}
+.rwe-cases a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.rwe-cases .key{display:flex;flex-wrap:wrap;gap:6px 24px;padding-bottom:13px;color:var(--muted);font-size:12px;font-weight:620}
+.rwe-cases .key span{display:flex;align-items:center;gap:7px}
+.rwe-cases .sample{width:27px;display:inline-block;border-top:2px solid var(--actual)}
+.rwe-cases .sample.pending{border-top:2px dashed var(--pending)}
+.rwe-cases .phase + .phase{margin-top:13px}
+.rwe-cases .phase h2{padding:7px 12px;background:var(--phase);border-radius:6px;font-size:16px;font-weight:730;letter-spacing:-.012em}
+.rwe-cases .case{display:grid;grid-template-columns:minmax(129px,.76fr) minmax(0,4fr);column-gap:12px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--rule)}
+.rwe-cases .case:last-child{border-bottom:0}
+.rwe-cases .action h3{font-size:14px;font-weight:750;line-height:1.24}
+.rwe-cases .action h3 sup{font-size:10px;margin-left:4px;font-weight:630}
+.rwe-cases .action span{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.rwe-cases .case.planned .action span{color:var(--pending)}
+.rwe-cases .tracks{display:grid;gap:5px;min-width:0}
+.rwe-cases .track{display:grid;grid-template-columns:minmax(0,1fr) minmax(87px,.38fr) minmax(0,1.3fr);gap:8px;align-items:center}
+.rwe-cases .track.three{grid-template-columns:minmax(0,1fr) minmax(59px,.4fr) minmax(0,1.38fr) minmax(62px,.44fr) minmax(0,1fr)}
+.rwe-cases .origin,.rwe-cases .middle,.rwe-cases .destination{min-width:0}
+.rwe-cases .origin{text-align:right}
+.rwe-cases .origin .meds{justify-content:flex-end}
+.rwe-cases .drug{text-align:left}
+.rwe-cases .meds{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.rwe-cases .drug{--c:var(--bp);--b:var(--bp-bg);display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:5px 8px;border-radius:5px;border-left:3px solid var(--c);background:var(--b);color:var(--c);line-height:1.22;min-width:0}
+.rwe-cases .steroid{--c:var(--steroid);--b:var(--steroid-bg)}
+.rwe-cases .sglt{--c:var(--sglt);--b:var(--sglt-bg)}
+.rwe-cases .endo{--c:var(--endo);--b:var(--endo-bg)}
+.rwe-cases .complement{--c:var(--complement);--b:var(--complement-bg)}
+.rwe-cases .immune{--c:var(--immune);--b:var(--immune-bg)}
+.rwe-cases .drug b{font-size:13.5px;font-weight:760}
+.rwe-cases .drug small{font-size:10.5px;font-weight:620}
+.rwe-cases .plus{color:var(--muted);font-weight:760;font-size:13px}
+.rwe-cases .edge{display:grid;align-content:center;gap:2px;text-align:center;color:var(--actual);font-size:10.5px;font-weight:750;line-height:1.1}
+.rwe-cases .edge.pending{color:var(--pending)}
+.rwe-cases .edge svg{width:100%;height:8px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.rwe-cases .drug-status{display:block;margin-bottom:2px;color:var(--muted);font-size:10.5px;font-weight:650}
+.rwe-cases .regimen-note{display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;color:var(--muted);font-size:11px}
+.rwe-cases .regimen-note .drug{padding:3px 6px}
+.rwe-cases .regimen-note .drug b{font-size:11px}
+.rwe-cases .regimen-note .drug small{font-size:9px}
+.rwe-cases figcaption{margin-top:14px;padding-top:9px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+.rwe-cases .references{margin:15px 0 0;padding:15px 20px 18px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;color:var(--muted);font-size:12px}
+.rwe-cases .references h2{color:var(--ink);font-size:15px}
+.rwe-cases .references ol{margin:6px 0 14px;padding-left:21px;columns:2;column-gap:35px}
+.rwe-cases .references li{break-inside:avoid;padding-left:3px;margin-bottom:7px}
+.rwe-cases .labels{display:flex;flex-wrap:wrap;gap:3px 13px;margin-top:4px}
+@media(max-width:740px){
+.rwe-cases .case{grid-template-columns:1fr;padding:8px 1px;gap:5px}
+.rwe-cases .action{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px}
+.rwe-cases .action span{margin-top:0}
+.rwe-cases .track{grid-template-columns:minmax(0,1fr) 61px minmax(0,1.13fr);gap:5px}
+.rwe-cases .track.three{grid-template-columns:minmax(0,1fr) 29px minmax(0,1.25fr) 37px minmax(0,1fr)}
+.rwe-cases .drug{padding:4px 5px}
+.rwe-cases .drug b{font-size:12px}
+.rwe-cases .drug small{font-size:10px}
+.rwe-cases .edge{font-size:9.5px}
+.rwe-cases .meds{gap:3px}
+.rwe-cases .references ol{columns:1}
+.rwe-cases .phase h2{padding:6px 8px}
+.rwe-cases .references{padding:12px 15px}
+}
+@media print{
+.rwe-cases{color-scheme:light}
+.rwe-cases figure,.rwe-cases .references{border:0;padding:0}
+.rwe-cases{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.rwe-cases .case,.rwe-cases .references li{break-inside:avoid}
+.rwe-cases .phase h2{break-after:avoid}
+}
+:root[data-theme=dark] .rwe-cases{color-scheme:dark;--bg:#000;--canvas:#000;--paper:#000;--panel:#000;--ink:#eee;--muted:#bcbcbc;--border:#383838;--rule:#383838;--phase:#151515;--fill:#161616;--edge:#9aa9bd;--link:#a9caff;--ref:#a9caff}
+:root[data-theme=dark] .rwe-cases .panel{--cap:#a9caff;--fill:#161616;--edge:#91a6c5}
+:root[data-theme=dark] .rwe-cases .panel>header{background:#151515;color:var(--ink)}
+:root[data-theme=light] .rwe-cases{color-scheme:light;--canvas:#edf2ef;--paper:#fff;--ink:#17332a;--muted:#465c53;--tint:#f7f9f8;--rule:#dce5df;--phase:#e7efea;--actual:#356d59;--pending:#7b5529;--ref:#266653}
+.rwe-cases .archive-reference{color:var(--muted);font-size:.76rem}
+.rwe-cases .case{grid-template-columns:minmax(115px,1.05fr) minmax(0,4fr) minmax(170px,1.7fr)}
+.rwe-cases .case>.action{order:0}
+.rwe-cases .case>.tracks{order:1}
+.rwe-cases .case>.case-result{order:2}
+.rwe-cases .case-result{min-width:0;border-inline-start:1px solid var(--rule);padding-inline-start:10px}
+.rwe-cases .case-result strong{font-size:12px;color:var(--actual)}
+.rwe-cases .case.planned .case-result strong{color:var(--pending)}
+.rwe-cases .case-result p{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+@media(max-width:950px){
+.rwe-cases .case{grid-template-columns:minmax(115px,1fr) minmax(0,4fr);row-gap:4px}
+.rwe-cases .case-result{grid-column:2;border:0;padding:0}
+}
+@media(max-width:740px){
+.rwe-cases .case{grid-template-columns:minmax(0,1fr)}
+.rwe-cases .case-result{grid-column:1}
+}
+.rwe-cases .patient-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;font-size:11px;line-height:1.2;margin-bottom:4px;color:var(--muted)}
+.rwe-cases .patient-meta strong{color:var(--ink);font-weight:750}
+.rwe-cases .patient-meta time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rwe-cases .case-result .case-rationale{margin-top:5px;color:var(--muted)}
+.rwe-cases .case-rationale b{color:var(--ink);font-weight:700}
+:root[data-theme=light] .rwe-cases{
+--steroid:#8a421c;--steroid-bg:#fff0e4;--bp:#214b89;--bp-bg:#ecf2ff;
+--sglt:#096656;--sglt-bg:#e7f6f2;--endo:#65408d;--endo-bg:#f3edfc;
+--complement:#725000;--complement-bg:#fff5d7;--immune:#98265a;--immune-bg:#fdebf5
+}
+:root[data-theme=dark] .rwe-cases{
+--steroid:#ffb083;--steroid-bg:#321a10;--bp:#a7c7ff;--bp-bg:#111f39;
+--sglt:#80ddc8;--sglt-bg:#102821;--endo:#d0adff;--endo-bg:#24183a;
+--complement:#f8ce6a;--complement-bg:#2b210b;--immune:#f6a1ce;--immune-bg:#35162a
+}
+.rwe-cases .class-key{list-style:none;display:flex;flex-wrap:wrap;gap:3px 11px;margin:0 0 9px;padding:0;font-size:11px;color:var(--muted)}
+.rwe-cases .class-key li::before{content:"";display:inline-block;width:7px;height:7px;margin-inline-end:4px;border-radius:2px;background:var(--c,var(--bp))}
+.rwe-cases .regimen-note{border-inline-start:2px solid var(--sglt);padding-inline-start:6px;margin-top:3px}
+.rwe-cases .filters{display:flex;align-items:end;flex-wrap:wrap;gap:8px 14px;margin:12px 0;padding:10px 0;border-block:1px solid var(--rule)}
+.rwe-cases .filters label{display:grid;gap:3px;font-size:12px;font-weight:700}
+.rwe-cases .filters :is(select,button){font:inherit;color:var(--ink);background:var(--paper);padding:6px 9px;border:1px solid var(--rule);border-radius:6px}
+.rwe-cases .filters button{cursor:pointer}
+.rwe-cases .quick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.rwe-cases .quick button{cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:5px 9px;background:var(--paper);color:var(--ink);font:600 12px system-ui}
+.rwe-cases .quick button[aria-pressed=true]{border-color:var(--ref);color:var(--ref);text-decoration:underline;text-underline-offset:2px}
+.rwe-cases .count{color:var(--muted);font-size:12px;margin:8px 0}
+.rwe-cases .focus{margin:12px 0 15px;border-block:1px solid var(--rule);padding:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.rwe-cases .focus h2{font-size:14px}
+.rwe-cases .focus p{font-size:12px;color:var(--muted);margin-top:2px}
+.rwe-cases .case{padding-block:10px}
+.rwe-cases .case-result p{font-size:12px}
+.rwe-cases .case-result .case-rationale{color:var(--ink);margin-top:0}
+.rwe-cases .case-sources{margin-top:4px;font-size:11px}
+.rwe-cases .match-role{font-size:11px;color:var(--ref);margin-top:3px}
+.rwe-cases [hidden]{display:none!important}
+@media(max-width:620px){
+.rwe-cases .focus{grid-template-columns:1fr}
+}
+@media print{
+.rwe-cases .filters,.rwe-cases .quick{display:none}
+.rwe-cases .focus{grid-template-columns:1fr 1fr}
+}
+.rwe-cases .focus{border:0;gap:10px;margin-bottom:8px;padding:0}
+.rwe-cases .drug-brief{border:1px solid var(--rule);border-top:3px solid var(--immune);border-radius:8px;padding:12px}
+.rwe-cases .focus h2{font-size:19px}
+.rwe-cases .focus p{margin:5px 0;line-height:1.4}
+.rwe-cases .focus p.identity{font-size:11px;font-weight:700;color:var(--immune)}
+.rwe-cases .brief-source,.rwe-cases .study-note{font-size:11px;color:var(--muted)}
+.rwe-cases .focus{margin-top:14px}
+.rwe-cases .decision-reasons{margin:6px 0 8px;padding-left:16px;font-size:12px;line-height:1.4;color:var(--muted)}
+.rwe-cases .decision-reasons li+li{margin-top:5px}
+.rwe-cases .decision-reasons b{color:var(--ink)}
+.rwe-cases .peer-track{border-top:1px dashed var(--rule);padding-top:5px;margin-top:2px}
+.rwe-cases .peer-track .drug{padding:4px 6px}
+.rwe-cases .peer-track .drug b{font-size:11px}
+.rwe-cases .peer-track .edge{font-size:10px}
+
+.rwe-cases{margin-top:clamp(28px, 5vw, 64px);padding-top:20px;border-top:1px solid var(--rule);background:transparent;min-width:0}
+.rwe-cases figure{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.prescribing #prescribing-heading,
+.rwe-cases #rwe-heading{scroll-margin-top:72px}
+.rwe-cases #rwe-heading{font:680 clamp(28px,4vw,43px)/1.04 system-ui,sans-serif;letter-spacing:-.043em;color:#03196b;margin:0 0 10px}
+[data-theme=dark] .rwe-cases #rwe-heading{color:#d9e7ff}
+.rwe-cases .case{scroll-margin-top:72px}
+.rwe-cases .drug,.rwe-cases .edge,.rwe-cases .origin{overflow-wrap:anywhere}
+</style>
+<figure aria-labelledby="rwe-heading" aria-describedby="rwe-scope">
+<header><h2 id="rwe-heading" tabindex="-1">RWE Treatment</h2></header>
+<div class="focus" aria-label="Reasons for choosing Trutakna or Voyxact">
+<section class="drug-brief"><h2>Why Trutakna?</h2><p class="identity">BAFF + APRIL blocker · weekly injection</p>
+<ul class="decision-reasons">
+<li><b>Weekly dosing fit the prescriber’s preference.</b> One patient said the nephrologist wanted the option to reassess the next dose sooner if illness arose. <a href="#c20">C20</a></li>
+<li><b>Access drove two different decisions.</b> One patient said their clinician expected Trutakna to be easier to obtain at launch. A bridge program enabled another patient to start while coverage was pending. <a href="https://www.reddit.com/r/IgANephropathy/comments/1v33jyr/">Access discussion</a> · <a href="#c32">C32</a></li>
+<li><b>Dual targeting drew interest.</b> One commenter favored blocking BAFF as well as APRIL. In a separate case, a nephrologist chose Trutakna after the patient asked for Voyxact. The reason was unreported. <a href="#c26">C26</a> · <a href="#c25">C25</a></li>
+</ul><a class="brief-source" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf">Prescribing information</a></section>
+<section class="drug-brief"><h2>Why Voyxact?</h2><p class="identity">APRIL blocker · injection every 4 weeks</p>
+<ul class="decision-reasons">
+<li><b>Fewer injections.</b> One commenter preferred the four-week schedule to weekly Trutakna. <a href="#c26">C26</a></li>
+<li><b>Escalation before a steroid.</b> The nephrologist proposed Voyxact when losartan plus dapagliflozin fell short. First dose unreported. <a href="#c52">C52</a></li>
+<li><b>Start after Tarpeyo.</b> Approval came the week the course ended. The patient started Voyxact and kept Filspari and Farxiga. <a href="#c23">C23</a></li>
+</ul><a class="brief-source" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf">Prescribing information</a></section>
+</div>
+<div class="filters" role="group" aria-label="Filter case entries">
+<label>Medication<select id="medication"><option value="april" selected>Trutakna or Voyxact</option><option value="Trutakna">Trutakna / atacicept</option><option value="Voyxact">Voyxact</option><option value="">All medications</option><option value="Tarpeyo">Tarpeyo</option><option value="corticosteroids">Corticosteroids (all)</option><option value="systemic-steroids">Systemic corticosteroids</option><option value="ARB">ARB</option><option value="Amlodipine">Amlodipine</option><option value="Cyclophosphamide">Cyclophosphamide</option><option value="Fabhalta">Fabhalta</option><option value="Farxiga">Farxiga</option><option value="Filspari">Filspari</option><option value="Irbesartan">Irbesartan</option><option value="Jardiance">Jardiance</option><option value="Lisinopril">Lisinopril</option><option value="Losartan">Losartan</option><option value="Losartan/HCTZ">Losartan/HCTZ</option><option value="Mycophenolate">Mycophenolate</option><option value="Prednisolone">Prednisolone</option><option value="Prednisone">Prednisone</option><option value="Ramipril">Ramipril</option><option value="Telmisartan">Telmisartan</option><option value="Vanrafia">Vanrafia</option></select></label>
+<label>Medication’s role<select id="decision"><option value="">Any role</option><option value="started">Started or later use reported</option><option value="considered">Discussed, planned, or ordered</option><option value="prior">Prior/background use</option><option value="continued">Continued</option><option value="stopped">Stopped or course completed</option><option value="adjusted">Adjusted or tapered</option><option value="deferred">Deferred</option><option value="peer">Peer suggestion</option></select></label>
+<label>Decision moment<select id="moment"><option value="">Any moment</option><option value="0">Before biopsy</option><option value="1">First plan after biopsy</option><option value="2">Targeted therapy after earlier care</option><option value="3">Add-on to an existing regimen</option><option value="4">Switch, stop, or adjust</option><option value="5">Options under consideration</option><option value="6">Continue or defer</option></select></label>
+<button id="reset" type="button">Reset filters</button></div>
+<div class="quick" aria-label="Medication shortcuts">
+<button type="button" data-drug="april">Trutakna or Voyxact</button>
+<button type="button" data-drug="Trutakna">Trutakna</button>
+<button type="button" data-drug="Voyxact">Voyxact</button>
+<button type="button" data-drug="">All 44 cases</button></div>
+<p class="count" id="count" role="status"></p><p id="empty" hidden>No case entries match these filters.</p>
+<div class="key"><span><i class="sample"></i> Reported sequence</span><span><i class="sample pending"></i> Proposed, ordered, approved, or deferred</span></div>
+<section class="phase"><h2>Before biopsy</h2><div role="list"><article class="case" id="c01" role="listitem" data-roles="[[&quot;Lisinopril&quot;,&quot;started&quot;],[&quot;Prednisone&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C01</strong><time>Feb–Mar/2026</time></div><h3>Started after biopsy</h3><span>Reported starts</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Lisinopril</b><small>ACE inhibitor</small></span></div></div><span class="edge"><span>Started after biopsy</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Proteinuria and foamy urine prompted lisinopril. Prednisone followed biopsy confirmation.</p><p>UPCR fell from 1,800 to 130 mg/g between February and October, across several treatment changes.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xgchpn/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c02" role="listitem" data-roles="[[&quot;Jardiance&quot;,&quot;continued&quot;],[&quot;Amlodipine&quot;,&quot;prior&quot;],[&quot;Lisinopril&quot;,&quot;considered&quot;],[&quot;Prednisone&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C02</strong><time>Oct/2025–Jan/2026</time></div><h3>Plan after biopsy</h3><span>Post-biopsy plan</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug sglt"><b>Jardiance</b><small>SGLT2 inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>Amlodipine</b><small>Calcium channel blocker</small></span></div></div><span class="edge pending"><span>Plan after biopsy</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug bp"><b>Lisinopril</b><small>ACE inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">High blood pressure and eGFR 59 prompted the workup. The post-biopsy plan kept Jardiance and added orders for lisinopril and prednisone.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1qlfysc/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c04" role="listitem" data-roles="[[&quot;Losartan&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C04</strong><time>May/2026</time></div><h3>Used during workup</h3><span>Use reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Clinical follow-up</span></div></div><span class="edge"><span>Used during workup</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Losartan was used during follow-up for hematuria and proteinuria. Biopsy confirmation was unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1tqpsh8/">Source thread</a></div></div>
+ </article></div></section>
+<section class="phase"><h2>First plan after biopsy</h2><div role="list"><article class="case planned" id="c05" role="listitem" data-peer="Voyxact,Trutakna" data-roles="[[&quot;Losartan&quot;,&quot;continued&quot;],[&quot;Filspari&quot;,&quot;considered&quot;],[&quot;Tarpeyo&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C05</strong><time>Oct/2026</time></div><h3>Ordered after biopsy</h3><span>Ordered</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span></div></div><span class="edge pending"><span>Ordered after biopsy</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div></div><div class="track peer-track"><div class="origin"><span class="drug-status">Awaiting ordered treatment</span></div><span class="edge pending"><span>Suggested by a peer</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b></span><span class="plus">/</span><span class="drug immune"><b>Trutakna</b></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Proteinuria and a biopsy finding prompted the orders. Losartan continued while the patient waited.</p><p>eGFR 81. UACR fell from 2,600 to 1,500 on losartan (units unreported).</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xg8lqk/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c06" role="listitem" data-roles="[[&quot;Farxiga&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C06</strong><time>Oct/2026</time></div><h3>Initial order</h3><span>Ordered</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Routine testing</span></div></div><span class="edge pending"><span>Initial order</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Routine testing found proteinuria. Before the order, eGFR was 110, UPCR 1,135 mg/g, and UACR 692 mg/g.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1wvlar7/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c08" role="listitem" data-roles="[[&quot;Prednisone&quot;,&quot;started&quot;],[&quot;ARB&quot;,&quot;continued&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C08</strong><time>Jan/2026</time></div><h3>Initial regimen</h3><span>Use reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">After diagnosis</span></div></div><span class="edge"><span>Initial regimen</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>ARB</b><small>Angiotensin receptor blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Proteinuria reached about 4 g/day. eGFR fell from about 84 to 65 over six months.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1qn21q5/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c49" role="listitem" data-roles="[]">
+ <div class="action"><div class="patient-meta"><strong>C49</strong><time>Mar–May/2026</time></div><h3>Follow-up planned</h3><span>Monitoring planned</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">After diagnosis</span></div></div><span class="edge pending"><span>Follow-up planned</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug-status">Monitoring</span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Repeat labs and blood pressure in three months.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1t6ejtn/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c50" role="listitem" data-roles="[[&quot;Losartan&quot;,&quot;considered&quot;],[&quot;Farxiga&quot;,&quot;considered&quot;],[&quot;Tarpeyo&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C50</strong><time>Apr/2026</time></div><h3>Initial plan</h3><span>First doses unreported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">After biopsy</span></div></div><span class="edge pending"><span>Initial plan</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Initial plan after biopsy in a patient with a congenital solitary kidney. Tarpeyo selection rationale unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1sp45f4/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c57" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C57</strong><time>Nov–Dec/2026</time></div><h3>Start planned</h3><span>Planned start</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Initial decision</span></div></div><span class="edge pending"><span>Start planned</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">eGFR 44 and UACR 1,190 mg/g. Reason for choosing Filspari unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1yc3wu4/">Source thread</a></div></div>
+ </article></div></section>
+<section class="phase"><h2>Targeted therapy after earlier care</h2><div role="list"><article class="case" id="c09" role="listitem" data-roles="[[&quot;Jardiance&quot;,&quot;continued&quot;],[&quot;Losartan/HCTZ&quot;,&quot;continued&quot;],[&quot;Vanrafia&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C09</strong><time>Apr/2025</time></div><h3>Added · kept both</h3><span>First dose via bridge</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug sglt"><b>Jardiance</b><small>SGLT2 inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>Losartan/HCTZ</b><small>ARB + thiazide</small></span></div></div><span class="edge"><span>Added · kept both</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Vanrafia</b><small>Endothelin receptor blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient and nephrologist reviewed trial results. Vanrafia let the patient keep both existing drugs. A bridge program supplied the first dose.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1k1qqk1/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c16" role="listitem" data-roles="[[&quot;Lisinopril&quot;,&quot;stopped&quot;],[&quot;Losartan&quot;,&quot;started&quot;],[&quot;Tarpeyo&quot;,&quot;started&quot;],[&quot;Jardiance&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C16</strong><time>2025</time></div><h3>Changed RAS blocker / Later reported</h3><span>Historical switch · later regimen reported</span></div>
+ <div class="tracks"><div class="track three"><div class="origin"><div class="meds"><span class="drug bp"><b>Lisinopril</b><small>ACE inhibitor</small></span></div></div><span class="edge"><span>Changed RAS blocker</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="middle"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span></div></div><span class="edge"><span>Later reported</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Jardiance</b><small>SGLT2 inhibitor</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Side effects prompted the losartan switch. Later worsening preceded Tarpeyo and Jardiance.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1o11a5z/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c43" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;started&quot;],[&quot;Tarpeyo&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C43</strong><time>Apr–Jun/2026</time></div><h3>Started after review</h3><span>Starts reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Monitoring</span></div></div><span class="edge"><span>Started after review</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Proteinuria persisted after an infection. UACR rose from 100–200 to 2,094 mg/g. A repeat biopsy was proposed after further worsening.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1ugckmt/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c46" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C46</strong><time>Oct 5, 2026</time></div><h3>Started</h3><span>Start reported by family</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Prior regimen unreported</span></div></div><span class="edge"><span>Started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">A relative reported starting Tarpeyo. eGFR was 29 before treatment and 27 at follow-up.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xgew9i/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c52" role="listitem" data-roles="[[&quot;Losartan&quot;,&quot;prior&quot;],[&quot;Farxiga&quot;,&quot;prior&quot;],[&quot;Voyxact&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C52</strong><time>Aug/2026</time></div><h3>Proposed before a steroid</h3><span>Proposed</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div><span class="edge pending"><span>Proposed before a steroid</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Response to losartan and dapagliflozin fell short. The nephrologist proposed Voyxact before a steroid. First dose unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1vluk2a/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c53" role="listitem" data-roles="[[&quot;Farxiga&quot;,&quot;continued&quot;],[&quot;Tarpeyo&quot;,&quot;considered&quot;],[&quot;Vanrafia&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C53</strong><time>May/2026</time></div><h3>Planned additions</h3><span>Planned starts</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div><span class="edge pending"><span>Planned additions</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span><span class="plus" aria-label="plus">+</span><span class="drug endo"><b>Vanrafia</b><small>Endothelin receptor blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The plan added Tarpeyo and Vanrafia to Farxiga. The reason for the combination was unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1tot1i3/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c55" role="listitem" data-roles="[[&quot;Voyxact&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C55</strong><time>Feb/2026</time></div><h3>Started</h3><span>Use reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Prior regimen unreported</span></div></div><span class="edge"><span>Started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported joint symptoms after the first injection and hair thinning later. Cause unconfirmed.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1txltz1/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c56" role="listitem" data-roles="[[&quot;Voyxact&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C56</strong><time>Apr/2026</time></div><h3>Started</h3><span>Use reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug-status">Prior regimen unreported</span></div></div><span class="edge"><span>Started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported feeling unwell after starting Voyxact.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1skh6nv/">Source thread</a></div></div>
+ </article></div></section>
+<section class="phase"><h2>Add-on to an existing regimen</h2><div role="list"><article class="case planned" id="c18" role="listitem" data-roles="[[&quot;Voyxact&quot;,&quot;prior&quot;],[&quot;Filspari&quot;,&quot;prior&quot;],[&quot;Fabhalta&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C18</strong><time>2026</time></div><h3>Add-on considered</h3><span>Bridge enrollment</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div><span class="edge pending"><span>Add-on considered</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug complement"><b>Fabhalta</b><small>Complement factor B inhibitor</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Concern about progression prompted the Fabhalta discussion after an earlier denial. First dose unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1viic1h/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c20" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;prior&quot;],[&quot;Trutakna&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C20</strong><time>Sep/2026</time></div><h3>Add-on planned</h3><span>Planned</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div><span class="edge pending"><span>Add-on planned</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient said the nephrologist preferred weekly injections to allow an earlier decision on holding the next dose if illness arose. Trutakna start unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1vnnhfx/">Source thread</a></div></div>
+ </article></div></section>
+<section class="phase"><h2>Switch, stop, or adjust</h2><div role="list"><article class="case" id="c13" role="listitem" data-peer="Voyxact,Trutakna" data-roles="[[&quot;Lisinopril&quot;,&quot;stopped&quot;],[&quot;Losartan&quot;,&quot;started&quot;],[&quot;Farxiga&quot;,&quot;continued&quot;],[&quot;Tarpeyo&quot;,&quot;continued&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C13</strong><time>2026</time></div><h3>Replaced</h3><span>Switch reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Lisinopril</b><small>ACE inhibitor</small></span></div></div><span class="edge"><span>Replaced</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span></div></div></div><div class="regimen-note">Continued <div class="meds"><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><div class="track peer-track"><div class="origin"><span class="drug-status">UPCR rose after the switch</span></div><span class="edge pending"><span>Suggested by a peer</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b></span><span class="plus">/</span><span class="drug immune"><b>Trutakna</b></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Cough prompted the switch to losartan. UPCR rose from 0.3 to 1.1 at three months (units unreported). Farxiga and Tarpeyo continued.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xibkcc/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c14" role="listitem" data-roles="[[&quot;Losartan&quot;,&quot;stopped&quot;],[&quot;Farxiga&quot;,&quot;prior&quot;],[&quot;Filspari&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C14</strong><time>2026</time></div><h3>Replaced losartan</h3><span>Switch reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Losartan</b><small>ARB</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div><span class="edge"><span>Replaced losartan</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Persistent proteinuria prompted the switch to Filspari. Access delayed the start.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1u2z8hp/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c15" role="listitem" data-peer="Voyxact,Trutakna" data-roles="[[&quot;Prednisone&quot;,&quot;considered&quot;],[&quot;Losartan&quot;,&quot;considered&quot;],[&quot;Tarpeyo&quot;,&quot;considered&quot;],[&quot;Filspari&quot;,&quot;considered&quot;],[&quot;Farxiga&quot;,&quot;continued&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C15</strong><time>Sep/2026</time></div><h3>Two proposed replacements</h3><span>Coverage pending</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>Losartan</b><small>ARB</small></span></div></div><span class="edge pending"><span>Two proposed replacements</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span><span class="plus" aria-label="plus">+</span><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><div class="regimen-note">Continued <div class="meds"><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div><div class="track peer-track"><div class="origin"><span class="drug-status">Proteinuria discussion</span></div><span class="edge pending"><span>Suggested by a peer</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b></span><span class="plus">/</span><span class="drug immune"><b>Trutakna</b></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported active biopsy findings. Farxiga continued while the two replacements were pending.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1wgoyyj/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c17" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;prior&quot;],[&quot;Tarpeyo&quot;,&quot;stopped&quot;],[&quot;Trutakna&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C17</strong><time>Nov/2026</time></div><h3>Added in plan · later started</h3><span>Stop and start reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Added in plan · later started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Tarpeyo side effects preceded discontinuation and Trutakna start. Continued Filspari use was unconfirmed.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xotfik/comment/19s71rpos02xx/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c21" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;prior&quot;],[&quot;Fabhalta&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C21</strong><time>2026</time></div><h3>Subsequent start</h3><span>Start reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Subsequent start</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug complement"><b>Fabhalta</b><small>Complement factor B inhibitor</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Limited perceived benefit on Tarpeyo preceded Fabhalta. The patient reported improvement. Overlap and lab values were unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1u2kflu/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c22" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;stopped&quot;],[&quot;Filspari&quot;,&quot;started&quot;],[&quot;Trutakna&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C22</strong><time>2026</time></div><h3>Stopped · then started / Later started</h3><span>Stop and starts reported</span></div>
+ <div class="tracks"><div class="track three"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Stopped · then started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="middle"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div><span class="edge"><span>Later started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Tarpeyo was stopped after seven months because of poor tolerability. Filspari started first, then Trutakna. Filspari overlap was unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1x0bg3r/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c23" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;stopped&quot;],[&quot;Voyxact&quot;,&quot;started&quot;],[&quot;Filspari&quot;,&quot;continued&quot;],[&quot;Farxiga&quot;,&quot;continued&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C23</strong><time>Jan/2025–Mar/2026</time></div><h3>Finished · then started</h3><span>First dose reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Finished · then started</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><div class="regimen-note">Continued <div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Voyxact approval arrived the week Tarpeyo ended. Filspari and Farxiga continued.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1s723jj/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c24" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;prior&quot;],[&quot;Voyxact&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C24</strong><time>2026</time></div><h3>Later start</h3><span>Three injections reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div><span class="edge"><span>Later start</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Poor Filspari tolerability preceded a change of clinician and a Voyxact start. The patient reported three injections.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1u0okdv/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c32" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;adjusted&quot;],[&quot;Trutakna&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C32</strong><time>2026</time></div><h3>Started after taper noted</h3><span>Five injections reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Started after taper noted</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Blood and protein persisted in the urine. A bridge program enabled Trutakna initiation while coverage remained unresolved.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1ychqjl/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c33" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;prior&quot;],[&quot;Trutakna&quot;,&quot;started&quot;],[&quot;Filspari&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C33</strong><time>2026</time></div><h3>Subsequent regimen</h3><span>Both later drugs in use</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Subsequent regimen</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Tarpeyo intolerance preceded the Trutakna and Filspari regimen. Start order was unclear.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1ycmpzs/comment/19tsae6kqbsn9/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c36" role="listitem" data-roles="[[&quot;Voyxact&quot;,&quot;stopped&quot;],[&quot;Trutakna&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C36</strong><time>Nov/2026</time></div><h3>Stopped · sought alternative</h3><span>Voyxact stopped</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div><span class="edge pending"><span>Stopped · sought approval</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">An injection-site reaction prompted the clinician to stop Voyxact. The patient was pursuing Trutakna approval.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xz6cql/voyxact_symptoms_after_1st_injection/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c44" role="listitem" data-roles="[[&quot;Prednisone&quot;,&quot;stopped&quot;],[&quot;Prednisolone&quot;,&quot;started&quot;],[&quot;Cyclophosphamide&quot;,&quot;started&quot;],[&quot;Mycophenolate&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C44</strong><time>Feb–set/2026</time></div><h3>Treatment for decline / Later maintenance</h3><span>Starts and adjustments reported</span></div>
+ <div class="tracks"><div class="track three"><div class="origin"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span></div></div><span class="edge"><span>Treatment for decline</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="middle"><div class="meds"><span class="drug steroid"><b>Prednisolone</b><small>Systemic corticosteroid</small></span><span class="plus" aria-label="plus">+</span><span class="drug immune"><b>Cyclophosphamide</b><small>Alkylating immunosuppressant</small></span></div></div><span class="edge"><span>Later maintenance</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Mycophenolate</b><small>IMPDH inhibitor</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Hematuria and falling eGFR preceded treatment. New proteinuria prompted a later mycophenolate adjustment.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1wuqfvq/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c45" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;considered&quot;],[&quot;Jardiance&quot;,&quot;prior&quot;],[&quot;Irbesartan&quot;,&quot;prior&quot;],[&quot;Filspari&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C45</strong><time>Feb/2026</time></div><h3>Switch planned</h3><span>Plan reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Jardiance</b><small>SGLT2 inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>Irbesartan</b><small>ARB</small></span></div></div><span class="edge pending"><span>Switch planned</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported inadequate response after seven months of Tarpeyo. The nephrologist planned Filspari.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1quw7e9/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c47" role="listitem" data-roles="[[&quot;Voyxact&quot;,&quot;started&quot;],[&quot;Unspecified corticosteroid&quot;,&quot;prior&quot;],[&quot;Farxiga&quot;,&quot;prior&quot;],[&quot;Losartan&quot;,&quot;prior&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C47</strong><time>2026</time></div><h3>Later regimen</h3><span>Voyxact use reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Corticosteroid · unspecified</b><small>Formulation unreported</small></span></div></div><span class="edge"><span>Later regimen</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Relapse followed a steroid course. After about six months on Voyxact, the patient reported rising urine protein and creatinine and discussed repeat biopsy.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xw26yj/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c48" role="listitem" data-roles="[[&quot;Prednisone&quot;,&quot;adjusted&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C48</strong><time>2026</time></div><h3>Dose reduced</h3><span>Adjustment reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span></div></div><span class="edge"><span>Dose reduced</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Lower prednisone dose</b><small>Systemic corticosteroid</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Urinary protein rose after a prednisone dose reduction. The patient also reported pneumonia.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xsvwlj/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c54" role="listitem" data-roles="[[&quot;Prednisone&quot;,&quot;adjusted&quot;],[&quot;Ramipril&quot;,&quot;prior&quot;],[&quot;Farxiga&quot;,&quot;prior&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C54</strong><time>2026</time></div><h3>Taper underway</h3><span>Taper reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>Ramipril</b><small>ACE inhibitor</small></span><span class="plus" aria-label="plus">+</span><span class="drug sglt"><b>Farxiga</b><small>SGLT2 inhibitor</small></span></div></div><span class="edge"><span>Taper underway</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug steroid"><b>Lower prednisone dose</b><small>Systemic corticosteroid</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported prednisone side effects during the taper. The reason for tapering was unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1vufaej/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c58" role="listitem" data-roles="[[&quot;Tarpeyo&quot;,&quot;stopped&quot;],[&quot;Filspari&quot;,&quot;considered&quot;],[&quot;Voyxact&quot;,&quot;considered&quot;],[&quot;Trutakna&quot;,&quot;considered&quot;],[&quot;Jardiance&quot;,&quot;prior&quot;],[&quot;Lisinopril&quot;,&quot;prior&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C58</strong><time>Dec/2026</time></div><h3>Finished · patient weighed options</h3><span>Course finished · alternatives considered</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge"><span>Finished · patient weighed options</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient considered other therapies to lower proteinuria further after finishing Tarpeyo.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1ycmpzs/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c59" role="listitem" data-roles="[[&quot;Prednisone&quot;,&quot;prior&quot;],[&quot;Filspari&quot;,&quot;started&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C59</strong><time>2026</time></div><h3>Subsequent regimen</h3><span>Use reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Prednisone</b><small>Systemic corticosteroid</small></span></div></div><span class="edge"><span>Subsequent regimen</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported limited benefit on prednisone and no meaningful proteinuria reduction after five months on Filspari.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1v9zub8/">Source thread</a></div></div>
+ </article></div></section>
+<section class="phase"><h2>Options under consideration</h2><div role="list"><article class="case planned" id="c25" role="listitem" data-peer="Voyxact,Trutakna" data-roles="[[&quot;Voyxact&quot;,&quot;considered&quot;],[&quot;Trutakna&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C25</strong><time>Nov/2026</time></div><h3>Selected instead</h3><span>Trutakna approved</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug immune"><b>Voyxact requested</b><small>APRIL blocker</small></span></div></div><span class="edge pending"><span>Selected instead</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><div class="track peer-track"><div class="origin"><span class="drug-status">Weekly injections</span></div><span class="edge pending"><span>Drawback cited by a peer</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient requested Voyxact. The nephrologist chose Trutakna. Insurance approved it. The reason for the choice and first dose were unreported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xncw6a/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c26" role="listitem" data-peer="Voyxact,Trutakna" data-roles="[[&quot;Tarpeyo&quot;,&quot;prior&quot;],[&quot;Losartan&quot;,&quot;prior&quot;],[&quot;Trutakna&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C26</strong><time>Sep/2026</time></div><h3>Appeared in notes</h3><span>Considered</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span><span class="plus" aria-label="plus">+</span><span class="drug bp"><b>Losartan</b><small>ARB</small></span></div></div><span class="edge pending"><span>Appeared in notes</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b><small>BAFF + APRIL blocker</small></span></div></div></div><div class="track peer-track"><div class="origin"><span class="drug-status">Fewer injections</span></div><span class="edge pending"><span>Peer preference</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b></span></div></div></div><div class="track peer-track"><div class="origin"><span class="drug-status">Dual BAFF + APRIL blockade</span></div><span class="edge pending"><span>Peer rationale</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Trutakna</b></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Proteinuria remained elevated on Tarpeyo and losartan. Trutakna appeared in the clinician’s notes. Repeat labs were planned in three months.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1w5un8w/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c27" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;prior&quot;],[&quot;Tarpeyo&quot;,&quot;prior&quot;],[&quot;Trutakna&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C27</strong><time>Oct/2025</time></div><h3>Future option discussed</h3><span>Discussed</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span><span class="plus" aria-label="plus">+</span><span class="drug steroid"><b>Tarpeyo</b><small>Targeted-release budesonide</small></span></div></div><span class="edge pending"><span>Future option discussed</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Atacicept</b><small>BAFF + APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Atacicept was discussed before approval. No start was reported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1nrgs4q/comment/nht3zkd/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c28" role="listitem" data-roles="[[&quot;Telmisartan&quot;,&quot;prior&quot;],[&quot;Filspari&quot;,&quot;considered&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C28</strong><time>Nov/2026</time></div><h3>Patient weighed a switch</h3><span>Patient considered</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Telmisartan</b><small>ARB</small></span></div></div><span class="edge pending"><span>Patient weighed a switch</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient asked about switching from telmisartan to Filspari. No clinician decision was reported.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1xvsp92/">Source thread</a></div></div>
+ </article></div></section>
+<section class="phase"><h2>Continue or defer</h2><div role="list"><article class="case" id="c31" role="listitem" data-roles="[[&quot;Ramipril&quot;,&quot;continued&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C31</strong><time>Mar/2025</time></div><h3>Continued</h3><span>Maintenance reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug bp"><b>Ramipril</b><small>ACE inhibitor</small></span></div></div><span class="edge"><span>Continued</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug bp"><b>Ramipril</b><small>ACE inhibitor</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The patient reported proteinuria falling from about 1 g/day to near normal while continuing ramipril.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1jn9mp3/">Source thread</a></div></div>
+ </article>
+<article class="case" id="c51" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;continued&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C51</strong><time>Jul/2025–Jan/2026</time></div><h3>Dose maintained</h3><span>Maintenance reported</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div><span class="edge"><span>Dose maintained</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">Low blood pressure and dizziness kept the Filspari dose unchanged.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1qpevu9/">Source thread</a></div></div>
+ </article>
+<article class="case planned" id="c60" role="listitem" data-roles="[[&quot;Filspari&quot;,&quot;continued&quot;],[&quot;Voyxact&quot;,&quot;deferred&quot;]]">
+ <div class="action"><div class="patient-meta"><strong>C60</strong><time>Aug/2026</time></div><h3>Deferred</h3><span>Add-on deferred</span></div>
+ <div class="tracks"><div class="track"><div class="origin"><div class="meds"><span class="drug endo"><b>Filspari</b><small>Endothelin + angiotensin II blocker</small></span></div></div><span class="edge pending"><span>Deferred</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5H98" stroke-dasharray="4 4"/><path d="m92 1 6 4-6 4"/></svg></span><div class="destination"><div class="meds"><span class="drug immune"><b>Voyxact</b><small>APRIL blocker</small></span></div></div></div><span class="match-role" hidden></span></div>
+ <div class="case-result"><p class="case-rationale">The nephrologist deferred Voyxact after eGFR improved from the high 20s to the low 30s, according to a relative.</p><div class="case-sources"><a href="https://www.reddit.com/r/IgANephropathy/comments/1vluk2a/">Source thread</a></div></div>
+ </article></div></section>
+<figcaption id="rwe-scope">44 case entries from patient and family reports, 2025–2026. Peer suggestions are labeled in the treatment paths.</figcaption>
+</figure>
+</section>`};
+const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/treatment-algorithm","Treatment Algorithm"],["insights/rwe-treatment","RWE Treatment"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["caregivers/profile","Caregivers"],["hcp/profile","Healthcare Professionals"],["organizations","Organizations"],["discussion","Social"]]],["DRUG MARKET",[["science/treatments","Drugs"],["forecasting","Forecasting"],["industry/market","Companies & Portfolios"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare","Costs and Care Use"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/#${id}`}" data-id="${id}">${label}</a>`;
@@ -884,6 +1299,106 @@ function setupPrescribingCombinations(root) {
     });
   }
 }
+function markActiveNav(id) {
+  for (const link of document.querySelectorAll('#nav a')) {
+    const active = link.dataset.id === id;
+    link.classList.toggle('active',active);
+    if (active) {
+      link.setAttribute('aria-current','page');
+      const subgroup = link.closest('.nav-subgroup');
+      if (subgroup) subgroup.open = true;
+    }
+    else link.removeAttribute('aria-current');
+  }
+}
+const treatmentHeadings = {
+  'insights/treatment-algorithm': 'prescribing-heading',
+  'insights/rwe-treatment': 'rwe-heading',
+};
+function treatmentRoute(id) {
+  if (id === 'insights/prescribing' || id === 'insights/algorithm-treatment' || prescribingPhase(id)) {
+    return 'insights/treatment-algorithm';
+  }
+  return Object.hasOwn(treatmentHeadings,id) ? id : null;
+}
+function showTreatmentSection(route,phase) {
+  const heading = document.getElementById(treatmentHeadings[route]);
+  if (!heading) return false;
+  markActiveNav(route);
+  document.title = heading.textContent + ' · Perspective';
+  if (phase && showPrescribingPhase(phase)) return true;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start',behavior:'instant'});
+  return true;
+}
+function setupRweCases(panel) {
+  const byId = id => panel.querySelector('#' + id);
+  const medication = byId('medication');
+  const stage = byId('decision');
+  const moment = byId('moment');
+  const cases = [...panel.querySelectorAll('.case')].map(element => ({
+    element, roles: JSON.parse(element.dataset.roles).concat((element.dataset.peer || "").split(",").filter(Boolean).map(drug => [drug, "peer"])), match: element.querySelector('.match-role')
+  }));
+  const phases = [...panel.querySelectorAll('.phase')];
+  const phaseByCase = new Map(phases.flatMap((phase, i) => [...phase.querySelectorAll('.case')].map(element => [element, String(i)])));
+  const shortcuts = [...panel.querySelectorAll('.quick button')];
+  const roleNames = {"started":"Started or later use reported","considered":"Discussed, planned, or ordered","prior":"Prior/background use","continued":"Continued","stopped":"Stopped or course completed","adjusted":"Adjusted or tapered","deferred":"Deferred","peer":"Peer suggestion"};
+  const steroids = new Set(["Tarpeyo","Prednisone","Prednisolone","Unspecified corticosteroid"]);
+  const withDrug = (drug, query) => !query || drug === query ||
+    (query === "april" && (drug === "Trutakna" || drug === "Voyxact")) ||
+    ((query === 'corticosteroids' || query === 'systemic-steroids') &&
+      steroids.has(drug) && (query !== 'systemic-steroids' || drug !== 'Tarpeyo' && drug !== 'Unspecified corticosteroid'));
+  const apply = () => {
+    const query = medication.value, decision = stage.value;
+    let visible = 0;
+    let peerOnly = 0;
+    for (const {element, roles, match} of cases) {
+      const tags = roles.filter(([drug, role]) => withDrug(drug, query) && (!decision || role === decision));
+      element.hidden = (Boolean(query || decision) && tags.length === 0) ||
+        (Boolean(moment.value) && phaseByCase.get(element) !== moment.value);
+      if (!element.hidden) {
+        visible += 1;
+        if (tags.length && tags.every(([, role]) => role === 'peer')) peerOnly += 1;
+      }
+      match.hidden = !query || !tags.length;
+      match.textContent = tags.map(([drug, role]) => drug + ' · ' + roleNames[role]).join(' / ');
+    }
+    for (const phase of phases) phase.hidden = !phase.querySelector('.case:not([hidden])');
+    for (const button of shortcuts) button.setAttribute('aria-pressed', String(button.dataset.drug === query && !decision && !moment.value));
+    byId('count').textContent = visible + ' of ' + cases.length + ' case entries' + (peerOnly ? ' · ' + peerOnly + ' matched only by peer suggestions' : '');
+    byId('empty').hidden = visible > 0;
+  };
+  panel.querySelector('.filters').addEventListener('change', apply);
+  panel.querySelector('.quick').addEventListener('click', event => {
+    const button = event.target.closest('button[data-drug]');
+    if (!button) return;
+    medication.value = button.dataset.drug;
+    stage.value = '';
+    moment.value = '';
+    apply();
+  });
+  byId('reset').addEventListener('click', () => {
+    medication.value = 'april';
+    stage.value = '';
+    moment.value = '';
+    apply();
+  });
+  panel.querySelector('figure').addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#c"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = panel.querySelector(link.hash);
+    if (!target) return;
+    event.preventDefault();
+    if (target.hidden) {
+      medication.value = '';
+      stage.value = '';
+      moment.value = '';
+      apply();
+    }
+    target.scrollIntoView({block:'start'});
+  });
+  apply();
+}
 function render(id = location.hash.slice(1) || 'intro') {
   renderedLocation = location.href;
   epidemiologyThemeObserver?.disconnect();
@@ -908,29 +1423,18 @@ function render(id = location.hash.slice(1) || 'intro') {
     renderedLocation = location.href;
     id = 'patients/journey';
   }
-  if (id === 'insights/algorithm-treatment') {
-    history.replaceState(history.state, '', '/igan/' + location.search + '#insights/prescribing');
-    renderedLocation = location.href;
-    id = 'insights/prescribing';
-  }
   const rxPhase = prescribingPhase(id);
-  if (rxPhase) id = 'insights/prescribing';
+  const treatment = treatmentRoute(id);
+  if (treatment) id = 'insights/prescribing';
   const patientJourney = id === 'patients/journey';
   if (!Object.hasOwn(C,id) && !patientJourney) id = 'intro';
   const root = document.getElementById('content');
   const dashboard = ['healthcare','epidemiology'].includes(id);
-  for (const link of document.querySelectorAll('#nav a')) {
-    const active = link.dataset.id === id;
-    link.classList.toggle('active',active);
-    if (active) {
-      link.setAttribute('aria-current','page');
-      const subgroup = link.closest('.nav-subgroup');
-      if (subgroup) subgroup.open = true;
-    }
-    else link.removeAttribute('aria-current');
-  }
+  markActiveNav(treatment || id);
   root.innerHTML = (patientJourney ? '<section class="patient-journey2"><iframe id="patient-journey2-frame" title="Patient Journey" src="/igan/patient-journey-2.html?v=black-surfaces" loading="eager"></iframe></section>' : dashboard ? '' : C[id].body);
   setupPrescribingCombinations(root);
+  const evidence = root.querySelector('.rwe-cases');
+  if (evidence) setupRweCases(evidence);
   for (const link of root.querySelectorAll('a[data-rx-phase]')) {
     link.href = location.pathname + location.search + link.getAttribute('href');
   }
@@ -1062,7 +1566,7 @@ function render(id = location.hash.slice(1) || 'intro') {
   }
   routeLabel.parentElement.hidden = !routeLabel.textContent;
   document.title = onUsEpidemiologyPage ? 'IgAN U.S. Epidemiology' : onEpidemiologyPage ? 'Epidemiology' : (patientJourney ? 'Patient Journey' : C[id].title) + ' · Perspective';
-  if (!rxPhase || !showPrescribingPhase(rxPhase)) window.scrollTo(0,0);
+  if (!treatment || !showTreatmentSection(treatment,rxPhase)) window.scrollTo(0,0);
 }
 document.addEventListener('click',event=>{const choice=event.target.closest('[data-stage-choice]');if(!choice)return;const reader=choice.closest('.stage-reader');const opening=choice.getAttribute('aria-expanded')!=='true';for(const button of reader.querySelectorAll('[data-stage-choice]')){const active=opening&&button===choice;button.setAttribute('aria-expanded',String(active));document.getElementById(button.getAttribute('aria-controls')).hidden=!active;}const visible=reader.querySelector('.stage-side>div:not([hidden]) section');if(visible)visible.scrollTop=0;});
 document.addEventListener('click',event=>{const btn=event.target.closest('[data-fc]');if(!btn)return;const article=btn.closest('article');for(const el of article.querySelectorAll('[data-fc]')){const active=el===btn;el.setAttribute('aria-pressed',String(active));article.querySelector('#fc-'+el.dataset.fc).hidden=!active;}});nav();
@@ -1073,6 +1577,15 @@ document.getElementById('nav').addEventListener('click', event => {
   const link = event.target.closest('a[data-id]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const destination = new URL(link.href);
+  const treatment = treatmentRoute(destination.hash.slice(1));
+  if (treatment && document.getElementById('content').dataset.page === 'insights/prescribing') {
+    event.preventDefault();
+    const hash = '#' + treatment;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    renderedLocation = location.href;
+    showTreatmentSection(treatment);
+    return;
+  }
   if (!isEpidemiologyPath(destination.pathname) && !isEpidemiologyPath(location.pathname)) return;
   event.preventDefault();
   if (destination.href === location.href) return;
@@ -1082,9 +1595,10 @@ document.getElementById('nav').addEventListener('click', event => {
 });
 const renderOnNavigation = () => {
   if (renderedLocation === location.href) return;
-  const phase = prescribingPhase(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  const treatment = treatmentRoute(id);
   const current = document.getElementById('content');
-  if (phase && current.dataset.page === 'insights/prescribing' && showPrescribingPhase(phase)) {
+  if (treatment && current.dataset.page === 'insights/prescribing' && showTreatmentSection(treatment,prescribingPhase(id))) {
     renderedLocation = location.href;
     return;
   }
