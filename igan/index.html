@@ -258,10 +258,6 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       border: 1px solid #cbd5e1;
       background: #ffffff;
     }
-    .rx-pillars .pillars-roof {
-      height: 6px;
-      background: #334155;
-    }
     .rx-pillars .pillars-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -449,13 +445,26 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
 [data-theme="dark"] .rx-pillars svg text[fill="#9a3412"],
 [data-theme="dark"] .rx-pillars svg text[fill="#c2410c"] {fill:#ffce98}
 [data-theme="dark"] .rx-pillars svg text[fill="#b91c1c"] {fill:#ffabab}
+/* Keep the model flush with the page. Decision nodes retain their shape. */
+.rx-pillars .page-sheet {padding:0}
+.rx-pillars :is(.page-sheet,.pillars-shell,.reeval-bar,.pillar-4),
+[data-theme="dark"] .rx-pillars :is(.page-sheet,.pillars-shell,.reeval-bar,.pillar-4) {background:transparent;box-shadow:none}
+.rx-pillars :is(.page-sheet,.pillars-shell,.pillar,.pillar-body,.reeval-bar,.reeval-item:first-child,.exclusion-bar),
+[data-theme="dark"] .rx-pillars :is(.page-sheet,.pillars-shell,.pillar,.exclusion-bar) {border:0}
+.rx-pillars .section-divider::before,
+.rx-pillars .section-divider::after {content:none}
+.rx-pillars .section-divider {justify-content:center}
+.rx-pillars svg rect[stroke] {stroke:none}
+.rx-pillars svg rect[fill="#ffffff"],
+[data-theme="dark"] .rx-pillars svg rect[fill="#ffffff"] {fill:var(--bg,#fff)}
+.rx-pillars svg polygon[fill="#f1f5f9"],
+[data-theme="dark"] .rx-pillars svg polygon[fill="#f1f5f9"] {fill:none}
 </style>
 <div class="page-sheet">
 
 
     <!-- 4 PILLARS BANNER -->
     <section class="pillars-shell" aria-label="Four Pillars of IgAN Treatment">
-      <div class="pillars-roof"></div>
       <div class="pillars-grid">
         <div class="pillar pillar-1">
           <div class="pillar-kicker">Pillar 1</div>
