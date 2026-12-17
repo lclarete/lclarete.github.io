@@ -633,7 +633,7 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       gap: 14px;
       margin: 26px 0 14px;
     }
-    .section-divider::before,
+    .rx-pillars .section-divider::before,
     .rx-pillars .section-divider::after {
       content: "";
       flex: 1;
@@ -714,12 +714,12 @@ C['insights/prescribing']={title:'IgAN Treatment Decisions',body:`<article class
       font-weight: 800;
     }
 
-   .rx-pillars @media (max-width: 900px) {
+@media (max-width: 900px) {
       .rx-pillars .pillars-grid { grid-template-columns: 1fr 1fr; }
       .rx-pillars .reeval-grid { grid-template-columns: 1fr; }
       .rx-pillars .reeval-item:first-child { border-right: none; border-bottom: 1px solid #cbd5e1; padding: 0 0 10px; }
     }
-   .rx-pillars @media print {
+@media print {
       .rx-pillars .page-sheet { box-shadow: none; border: none; padding: 10px; max-width: 100%; }
     }
   
