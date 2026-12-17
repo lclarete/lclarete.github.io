@@ -1013,10 +1013,10 @@ C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="sec
 .rwe-cases .drug,.rwe-cases .edge,.rwe-cases .origin{overflow-wrap:anywhere}
 /* Regimen paths are content grids; the site uses .track for short metric bars. */
 .rwe-cases .track{height:auto;min-height:0;overflow:visible;background:none;border-radius:0}
-.rwe-cases{--phase:#e7f0fb;--ref:#175288;--ink:#142840;--muted:#41556b;--rule:#d5e0ed;--actual:#245e93}
+:root[data-theme=light] .rwe-cases{--phase:#e7f0fb;--ref:#175288;--ink:#142840;--muted:#41556b;--rule:#d5e0ed;--actual:#245e93}
 :root[data-theme=dark] .rwe-cases{--phase:#14243a;--ref:#a9ccff;--ink:#e7effc;--muted:#b9c8db;--rule:#304057;--actual:#9cc8fb}
-.rwe-cases .phase h2{color:#123d6d}
-[data-theme=dark] .rwe-cases .phase h2{color:#c2dbff}
+.rwe-cases .phase h2{color:#123d6d;background:#e7f0fb}
+[data-theme=dark] .rwe-cases .phase h2{color:#c2dbff;background:#14243a}
 </style>
 <figure aria-labelledby="rwe-heading" aria-describedby="rwe-scope">
 <header><h2 id="rwe-heading" tabindex="-1">RWE Treatment</h2></header>
