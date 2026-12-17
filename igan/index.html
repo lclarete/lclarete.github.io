@@ -13,12 +13,6 @@
 <script src="dashboard-data.js?v=patient-profile-cohorts"></script>
 <script src="dashboard.js?v=compact-patient-heading"></script>
 <script src="igan-stage-outcomes.js?v=3"></script>
-<link rel="stylesheet" href="medicare-access.css?v=1">
-<script src="medicare-access.js?v=13"></script>
-<link rel="stylesheet" href="medicaid-access.css?v=6">
-<script src="medicaid-access.js?v=5"></script>
-<link rel="stylesheet" href="commercial-access.css?v=5">
-<script src="commercial-access.js?v=6"></script>
 <style>
 :root{--bg:#fff;--paper:#fff;--ink:#183239;--muted:#627278;--line:#d8dfdc;--accent:#24777a;--accent2:#b96b45;--soft:#e7efeb;--soft2:#f3e7de;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--serif:Georgia,'Times New Roman',serif;color-scheme:light} [data-theme=dark]{--bg:#000;--paper:#0b0b0b;--ink:#f4f4f4;--muted:#b5b5b5;--line:#2b2b2b;--accent:#75c9c4;--accent2:#e69a70;--soft:#171717;--soft2:#211a17;color-scheme:dark}
 [data-theme=dark] #content:is([data-page="science/treatments"],[data-page="forecasting"],[data-page="industry/market"]){--paper:#000}
@@ -54,6 +48,7 @@ body:has(.rx-guide, .igan-chapters, .epi-revised, .policy-timeline, .cost-story)
 @media(max-width:620px){.policy-intro{font-size:16px;margin-bottom:22px}.policy-event{grid-template-columns:56px 1fr;gap:9px}.policy-date{font-size:10px}.policy-card{padding:14px}.policy-card h2{font-size:18px}.top span.policy-title{font-size:16px}}
 .side nav h2 a{color:inherit;font:inherit;letter-spacing:inherit;padding:0;border:0}.side nav h2 a.active{color:var(--accent);background:transparent}@media(max-width:900px){.side nav h2:has(a){display:block;flex:none;margin:0}.side nav h2 a{font:13px/1.6 var(--sans);letter-spacing:normal;text-transform:capitalize;padding:7px 9px}}
 .content[data-page="healthcare/access"]{padding-top:16px}
+.public-treatment-access-frame{display:block;border:0;width:100%;height:1900px;color-scheme:normal}
 .commercial-dashboard{display:block;width:100%;height:850px;border:0;border-radius:10px}.patient-journey2{width:100%}.patient-journey2 iframe{display:block;width:100%;min-height:350px;border:0;overflow:hidden;background:transparent}.patient-journey2 iframe:not([data-ready]){visibility:hidden}\n
 [data-evidence-point] { cursor: pointer; }
 [data-evidence-point]:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
@@ -165,9 +160,7 @@ sources:{title:'Sources and methods',body:`<div class="section"><div class="sect
 /* The navigation mirrors the diabetes product: primary chapters plus audience sub-pages. */
 C['comorbidities']={title:'Main comorbidities and complications',body:`<div class="igan-chapters">${"<section class=\"mechanism-chapter intro-comorbidities\"><h2>Main comorbidities and complications</h2>\n<dl><div><dt>Hypertension</dt><dd>High blood pressure can develop as IgAN damages the kidneys. Persistent hypertension can further accelerate kidney damage.</dd></div>\n<div><dt>Chronic kidney disease</dt><dd>Ongoing inflammation and scarring can reduce the kidneys’ ability to filter blood. Advanced disease can progress to kidney failure, when dialysis or a transplant may be needed.</dd></div>\n<div><dt>Cardiovascular disease</dt><dd>As chronic kidney disease progresses, the risk of heart disease and stroke increases. High blood pressure also contributes to that risk.</dd></div>\n<div><dt>Conditions associated with secondary IgAN</dt><dd>Liver cirrhosis, celiac disease and certain infections, including hepatitis and HIV, can coexist with IgA deposits in the kidneys. Clinicians assess these conditions when considering a secondary cause.</dd></div></dl></section>"}</div>`};
 
-C['healthcare/public']={title:'Medicare Access',body:'<section class="medicare-access" id="medicare-access"></section>'};
-C['healthcare/medicaid']={title:'Medicaid Access',body:'<section class="medicare-access medicaid-access" id="medicaid-access"></section>'};
-C['healthcare/private']={title:'Commercial Access',body:'<section class="medicare-access medicaid-access commercial-access" id="commercial-access"></section>'};
+C['healthcare/treatment-access']={title:'Public Treatment Access',body:'<iframe id="public-treatment-access-frame" class="public-treatment-access-frame" title="Public Treatment Access" src="/igan/treatment-access.html?embed=1&amp;v=1"></iframe>'};
 C['healthcare/policy']={title:'Federal policy and public funding',body:`<p class="policy-intro">This timeline tracks U.S. federal decisions, regulatory actions, and public research funding that involve IgAN, alongside broader kidney policies that may affect people with IgAN.</p><div class="policy-timeline">
 <article class="policy-event"><div class="policy-date">Nov 30<br>2026</div><div class="policy-card"><span class="policy-kind">NIH research funding</span><h2>NIDDK continues IgAN autoantigen research</h2><p>HHS records a $490,595 FY2027 continuation for R01DK134489 at the University of Alabama at Birmingham. The project studies B-cell subpopulations that produce galactose-deficient IgA1, a central autoantigen in IgAN.</p><a href="https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=R01DK134489&amp;arg_ProgOfficeCode=119" target="_blank" rel="noopener">HHS TAGGS award record</a></div></article>
 <article class="policy-event"><div class="policy-date">Oct 20<br>2026</div><div class="policy-card"><span class="policy-kind">Kidney-wide federal initiative</span><h2>HHS launches the Kidney Care National Plan</h2><p>The plan sets priorities for earlier detection, prevention of kidney failure, dialysis choice, and transplantation. HHS also announced up to $4.67 million for the KidneyX Nourishing Kidney Health prize. Neither is an IgAN-specific program or earmarked for IgAN.</p><a href="https://www.hhs.gov/press-room/kidney-care-national-plan-fact-sheet.html" target="_blank" rel="noopener">HHS fact sheet</a> · <a href="https://aspe.hhs.gov/reports/kidney-care-national-plan" target="_blank" rel="noopener">Full plan</a></div></article>
@@ -1380,7 +1373,7 @@ C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="sec
 <figcaption id="rwe-scope">44 case entries from patient and family reports, 2025–2026. Peer suggestions are labeled in the treatment paths.</figcaption>
 </figure>
 </section>`};
-const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/treatment-algorithm","Treatment Algorithm"],["insights/rwe-treatment","RWE Treatment"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["hcp/profile","US Nephrologists"],["organizations","Organizations"]]],["DRUG MARKET",[["science/treatments","Drugs & Portfolios"],["forecasting","Forecasting"]]],["ACCESS",[["healthcare/public","Medicare Access"],["healthcare/medicaid","Medicaid Access"],["healthcare/private","Commercial Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["INSIGHTS",[["insights/treatment-algorithm","Treatment Algorithm"],["insights/rwe-treatment","RWE Treatment"],["patients/journey","Patient Journey"],["patients/pain","Pain Map"],["hcp/profile","US Nephrologists"],["organizations","Organizations"]]],["DRUG MARKET",[["science/treatments","Drugs & Portfolios"],["forecasting","Forecasting"]]],["ACCESS",[["healthcare/treatment-access","Public Treatment Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/${location.search}#${id}`}" data-id="${id}">${label}</a>`;
@@ -1608,10 +1601,13 @@ function setupRweCases(panel) {
   });
   apply();
 }
+let publicAccessThemeObserver, publicAccessResizeObserver;
 function render(id = location.hash.slice(1) || 'intro') {
   renderedLocation = location.href;
   epidemiologyThemeObserver?.disconnect();
   epidemiologyResizeObserver?.disconnect();
+  publicAccessThemeObserver?.disconnect();
+  publicAccessResizeObserver?.disconnect();
   document.getElementById('igan-print')?.remove();
   const onEpidemiologyPage = /^\/igan\/epidemiology\/?$/.test(location.pathname);
   if (id === 'epidemiologia-2' || id === 'igan-epidemiology') {
@@ -1626,6 +1622,11 @@ function render(id = location.hash.slice(1) || 'intro') {
     return;
   }
   const aliases = {commercial:'healthcare/access','commercial/enrollment-conversion':'healthcare/access',healthcare:'healthcare/access',analytics:'healthcare/access','costs-detail':'healthcare/access','industry/market':'science/treatments','epi-profile':'epidemiology','epidemiology/geography':'epidemiology','patients/profile':'epidemiology'};
+  if (['healthcare/public','healthcare/medicaid','healthcare/private'].includes(id)) {
+    id = 'healthcare/treatment-access';
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + id);
+    renderedLocation = location.href;
+  }
   const jumpToPortfolios = id === 'industry/market';
   id = onUsEpidemiologyPage ? 'us-epidemiology' : onEpidemiologyPage ? 'igan-epidemiology' : id.startsWith('forecasting/') ? 'forecasting' : aliases[id] || id;
   if (id === 'patients/journey-2' || id === 'journeys') {
@@ -1745,9 +1746,29 @@ function render(id = location.hash.slice(1) || 'intro') {
   }
   if (id === 'patients/pain') mountPainMap(root);
   if (id === 'hcp/profile') mountNephrology(root);
-  if (id === 'healthcare/public') window.mountMedicareAccess(root.querySelector('#medicare-access'));
-  if (id === 'healthcare/medicaid') window.mountMedicaidAccess(root.querySelector('#medicaid-access'));
-  if (id === 'healthcare/private') window.mountCommercialAccess(root.querySelector('#commercial-access'));
+  if (id === 'healthcare/treatment-access') {
+    const frame = root.querySelector('#public-treatment-access-frame');
+    frame.addEventListener('load', () => {
+      if (!frame.isConnected) return;
+      const frameDoc = frame.contentDocument;
+      const main = frameDoc?.querySelector('main');
+      if (!main) return;
+      const matchTheme = () => {
+        frameDoc.documentElement.dataset.theme = document.documentElement.dataset.theme;
+      };
+      const fitHeight = () => {
+        frame.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px';
+      };
+      matchTheme();
+      fitHeight();
+      publicAccessThemeObserver = new MutationObserver(matchTheme);
+      publicAccessThemeObserver.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+      if (frame.contentWindow.ResizeObserver) {
+        publicAccessResizeObserver = new frame.contentWindow.ResizeObserver(fitHeight);
+        publicAccessResizeObserver.observe(main);
+      }
+    }, {once:true});
+  }
   if(id==='science/treatments') {
     const guide = root.querySelector('.rx-guide');
     guide.addEventListener('click', event => {
@@ -1772,7 +1793,7 @@ function render(id = location.hash.slice(1) || 'intro') {
     routeLabel.removeAttribute('role');
     routeLabel.removeAttribute('aria-level');
     routeLabel.textContent = id === 'healthcare/access' ? 'Healthcare System' :
-      ['healthcare/policy','healthcare/public','healthcare/medicaid','healthcare/private'].includes(id) ? C[id].title :
+      ['healthcare/policy','healthcare/treatment-access'].includes(id) ? C[id].title :
       id === 'intro' ? 'IgA nephropathy · in perspective' : '';
   }
   routeLabel.parentElement.hidden = !routeLabel.textContent;
