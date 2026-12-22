@@ -765,5 +765,20 @@ if(parentTheme) {
   reportFrameHeight();
 }
 </script>
+<script>
+/* Install the print-only edition in the containing site, not inside the iframe.
+   The print module owns route cleanup; opening any other route restores default printing. */
+(() => {
+  try {
+    if (parent === window || parent.location.origin !== location.origin) return;
+    const parentDoc = parent.document;
+    if (parentDoc.getElementById('igan-journey-print-loader')) return;
+    const script = parentDoc.createElement('script');
+    script.id = 'igan-journey-print-loader';
+    script.src = '/igan/print/patient-journey-v2/print.js';
+    parentDoc.head.append(script);
+  } catch {}
+})();
+</script>
 </body>
 </html>
