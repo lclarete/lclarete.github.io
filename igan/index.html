@@ -1880,7 +1880,7 @@ function render(id = location.hash.slice(1) || 'intro') {
   const root = document.getElementById('content');
   const dashboard = id === 'epidemiology';
   markActiveNav(treatment || id);
-  root.innerHTML = (patientJourney ? '<section class="patient-journey2"><iframe id="patient-journey2-frame" title="Patient Journey" src="/igan/patient-journey-2.html?v=unified-20261222" loading="eager"></iframe></section>' : dashboard ? '' : C[id].body);
+  root.innerHTML = (patientJourney ? '<section class="patient-journey2"><iframe id="patient-journey2-frame" title="Patient Journey" src="/igan/patient-journey-2.html?v=printed-20261222" loading="eager"></iframe></section>' : dashboard ? '' : C[id].body);
   if(id==="industry/clinical-evidence") setupClinicalEvidence(root.querySelector(".ce"));
   setupPrescribingCombinations(root);
   const evidence = root.querySelector('.rwe-cases');
