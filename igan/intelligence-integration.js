@@ -1,6 +1,11 @@
 /* IgAN US additions: preserve original dashboard and route, add named prescribers and formulary tab. */
 (() => {
   const observer = new MutationObserver(mount);
+  let requestedView = new URLSearchParams(location.search).get('view');
+  function cleanSidebarLinks(){
+    if(!new URLSearchParams(location.search).has('view'))return;
+    document.querySelectorAll('#nav a[href]').forEach(link=>{const u=new URL(link.href,location.href);if(u.origin===location.origin&&u.searchParams.has('view')){u.searchParams.delete('view');link.setAttribute('href',u.pathname+u.search+u.hash)}});
+  }
   function addStyles(){
     if(document.getElementById('igan-analytics-integration-style'))return;
     const style=document.createElement('style');style.id='igan-analytics-integration-style';style.textContent=`
@@ -8,7 +13,7 @@
       .igan-access-tabs{display:flex;gap:18px;align-items:center;border-bottom:1px solid var(--line);margin:2px 0 10px;padding:0;flex-wrap:wrap}
       .igan-access-tabs button{font:650 13px/1.3 var(--sans,system-ui);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:7px 0 9px;cursor:pointer}
       .igan-access-tabs button[aria-selected="true"]{border-bottom-color:var(--accent);color:var(--accent)}
-      .igan-prescriber-embed{margin-top:14px;border-top:1px solid var(--line);padding-top:7px}
+      .igan-prescriber-embed{margin-top:14px;border-top:1px solid var(--line);padding-top:7px;scroll-margin-top:82px}
       .igan-embed-link{display:flex;justify-content:end;margin:0 0 3px;font-size:11px}
       .igan-embed-link a{color:var(--accent)}
       @media(max-width:600px){.igan-access-tabs{gap:13px}.igan-access-tabs button{font-size:12px}}
@@ -34,12 +39,13 @@
   function makeFrame(id,title,src){const f=document.createElement('iframe');f.id=id;f.className='igan-integrated-frame';f.title=title;fit(f);if(src)f.src=src;return f}
   function mount(){
     const root=document.getElementById('content');if(!root)return;
-    addStyles();
+    addStyles();cleanSidebarLinks();
     if(root.dataset.page==='hcp/profile'&&!root.querySelector('#igan-prescriber-frame')){
       const original=root.querySelector('.nephrology-page');if(!original)return;
       const section=document.createElement('section');section.className='igan-prescriber-embed';section.setAttribute('aria-label','Named Medicare prescriber intelligence');
-      section.appendChild(makeFrame('igan-prescriber-frame','Named Medicare prescribers','/igan/prescriber-intelligence.html?embed=1'));
-      original.insertAdjacentElement('afterend',section)
+      const frame=makeFrame('igan-prescriber-frame','Named Medicare prescribers','/igan/prescriber-intelligence.html?embed=1');
+      section.appendChild(frame);original.insertAdjacentElement('afterend',section);
+      if(requestedView==='prescribers'){requestedView=null;frame.addEventListener('load',()=>requestAnimationFrame(()=>{if(section.isConnected)section.scrollIntoView({block:'start'})}),{once:true})}
     }
     if(root.dataset.page==='healthcare/treatment-access'&&!root.querySelector('#igan-formulary-tab')){
       const existing=root.querySelector('#public-treatment-access-frame');if(!existing)return;
@@ -49,7 +55,7 @@
       const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage');frame.style.display='none';
       nav.append(left,right);existing.insertAdjacentElement('beforebegin',nav);existing.insertAdjacentElement('afterend',frame);
       function activate(cov){left.setAttribute('aria-selected',String(!cov));right.setAttribute('aria-selected',String(cov));left.tabIndex=cov?-1:0;right.tabIndex=cov?0:-1;existing.style.display=cov?'none':'';frame.style.display=cov?'block':'none';if(cov&&!frame.getAttribute('src'))frame.src='/igan/formulary-intelligence.html?embed=1';if(cov)requestAnimationFrame(()=>frame._iganResize?.())}
-      left.onclick=()=>activate(false);right.onclick=()=>activate(true);nav.addEventListener('keydown',evt=>{if(evt.key==='ArrowRight'||evt.key==='ArrowLeft'){evt.preventDefault();const to=left.getAttribute('aria-selected')==='true';activate(to);(to?right:left).focus()}});activate(false)
+      left.onclick=()=>activate(false);right.onclick=()=>activate(true);nav.addEventListener('keydown',evt=>{if(evt.key==='ArrowRight'||evt.key==='ArrowLeft'){evt.preventDefault();const to=left.getAttribute('aria-selected')==='true';activate(to);(to?right:left).focus()}});const direct=requestedView==='formulary';if(direct)requestedView=null;activate(direct)
     }
   }
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-page']});mount()
