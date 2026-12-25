@@ -1,4 +1,4 @@
-/* IgAN US additions: preserve original dashboard and route, add named prescribers and formulary tab. */
+/* IgAN US additions: preserve original dashboard and route, add named prescribers and inline formulary coverage. */
 (() => {
   const observer = new MutationObserver(mount);
   let requestedView = new URLSearchParams(location.search).get('view');
@@ -10,13 +10,10 @@
     if(document.getElementById('igan-analytics-integration-style'))return;
     const style=document.createElement('style');style.id='igan-analytics-integration-style';style.textContent=`
       .igan-integrated-frame{width:100%;display:block;border:0;background:transparent;min-height:240px;margin:0}
-      .igan-access-tabs{display:flex;gap:18px;align-items:center;border-bottom:1px solid var(--line);margin:2px 0 10px;padding:0;flex-wrap:wrap}
-      .igan-access-tabs button{font:650 13px/1.3 var(--sans,system-ui);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:7px 0 9px;cursor:pointer}
-      .igan-access-tabs button[aria-selected="true"]{border-bottom-color:var(--accent);color:var(--accent)}
+      .igan-formulary-section{border-top:1px solid var(--line);margin:0;padding:0;scroll-margin-top:82px;min-width:0}
       .igan-prescriber-embed{margin-top:14px;border-top:1px solid var(--line);padding-top:7px;scroll-margin-top:82px}
       .igan-embed-link{display:flex;justify-content:end;margin:0 0 3px;font-size:11px}
       .igan-embed-link a{color:var(--accent)}
-      @media(max-width:600px){.igan-access-tabs{gap:13px}.igan-access-tabs button{font-size:12px}}
     `;document.head.appendChild(style)
   }
   function fit(frame){
@@ -47,15 +44,16 @@
       section.appendChild(frame);original.insertAdjacentElement('afterend',section);
       if(requestedView==='prescribers'){requestedView=null;frame.addEventListener('load',()=>requestAnimationFrame(()=>{if(section.isConnected)section.scrollIntoView({block:'start'})}),{once:true})}
     }
-    if(root.dataset.page==='healthcare/treatment-access'&&!root.querySelector('#igan-formulary-tab')){
+    if(root.dataset.page==='healthcare/treatment-access'&&!root.querySelector('#igan-formulary-frame')){
       const existing=root.querySelector('#public-treatment-access-frame');if(!existing)return;
-      const nav=document.createElement('div');nav.className='igan-access-tabs';nav.id='igan-formulary-tab';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Public Treatment Access sections');
-      const left=document.createElement('button'),right=document.createElement('button');left.textContent='Dispensing & spending';right.textContent='Formulary & coverage';
-      left.setAttribute('role','tab');right.setAttribute('role','tab');left.id='igan-dispensing-tab';right.id='igan-coverage-tab';left.setAttribute('aria-controls',existing.id);right.setAttribute('aria-controls','igan-formulary-frame');
-      const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage');frame.style.display='none';
-      nav.append(left,right);existing.insertAdjacentElement('beforebegin',nav);existing.insertAdjacentElement('afterend',frame);
-      function activate(cov){left.setAttribute('aria-selected',String(!cov));right.setAttribute('aria-selected',String(cov));left.tabIndex=cov?-1:0;right.tabIndex=cov?0:-1;existing.style.display=cov?'none':'';frame.style.display=cov?'block':'none';if(cov&&!frame.getAttribute('src'))frame.src='/igan/formulary-intelligence.html?embed=1';if(cov)requestAnimationFrame(()=>frame._iganResize?.())}
-      left.onclick=()=>activate(false);right.onclick=()=>activate(true);nav.addEventListener('keydown',evt=>{if(evt.key==='ArrowRight'||evt.key==='ArrowLeft'){evt.preventDefault();const to=left.getAttribute('aria-selected')==='true';activate(to);(to?right:left).focus()}});const direct=requestedView==='formulary';if(direct)requestedView=null;activate(direct)
+      const section=document.createElement('section');section.className='igan-formulary-section';section.id='igan-formulary-section';section.setAttribute('aria-label','Formulary and payer coverage');
+      const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage','/igan/formulary-intelligence.html?embed=1&v=20261225-inline-blue');
+      section.appendChild(frame);existing.insertAdjacentElement('afterend',section);
+      if(requestedView==='formulary'){
+        requestedView=null;
+        const scroll=()=>requestAnimationFrame(()=>{if(section.isConnected)section.scrollIntoView({block:'start'})});
+        frame.addEventListener('load',()=>{if(existing.contentDocument?.querySelector('main'))scroll();else existing.addEventListener('load',scroll,{once:true})},{once:true});
+      }
     }
   }
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-page']});mount()
