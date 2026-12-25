@@ -47,7 +47,7 @@
     style.textContent=`
       :root{--igan-heading-color:#03196b;--igan-heading-font:system-ui,sans-serif}
       :root[data-theme=dark]{--igan-heading-color:#e0eaff}
-      ${scope} h1{
+      ${scope} :is(h1,#rwe-heading){
         font-family:var(--igan-heading-font)!important;font-weight:650!important;font-size:${pageSize}!important;
         line-height:1.2!important;letter-spacing:${section?'-.035em':'-.055em'}!important;color:var(--igan-heading-color)!important;
         margin:0 0 ${section?'6px':'14px'}!important;
@@ -68,10 +68,15 @@
         #content.igan-inline-heading{padding-top:18px!important}
         #content.igan-frame-heading{padding-top:0!important}
         #content[data-page="intro"] .d-header>div>p:first-child{display:none}
+        #content :is(.stage-picker b,.stage-list summary b,.mechanism-chapter dt,.biopsy-steps strong){
+          font-family:var(--igan-heading-font)!important;color:var(--igan-heading-color)!important;
+          font-size:15px!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.015em!important
+        }
         #content[data-page="healthcare/policy"]>.igan-page-heading{margin-bottom:14px!important}
       `:kind==='page'?`
         body>main{max-width:none!important;margin-inline:0!important;padding-inline:0!important;padding-top:18px!important}
         body>.page-header{padding-top:18px!important;padding-inline:0!important}
+        body :is(.col-head-title,.lane-title,.nc-title,.phase-banner){font-family:var(--igan-heading-font)!important}
       `:kind==='section'?`
         body>main{max-width:none!important;margin-inline:0!important;padding-inline:0!important}
       `:''}
