@@ -40,6 +40,7 @@ function industry(){
  html+='<h3 class="ix-section-label">Named physician recipients · complete extracts</h3><div class="ix-names">'+htable(['Physician','Product','Specialty','State','Reported value','Records'],prows.map(([brand,p])=>[link('https://openpaymentsdata.cms.gov/physician/'+p.id,p.name),esc(brand),esc(p.specialty),esc(p.state),usd(p.amount),fmt(p.records)]))+'</div>';}
  }
  html+='<h3 class="ix-section-label">Verified named payment records</h3>'+htable(['Physician','Product','Manufacturer','Date','Payment category','Amount'],a.examples.map(x=>[link('https://openpaymentsdata.cms.gov/physician/'+x.id,x.name),esc(x.drug),esc(x.company),esc(x.date),esc(x.category),Number(x.amount).toLocaleString('en-US',{style:'currency',currency:'USD'})]));
+ html+=prescriberPaymentOverlap();
  html+=notes('Industry payments are not prescriptions, patient counts, or evidence of inappropriate conduct. Drug attribution is not indication-specific.',link('https://openpaymentsdata.cms.gov/datasets/download','CMS Open Payments data')+' · General payments, first associated product field only, case-matched brand names; record counts are not unique clinicians. Prior-year no-match result for Filspari is left unplotted; no inference of no industry activity. Excludes research and ownership files and products appearing only in later association fields. Complete-extract value and physician charts, where available, cover only labeled brands. Individual examples are separately verified official profiles. The latest published year is 2025; 2026 cannot yet be measured.');
  return html;
 }
@@ -65,22 +66,11 @@ function safetyV2(){
  h+=notes('Report percentages are not patient-level incidence or risk. There is no comparable exposure denominator; different launch dates, reporting intensity, case versions, co-medications and indication attribution can affect results.',link('https://open.fda.gov/apis/drug/event/','FDA adverse event API')+' · Same window for all percentages: received Jan 1–Sep 30, 2026. Denominator: brand-report matches with US reporter and IgA nephropathy co-mention. Numerator: report count for each coded reaction or seriousness flag. A report can contain multiple reactions or brands. No primary-suspect restriction, no deduplicated case or exposed-patient denominator. Selected Reddit accounts are qualitative and not an incidence sample. Historical brand-report matches: Tarpeyo '+fmt(allTime('Tarpeyo'))+'; Voyxact '+fmt(allTime('Voyxact'))+'.');
  return h;
 }
-function prescriberHistory(){
- const a=DATA.prescriberHistory,rows=a.rows,years=[2022,2023,2024],group=new Map();
- for(const r of rows){if(!group.has(r.npi))group.set(r.npi,[]);group.get(r.npi).push(r)}
- const history=[...group.values()], present=(r,y)=>r.filter(x=>x.year===y), brands=(r,y)=>[...new Set(present(r,y).map(z=>z.brand))], latest=history.filter(r=>present(r,2024).length),long=history.filter(r=>new Set(r.map(x=>x.year)).size>1),multi=latest.filter(r=>brands(r,2024).length>1),both=history.filter(r=>present(r,2023).length&&present(r,2024).length);
- const add=both.filter(r=>brands(r,2024).some(b=>!brands(r,2023).includes(b))),keep=both.filter(r=>brands(r,2024).some(b=>brands(r,2023).includes(b))),only=both.filter(r=>!brands(r,2024).some(b=>brands(r,2023).includes(b)));
- const physician=r=>link('https://npiregistry.cms.hhs.gov/provider-view/'+r.npi,r.name), cell=(r,y)=>present(r,y).map(z=>esc(z.brand)+' <b>'+fmt(z.claims)+'</b>').join('<br>')||'—';
- const ranking=history.slice().sort((x,y)=>Number(new Set(y.map(z=>z.year)).size>1)-Number(new Set(x.map(z=>z.year)).size>1)||brands(y,2024).length-brands(x,2024).length||present(y,2024).reduce((s,z)=>s+z.claims,0)-present(x,2024).reduce((s,z)=>s+z.claims,0));
- const table=rs=>htable(['Physician / NPI','Practice location','2022 claims','2023 claims','2024 claims'],rs.map(r=>{let p=r[r.length-1];return [physician(p)+'<small class="ix-npi">'+esc(p.npi)+' · '+esc(p.specialty)+'</small>',esc(p.city+', '+p.state),...years.map(y=>cell(r,y))]}));
- let h=title('Prescriber Longitudinal Intelligence','Medicare Part D · same NPI across years · named annual dispensing records');
- h+=strip([[fmt(history.length),'Named NPIs · all years'],[fmt(long.length),'NPIs observed in multiple years'],[fmt(multi.length),'2024 multi-brand prescribers'],['2024','Latest named claims release']]);
- h+=grid([card('Named prescribers by year and brand',lineChart(['Tarpeyo','Filspari','Fabhalta'].map(b=>({name:b,color:C[B.indexOf(b)],values:years.map(y=>rows.filter(r=>r.year===y&&r.brand===b).length||null)})),years.map(String))),card('Cross-year prescribing patterns · 2023 → 2024',bars([['Observed in both years',both.length],['At least one brand retained',keep.length],['Newly observed brand',add.length],['No retained observed brand',only.length]])+'<p class="ix-note">Categories overlap. Missing claims are not zero; does not track individual patients.</p>')]);
- h+='<h3 class="ix-section-label">Physician-level prescribing history</h3>'+table(ranking.filter(r=>new Set(r.map(x=>x.year)).size>1||brands(r,2024).length>1).slice(0,18));
- h+='<details class="ix-details"><summary>All '+history.length+' named prescribers · annual brand claims</summary>'+table(ranking)+'</details>';
- if(a.contacts.length){h+='<h3 class="ix-section-label">2025 industry engagement · matched prescriber NPIs</h3>'+htable(['Physician','2024 Part D claims','2025 brand payment records','Reported amount'],a.contacts.map(x=>[link('https://openpaymentsdata.cms.gov/physician/'+x.id,x.name),cell(group.get(x.npi),2024),esc(x.brand)+' · '+fmt(x.records),usd(x.amount)]))+'<p class="ix-note">Exact NPI overlap in sampled leading Open Payments recipients. These payments do not establish prescriptions of Voyxact or Vanrafia.</p>';}
- h+=notes('Annual dispensing includes refills, not unique patients. CMS disclosure thresholds suppress small counts; missing = not disclosed, not zero. No indication or patient linkage; Fabhalta may reflect other indications.',link('https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug','CMS Part D prescriber–drug data')+' · '+link('https://data.cms.gov/provider-data/dataset/mj5m-pzi6','CMS clinician group data')+' · NPI Registry links identify clinicians and practice locations. Organizational affiliations are not verified in this extract. '+link('https://openpaymentsdata.cms.gov/','CMS Open Payments'));
- return h;
+function prescriberPaymentOverlap(){
+ const a=DATA.prescriberHistory,rows=a.rows;
+ if(!a.contacts.length)return '';
+ const cell=npi=>rows.filter(r=>r.npi===npi&&r.year===2024).map(z=>esc(z.brand)+' <b>'+fmt(z.claims)+'</b>').join('<br>')||'—';
+ return '<h3 class="ix-section-label">2025 industry engagement · matched prescriber NPIs</h3>'+htable(['Physician','2024 Part D claims','2025 brand payment records','Reported amount'],a.contacts.map(z=>[link('https://openpaymentsdata.cms.gov/physician/'+z.id,z.name),cell(z.npi),esc(z.brand)+' · '+fmt(z.records),usd(z.amount)]))+'<p class="ix-note">Exact NPI overlap in sampled leading Open Payments recipients. These payments do not establish prescriptions of Voyxact or Vanrafia.</p>';
 }
 function voyxactAccess(){
  const d=DATA.voyxactAccess, a=d.snapshots[0],b=d.snapshots[1],states=d.states, nn=s=>s.plans,listed=(s,st)=>s.state[st]?.[1]??0, denom=(s,st)=>s.state[st]?.[0]??0;
@@ -141,7 +131,7 @@ const css=`
 @media(max-width:700px){.ix-cols-2,.ix-cols-3{grid-template-columns:1fr}.ix-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ix-metrics>div:nth-child(2){border-right:0}.ix-metrics>div:nth-child(-n+2){border-bottom:1px solid var(--ix-line)}.ix-metrics>div:nth-child(3){padding-left:0}.ix-card{padding:10px}.ix-table table{min-width:360px}.ix-card .ix-table table{min-width:0}.ix-bar,.ix-dual{grid-template-columns:minmax(65px,120px) minmax(20px,1fr) auto}}
 `;
 const style=document.createElement('style');style.id='igan-intelligence-expansion-style';style.textContent=css;document.head.append(style);
-const routes={'hcp/profile':['industry',()=>prescriberHistory()+industry()],'patients/pain':['safety',safetyV2],'healthcare/treatment-access':['marketplace',()=>voyxactAccess()+market()],'science/treatments':['patents',patent]};
+const routes={'hcp/profile':['industry',industry],'patients/pain':['safety',safetyV2],'healthcare/treatment-access':['marketplace',()=>voyxactAccess()+market()],'science/treatments':['patents',patent]};
 function mount(){const root=document.querySelector('#content[data-page]');if(!root)return;const spec=routes[root.dataset.page];if(!spec||root.querySelector('#igan-ix-'+spec[0]))return;
  // Preserve order and common page margins. Existing iframe must mount first.
  if(spec[0]==='industry'&&!root.querySelector('#igan-prescriber-frame'))return;
