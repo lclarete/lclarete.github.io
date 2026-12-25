@@ -34,9 +34,74 @@
     frame.addEventListener('load',attach);
   }
   function makeFrame(id,title,src){const f=document.createElement('iframe');f.id=id;f.className='igan-integrated-frame';f.title=title;fit(f);if(src)f.src=src;return f}
+  /* One typographic hierarchy for every IgAN page. Epidemiology is the reference. */
+  const headingFrames = new WeakSet();
+  const primaryFrames = '#igan-epidemiology,#patient-journey2-frame,.igan-market-overview-frame,.commercial-dashboard,#public-treatment-access-frame';
+  const sectionFrames = '#igan-prescriber-frame,#igan-formulary-frame';
+  const inlineFramePages = ['igan-epidemiology','us-epidemiology','patients/journey','industry/market-overview','healthcare/access','healthcare/treatment-access'];
+  function headingStyles(doc, scope, kind){
+    if(!doc?.head || doc.getElementById('igan-heading-system'))return;
+    const style=doc.createElement('style');style.id='igan-heading-system';
+    const isParent=kind==='parent', section=kind==='section'||kind==='panel';
+    const pageSize=section?'clamp(22px,2.7vw,30px)':'clamp(28px,4vw,43px)';
+    style.textContent=`
+      :root{--igan-heading-color:#03196b;--igan-heading-font:system-ui,sans-serif}
+      :root[data-theme=dark]{--igan-heading-color:#e0eaff}
+      ${scope} h1{
+        font-family:var(--igan-heading-font)!important;font-weight:650!important;font-size:${pageSize}!important;
+        line-height:1.2!important;letter-spacing:${section?'-.035em':'-.055em'}!important;color:var(--igan-heading-color)!important;
+        margin:0 0 ${section?'6px':'14px'}!important;
+      }
+      ${scope} h2{
+        font-family:var(--igan-heading-font)!important;font-size:19px!important;font-weight:650!important;
+        line-height:1.25!important;letter-spacing:-.025em!important;color:var(--igan-heading-color)!important;
+      }
+      ${scope} h3{
+        font-family:var(--igan-heading-font)!important;font-size:15px!important;font-weight:650!important;
+        line-height:1.3!important;letter-spacing:-.015em!important;color:var(--igan-heading-color)!important;
+      }
+      ${scope} :is(.card,.chart,.d-card,.panel,.comparison-chart,.drug-brief,.org-card,.rx-name,.rate-card,.cohort-guide) h2{
+        font-size:15px!important;line-height:1.3!important;letter-spacing:-.015em!important;
+      }
+      ${isParent?`
+        #content[data-page]{width:auto!important;max-width:none!important;margin-inline:clamp(12px,2vw,32px)!important}
+        #content.igan-inline-heading{padding-top:18px!important}
+        #content.igan-frame-heading{padding-top:0!important}
+        #content[data-page="intro"] .d-header>div>p:first-child{display:none}
+        #content[data-page="healthcare/policy"]>.igan-page-heading{margin-bottom:14px!important}
+      `:kind==='page'?`
+        body>main{max-width:none!important;margin-inline:0!important;padding-inline:0!important;padding-top:18px!important}
+        body>.page-header{padding-top:18px!important;padding-inline:0!important}
+      `:kind==='section'?`
+        body>main{max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+      `:''}
+    `;
+    doc.head.appendChild(style);
+  }
+  function mountHeadingSystem(root){
+    headingStyles(document,'#content','parent');
+    const framePage=inlineFramePages.includes(root.dataset.page);
+    root.classList.toggle('igan-frame-heading',framePage);
+    root.classList.toggle('igan-inline-heading',!framePage);
+    for(const frame of root.querySelectorAll(primaryFrames+','+sectionFrames+',iframe[data-prescribing-frame]')){
+      if(headingFrames.has(frame))continue;
+      headingFrames.add(frame);
+      const apply=()=>{
+        if(!frame.isConnected)return;
+        try{
+          const doc=frame.contentDocument;
+          if(!doc?.body || !doc.body.querySelector('h1,h2,h3'))return;
+          headingStyles(doc,'body',frame.matches(primaryFrames)?'page':frame.matches(sectionFrames)?'section':'panel');
+        }catch{}
+      };
+      frame.addEventListener('load',apply);
+      apply();
+    }
+  }
   function mount(){
     const root=document.getElementById('content');if(!root)return;
     addStyles();cleanSidebarLinks();
+    mountHeadingSystem(root);
     if(root.dataset.page==='hcp/profile'&&!root.querySelector('#igan-prescriber-frame')){
       const original=root.querySelector('.nephrology-page');if(!original)return;
       const section=document.createElement('section');section.className='igan-prescriber-embed';section.setAttribute('aria-label','Named Medicare prescriber intelligence');
@@ -55,6 +120,7 @@
         frame.addEventListener('load',()=>{if(existing.contentDocument?.querySelector('main'))scroll();else existing.addEventListener('load',scroll,{once:true})},{once:true});
       }
     }
+    mountHeadingSystem(root);
   }
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-page']});mount()
 })();
