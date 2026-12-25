@@ -156,7 +156,7 @@ button{cursor:pointer}
 .shared-pickers label{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px;font-weight:700}
 .shared-pickers select{max-width:100%}
 .data-note{font-size:11px;color:var(--muted);margin-bottom:4px}
-.public-method{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:11px}
+.public-method{margin-top:8px;display:flex;gap:6px 12px;flex-wrap:wrap;font-size:11px}
 @media(max-width:720px){.public-payers .md-geo-grid{grid-template-columns:minmax(0,1fr)}.public-payers .md-geo-data{padding:10px 0 0;border:0;border-top:1px solid var(--line)}.preview-nav{gap:19px}.public-flow .mc-diagram{padding:9px}.public-payers .md-geography{padding:14px 16px}.public-payers .md-map svg{max-height:none}}
 .workflow-open{margin:0 0 22px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);--wf-line:#477296;--wf-alt:#8b5d2a;--wf-fill:#f6faff;--wf-decision:#edf4fc}
 [data-theme=dark] .workflow-open{--wf-line:#9ab3ca;--wf-alt:#dfae73;--wf-fill:#111820;--wf-decision:#101b28}
@@ -189,29 +189,29 @@ button{cursor:pointer}
 .pa-guide p{padding:4px 8px}
 .pa-guide strong{display:block;color:var(--ink);font-size:12px}
 .pa-guide a{display:inline-block}
-.public-comparison{margin-top:24px}
-.public-comparison h2{font:500 clamp(23px,3vw,32px)/1.15 var(--serif);letter-spacing:-.025em}
-#comparison-location{font-weight:650;color:var(--accent);margin:5px 0 8px}
+.public-comparison{margin-top:16px}
+.public-comparison h2{font:650 clamp(18px,2vw,22px)/1.2 var(--sans);letter-spacing:-.025em}
+#comparison-location{font-size:12px;font-weight:650;color:var(--accent);margin:3px 0 5px}
 .comparison-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
-.comparison-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:515px}
-.comparison-table th,.comparison-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.comparison-table{width:100%;border-collapse:collapse;font:12px/1.3 var(--sans);font-variant-numeric:tabular-nums;min-width:640px}
+.comparison-table th,.comparison-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;white-space:nowrap}
 .comparison-table th:first-child{text-align:left}
 .comparison-table thead th{background:var(--card);color:var(--accent)}
 .comparison-table thead tr:nth-child(2) th:first-child{text-align:right}
 .comparison-table thead th[colspan]{text-align:center}
-.comparison-table small{display:block;color:var(--muted);font-weight:400}
+.comparison-table small{display:block;color:var(--muted);font-size:10px;font-weight:400}
 .comparison-table tfoot th,.comparison-table tfoot td{border-bottom:0;font-weight:700;background:var(--card);color:var(--accent)}
-.comparison-notes{font-size:11px;color:var(--muted);margin-top:8px}
+.comparison-notes{font-size:10px;line-height:1.35;color:var(--muted);margin-top:6px}
 @media(max-width:760px){
   .public-payers,.pa-guide{grid-template-columns:minmax(0,1fr)}
   .pa-guide{gap:0}
-  .comparison-table{min-width:0;font-size:clamp(9px,2.7vw,12px)}
-  .comparison-table th,.comparison-table td{padding:6px 3px;overflow-wrap:anywhere}
+  .comparison-table{min-width:640px;font-size:11px}
+  .comparison-table th,.comparison-table td{padding:5px 6px}
 }
 
 .public-payers .md-map svg{width:100%;height:auto;display:block}
 [data-access-embed] .preview-top{display:none}
-[data-access-embed] main{max-width:none;padding:18px 0 24px}
+[data-access-embed] main{max-width:none;padding:18px 0 12px}
 </style><script>
   if (new URLSearchParams(location.search).get('embed') === '1') {
     document.documentElement.dataset.accessEmbed = '';
@@ -250,20 +250,20 @@ button{cursor:pointer}
     <p id="comparison-location" aria-live="polite">U.S. totals</p>
     <div class="comparison-scroll" tabindex="0" role="region" aria-label="Medicaid and Medicare comparison">
       <table class="comparison-table" aria-describedby="comparison-notes">
-        <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+        <colgroup><col></colgroup><colgroup span="4"></colgroup><colgroup span="2"></colgroup>
         <thead>
           <tr>
             <th scope="col" rowspan="2">Medication</th>
-            <th scope="colgroup" colspan="2">Medicaid<small>Jan–Dec 2025</small></th>
+            <th scope="colgroup" colspan="4">Medicaid<small>Jan–Dec 2025</small></th>
             <th scope="colgroup" colspan="2">Medicare Part D<small id="comparison-part-d-period">Jan–Jun 2026</small></th>
           </tr>
           <tr>
-            <th scope="col">Prescriptions<small>By payment channel</small></th><th scope="col">Reimbursement</th>
+            <th scope="col">Prescriptions</th><th scope="col">Fee-for-Service</th><th scope="col">Managed Care</th><th scope="col">Reimbursement</th>
             <th scope="col">Dispensings</th><th scope="col">Drug spending</th>
           </tr>
         </thead>
-        <tbody><tr><th scope="row">Filspari</th><td>2,880<small>Fee-for-Service · 1,516</small><small>Managed Care · 1,364</small></td><td>$35,733,679</td><td>3,817</td><td>$54,484,234</td></tr><tr><th scope="row">Vanrafia</th><td>127<small>Fee-for-Service · 58</small><small>Managed Care · ≥69</small></td><td>$1,687,276</td><td>535</td><td>$7,622,655</td></tr><tr><th scope="row">Tarpeyo</th><td>2,850<small>Fee-for-Service · 1,405</small><small>Managed Care · 1,445</small></td><td>$48,635,889</td><td>1,896</td><td>$34,597,623</td></tr><tr><th scope="row">Trutakna</th><td>—<small>Fee-for-Service · —</small><small>Managed Care · —</small></td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Voyxact</th><td>Suppressed<small>Fee-for-Service · —</small><small>Managed Care · Suppressed</small></td><td>Suppressed</td><td>619</td><td>$19,031,919</td></tr><tr><th scope="row">Fabhalta</th><td>789<small>Fee-for-Service · 446</small><small>Managed Care · 343</small></td><td>$35,806,717</td><td>1,323</td><td>$62,975,758</td></tr></tbody>
-        <tfoot><tr><th scope="row">Published total</th><td>6,646<small>Fee-for-Service · 3,425</small><small>Managed Care · ≥3,221</small></td><td>$121,863,561</td><td>8,190</td><td>$178,712,189</td></tr></tfoot>
+        <tbody><tr><th scope="row">Filspari</th><td>2,880</td><td>1,516</td><td>1,364</td><td>$35,733,679</td><td>3,817</td><td>$54,484,234</td></tr><tr><th scope="row">Vanrafia</th><td>127</td><td>58</td><td>≥69</td><td>$1,687,276</td><td>535</td><td>$7,622,655</td></tr><tr><th scope="row">Tarpeyo</th><td>2,850</td><td>1,405</td><td>1,445</td><td>$48,635,889</td><td>1,896</td><td>$34,597,623</td></tr><tr><th scope="row">Trutakna</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Voyxact</th><td>Suppressed</td><td>—</td><td>Suppressed</td><td>Suppressed</td><td>619</td><td>$19,031,919</td></tr><tr><th scope="row">Fabhalta</th><td>789</td><td>446</td><td>343</td><td>$35,806,717</td><td>1,323</td><td>$62,975,758</td></tr></tbody>
+        <tfoot><tr><th scope="row">Published total</th><td>6,646</td><td>3,425</td><td>≥3,221</td><td>$121,863,561</td><td>8,190</td><td>$178,712,189</td></tr></tfoot>
       </table>
     </div>
     <p class="comparison-notes" id="comparison-notes">Periods differ by program. Counts include refills and all indications. Medicaid reimbursement is before rebates. Fee-for-Service and Managed Care are classifications from the Medicaid utilization record. “Suppressed” denotes a withheld count. “≥” denotes a published subtotal. <a href="https://data.medicaid.gov/api/1/metastore/schemas/data-dictionary/items/6eb01b59-271e-4a58-b9b8-2d17e2cbd34b" target="_blank" rel="noopener">CMS field definitions</a>. Medicare state figures use prescriber location and cover Filspari, Tarpeyo and Fabhalta. Totals sum published figures. “—” means no published figure.</p>
@@ -937,17 +937,14 @@ mountGeography();
       return [brand.firstChild?.textContent.trim(), [count?.firstChild?.textContent.trim(), spending?.firstChild?.textContent.trim()]];
     }));
   }
-  const channelLabels = [['FFSU','Fee-for-Service'], ['MCOU','Managed Care']];
-  function addChannelDetail(cell, drugName) {
+  function addChannelCells(row, drugName) {
     const rows = publicAccessCms.medicaid.filter(row => row[1] === state.value && (!drugName || row[0] === drugName));
-    for (const [code, label] of channelLabels) {
-      const entries = rows.filter(row => row[2] === code);
-      const count = entries.reduce((sum, row) => sum + row[3], 0);
-      const partial = entries.some(row => row[5] > 0);
+    for (const code of ['FFSU','MCOU']) {
+      const entries = rows.filter(item => item[2] === code);
+      const count = entries.reduce((sum, item) => sum + item[3], 0);
+      const partial = entries.some(item => item[5] > 0);
       const value = count ? (partial ? '≥' : '') + integerFormat.format(count) : partial ? 'Suppressed' : '—';
-      const detail = document.createElement('small');
-      detail.textContent = label + ' · ' + value;
-      cell.append(detail);
+      row.insertCell().textContent = value;
     }
   }
   function renderComparison() {
@@ -967,7 +964,7 @@ mountGeography();
       values.forEach((value, i) => {
         const cell = row.insertCell();
         cell.textContent = value || '—';
-        if (i === 0) addChannelDetail(cell, name);
+        if (i === 0) addChannelCells(row, name);
         if (value && /[0-9]/.test(value)) {
           subtotal[i] = (subtotal[i] ?? 0) + Number(value.replace(/[^0-9]/g, ''));
         }
@@ -983,7 +980,7 @@ mountGeography();
         const format = i % 2 ? dollarFormat : integerFormat;
         const cell = row.insertCell();
         cell.textContent = value === null ? '—' : format.format(value);
-        if (i === 0) addChannelDetail(cell);
+        if (i === 0) addChannelCells(row);
       });
     }
   }
