@@ -110,7 +110,7 @@
     if(root.dataset.page==='hcp/profile'&&!root.querySelector('#igan-prescriber-frame')){
       const original=root.querySelector('.nephrology-page');if(!original)return;
       const section=document.createElement('section');section.className='igan-prescriber-embed';section.setAttribute('aria-label','Named Medicare prescriber intelligence');
-      const frame=makeFrame('igan-prescriber-frame','Named Medicare prescribers','/igan/prescriber-intelligence.html?embed=1&v=20261225-medicaid-npi');
+      const frame=makeFrame('igan-prescriber-frame','Named Medicare prescribers','/igan/prescriber-intelligence.html?embed=1&v=20261225-brand-sankey');
       section.appendChild(frame);original.insertAdjacentElement('afterend',section);
       if(requestedView==='prescribers'){requestedView=null;frame.addEventListener('load',()=>requestAnimationFrame(()=>{if(section.isConnected)section.scrollIntoView({block:'start'})}),{once:true})}
     }
