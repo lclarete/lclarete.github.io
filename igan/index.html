@@ -48,6 +48,9 @@ body:has(.rx-guide, .igan-chapters, .epi-revised, .policy-timeline, .cost-story)
 @media(max-width:620px){.policy-intro{font-size:16px;margin-bottom:22px}.policy-event{grid-template-columns:56px 1fr;gap:9px}.policy-date{font-size:10px}.policy-card{padding:14px}.policy-card h2{font-size:18px}.top span.policy-title{font-size:16px}}
 .side nav h2 a{color:inherit;font:inherit;letter-spacing:inherit;padding:0;border:0}.side nav h2 a.active{color:var(--accent);background:transparent}@media(max-width:900px){.side nav h2:has(a){display:block;flex:none;margin:0}.side nav h2 a{font:13px/1.6 var(--sans);letter-spacing:normal;text-transform:capitalize;padding:7px 9px}}
 .content[data-page="healthcare/access"]{padding-top:16px}
+#content[data-page="insights/treatment"]{width:auto;margin-inline:clamp(12px,2vw,32px);padding:18px 0 28px}
+.main:has(>.content[data-page="insights/treatment"])>.top{display:none}
+#approved-treatment-frame{display:block;width:100%;border:0;min-height:0;color-scheme:normal}
 .content[data-page="healthcare/treatment-access"]{padding-top:0}
 .public-treatment-access-frame{display:block;border:0;width:100%;height:1900px;color-scheme:normal}
 .commercial-dashboard{display:block;width:100%;height:850px;border:0;border-radius:10px}.patient-journey2{width:100%}.patient-journey2 iframe{display:block;width:100%;min-height:350px;border:0;overflow:hidden;background:transparent}.patient-journey2 iframe:not([data-ready]){visibility:hidden}\n
@@ -1608,7 +1611,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/treatment-algorithm","Treatment Algorithm"],["insights/rwe-treatment","Treatment Decisions"],["insights/rwe-cases","Real-World Evidence"],["insights/rwe-add-ons","Add-on Therapy"],["insights/rwe-changes","Treatment Changes"]]],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/profile","Nephrologists"]]],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/therapeutic-decisions","Therapeutic Decisions"],["insights/real-world-access","Real-World Access"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/profile","Nephrologists"]]],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/${location.search}#${id}`}" data-id="${id}">${label}</a>`;
@@ -1845,6 +1848,77 @@ function setupRweCases(panel) {
   apply();
 }
 let publicAccessThemeObserver, publicAccessResizeObserver;
+let approvedTreatmentResizeObserver, approvedTreatmentThemeObserver, approvedTreatmentPosition;
+const approvedTreatmentRoutes = {
+  'insights/treatment':['insights/treatment','summary','Treatment Insights'],
+  'insights/prescriber-needs':['insights/prescriber-needs','clinical','Prescriber Needs'],
+  'insights/therapeutic-decisions':['insights/therapeutic-decisions','decisions','Therapeutic Decisions'],
+  'insights/real-world-access':['insights/real-world-access','access','Real-World Access'],
+  'insights/patient-cases':['insights/patient-cases','cases','Patient Cases'],
+  'insights/prescribing':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
+  'insights/algorithm-treatment':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
+  'insights/treatment-algorithm':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
+  'insights/rwe-treatment':['insights/therapeutic-decisions','decisions','Therapeutic Decisions'],
+  'insights/rwe-cases':['insights/patient-cases','cases','Patient Cases'],
+  'insights/rwe-add-ons':['insights/patient-cases','rwe-add-on-heading','Patient Cases'],
+  'insights/rwe-changes':['insights/patient-cases','rwe-changes-heading','Patient Cases']
+};
+function approvedTreatmentRoute(id) {
+  return Object.hasOwn(approvedTreatmentRoutes,id) ? approvedTreatmentRoutes[id] : prescribingPhase(id) ? approvedTreatmentRoutes['insights/prescribing'] : null;
+}
+function mountApprovedTreatment(route) {
+  const root = document.getElementById('content');
+  approvedTreatmentPosition = route;
+  root.dataset.page = 'insights/treatment';
+  markActiveNav(route[0]);
+  document.title = route[2] + ' · Perspective';
+  const routeLabel = document.getElementById('page-label');
+  routeLabel.classList.remove('policy-title');
+  routeLabel.removeAttribute('role');
+  routeLabel.removeAttribute('aria-level');
+  routeLabel.textContent = '';
+  routeLabel.parentElement.hidden = true;
+  function position(frame) {
+    const anchor = approvedTreatmentPosition[1];
+    if (anchor === 'summary') { window.scrollTo({top:0,behavior:'instant'}); return; }
+    const target = frame.contentDocument?.getElementById(anchor);
+    if (!target) return;
+    const header = document.getElementById('portfolio-header');
+    const offset = (header?.getBoundingClientRect().height || 52) + 12;
+    const top = window.scrollY + frame.getBoundingClientRect().top + target.getBoundingClientRect().top - offset;
+    window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+  }
+  const existing = root.querySelector('#approved-treatment-frame');
+  if (existing) {
+    if (existing.dataset.ready === 'true') position(existing);
+    return;
+  }
+  approvedTreatmentResizeObserver?.disconnect();
+  approvedTreatmentThemeObserver?.disconnect();
+  root.innerHTML = '<iframe id="approved-treatment-frame" title="Treatment Insights" loading="eager" style="height:620px;visibility:hidden"></iframe>';
+  const frame = root.querySelector('#approved-treatment-frame');
+  frame.addEventListener('load', () => {
+    if (!frame.isConnected) return;
+    const doc = frame.contentDocument, main = doc?.querySelector('main.content');
+    if (!main) { frame.style.visibility = 'visible'; return; }
+    const applyTheme = () => { doc.documentElement.dataset.theme = document.documentElement.dataset.theme || 'light'; };
+    const resize = () => {
+      if (!frame.isConnected) return;
+      const height = Math.ceil(main.getBoundingClientRect().bottom + frame.contentWindow.scrollY);
+      if (height > 0) frame.style.height = height + 'px';
+    };
+    applyTheme();
+    approvedTreatmentThemeObserver = new MutationObserver(applyTheme);
+    approvedTreatmentThemeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    approvedTreatmentResizeObserver = new frame.contentWindow.ResizeObserver(resize);
+    approvedTreatmentResizeObserver.observe(main);
+    resize();
+    frame.dataset.ready = 'true';
+    frame.style.visibility = 'visible';
+    requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
+  });
+  frame.src = '/igan/treatment-insights.html?v=dd74f53';
+}
 function render(id = location.hash.slice(1) || 'intro') {
   renderedLocation = location.href;
   epidemiologyThemeObserver?.disconnect();
@@ -1877,6 +1951,10 @@ function render(id = location.hash.slice(1) || 'intro') {
     renderedLocation = location.href;
     id = 'patients/journey';
   }
+  const approvedTreatment = approvedTreatmentRoute(id);
+  if (approvedTreatment) { mountApprovedTreatment(approvedTreatment); return; }
+  approvedTreatmentResizeObserver?.disconnect();
+  approvedTreatmentThemeObserver?.disconnect();
   const rxPhase = prescribingPhase(id);
   const treatment = treatmentRoute(id);
   if (treatment) id = 'insights/prescribing';
@@ -2106,6 +2184,12 @@ document.getElementById('nav').addEventListener('click', event => {
   const link = event.target.closest('a[data-id]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const destination = new URL(link.href);
+  if (approvedTreatmentRoute(destination.hash.slice(1))) {
+    event.preventDefault();
+    if (destination.href !== location.href) history.pushState(null, '', destination.href);
+    render();
+    return;
+  }
   const treatment = treatmentRoute(destination.hash.slice(1));
   if (treatment && document.getElementById('content').dataset.page === 'insights/prescribing') {
     event.preventDefault();
