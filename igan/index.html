@@ -51,6 +51,11 @@ body:has(.rx-guide, .igan-chapters, .epi-revised, .policy-timeline, .cost-story)
 #content[data-page="insights/treatment"]{width:auto;margin-inline:clamp(12px,2vw,32px);padding:18px 0 28px}
 .main:has(>.content[data-page="insights/treatment"])>.top{display:none}
 #approved-treatment-frame{display:block;width:100%;border:0;min-height:0;color-scheme:normal}
+#content[data-page="hcp/nephrologists"]{width:auto;margin-inline:clamp(12px,2vw,32px);padding:18px 0 28px;min-width:0}
+.main:has(>.content[data-page="hcp/nephrologists"])>.top{display:none}
+#hcp-report-frame,#hcp-directory-frame{display:block;width:100%;border:0;min-height:0;color-scheme:normal;background:transparent}
+#hcp-directory-frame{margin:0}
+
 .content[data-page="healthcare/treatment-access"]{padding-top:0}
 .public-treatment-access-frame{display:block;border:0;width:100%;height:1900px;color-scheme:normal}
 .commercial-dashboard{display:block;width:100%;height:850px;border:0;border-radius:10px}.patient-journey2{width:100%}.patient-journey2 iframe{display:block;width:100%;min-height:350px;border:0;overflow:hidden;background:transparent}.patient-journey2 iframe:not([data-ready]){visibility:hidden}\n
@@ -1633,7 +1638,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/therapeutic-decisions","Therapeutic Decisions"],["insights/real-world-access","Real-World Access"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/profile","Nephrologists"]]],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/therapeutic-decisions","Therapeutic Decisions"],["insights/real-world-access","Real-World Access"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const link = ([id, label]) => `<a href="${id === 'igan-epidemiology' ? '/igan/epidemiology/' : id === 'us-epidemiology' ? '/igan/us-epidemiology/' : `/igan/${location.search}#${id}`}" data-id="${id}">${label}</a>`;
@@ -1942,6 +1947,72 @@ function mountApprovedTreatment(route) {
   });
   frame.src = '/igan/treatment-insights.html?v=20261226-flow-v2';
 }
+
+const approvedHcpRoutes={
+ 'hcp/profile':['hcp/profile','summary','US Nephrologists'],
+ 'hcp/geographic-footprint':['hcp/geographic-footprint','footprint','Geographic Footprint'],
+ 'hcp/prescribing-behavior':['hcp/prescribing-behavior','prescribing','Prescribing Behavior'],
+ 'hcp/industry-engagement':['hcp/industry-engagement','engagement','Industry Engagement'],
+ 'hcp/diagnostic-centers':['hcp/profile','diagnostics','Diagnostic Center Intelligence'],
+ 'hcp/prescriber-directory':['hcp/profile','directory','Unified Prescriber Directory']
+};
+let hcpPosition, hcpPendingFilter, hcpThemeObserver, hcpResizeObservers=[];
+function stopHcpFrames(){
+ hcpThemeObserver?.disconnect();hcpResizeObservers.forEach(o=>o.disconnect());hcpResizeObservers=[];
+}
+function positionHcp(){
+ const root=document.getElementById('content');
+ if(root?.dataset.page!=='hcp/nephrologists'||!hcpPosition)return;
+ const r=root.querySelector('#hcp-report-frame'),d=root.querySelector('#hcp-directory-frame');
+ if(hcpPosition[1]==='summary'){if(r?.dataset.ready==='true')window.scrollTo({top:0,behavior:'instant'});return;}
+ const el=hcpPosition[1]==='directory'?d:r;
+ if(!el||el.dataset.ready!=='true')return;
+ const target=hcpPosition[1]==='directory'?el:el.contentDocument?.getElementById(hcpPosition[1]);
+ if(!target)return;
+ const offset=(document.getElementById('portfolio-header')?.getBoundingClientRect().height||52)+12;
+ const y=window.scrollY+el.getBoundingClientRect().top+(target===el?0:target.getBoundingClientRect().top)-offset;
+ window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+}
+function sendHcpFilter(){
+ const directory=document.getElementById('hcp-directory-frame');
+ if(!hcpPendingFilter||!directory||directory.dataset.ready!=='true')return;
+ directory.contentWindow.postMessage({type:'hcp-directory-filter',...hcpPendingFilter},location.origin);
+ hcpPendingFilter=null;
+}
+window.addEventListener('message',event=>{
+ const root=document.getElementById('content'),frame=root?.querySelector('#hcp-report-frame');
+ if(event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.type!=='hcp-flow-select'||!Array.isArray(event.data.npis))return;
+ hcpPendingFilter={npis:event.data.npis.filter(x=>typeof x==='string'&&/^\d{10}$/.test(x)),label:String(event.data.label||'')};
+ if(!hcpPendingFilter.npis.length){hcpPendingFilter=null;return}
+ hcpPosition=['hcp/profile','directory','Unified Prescriber Directory'];sendHcpFilter();positionHcp();
+});
+function mountApprovedHcp(route){
+ const root=document.getElementById('content');
+ const previous=root.dataset.page==='hcp/nephrologists',requested=new URLSearchParams(location.search).get('view');
+ hcpPosition=!previous&&requested==='prescribers'&&route[1]==='summary'?approvedHcpRoutes['hcp/prescribing-behavior']:route;
+ root.dataset.page='hcp/nephrologists';markActiveNav(route[0]);document.title=route[2]+' · Perspective';
+ const routeLabel=document.getElementById('page-label');routeLabel.classList.remove('policy-title');routeLabel.removeAttribute('role');routeLabel.removeAttribute('aria-level');routeLabel.textContent='';routeLabel.parentElement.hidden=true;
+ if(previous&&root.querySelector('#hcp-report-frame')){positionHcp();return;}
+ stopHcpFrames();
+ root.innerHTML='<iframe id="hcp-report-frame" title="Nephrologist Insights" loading="eager" style="height:620px;visibility:hidden"></iframe><iframe id="hcp-directory-frame" title="Unified Prescriber Directory" loading="eager" style="height:520px;visibility:hidden"></iframe>';
+ const frames=[root.querySelector('#hcp-report-frame'),root.querySelector('#hcp-directory-frame')];
+ const applyTheme=()=>{for(const frame of frames){try{if(frame.contentDocument?.documentElement)frame.contentDocument.documentElement.dataset.theme=document.documentElement.dataset.theme||'light'}catch{}}};
+ hcpThemeObserver=new MutationObserver(applyTheme);hcpThemeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ frames.forEach(frame=>{frame.addEventListener('load',()=>{
+   if(!frame.isConnected)return;
+   const doc=frame.contentDocument,main=doc?.querySelector('main');
+   if(!main){if(doc?.URL!=='about:blank')frame.style.visibility='visible';return;}
+   applyTheme();
+   const resize=()=>{if(!frame.isConnected)return;const height=Math.ceil(main.getBoundingClientRect().bottom+frame.contentWindow.scrollY)+4;if(height>0)frame.style.height=height+'px';};
+   const observer=new frame.contentWindow.ResizeObserver(resize);observer.observe(main);hcpResizeObservers.push(observer);
+   resize();frame.dataset.ready='true';frame.style.visibility='visible';
+   if(frame.id==='hcp-directory-frame')sendHcpFilter();
+   requestAnimationFrame(()=>{resize();if(hcpPosition?.[1]==='directory'&&frames[0].dataset.ready!=='true')return;positionHcp()});
+ })});
+ frames[0].src='/igan/nephrologist-insights.html?v=20261226-gemini-v3';
+ frames[1].src='/igan/prescriber-intelligence.html?embed=1&directory=1&v=20261226-gemini-v3';
+}
+
 function render(id = location.hash.slice(1) || 'intro') {
   renderedLocation = location.href;
   epidemiologyThemeObserver?.disconnect();
@@ -1974,6 +2045,9 @@ function render(id = location.hash.slice(1) || 'intro') {
     renderedLocation = location.href;
     id = 'patients/journey';
   }
+  const hcpRoute=approvedHcpRoutes[id];
+  if(hcpRoute){approvedTreatmentResizeObserver?.disconnect();approvedTreatmentThemeObserver?.disconnect();mountApprovedHcp(hcpRoute);return;}
+  stopHcpFrames();
   const approvedTreatment = approvedTreatmentRoute(id);
   if (approvedTreatment) { mountApprovedTreatment(approvedTreatment); return; }
   approvedTreatmentResizeObserver?.disconnect();
