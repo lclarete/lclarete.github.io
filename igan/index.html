@@ -1976,16 +1976,19 @@ function positionHcp(){
 function sendHcpFilter(){
  const directory=document.getElementById('hcp-directory-frame');
  if(!hcpPendingFilter||!directory||directory.dataset.ready!=='true')return;
- directory.contentWindow.postMessage({type:'hcp-directory-filter',...hcpPendingFilter},location.origin);
+ const data={type:'hcp-directory-filter',...hcpPendingFilter};
+ try{if(typeof directory.contentWindow.iganFilterHcpDirectory==='function'&&directory.contentWindow.iganFilterHcpDirectory(data)){hcpPendingFilter=null;return}}catch{}
+ directory.contentWindow.postMessage(data,location.origin);
  hcpPendingFilter=null;
 }
-window.addEventListener('message',event=>{
+window.iganSelectHcpFlow=function(source,data){
  const root=document.getElementById('content'),frame=root?.querySelector('#hcp-report-frame');
- if(event.origin!==location.origin||event.source!==frame?.contentWindow||event.data?.type!=='hcp-flow-select'||!Array.isArray(event.data.npis))return;
- hcpPendingFilter={npis:event.data.npis.filter(x=>typeof x==='string'&&/^\d{10}$/.test(x)),label:String(event.data.label||'')};
- if(!hcpPendingFilter.npis.length){hcpPendingFilter=null;return}
- hcpPosition=['hcp/profile','directory','Unified Prescriber Directory'];sendHcpFilter();positionHcp();
-});
+ if(source!==frame?.contentWindow||data?.type!=='hcp-flow-select'||!Array.isArray(data.npis))return false;
+ hcpPendingFilter={npis:data.npis.filter(x=>typeof x==='string'&&/^\d{10}$/.test(x)),label:String(data.label||'')};
+ if(!hcpPendingFilter.npis.length){hcpPendingFilter=null;return false}
+ hcpPosition=['hcp/profile','directory','Unified Prescriber Directory'];sendHcpFilter();positionHcp();return true;
+};
+window.addEventListener('message',event=>{if(event.origin===location.origin)window.iganSelectHcpFlow(event.source,event.data)});
 function mountApprovedHcp(route){
  const root=document.getElementById('content');
  const previous=root.dataset.page==='hcp/nephrologists',requested=new URLSearchParams(location.search).get('view');
@@ -2009,8 +2012,8 @@ function mountApprovedHcp(route){
    if(frame.id==='hcp-directory-frame')sendHcpFilter();
    requestAnimationFrame(()=>{resize();if(hcpPosition?.[1]==='directory'&&frames[0].dataset.ready!=='true')return;positionHcp()});
  })});
- frames[0].src='/igan/nephrologist-insights.html?v=20261226-gemini-v3';
- frames[1].src='/igan/prescriber-intelligence.html?embed=1&directory=1&v=20261226-gemini-v3';
+ frames[0].src='/igan/nephrologist-insights.html?v=20261226-gemini-v4';
+ frames[1].src='/igan/prescriber-intelligence.html?embed=1&directory=1&v=20261226-gemini-v4';
 }
 
 function render(id = location.hash.slice(1) || 'intro') {

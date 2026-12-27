@@ -296,13 +296,14 @@ el('prev').onclick=()=>{page--;render()};el('next').onclick=()=>{page++;render()
 el('history-csv').onclick=()=>{let out=[];for(const g of current){for(const r of g.rs)out.push([g.npi,g.p.name,r.year,'Medicare Part D branded claims',r.brand,r.claims]);for(const [y,ds] of Object.entries(medFull(g.npi)))for(const [drug,v] of Object.entries(ds))out.push([g.npi,g.p.name,y,'Medicaid claim lines',drug,v.lines]);for(const [drug,a] of Object.entries(EXTRA.support[g.npi]||{}))a.forEach((v,i)=>{if(v!=null)out.push([g.npi,g.p.name,i+2018,'Medicare Part D conventional claims',drug,v])})}csvDownload('igan_unified_prescriber_history.csv',['NPI','Name','Year','Source and metric','Drug','Value'],out)};
 el('extra-csv').onclick=()=>csvDownload('igan_prescriber_2025_payment_matches.csv',['NPI','Name','Year','Source and metric','Product','Record count'],current.flatMap(g=>Object.entries(paymentProducts(g.npi)).map(([d,v])=>[g.npi,g.p.name,2025,'Open Payments general payments (not prescribing)',d,v])));
 el('csv').onclick=()=>csvDownload('igan_medicare_named_prescribers.csv',['year','drug','generic','NPI','name','specialty','city','state','claims','30-day fills','days supplied','total drug cost','beneficiaries','age 65+ claims'],current.flatMap(g=>g.rs).map(r=>[r.year,r.brand,r.generic,r.npi,r.name,r.specialty,r.city,r.state,r.claims,r.fills30,r.days,r.cost,r.beneficiaries,r.claims65]));render();
-window.addEventListener('message',event=>{
- if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='hcp-directory-filter'||!Array.isArray(event.data.npis))return;
- const npis=event.data.npis.filter(x=>typeof x==='string'&&/^\d{10}$/.test(x));
+window.iganFilterHcpDirectory=function(data){
+ if(data?.type!=='hcp-directory-filter'||!Array.isArray(data.npis))return false;
+ const npis=data.npis.filter(x=>typeof x==='string'&&/^\d{10}$/.test(x));
  if(!npis.length)return;
- const [a,b]=String(event.data.label||'Linked clinicians').split(' → ');
+ const [a,b]=String(data.label||'Linked clinicians').split(' → ');
  flowFilter={npis,a,b:b||'observed records',kind:'Linked prescriber flow'};
  for(const id of ['search','source','drug','year','specialty','state','payment-brand'])el(id).value='';
- page=0;render();
-});
+ page=0;render();return true;
+};
+window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===window.parent)window.iganFilterHcpDirectory(event.data)});
 </script><script src="/igan/external-links.js?v=20261225-v2"></script></body></html>

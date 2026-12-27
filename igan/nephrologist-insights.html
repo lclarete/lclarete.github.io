@@ -250,6 +250,12 @@ main.content{padding:0;margin:0;max-width:none;width:100%;min-width:0}
 @media(min-width:780px) and (max-width:1020px){.exec-pillars,.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.ep-card{padding:10px}.ep-title{font-size:14px}.ep-stat-row strong{font-size:23px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi-card{padding:10px}}
 @media(min-width:680px) and (max-width:860px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.grid2,.grid3,.exec-pillars{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-title{min-height:0}.chapter{margin:0 0 20px}.panel{padding:11px}.bar-row{grid-template-columns:minmax(82px,110px) minmax(25px,1fr) 64px}}
+@media(min-width:680px){.exec-pillars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:680px) and (max-width:850px){
+.ep-card{padding:11px;gap:8px}.ep-title{font-size:14px;min-height:55px}.ep-viz{padding:8px}.ep-stat-row{display:block}.ep-stat-row strong{font-size:24px}.ep-stat-row span{display:block;font-size:10px;margin-top:4px}.ep-legend{font-size:10px;gap:4px 7px}.ep-desc{font-size:12px}
+.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3>.panel:last-child{grid-column:1/-1}
+}
+@media(max-width:679px){.ep-title{min-height:0}}
 </style></head><body><main class="content"><header class="pagehead"><h1>US Nephrologists</h1></header><section class="chapter" id="summary">
       
       <p class="analysis-text">Commercial execution in US IgA nephropathy (IgAN) depends on four linked realities: where nephrologists practice, how prescribing portfolios evolve as targeted brands become available, where manufacturers concentrate field investment, and who performs the kidney biopsies that establish diagnosis.</p>
@@ -554,6 +560,6 @@ main.content{padding:0;margin:0;max-width:none;width:100%;min-width:0}
 
       <div class="ci-note"><b>Prescriber-to-biopsy disconnect:</b> Across the matched dataset, only <b>one nephrologist</b> (Raymond Hsu) overlaps directly as both a disclosed biopsy provider (16 procedures in 2024) and a Medicare brand prescriber (14 Filspari Part D claims, 2022 to 2024). However, <b>7 shared medical groups</b> house both biopsy performers and brand prescribers, providing an additional link at the organization level.</div>
     </section></main><script>
-document.addEventListener('click',e=>{const p=e.target.closest('[data-npis]');if(!p)return;parent.postMessage({type:'hcp-flow-select',npis:p.dataset.npis.split(','),label:p.dataset.label},location.origin)});
+document.querySelectorAll('[data-npis]').forEach(p=>{p.addEventListener('click',()=>{const data={type:'hcp-flow-select',npis:p.dataset.npis.split(','),label:p.dataset.label};try{if(typeof parent.iganSelectHcpFlow==='function'&&parent.iganSelectHcpFlow(window,data))return}catch{}parent.postMessage(data,location.origin)})});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-npis]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
 </script></body></html>
