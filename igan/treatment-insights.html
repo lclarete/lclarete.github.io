@@ -449,6 +449,76 @@ main.content{width:100%;min-width:0;max-width:none;padding:0 0 24px;container-ty
  .visibility-grid{gap:6px}
  .visibility-grid b{font-size:22px}
 }
+</style>
+<style id="igan-treatment-template-match">
+/* Shared neutral theme and typography from U.S. Epidemiology (dashboard.html). */
+:root[data-theme=dark]{
+  --bg:#000;--surface:#000;--surface2:#000;--border:#303030;--line:#303030;
+  --track:#252525;--text:#f1f4fa;--muted:#bfc7d6;--subtle:#bfc7d6;
+  --heading:#d9e7ff;--template-link:#a7c6ff;
+}
+:root[data-theme=light]{
+  --bg:#fff;--surface:#fff;--surface2:#fff;--border:#dedede;--line:#dedede;
+  --track:#ededed;--text:#172844;--muted:#44556e;--subtle:#44556e;
+  --heading:#03196b;--template-link:#174f99;
+}
+body{font:14px/1.5 system-ui,sans-serif;color:var(--text);background:var(--bg);font-variant-numeric:tabular-nums}
+main.content{font:inherit;background:var(--bg);color:var(--text)}
+.pagehead h1{font:700 clamp(28px,4vw,42px)/1.2 system-ui,sans-serif;letter-spacing:-.04em;color:var(--heading)}
+.chapter .section-heading{font:680 19px/1.25 system-ui,sans-serif;letter-spacing:-.02em;color:var(--heading);margin:0 0 9px}
+.chapter .sub-kicker{font:650 17px/1.3 system-ui,sans-serif;letter-spacing:-.015em;color:var(--heading)}
+.chapter .panel h3,.chapter .algorithm>h3,.chapter .decision-driver h3,.chapter .ep-title{font:650 14px/1.25 system-ui,sans-serif;letter-spacing:0;color:var(--heading)}
+.chapter .panel,.chapter .ep-card,.chapter .decision-driver,.chapter .algorithm,.move-details>div,.chapter .medicaid-visibility{
+  background:var(--surface);border-color:var(--border);box-shadow:none;border-radius:8px
+}
+.chapter .grid2,.chapter .grid3,.chapter .decision-evidence,.chapter .exec-pillars,.move-details{gap:8px}
+#summary .ep-card .ep-label{color:var(--template-link);font:650 12px/1.25 system-ui,sans-serif}
+#summary .ep-stat-row strong{color:var(--text);font-family:system-ui,sans-serif}
+.chapter .chart-sub,.chapter .source,.chapter .micro{color:var(--muted);font-family:system-ui,sans-serif}
+.chapter .source a,.chapter .case-link{color:var(--template-link)}
+.chapter .driver-path span,.chapter .step-visual span{background:var(--surface);border-color:var(--border);color:var(--text)}
+.dashboard-ring>div{background:var(--surface)}
+.chapter .ep-desc,#summary .analysis-text,.chapter .chapter-insight{font-family:system-ui,sans-serif}
+.chapter :is(.rx-portfolio-svg,.rx-claims-chart) text,.chapter .gauge-svg text{font-family:system-ui,sans-serif}
+.chapter .stack span{font-family:system-ui,sans-serif}
+.chapter .panel .source{border-top:1px solid var(--border);padding-top:5px;margin-top:auto}
+.chapter .panel .source.paragraph-source{border-top:0}
+.chapter .panel .source:empty{display:none}
+/* One visual journey instead of written summaries plus a second access-card strip. */
+#access .patient-decision-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;gap:8px}
+#access .patient-decision-grid .dm-list{display:grid;gap:8px;margin:7px 0}
+#access .patient-decision-grid .dm-row{grid-template-columns:minmax(105px,1.12fr) minmax(26px,1fr) 57px;gap:6px;min-height:23px}
+#access .patient-decision-grid .dm-row .dm-label{font-size:11.5px;line-height:1.2}
+#access .patient-decision-grid article:first-child>p.micro{margin-top:auto}
+.trajectory-panel .trajectory-figure{width:100%;display:grid;gap:0;min-width:0;margin:0}
+.trajectory-head,.trajectory-row{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.8fr) minmax(0,1.2fr) 28px;gap:7px;align-items:center;min-width:0}
+.trajectory-head{color:var(--muted);font-size:10px;font-weight:650;line-height:1.25;padding:0 0 5px;border-bottom:1px solid var(--border)}
+.trajectory-head span:nth-child(2){text-align:center}
+.trajectory-head span:last-child{text-align:right}
+.trajectory-row{border-bottom:1px solid var(--border);padding:6px 0;min-height:41px}
+.trajectory-row:last-child{border-bottom:0}
+.trajectory-node{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:5px;padding:5px 7px;min-width:0;font-size:11px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.trajectory-node small{font-size:9.5px;font-weight:400;line-height:1.2;display:block;margin-top:2px;color:var(--muted)}
+.trajectory-row .next-node{border-color:color-mix(in srgb,var(--template-link) 48%,var(--border));color:var(--template-link)}
+.trajectory-row.planned .next-node{border-style:dashed}
+.trajectory-arrow{color:var(--template-link);display:grid;grid-template-rows:auto 6px;justify-items:center;gap:3px;text-align:center;padding:0 1px;min-width:0}
+.trajectory-arrow span{font-size:9.5px;line-height:1.2;font-weight:600;overflow-wrap:normal}
+.trajectory-arrow i{position:relative;width:100%;height:0;border-top:1.5px solid currentColor;align-self:center}
+.trajectory-arrow i::after{content:"";position:absolute;right:0;width:5px;height:5px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);top:-4px}
+.trajectory-row.planned .trajectory-arrow i{border-top-style:dashed}
+.trajectory-case{font-size:10px;text-align:right;white-space:nowrap}
+.trajectory-legend{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;color:var(--muted);font-size:10px;border-top:1px solid var(--border);padding-top:6px;margin-top:auto}
+.trajectory-legend>span{display:inline-flex;align-items:center;gap:5px}
+.trajectory-legend i{width:17px;height:0;border-top:1.5px solid var(--template-link)}
+.trajectory-legend i.planned{border-top-style:dashed}
+@container (max-width:850px){#access .patient-decision-grid{grid-template-columns:minmax(0,1fr)}#access .patient-decision-grid .dm-row{grid-template-columns:minmax(110px,.8fr) minmax(40px,1.2fr) 62px}}
+@container (max-width:420px){
+  .trajectory-head,.trajectory-row{grid-template-columns:minmax(0,.92fr) minmax(0,.7fr) minmax(0,1.04fr) 24px;gap:4px}
+  .trajectory-node{padding:5px 4px;font-size:10px}
+  .trajectory-node small,.trajectory-arrow span{font-size:9px}
+  .trajectory-head{font-size:9px}
+  .trajectory-case{font-size:9px}
+}
 </style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="summary">
 <p class="analysis-text">Six targeted therapies now compete in US IgA nephropathy (IgAN) alongside foundational blood-pressure and kidney-protective drugs (ACEi/ARB and SGLT2 inhibitors). Stricter KDIGO 2025 targets set proteinuria below 0.5 g/day (ideally below 0.3 g/day), raising the bar for disease control while expanding both combination and switching opportunities.</p>
@@ -1138,7 +1208,7 @@ main.content{width:100%;min-width:0;max-width:none;padding:0 0 24px;container-ty
 </div>
 <div class="source"><a href="https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2025/may/05142025%20DUR%20packet_UPDATED.pdf#page=338" rel="noopener noreferrer" target="_blank">FY2024 DUR ↗</a> · <a href="https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2026/april/04082026%20DUR%20Packet.pdf#page=241" rel="noopener noreferrer" target="_blank">FY2025 DUR ↗</a></div>
 </article>
-</div><article class="panel combined-panel" style="margin-top:8px"><h3>Concurrent branded use · US linked claims</h3><p class="chart-sub">Tarpeyo, Filspari, Fabhalta and Vanrafia · selected US linked-claims cohort · Feb 2023–Dec 2025</p><div class="bench"><div><b>310</b><span>Combination initiators</span><small>Started ≥2 brands within 60 days</small></div><div><b>70%</b><span>Commercially insured</span><div class="rail"><i style="width:70%"></i></div></div><div><b>9 days</b><span>Median gap between starts</span></div><div><b>≥30 days</b><span>Overlapping supply</span></div></div><div class="source paragraph-source"><a href="https://www.asn-online.org/education/kidneyweek/2026/program-abstract.aspx?controlId=4555858" rel="noopener noreferrer" target="_blank">Novartis · ASN 2026 ↗</a></div></article><h3 class="sub-kicker">Patient-reported treatment decisions</h3><div class="grid2">
+</div><article class="panel combined-panel" style="margin-top:8px"><h3>Concurrent branded use · US linked claims</h3><p class="chart-sub">Tarpeyo, Filspari, Fabhalta and Vanrafia · selected US linked-claims cohort · Feb 2023–Dec 2025</p><div class="bench"><div><b>310</b><span>Combination initiators</span><small>Started ≥2 brands within 60 days</small></div><div><b>70%</b><span>Commercially insured</span><div class="rail"><i style="width:70%"></i></div></div><div><b>9 days</b><span>Median gap between starts</span></div><div><b>≥30 days</b><span>Overlapping supply</span></div></div><div class="source paragraph-source"><a href="https://www.asn-online.org/education/kidneyweek/2026/program-abstract.aspx?controlId=4555858" rel="noopener noreferrer" target="_blank">Novartis · ASN 2026 ↗</a></div></article><h3 class="sub-kicker">Patient-reported treatment decisions</h3><div class="grid2 patient-decision-grid">
 <article class="panel">
 <h3>Reported treatment decision moments</h3>
 <p class="chart-sub">44 public Reddit reports (2025 to 2026) · sorted by frequency</p>
@@ -1153,7 +1223,7 @@ main.content{width:100%;min-width:0;max-width:none;padding:0 0 24px;container-ty
 </div>
 <p class="micro">Qualitative sample; shares sum to 101% due to rounding. Not representative of US prevalence.</p>
 </article>
-<article class="panel"><h3>Observed regimen trajectories</h3><p class="chart-sub">Illustrative reports from the case collection</p><div class="flow-example"><div class="path">Tarpeyo <b>→</b> Voyxact + Filspari + Farxiga</div><p>New approval coincided with the end of Tarpeyo; Filspari and Farxiga continued. <a class="case-link" href="#c23">C23</a></p></div><div class="flow-example"><div class="path">Tarpeyo <b>→</b> Trutakna + Filspari</div><p>Both later drugs reported in use after Tarpeyo intolerance. <a class="case-link" href="#c33">C33</a></p></div><div class="flow-example"><div class="path">Voyxact + Filspari <b>⇢</b> Fabhalta considered</div><p>Earlier denial and bridge enrollment; first Fabhalta dose unreported. <a class="case-link" href="#c18">C18</a></p></div><div class="flow-example"><div class="path">Tarpeyo <b>→</b> Trutakna via bridge</div><p>Started with coverage still unresolved. <a class="case-link" href="#c32">C32</a></p></div><div class="source">→ Reported sequence or continuing regimen · ⇢ Proposed/considered treatment</div></article></div><div class="barrier-strip"><div><b>Coverage delay</b><span>Losartan → Filspari <a class="case-link" href="#c14">C14</a></span></div><div><b>Pending replacements</b><span>Two awaiting coverage <a class="case-link" href="#c15">C15</a></span></div><div><b>Bridge program</b><span>Trutakna started <a class="case-link" href="#c32">C32</a></span></div><div><b>Previous denial</b><span>Fabhalta considered <a class="case-link" href="#c18">C18</a></span></div></div><p class="micro">Medicaid policy examples and commercial linked-claims data cover different payer populations.</p><article class="panel medicaid-visibility"><h3>Medicaid prescriber visibility</h3><div class="visibility-grid"><div><b>84</b><span>NPIs linked to branded Medicare records</span></div><div><b>8</b><span>Earlier disclosed Medicaid drug claims</span></div><div><b>76</b><span>Enrollment evidence only</span></div></div><div class="visibility-track"><i style="width:9.5238%"></i><i style="width:90.4762%"></i></div><p class="micro">No publicly disclosed monitored-brand cell in 2018–2024; each monthly billing NPI–prescribing NPI–NDC cell requires ≥12 beneficiaries and ≥12 claim lines. <a href="https://opendata.hhs.gov/datasets/medicaid-provider-spending-ndc/" target="_blank" rel="noopener noreferrer">HHS data ↗</a></p></article></section>
+<article class="panel trajectory-panel"><h3>Observed regimen trajectories</h3><p class="chart-sub">Selected patient-reported treatment changes</p><div class="trajectory-figure" aria-label="Six reported or proposed treatment trajectories"><div class="trajectory-head"><span>Prior regimen</span><span>Decision</span><span>Next regimen</span><span>Case</span></div><div class="trajectory-row"><div class="trajectory-node origin-node">Tarpeyo<br><small>+ Filspari + Farxiga</small></div><div class="trajectory-arrow"><span>Course ended</span><i aria-hidden="true"></i></div><div class="trajectory-node next-node">Voyxact<br><small>+ Filspari + Farxiga</small></div><a class="case-link trajectory-case" href="#c23" title="View case C23">C23</a></div><div class="trajectory-row"><div class="trajectory-node origin-node">Tarpeyo</div><div class="trajectory-arrow"><span>Intolerance</span><i aria-hidden="true"></i></div><div class="trajectory-node next-node">Trutakna + Filspari</div><a class="case-link trajectory-case" href="#c33" title="View case C33">C33</a></div><div class="trajectory-row"><div class="trajectory-node origin-node">Tarpeyo</div><div class="trajectory-arrow"><span>Bridge start</span><i aria-hidden="true"></i></div><div class="trajectory-node next-node">Trutakna</div><a class="case-link trajectory-case" href="#c32" title="View case C32">C32</a></div><div class="trajectory-row"><div class="trajectory-node origin-node">Losartan<br><small>+ Farxiga</small></div><div class="trajectory-arrow"><span>Access delay</span><i aria-hidden="true"></i></div><div class="trajectory-node next-node">Filspari</div><a class="case-link trajectory-case" href="#c14" title="View case C14">C14</a></div><div class="trajectory-row planned"><div class="trajectory-node origin-node">Voyxact + Filspari</div><div class="trajectory-arrow"><span>Add-on considered</span><i aria-hidden="true"></i></div><div class="trajectory-node next-node">Fabhalta<small>First dose unreported</small></div><a class="case-link trajectory-case" href="#c18" title="View case C18">C18</a></div><div class="trajectory-row planned"><div class="trajectory-node origin-node">Prednisone + losartan<br><small>+ Farxiga</small></div><div class="trajectory-arrow"><span>Coverage pending</span><i aria-hidden="true"></i></div><div class="trajectory-node next-node">Tarpeyo + Filspari<br><small>+ continued Farxiga</small></div><a class="case-link trajectory-case" href="#c15" title="View case C15">C15</a></div></div><div class="trajectory-legend"><span><i></i>Reported sequence</span><span><i class="planned"></i>Proposed or pending</span></div></article></div><p class="micro">Medicaid policy examples and commercial linked-claims data cover different payer populations.</p><article class="panel medicaid-visibility"><h3>Medicaid prescriber visibility</h3><div class="visibility-grid"><div><b>84</b><span>NPIs linked to branded Medicare records</span></div><div><b>8</b><span>Earlier disclosed Medicaid drug claims</span></div><div><b>76</b><span>Enrollment evidence only</span></div></div><div class="visibility-track"><i style="width:9.5238%"></i><i style="width:90.4762%"></i></div><p class="micro">No publicly disclosed monitored-brand cell in 2018–2024; each monthly billing NPI–prescribing NPI–NDC cell requires ≥12 beneficiaries and ≥12 claim lines. <a href="https://opendata.hhs.gov/datasets/medicaid-provider-spending-ndc/" target="_blank" rel="noopener noreferrer">HHS data ↗</a></p></article></section>
 <section class="rwe-cases" id="cases" aria-labelledby="rwe-case-heading">
 <style>
 .rwe-cases{color-scheme:light;--canvas:#edf2ef;--paper:#fff;--ink:#17332a;--muted:#465c53;--tint:#f7f9f8;--rule:#dce5df;--phase:#e7efea;--actual:#356d59;--pending:#7b5529;--ref:#266653;--steroid:#7f4227;--steroid-bg:#f9eee7;--bp:#275b52;--bp-bg:#eaf3ef;--sglt:#3e622c;--sglt-bg:#edf4e6;--endo:#5f4883;--endo-bg:#f1edf7;--complement:#305a80;--complement-bg:#eaf2fa;--immune:#87395c;--immune-bg:#faedf3}
