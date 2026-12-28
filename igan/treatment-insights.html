@@ -531,9 +531,38 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 #patient-case-evidence .grid2{min-width:0}
 
 .market-thesis{margin:0 0 19px;padding:0;scroll-margin-top:12px}.market-thesis p{margin:0;color:var(--subtle);font:inherit;line-height:1.5}
+
+/* Direct evidence and concise insight lists */
+#summary.market-thesis{margin:0 0 22px}
+.insight-list,.prescriber-needs{padding-inline-start:18px;margin:0;color:var(--subtle);font:400 13px/1.52 system-ui,sans-serif}
+.insight-list{display:grid;gap:7px}
+.insight-list li,.prescriber-needs li{padding-inline-start:2px}
+.insight-list li::marker,.prescriber-needs li::marker{color:var(--template-link)}
+.insight-list strong,.prescriber-needs strong{color:var(--heading);font-weight:680}
+.prescriber-needs{display:grid;gap:4px;margin:0 0 8px}
+#clinical .distribution-bars{display:grid;gap:13px;margin:11px 0 9px;min-width:0}
+#clinical .distribution-row{display:grid;grid-template-columns:minmax(81px,110px) minmax(40px,1fr) 38px;align-items:center;gap:9px;min-height:18px;font:400 12px/1.25 system-ui,sans-serif;color:var(--subtle)}
+#clinical .distribution-row strong{color:var(--text);font:680 12px/1.2 system-ui,sans-serif;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+#clinical .distribution-track{height:14px;border-radius:3px;background:var(--track);overflow:hidden;min-width:0}
+#clinical .distribution-track i{display:block;width:var(--value);height:100%;background:var(--bar-color);border-radius:3px}
+#clinical .physician-bars .distribution-row{grid-template-columns:minmax(52px,70px) minmax(40px,1fr) 38px}
+#clinical .survey-prompt{font:400 12px/1.35 system-ui,sans-serif;color:var(--muted);margin:4px 0 1px}
+#clinical .physician-bars{margin-top:10px}
+@container (max-width:560px){#clinical .distribution-row{grid-template-columns:minmax(76px,90px) minmax(30px,1fr) 34px;gap:6px}#clinical .physician-bars .distribution-row{grid-template-columns:62px minmax(30px,1fr) 34px}}
 </style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
-<section id="summary" class="market-thesis"><p>The emergence of six targeted therapies raises a central competitive question in IgAN: when do brands substitute for one another, and when do they become complementary parts of the same treatment regimen?</p></section>
-<section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2><p class="chapter-insight">Nephrologists prioritize preventing kidney failure. KDIGO’s 2025 guideline calls for proteinuria below 0.5 g/day, ideally below 0.3 g/day, and preservation of kidney function. US chart audits reveal a substantial gap between current treatment use and that proteinuria goal. Physicians’ support for concurrent targeted therapy highlights a need for more effective regimens.</p><div class="source paragraph-source"><a href="https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf" rel="noopener noreferrer" target="_blank">KDIGO 2025 ↗</a> · <a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · ASN Kidney Week 2026 ↗</a></div>
+<section id="summary" class="market-thesis" aria-label="Key insights">
+<ul class="insight-list">
+<li><strong>Clinical gap.</strong> Treatment intensification represents a potential growth opportunity in an established treatment market. The chart audits show rising use of both foundational and targeted therapy alongside a high burden of residual proteinuria.</li>
+<li><strong>Portfolio complexity.</strong> Brand competition extends to positioning within multidrug regimens. Tarpeyo and Filspari have earlier-line preference, while newer therapies are generally positioned later. Linked claims already document combined branded treatment.</li>
+<li><strong>Access friction.</strong> Payer criteria can change the order and timing of treatment. Medicaid step requirements and exclusions can force competition between complementary therapies, and patient reports show that bridge access can enable a start while coverage is pending.</li>
+</ul></section>
+<section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2><ul class="prescriber-needs">
+<li><strong>Preserve kidney function.</strong> Prevent progression to kidney failure and slow the decline in eGFR.</li>
+<li><strong>Achieve sustained proteinuria control.</strong> Reach the 2025 KDIGO target below 0.5 g/day, ideally below 0.3 g/day.</li>
+<li><strong>Clarify treatment sequencing.</strong> Identify which targeted therapy to initiate and when to escalate, switch or discontinue treatment, informed by response and comparative clinical evidence.</li>
+<li><strong>Individualize combination regimens.</strong> Assess the compatibility of targeted therapies with existing medications, safety monitoring, tolerability and dosing preferences.</li>
+<li><strong>Secure treatment access and continuity.</strong> Navigate prior authorization, step therapy and coverage restrictions so patients can start and remain on the selected regimen.</li>
+</ul><div class="source paragraph-source"><a href="https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf" rel="noopener noreferrer" target="_blank">KDIGO 2025 ↗</a> · <a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · ASN Kidney Week 2026 ↗</a></div>
 <div class="grid3">
 <article class="panel">
 <h3>Expansion of treatment use</h3>
@@ -559,29 +588,13 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <article class="panel">
 <h3>Residual proteinuria</h3>
 <p class="chart-sub">Most recent UPCR · 507 US charts, Q1 2026</p>
-<div class="dashboard-ring-wrap"><div class="dashboard-ring" style="--ring:conic-gradient(var(--risk) 0 61%,var(--blue2) 61% 80%,var(--ok) 80% 92%,#64748b 92%)" role="img" aria-label="61% at least 0.5, 19% 0.3 to 0.49, 12% below 0.3, 8% not reported"><div><b>61%</b><small>≥0.5 g/g</small></div></div><div class="dashboard-ring-legend"><span><i style="background:var(--risk)"></i>≥0.5 g/g <b>61%</b></span><span><i style="background:var(--blue2)"></i>0.3–0.49 <b>19%</b></span><span><i style="background:var(--ok)"></i>&lt;0.3 g/g <b>12%</b></span><span><i style="background:#64748b"></i>Not reported <b>8%</b></span></div></div><p class="micro">Mean UPCR: 1.0 g/g</p>
+<div class="distribution-bars proteinuria-bars"><div class="distribution-row"><span>≥0.5 g/g</span><div class="distribution-track" aria-hidden="true"><i style="--value:61%;--bar-color:var(--risk)"></i></div><strong>61%</strong></div><div class="distribution-row"><span>0.3–0.49 g/g</span><div class="distribution-track" aria-hidden="true"><i style="--value:19%;--bar-color:var(--blue2)"></i></div><strong>19%</strong></div><div class="distribution-row"><span>&lt;0.3 g/g</span><div class="distribution-track" aria-hidden="true"><i style="--value:12%;--bar-color:var(--ok)"></i></div><strong>12%</strong></div><div class="distribution-row"><span>Not reported</span><div class="distribution-track" aria-hidden="true"><i style="--value:8%;--bar-color:#64748b"></i></div><strong>8%</strong></div></div><p class="micro">Mean UPCR: 1.0 g/g</p>
 <div class="source"><a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · Figure 7 ↗</a></div>
 </article>
 <article class="panel">
 <h3>Physician support for combination therapy</h3>
 <p class="chart-sub">194 US nephrologists · Q1 2026</p>
-<div class="gauge-wrap">
-<svg aria-label="87% agree, 11% neutral, 2% disagree" class="gauge-svg" role="img" viewbox="0 0 100 100">
-<circle cx="50" cy="50" fill="none" r="38" stroke="var(--track)" stroke-width="11"></circle>
-<circle cx="50" cy="50" fill="none" r="38" stroke="var(--blue2)" stroke-dasharray="207.7 238.8" stroke-dashoffset="0" stroke-linecap="butt" stroke-width="11" transform="rotate(-90 50 50)"></circle>
-<circle cx="50" cy="50" fill="none" r="38" stroke="#64758b" stroke-dasharray="26.3 238.8" stroke-dashoffset="-207.7" stroke-width="11" transform="rotate(-90 50 50)"></circle>
-<circle cx="50" cy="50" fill="none" r="38" stroke="var(--risk)" stroke-dasharray="4.8 238.8" stroke-dashoffset="-234.0" stroke-width="11" transform="rotate(-90 50 50)"></circle>
-<text fill="var(--text)" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="50" y="55">87%</text>
-</svg>
-<div class="gauge-copy">
-<span>Agree concurrent use of newer targeted therapies is needed to reach treatment goals.</span>
-<div class="line-legend" style="margin-top:4px">
-<span><i style="background:var(--blue2)"></i>Agree 87%</span>
-<span><i style="background:#64758b"></i>Neutral 11%</span>
-<span><i style="background:var(--risk)"></i>Disagree 2%</span>
-</div>
-</div>
-</div>
+<p class="survey-prompt">Concurrent use of newer targeted therapies is needed to reach treatment goals.</p><div class="distribution-bars physician-bars"><div class="distribution-row"><span>Agree</span><div class="distribution-track" aria-hidden="true"><i style="--value:87%;--bar-color:var(--blue2)"></i></div><strong>87%</strong></div><div class="distribution-row"><span>Neutral</span><div class="distribution-track" aria-hidden="true"><i style="--value:11%;--bar-color:#64758b"></i></div><strong>11%</strong></div><div class="distribution-row"><span>Disagree</span><div class="distribution-track" aria-hidden="true"><i style="--value:2%;--bar-color:var(--risk)"></i></div><strong>2%</strong></div></div>
 <div class="source"><a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · Figure 5 ↗</a></div>
 </article>
 </div>
