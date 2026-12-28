@@ -497,6 +497,83 @@ main{max-width:none;padding:18px 0 14px}
 .dash .comparison-topic[data-comparison-topic="clinical"] .clinical-other .profile-study-groups{grid-column:2/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 @media(max-width:850px){.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-other figure{grid-template-columns:1fr}.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-other .profile-study-groups{grid-column:1/-1}}
 @media(max-width:600px){.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-other .profile-study-groups{grid-template-columns:1fr}}
+</style><style>
+/* Epidemiology: consistent, neutral cards and information-weighted grids. */
+:root{--epi-card:#fff;--epi-border:#dedede;--epi-track:#ededed;--epi-blue:#5879a9}
+:root[data-theme=dark]{--epi-card:#000;--epi-border:#303030;--epi-track:#252525;--epi-blue:#8dabde}
+/* The two-row biomarker dashboard gives the denser table more room. */
+#ckd-stage-outcomes .biomarker-secondary{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#ckd-stage-outcomes .biomarker-secondary>.d-card:first-child .d-card-body{align-content:center;justify-content:stretch}
+#ckd-stage-outcomes .biomarker-secondary .d-bars{gap:10px;margin:5px 0}
+#ckd-stage-outcomes .biomarker-secondary .d-bar{grid-template-columns:minmax(48px,.70fr) minmax(24px,1.05fr) minmax(65px,max-content);gap:6px}
+#ckd-stage-outcomes .biomarker-secondary .d-card:last-child .compact-evidence-table{table-layout:fixed}
+#ckd-stage-outcomes .biomarker-secondary .compact-evidence-table th:first-child{width:44%}
+#ckd-stage-outcomes .biomarker-secondary .compact-evidence-table :is(th,td){padding:6px 10px}
+@media(max-width:660px){#ckd-stage-outcomes .biomarker-secondary{grid-template-columns:1fr}}
+/* Same card styling throughout the study-comparison section; neutral tracks, colored data only. */
+.dash .cohort-explorer .comparison-topic .comparison-chart{background:var(--epi-card);border:1px solid var(--epi-border);border-radius:8px;padding:12px;margin:0;min-width:0;box-sizing:border-box}
+.dash .cohort-explorer .comparison-topic .comparison-chart>h3,.outcome-models>h3{font:650 14px/1.3 system-ui,sans-serif;color:var(--ink);margin:0 0 9px}
+.dash .cohort-explorer .comparison-topic{margin-block:23px 25px}
+.dash .cohort-explorer .comparison-topic [data-variable-charts]{gap:9px}
+.dash .cohort-explorer .comparison-topic .comparison-chart :is(.profile-study-group,.clinical-distribution-grid>.comparison-category,.clinical-other figure>.comparison-category){background:var(--epi-card);border:1px solid var(--epi-border);border-radius:6px;min-width:0;padding:9px;margin:0}
+.dash .cohort-explorer .comparison-topic .comparison-chart .comparison-bar-track{background:var(--epi-track);height:8px;border-radius:3px}
+.dash .cohort-explorer .comparison-topic .comparison-chart .comparison-bar-track i{background:var(--epi-blue)!important}
+.dash .cohort-explorer .comparison-topic .comparison-chart .comparison-bar{grid-template-columns:minmax(0,1.12fr) minmax(28px,1fr) minmax(35px,max-content);gap:7px;min-height:21px;padding:2px 0;align-items:center}
+.dash .cohort-explorer .comparison-topic .comparison-chart .comparison-bar-study{font-size:11.5px;line-height:1.25;overflow-wrap:anywhere}
+.dash .cohort-explorer .comparison-topic .comparison-chart .comparison-bar>strong{font-size:12px;text-align:right;white-space:nowrap}
+.dash .cohort-explorer .comparison-topic .comparison-chart :is(.profile-study-group h4,.comparison-category h4){font-size:12px;font-weight:650;line-height:1.35;margin:0 0 5px}
+.dash .cohort-explorer .comparison-topic .comparison-chart .profile-study-group h4 small{font-size:10px}
+.dash .cohort-explorer .comparison-topic .comparison-chart figcaption{color:var(--muted);font-size:11px;line-height:1.35;margin:6px 0 0}
+.dash .cohort-explorer .comparison-topic .profile-track{height:19px;border-radius:3px}
+.dash .cohort-explorer .comparison-topic .profile-chart-row{min-height:22px}
+.dash .cohort-explorer .comparison-topic .profile-chart-row.profile-axis{min-height:14px}
+.dash .cohort-explorer .comparison-topic .profile-segment-label{font-size:11px}
+.dash .cohort-explorer .comparison-topic .profile-study strong,.dash .cohort-explorer .comparison-topic .comparison-bar-study strong{font-size:11.5px}
+.dash .cohort-explorer .comparison-topic .profile-study small,.dash .cohort-explorer .comparison-topic .comparison-bar-study small{font-size:10px}
+/* Demographics: age and sex compare side-by-side; ethnicity gets one third of the row. */
+.demo-age-sex,.demo-race-ethnicity,.coverage-pair,.outcome-study-grid{display:grid;gap:9px;align-items:stretch;min-width:0}
+.demo-age-sex{grid-template-columns:repeat(2,minmax(0,1fr))}
+.demo-race-ethnicity{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.dash .demo-age-sex .profile-chart-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(42px,max-content);column-gap:7px}
+.dash .demo-age-sex>article:first-child .profile-chart-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr)}
+.dash .demo-age-sex>article:first-child .profile-chart-value{display:none}
+.dash .demo-age-sex .profile-study,.dash .demo-race-ethnicity .profile-study,.dash .demo-race-ethnicity .comparison-bar-study{display:grid;gap:2px}
+.dash .demo-age-sex .profile-age-stats{gap:2px 8px;font-size:10px}
+.dash .demo-race-ethnicity .profile-chart-row{grid-template-columns:minmax(115px,1.1fr) minmax(0,2.3fr) minmax(45px,max-content);column-gap:7px}
+.dash .demo-race-ethnicity>article:last-child .comparison-bar{grid-template-columns:minmax(0,1.3fr) minmax(20px,.8fr) max-content}
+.dash .demo-race-ethnicity>article:last-child .comparison-bar{min-height:26px}
+/* Coverage: keep the stacked distribution broad, other charts compact. */
+.coverage-pair{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.dash .coverage-pair .profile-study-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.dash .coverage-pair>article:last-child .profile-study-groups{grid-template-columns:1fr}
+.dash .coverage-pair .comparison-bar{grid-template-columns:minmax(0,1fr) minmax(28px,.8fr) max-content}
+.dash .cohort-explorer .neighborhood-indicators{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0}
+.dash .cohort-explorer .neighborhood-indicators>div{background:var(--epi-card);border:1px solid var(--epi-border);padding:10px;border-radius:6px;min-width:0}
+.dash .cohort-explorer .neighborhood-indicators dt{font-size:12px;line-height:1.3}
+.dash .cohort-explorer .neighborhood-indicators dd{font:650 23px/1.25 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.dash .cohort-explorer .neighborhood-comparison>p{font-size:11px;margin:5px 0}
+/* Clinical: neutral study partitions without tinted fills. */
+.dash .cohort-explorer .comparison-topic[data-comparison-topic="clinical"] .clinical-distribution-grid>.comparison-category,
+.dash .cohort-explorer .comparison-topic[data-comparison-topic="clinical"] .clinical-other figure>.comparison-category,
+.dash .cohort-explorer .comparison-topic[data-comparison-topic="clinical"] .profile-study-group{background:var(--epi-card);border-color:var(--epi-border)}
+.dash .cohort-explorer .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-group{padding:5px 7px}
+.dash .cohort-explorer .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-group .comparison-bar{grid-template-columns:minmax(0,1.4fr) minmax(22px,1fr) max-content;min-height:16px;gap:5px;padding:0}
+/* Treatment and outcomes: use a value for a single metric, not a full-width bar. */
+.outcome-study-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
+.outcome-left,.outcome-right{display:grid;gap:9px;min-width:0;align-content:start}
+.outcome-models>h3{margin:3px 0 8px}
+.outcome-summary-stat{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:12px;padding:3px 0}
+.outcome-summary-stat>div:first-child>strong{font-size:25px;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.outcome-summary-stat b{display:block;font-size:12px;line-height:1.3;margin-bottom:3px}
+.outcome-summary-stat small{display:block;color:var(--muted);font-size:10px}
+.outcome-summary-stat small strong{font-size:11px;font-weight:650;color:var(--ink);margin-right:4px}
+.dash .cohort-explorer .hazard-study>h3 small{display:inline;font-size:10px;font-weight:400;color:var(--muted);margin-left:6px}
+.dash .cohort-explorer .hazard-study .comparison-bar{grid-template-columns:minmax(0,1.55fr) minmax(30px,1fr) max-content}
+.model-note{font-size:11px;margin:6px 0 0}
+.dash .cohort-explorer .care-use-table thead th{background:var(--epi-card);border-bottom:1px solid var(--epi-border)}
+.dash .cohort-explorer .care-use-table :is(th,td){border-bottom:1px solid var(--epi-border)}
+@media(max-width:1030px){.demo-age-sex,.coverage-pair,.outcome-study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-race-ethnicity{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.dash .coverage-pair .profile-study-groups{grid-template-columns:1fr}.dash .demo-race-ethnicity .profile-chart-row{grid-template-columns:minmax(95px,1fr) minmax(0,1.4fr) max-content}}
+@media(max-width:760px){.demo-age-sex,.demo-race-ethnicity,.coverage-pair,.outcome-study-grid{grid-template-columns:1fr}.dash .cohort-explorer .neighborhood-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}.dash .demo-age-sex .profile-chart-row{grid-template-columns:minmax(90px,1fr) minmax(0,1.3fr) max-content}.dash .demo-race-ethnicity .profile-chart-row{grid-template-columns:minmax(90px,1fr) minmax(0,1.3fr) max-content}}
 </style></head>
 <body><main><h1>IgAN U.S. Epidemiology</h1>
 <div class="d-dashboard"><div class="d-kpis report-metrics"><div class="d-kpi"><span class="d-kpi-label">Diagnosed people</span><strong>~160K</strong><small><a href="https://www.vrtxmedical.com/us/disease-areas/nephrology/igan/epidemiology">Vertex estimate</a></small></div><div class="d-kpi"><span class="d-kpi-label">U.S. incidence estimates per 100,000/year</span><strong>1.4–2.2</strong><small><a href="https://doi.org/10.1159/000541869">1.4 · Sim et al. (2025), 2020 Census-standardized</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/39559835/">2.1–2.2 · DeCongelio et al., 2021 estimates</a></small></div><div class="d-kpi"><span class="d-kpi-label">Kidney failure or death at 20 years</span><strong>72%</strong><small><a href="https://research-information.bris.ac.uk/files/366575300/Long_Term_Outcomes_in_IgA_Nephropathy.125.pdf">UK RaDaR · selected adults</a></small></div><div class="d-kpi"><span class="d-kpi-label">Shorter life expectancy</span><strong>10.1 years</strong><small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5762959/">Historical southeastern U.S. cohort</a></small></div></div><section class="d-group population-dashboard"><h2>Population profile</h2><div class="d-grid"><article class="d-card d-span-4"><header><h3><span class="d-title-link">Age distribution</span></h3><small>Optum EHR · 2007–21 · n=9,984</small></header><div class="d-card-body"><div class="d-bars"><span class="d-bar"  title="Under 18 · 8.0%"><span>Under 18</span><i><b style="width:16.065705128205128%;background:var(--d-purple)"></b></i><strong>8.0%</strong></span><span class="d-bar"  title="18–45 · 41.1%"><span>18–45</span><i><b style="width:82.25160256410257%;background:var(--d-purple)"></b></i><strong>41.1%</strong></span><span class="d-bar"  title="46–65 · 38.5%"><span>46–65</span><i><b style="width:77.08333333333334%;background:var(--d-purple)"></b></i><strong>38.5%</strong></span><span class="d-bar"  title="Over 65 · 12.3%"><span>Over 65</span><i><b style="width:24.519230769230766%;background:var(--d-purple)"></b></i><strong>12.3%</strong></span><span class="d-bar"  title="Unknown · 0.0%"><span>Unknown</span><i><b style="width:0.08012820512820512%;background:var(--d-purple)"></b></i><strong>0.0%</strong></span></div></div><footer><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10457441/">Lerma et al. · Optum Market Clarity EHR</a></footer></article>
@@ -1662,21 +1739,19 @@ main{max-width:none;padding:18px 0 14px}
       const graphs=[];
       const plot = comparisonBarGraph;
       if(key==='demographic'){
-        graphs.push(ageDistributionSection(comparisonCohorts));
-        graphs.push(ageSummarySection(comparisonCohorts));
-        graphs.push(sexDistributionByStudy(comparisonCohorts));
-        graphs.push(raceDistributionChart(comparisonCohorts));
-        graphs.push(hispanicShareChart(comparisonCohorts));
+        return `${ageDistributionSection(comparisonCohorts)}
+          <div class="demo-age-sex">${ageSummarySection(comparisonCohorts)}${sexDistributionByStudy(comparisonCohorts)}</div>
+          <div class="demo-race-ethnicity">${raceDistributionChart(comparisonCohorts)}${hispanicShareChart(comparisonCohorts)}</div>`;
       }
       if(key==='coverage'){
         graphs.push(insuranceDistributionChart(comparisonCohorts));
         const singlePayerRows = comparisonCohorts.filter(c => c.singlePayer).map(c => ({
           study:c.name, studyIndex:getStudyIndex(c), category:c.singlePayer[0], value:c.singlePayer[1], detail:'n='+fmt(c.n)
         }));
-        graphs.push(plot('Insurance shares reported individually',singlePayerRows,''));
         const transplant = comparisonCohorts.find(c => c.education);
-        if (transplant) graphs.push(plot('Education at first transplant',percentageRows(transplant,transplant.education)));
-        graphs.push(neighborhoodComparison(comparisonCohorts));
+        return `${graphs.join('')}
+          <div class="coverage-pair">${plot('Insurance shares reported individually',singlePayerRows,'')}${transplant ? plot('Education at first transplant',percentageRows(transplant,transplant.education)):''}</div>
+          ${neighborhoodComparison(comparisonCohorts)}`;
       }
       if(key==='clinical'){
         const conditions=new Map();
@@ -1726,8 +1801,29 @@ main{max-width:none;padding:18px 0 14px}
           if(chart.rates) outcome.push(...chart.rates.map(([label,value,count])=>({study:c.name,studyIndex:getStudyIndex(c),category:chart.title+' · '+label,value,detail:count===undefined?'published rate':fmt(count)+' events',citation:citationFor(c)})));
           if(chart.values) hazard.push(...chart.values.map(([label,value,ci])=>({study:c.name,studyIndex:getStudyIndex(c),category:chart.title+' · '+label,value,detail:ci,citation:citationFor(c)})));
         }
-        graphs.push(plot('Kidney outcome rates',outcome,'Definitions and follow-up differ.',100,value=>Number(value).toFixed(1)+'%'));
-        graphs.push(plot('Adjusted hazard ratios',hazard,'Models and reference groups differ.',Math.max(1,...hazard.map(row=>row.value)),value=>'HR '+Number(value).toFixed(2)));
+        const maxHR=Math.max(1,...hazard.map(row=>row.value));
+        const outcomeCards=outcome.map(row=>{
+          const cohort=comparisonCohorts[row.studyIndex];
+          return `<div class="outcome-summary-stat" title="${escape(row.detail)}"><div><strong>${escape(Number(row.value).toFixed(1)+'%')}</strong></div><div><b>${escape(row.category)}</b><small>${cohort?studyMeta(cohort):escape(row.study)}</small></div></div>`;
+        });
+        const hazardPanel=(rows)=> {
+          if(!rows.length)return '';
+          const groups=new Map();
+          for(const row of rows){const key=row.study;groups.set(key,[...(groups.get(key)??[]),row]);}
+          return [...groups.entries()].map(([study,items])=>{
+            const cohort=comparisonCohorts[items[0].studyIndex];
+            const prefixes=new Map();
+            for(const row of items){const split=row.category.split(' · ');const prefix=split.length>1?split.shift():'Adjusted hazard ratios';const label=split.join(' · ')||row.category;prefixes.set(prefix,[...(prefixes.get(prefix)??[]),{...row,label}]);}
+            return `<article class="panel comparison-chart hazard-study"><h3>${cohort?studyMeta(cohort):escape(study)}</h3>${[...prefixes.entries()].map(([prefix,items])=>`<section class="comparison-category"><h4>${escape(prefix)}</h4>${items.map(row=>scalarBar(escape(row.label),row.value,maxHR,'HR '+Number(row.value).toFixed(2),row.category+' · '+row.detail)).join('')}</section>`).join('')}</article>`;
+          }).join('');
+        };
+        // Arrange the small outcome KPI above the shorter hazard panel, leaving
+        // the more detailed model adequate width.
+        const studies=[...new Set(hazard.map(row=>row.study))].sort((a,b)=>hazard.filter(r=>r.study===a).length-hazard.filter(r=>r.study===b).length);
+        const smaller=studies[0];
+        const compactOutcome=chartFrame('Kidney outcome rates',`<div class="outcome-summary">${outcomeCards.join('')}</div>`,'Definitions and follow-up differ.');
+        const details=`<div class="outcome-study-grid"><div class="outcome-left">${compactOutcome}${hazardPanel(hazard.filter(row=>row.study===smaller))}</div><div class="outcome-right">${hazardPanel(hazard.filter(row=>row.study!==smaller))}</div></div>`;
+        return `${graphs.join('')}<section class="outcome-models"><h3>Kidney outcomes and adjusted hazard ratios</h3>${details}<p class="muted model-note">Models and reference groups differ.</p></section>`;
       }
       return graphs.join('')||'<p class="not-reported">No published variable in this topic is available in the included cohorts.</p>';
     };
