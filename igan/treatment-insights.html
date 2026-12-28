@@ -556,6 +556,54 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 #clinical .restored-share-chart .ep-bar span{min-width:0;display:block}
 #clinical .restored-share-chart .ep-legend{font:400 12px/1.35 system-ui,sans-serif;color:var(--subtle);column-gap:12px;row-gap:6px}
 #clinical .restored-share-chart .ep-legend i{width:8px;height:8px}
+
+/* Treatment chart readability: chart labels carry results; legends carry names only. */
+#clinical .proteinuria-visual{display:grid;gap:10px;margin:10px 0 6px;min-width:0}
+#clinical .proteinuria-stack{display:flex;width:100%;height:44px;border-radius:5px;overflow:hidden}
+#clinical .proteinuria-stack span{display:grid;place-items:center;flex:var(--share) 1 0;min-width:0;background:var(--segment);color:#fff;font:700 clamp(9px,1.05cqw,13px)/1 system-ui,sans-serif}
+#clinical .proteinuria-stack span+span{border-left:1px solid var(--bg)}
+#clinical .proteinuria-visual .ep-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;font:400 11px/1.25 system-ui,sans-serif}
+#clinical .proteinuria-visual .ep-legend span{white-space:nowrap}
+#clinical .gauge-svg{width:clamp(126px,15cqw,170px);height:auto;overflow:visible}
+#clinical .gauge-wrap{flex:1;gap:12px}
+#clinical .gauge-copy .line-legend{margin-top:5px;gap:5px}
+#decisions .rx-supporting-grid .rx-claims-chart{width:100%;height:auto;min-width:0;max-width:none;display:block}
+#decisions .rx-supporting-grid .rx-claims-foot{margin-top:auto}
+#decisions .algorithm{padding:0;margin:0 0 16px;border:0;border-radius:0;background:transparent}
+.algorithm-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.algorithm-heading .section-heading{margin:0 0 9px}
+.print-algorithm{font-size:11px;padding:5px 9px;white-space:nowrap;color:var(--template-link);background:transparent}
+#decisions .rx-pillars .section-divider{margin:14px 0 8px}
+@container (max-width:375px){#clinical .proteinuria-visual .ep-legend{grid-template-columns:1fr 1fr;gap:5px}#clinical .proteinuria-visual .ep-legend span{white-space:normal}#clinical .gauge-svg{width:116px}}
+@media print{
+ @page{size:letter portrait;margin:8mm}
+ :root{color-scheme:light}
+ #decisions{break-inside:auto}
+ #decisions #treatment-algorithm{break-before:page;break-after:page;break-inside:avoid;page-break-inside:avoid;margin:0!important;padding:0!important;border:0!important}
+ #treatment-algorithm .print-algorithm{display:none!important}
+ #treatment-algorithm .section-heading{font-size:17pt!important;margin:0 0 4pt!important}
+ #treatment-algorithm .chapter-insight{font-size:8.5pt!important;line-height:1.25!important;margin:0 0 4pt!important}
+ #treatment-algorithm .chart-sub{font-size:8pt!important;margin:0 0 5pt!important}
+ #treatment-algorithm .rx-pillars{margin:0!important;overflow:visible!important;container-type:normal}
+ #treatment-algorithm .rx-pillars .page-sheet{min-width:0!important;max-width:none!important;padding:0!important;box-shadow:none!important}
+ #treatment-algorithm .rx-pillars .pillars-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #treatment-algorithm .rx-pillars .pillar{padding:4pt;gap:2px}
+ #treatment-algorithm .rx-pillars .pillar-title,#treatment-algorithm .rx-pillars .pillar-kicker{font-size:8pt}
+ #treatment-algorithm .rx-pillars .pillar-sub,#treatment-algorithm .rx-pillars .pillar-body{font-size:6.8pt;line-height:1.2}
+ #treatment-algorithm .rx-pillars .section-divider{margin:5pt 0 2pt!important}
+ #treatment-algorithm .rx-pillars .section-divider span{font-size:7pt}
+ #treatment-algorithm .rx-pillars .svg-wrap{overflow:visible!important}
+ #treatment-algorithm .rx-pillars .svg-wrap svg{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:148mm!important}
+ #treatment-algorithm .rx-pillars .reeval-bar{margin:3pt 0 0;padding:4pt 6pt}
+ #treatment-algorithm .rx-pillars .reeval-title{font-size:7pt;margin:0 0 3pt}
+ #treatment-algorithm .rx-pillars .reeval-grid{grid-template-columns:1fr 1fr!important;gap:5pt}
+ #treatment-algorithm .rx-pillars .reeval-item{font-size:7pt;line-height:1.2;padding:0!important;border-bottom:0!important}
+ #treatment-algorithm .rx-pillars .exclusion-bar{font-size:7pt;line-height:1.2;margin:3pt 0 0;padding:4pt 6pt}
+ #treatment-algorithm .source{font-size:6.5pt;line-height:1.25;padding-top:3pt}
+ #treatment-algorithm,#treatment-algorithm *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html.algorithm-only-print main.content> :not(#decisions),html.algorithm-only-print #decisions> :not(#treatment-algorithm){display:none!important}
+ html.algorithm-only-print #decisions #treatment-algorithm{break-before:auto;break-after:auto}
+}
 </style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section id="summary" class="market-thesis" aria-label="Key insights">
 <ul class="insight-list">
@@ -595,29 +643,35 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <article class="panel">
 <h3>Residual proteinuria</h3>
 <p class="chart-sub">Most recent UPCR · 507 US charts, Q1 2026</p>
-<div class="restored-share-chart"><div aria-label="61% at or above 0.5 g/g, 31% below 0.5 g/g, 8% not reported" class="ep-bar" role="img">
-<span style="width:61%;background:var(--risk)"></span>
-<span style="width:19%;background:var(--blue2)"></span>
-<span style="width:12%;background:var(--ok)"></span>
-<span style="width:8%;background:#64748b"></span>
-</div>
-<div class="ep-legend">
-<span><i style="background:var(--risk)"></i>≥0.5 g/g (61%)</span>
-<span><i style="background:var(--blue2)"></i>0.3–0.49 g/g (19%)</span>
-<span><i style="background:var(--ok)"></i>&lt;0.3 g/g (12%)</span>
-<span><i style="background:#64748b"></i>Not reported (8%)</span>
-</div></div><p class="micro">Mean UPCR: 1.0 g/g</p>
+<div class="proteinuria-visual" role="img" aria-label="61% at or above 0.5 g/g, 19% from 0.3 to 0.49, 12% below 0.3, 8% not reported">
+<div class="proteinuria-stack"><span style="--share:61;--segment:var(--risk)">61%</span><span style="--share:19;--segment:var(--blue2)">19%</span><span style="--share:12;--segment:var(--ok)">12%</span><span style="--share:8;--segment:#64748b">8%</span></div>
+<div class="ep-legend"><span><i style="background:var(--risk)"></i>≥0.5 g/g</span><span><i style="background:var(--blue2)"></i>0.3–0.49 g/g</span><span><i style="background:var(--ok)"></i>&lt;0.3 g/g</span><span><i style="background:#64748b"></i>Not reported</span></div></div><p class="micro">Mean UPCR: 1.0 g/g</p>
 <div class="source"><a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · Figure 7 ↗</a></div>
 </article>
 <article class="panel">
 <h3>Physician support for combination therapy</h3>
 <p class="chart-sub">194 US nephrologists · Q1 2026</p>
-<p class="survey-prompt">Concurrent use of newer targeted therapies is needed to reach treatment goals.</p><div class="restored-share-chart"><div aria-label="87% agree, 11% neutral, 2% disagree" class="ep-bar" role="img"><span style="width:87%;background:var(--blue2)"></span><span style="width:11%;background:#64758b"></span><span style="width:2%;background:var(--risk)"></span></div>
-<div class="ep-legend"><span><i style="background:var(--blue2)"></i>Agree (87%)</span><span><i style="background:#64758b"></i>Neutral (11%)</span><span><i style="background:var(--risk)"></i>Disagree (2%)</span></div></div>
+<div class="gauge-wrap">
+<svg aria-label="87% agree, 11% neutral, 2% disagree" class="gauge-svg" role="img" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="38" stroke="var(--track)" stroke-width="11"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="var(--blue2)" stroke-dasharray="207.7 238.8" stroke-dashoffset="0" stroke-linecap="butt" stroke-width="11" transform="rotate(-90 50 50)"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="#64758b" stroke-dasharray="26.3 238.8" stroke-dashoffset="-207.7" stroke-width="11" transform="rotate(-90 50 50)"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="var(--risk)" stroke-dasharray="4.8 238.8" stroke-dashoffset="-234.0" stroke-width="11" transform="rotate(-90 50 50)"></circle>
+<text fill="var(--text)" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="50" y="55">87%</text>
+<text fill="var(--text)" font-size="8.5" font-weight="650" x="22" y="14" text-anchor="middle">11%</text><text fill="var(--text)" font-size="8.5" font-weight="650" x="49" y="8" text-anchor="middle">2%</text></svg>
+<div class="gauge-copy">
+<span>Agree concurrent use of newer targeted therapies is needed to reach treatment goals.</span>
+<div class="line-legend" style="margin-top:4px">
+<span><i style="background:var(--blue2)"></i>Agree</span>
+<span><i style="background:#64758b"></i>Neutral</span>
+<span><i style="background:var(--risk)"></i>Disagree</span>
+</div>
+</div>
+</div>
 <div class="source"><a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · Figure 5 ↗</a></div>
 </article>
 </div>
-</section><section class="chapter" id="decisions"><h2 class="section-heading">Therapeutic Decisions</h2><p class="chapter-insight">The prescriber’s challenge is to determine which targeted therapy to use, when to initiate it and whether it can be combined with the existing regimen. The different mechanisms of kidney injury make regimen fit, response, tolerability and treatment duration important factors in selection.</p><div class="algorithm" id="treatment-algorithm"><h3>Treatment Algorithm</h3><p class="chart-sub">Mechanism-based treatment framework · KDIGO 2025 and current US prescribing information</p><section aria-label="Four Pillars and Two-Bucket Model" class="rx-pillars">
+</section><section class="chapter" id="decisions"><div class="algorithm" id="treatment-algorithm"><div class="algorithm-heading"><h2 class="section-heading">Treatment Algorithm</h2><button class="print-algorithm" type="button" onclick="printTreatmentAlgorithm()">Print algorithm</button></div><p class="chapter-insight">The prescriber’s challenge is to determine which targeted therapy to use, when to initiate it and whether it can be combined with the existing regimen. The different mechanisms of kidney injury make regimen fit, response, tolerability and treatment duration important factors in selection.</p><p class="chart-sub">Mechanism-based treatment framework · KDIGO 2025 and current US prescribing information</p><section aria-label="Four Pillars and Two-Bucket Model" class="rx-pillars">
 <style>
 
     .rx-pillars .page-sheet {
@@ -1711,6 +1765,41 @@ for (const link of document.querySelectorAll('a[href]')) {
       link.target = '_blank'; link.rel = 'noopener noreferrer';
     }
   } catch {}
+}
+</script>
+<script>
+(()=> {
+ const charts=[...document.querySelectorAll('.rx-supporting-grid .rx-claims-chart')];
+ if(charts.length!==2)return;
+ const mk=(s)=>s;
+ function draw(svg,i){
+  const w=Math.max(270,Math.round(svg.getBoundingClientRect().width||420)), h=w>500?220:190;
+  if(svg.dataset.drawWidth===String(w))return;
+  svg.dataset.drawWidth=String(w);
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  const baseline=h-27, top=25;
+  if(i===0){
+    const vals=[14,189,2028], years=[2022,2023,2024], slots=(w-28)/3, bar=Math.min(slots*.58,130);
+    svg.innerHTML='<line class="chart-gridline" x1="9" x2="'+(w-9)+'" y1="'+baseline+'" y2="'+baseline+'"/>'+vals.map((v,j)=>{
+      const x=14+slots*(j+.5),bh=(baseline-top)*v/2200,y=baseline-bh;
+      return '<rect class="chart-bar" x="'+(x-bar/2)+'" y="'+y+'" width="'+bar+'" height="'+bh+'" rx="2"><title>'+years[j]+': '+v.toLocaleString('en-US')+' disclosed claims</title></rect><text class="value" x="'+x+'" y="'+Math.min(y-8,baseline-12)+'" text-anchor="middle">'+v.toLocaleString('en-US')+'</text><text class="axis" x="'+x+'" y="'+(baseline+17)+'" text-anchor="middle">'+years[j]+'</text>';
+    }).join('');
+  } else {
+    const ace=[101,104,103,103,109,110,112],sglt=[6,11,17,45,83,98,105], left=25,right=w-25, px=j=>left+(right-left)*j/6, py=v=>baseline-(baseline-top)*v/120;
+    svg.innerHTML=[0,60,120].map(v=>'<line class="chart-gridline" x1="'+left+'" x2="'+right+'" y1="'+py(v)+'" y2="'+py(v)+'"/><text class="axis" x="'+(left-5)+'" y="'+(py(v)+3)+'" text-anchor="end">'+v+'</text>').join('')+
+     [ace,sglt].map((a,k)=>'<polyline class="'+(k?'sglt':'ace')+'-line" stroke-width="2.5" points="'+a.map((v,j)=>px(j)+','+py(v)).join(' ')+'"/>'+a.map((v,j)=>'<circle class="'+(k?'sglt':'ace')+'-dot" cx="'+px(j)+'" cy="'+py(v)+'" r="3.2"><title>'+ (2018+j)+': '+v+' NPIs</title></circle><text class="'+(j===6?'value':'axis')+'" x="'+px(j)+'" y="'+(py(v)+(k&&j>=4?16:-10))+'" text-anchor="middle">'+v+'</text>').join('')).join('')+
+     ace.map((v,j)=>'<text class="axis" x="'+px(j)+'" y="'+(baseline+17)+'" text-anchor="middle">'+(2018+j)+'</text>').join('');
+  }
+ }
+ const refresh=()=>charts.forEach(draw);
+ refresh();
+ if(window.ResizeObserver){const ro=new ResizeObserver(refresh);charts.forEach(s=>ro.observe(s.parentElement));}
+})();
+function printTreatmentAlgorithm(){
+ if(window.parent!==window&&typeof window.parent.printIganTreatmentAlgorithm==='function'){window.parent.printIganTreatmentAlgorithm();return;}
+ const root=document.documentElement, prev=root.dataset.theme;
+ root.classList.add('algorithm-only-print');root.dataset.theme='light';
+ try{window.print()}finally{root.classList.remove('algorithm-only-print');root.dataset.theme=prev}
 }
 </script>
 </body></html>

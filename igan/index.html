@@ -1683,7 +1683,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/therapeutic-decisions","Therapeutic Decisions"],["insights/real-world-access","Real-World Access"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/real-world-access","Real-World Access"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const root = document.getElementById('nav');
@@ -1971,13 +1971,13 @@ let approvedTreatmentResizeObserver, approvedTreatmentThemeObserver, approvedTre
 const approvedTreatmentRoutes = {
   'insights/treatment':['insights/treatment','summary','Treatment Insights'],
   'insights/prescriber-needs':['insights/prescriber-needs','clinical','Prescriber Needs'],
-  'insights/therapeutic-decisions':['insights/therapeutic-decisions','decisions','Therapeutic Decisions'],
+  'insights/therapeutic-decisions':['insights/therapeutic-decisions','decisions','Treatment Algorithm'],
   'insights/real-world-access':['insights/real-world-access','access','Real-World Access'],
   'insights/patient-cases':['insights/patient-cases','patient-case-evidence','Patient Cases'],
-  'insights/prescribing':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
-  'insights/algorithm-treatment':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
-  'insights/treatment-algorithm':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
-  'insights/rwe-treatment':['insights/therapeutic-decisions','decisions','Therapeutic Decisions'],
+  'insights/prescribing':['insights/therapeutic-decisions','treatment-algorithm','Treatment Algorithm'],
+  'insights/algorithm-treatment':['insights/therapeutic-decisions','treatment-algorithm','Treatment Algorithm'],
+  'insights/treatment-algorithm':['insights/therapeutic-decisions','treatment-algorithm','Treatment Algorithm'],
+  'insights/rwe-treatment':['insights/therapeutic-decisions','decisions','Treatment Algorithm'],
   'insights/rwe-cases':['insights/patient-cases','patient-case-evidence','Patient Cases'],
   'insights/rwe-add-ons':['insights/patient-cases','rwe-add-on-heading','Patient Cases'],
   'insights/rwe-changes':['insights/patient-cases','rwe-changes-heading','Patient Cases']
@@ -1985,6 +1985,37 @@ const approvedTreatmentRoutes = {
 function approvedTreatmentRoute(id) {
   return Object.hasOwn(approvedTreatmentRoutes,id) ? approvedTreatmentRoutes[id] : prescribingPhase(id) ? approvedTreatmentRoutes['insights/prescribing'] : null;
 }
+let printTreatmentOnly=false;
+function prepareTreatmentPrint(){
+ const frame=document.getElementById('approved-treatment-frame'),doc=frame?.contentDocument,main=doc?.querySelector('main.content');
+ if(!main)return;
+ const only=printTreatmentOnly||['decisions','treatment-algorithm'].includes(approvedTreatmentPosition?.[1]);
+ document.getElementById('igan-print')?.remove();
+ const host=document.createElement('section');host.id='igan-print';host.dataset.theme='light';
+ const shadow=host.attachShadow({mode:'open'});
+ const style=document.createElement('style');
+ style.textContent=[...doc.head.querySelectorAll('style')].map(n=>n.textContent.replaceAll(':root',':host')).join('\n')+`
+ :host{color-scheme:light;background:#fff;color:var(--text);font:14px/1.5 system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @media print{
+ main.content{padding:0!important;margin:0!important;max-width:none!important;container-type:normal}
+ #decisions{break-inside:auto!important}
+ ${only?'#decisions #treatment-algorithm{break-before:auto!important;break-after:auto!important}':''}
+ #treatment-algorithm{overflow:visible!important}
+ .print-algorithm{display:none!important}
+ }
+ `;
+ shadow.append(style);
+ if(only){
+  const printMain=document.createElement('main');printMain.className='content';
+  const section=document.createElement('section');section.id='decisions';section.className='chapter';
+  section.append(document.importNode(doc.getElementById('treatment-algorithm'),true));printMain.append(section);shadow.append(printMain);
+ } else shadow.append(document.importNode(main,true));
+ const pageStyle=document.createElement('style');pageStyle.id='igan-treatment-print-page';pageStyle.textContent='@media print{@page{size:letter portrait;margin:8mm}body:has(> #igan-print){margin:0!important;padding:0!important}#igan-print{width:100%!important}}';
+ document.getElementById('igan-treatment-print-page')?.remove();document.head.append(pageStyle);document.body.append(host);
+}
+window.addEventListener('beforeprint',prepareTreatmentPrint);
+window.addEventListener('afterprint',()=>{if(document.getElementById('igan-treatment-print-page')){document.getElementById('igan-treatment-print-page')?.remove();document.getElementById('igan-print')?.remove();}printTreatmentOnly=false;});
+window.printIganTreatmentAlgorithm=function(){printTreatmentOnly=true;window.print();};
 function mountApprovedTreatment(route) {
   const root = document.getElementById('content');
   approvedTreatmentPosition = route;
@@ -2036,7 +2067,7 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261228-stacked';
+  frame.src = '/igan/treatment-insights.html?v=20261228-visual-print';
 }
 
 const approvedHcpRoutes={
