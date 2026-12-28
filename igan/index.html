@@ -1993,24 +1993,37 @@ function prepareTreatmentPrint(){
  document.getElementById('igan-print')?.remove();
  const host=document.createElement('section');host.id='igan-print';host.dataset.theme='light';
  const shadow=host.attachShadow({mode:'open'});
+ // The actual light-themed scope must be INSIDE the shadow tree; theme selectors cannot target the outer document.
+ const theme=document.createElement('div');theme.className='treatment-print-theme';theme.dataset.theme='light';
+ const adaptCss=css=>css.replaceAll(':root','.treatment-print-theme');
  const style=document.createElement('style');
- style.textContent=[...doc.head.querySelectorAll('style')].map(n=>n.textContent.replaceAll(':root',':host')).join('\n')+`
- :host{color-scheme:light;background:#fff;color:var(--text);font:14px/1.5 system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ style.textContent=[...doc.head.querySelectorAll('style')].map(n=>adaptCss(n.textContent)).join('\n');
+ shadow.append(style);
+ if(only){
+  const printMain=document.createElement('main');printMain.className='content';
+  const section=document.createElement('section');section.id='decisions';section.className='chapter';
+  section.append(document.importNode(doc.getElementById('treatment-algorithm'),true));printMain.append(section);theme.append(printMain);
+ }else theme.append(document.importNode(main,true));
+ // Styles embedded in the report need the same root mapping as the head styles.
+ theme.querySelectorAll('style').forEach(n=>{n.textContent=adaptCss(n.textContent)});
+ // Print vector charts at their paper widths rather than scaling down the current screen chart.
+ frame.contentWindow?.renderTreatmentPrintCharts?.(theme);
+ shadow.append(theme);
+ const override=document.createElement('style');
+ override.textContent=`
+ :host{color-scheme:light!important;background:white!important;display:block}
+ .treatment-print-theme[data-theme=light]{color-scheme:light!important;background:#fff!important;color:var(--text)!important;font:10pt/1.38 system-ui,-apple-system,"Segoe UI",sans-serif}
  @media print{
- main.content{padding:0!important;margin:0!important;max-width:none!important;container-type:normal}
+ .treatment-print-theme{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
+ main.content{padding:0!important;margin:0!important;max-width:none!important;container-type:normal!important}
  #decisions{break-inside:auto!important}
  ${only?'#decisions #treatment-algorithm{break-before:auto!important;break-after:auto!important}':''}
  #treatment-algorithm{overflow:visible!important}
  .print-algorithm{display:none!important}
  }
  `;
- shadow.append(style);
- if(only){
-  const printMain=document.createElement('main');printMain.className='content';
-  const section=document.createElement('section');section.id='decisions';section.className='chapter';
-  section.append(document.importNode(doc.getElementById('treatment-algorithm'),true));printMain.append(section);shadow.append(printMain);
- } else shadow.append(document.importNode(main,true));
- const pageStyle=document.createElement('style');pageStyle.id='igan-treatment-print-page';pageStyle.textContent='@media print{@page{size:letter portrait;margin:8mm}body:has(> #igan-print){margin:0!important;padding:0!important}#igan-print{width:100%!important}}';
+ shadow.append(override);
+ const pageStyle=document.createElement('style');pageStyle.id='igan-treatment-print-page';pageStyle.textContent='@media print{@page{size:letter portrait;margin:8mm}html:has(body > #igan-print),body:has(> #igan-print){color-scheme:light!important;background:white!important;margin:0!important;padding:0!important}#igan-print{display:block!important;width:100%!important;background:white!important}}';
  document.getElementById('igan-treatment-print-page')?.remove();document.head.append(pageStyle);document.body.append(host);
 }
 window.addEventListener('beforeprint',prepareTreatmentPrint);
@@ -2067,7 +2080,7 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261228-visual-print';
+  frame.src = '/igan/treatment-insights.html?v=20261228-print-layout-v2';
 }
 
 const approvedHcpRoutes={
