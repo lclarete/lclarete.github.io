@@ -1683,7 +1683,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/pain","Side Effects"],["organizations","Organizations"]]],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const root = document.getElementById('nav');
@@ -1971,6 +1971,7 @@ let approvedTreatmentResizeObserver, approvedTreatmentThemeObserver, approvedTre
 const approvedTreatmentRoutes = {
   'insights/treatment':['insights/treatment','summary','Treatment Insights'],
   'insights/prescriber-needs':['insights/prescriber-needs','clinical','Prescriber Needs'],
+  'insights/treatment-positioning':['insights/treatment-positioning','treatment-positioning','Treatment Positioning'],
   'insights/therapeutic-decisions':['insights/therapeutic-decisions','decisions','Treatment Algorithm'],
   'insights/observed-prescribing-behavior':['insights/observed-prescribing-behavior','observed-medicare-prescribing','Observed Prescribing Behavior'],
   'insights/real-world-access':['insights/real-world-access','access','Real-World Access'],
@@ -2081,7 +2082,7 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261228-mobile-scope-v5';
+  frame.src = '/igan/treatment-insights.html?v=20261228-evidence-v6';
 }
 
 const approvedHcpRoutes={
