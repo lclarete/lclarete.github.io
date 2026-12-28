@@ -1771,7 +1771,6 @@ for (const link of document.querySelectorAll('a[href]')) {
 (()=> {
  const charts=[...document.querySelectorAll('.rx-supporting-grid .rx-claims-chart')];
  if(charts.length!==2)return;
- const mk=(s)=>s;
  function draw(svg,i){
   const w=Math.max(270,Math.round(svg.getBoundingClientRect().width||420)), h=w>500?220:190;
   if(svg.dataset.drawWidth===String(w))return;
@@ -1795,11 +1794,13 @@ for (const link of document.querySelectorAll('a[href]')) {
  refresh();
  if(window.ResizeObserver){const ro=new ResizeObserver(refresh);charts.forEach(s=>ro.observe(s.parentElement));}
 })();
+let treatmentPrintTheme;
+window.addEventListener('beforeprint',()=>{treatmentPrintTheme=document.documentElement.dataset.theme;document.documentElement.dataset.theme='light'});
+window.addEventListener('afterprint',()=>{if(treatmentPrintTheme)document.documentElement.dataset.theme=treatmentPrintTheme;document.documentElement.classList.remove('algorithm-only-print')});
 function printTreatmentAlgorithm(){
  if(window.parent!==window&&typeof window.parent.printIganTreatmentAlgorithm==='function'){window.parent.printIganTreatmentAlgorithm();return;}
- const root=document.documentElement, prev=root.dataset.theme;
- root.classList.add('algorithm-only-print');root.dataset.theme='light';
- try{window.print()}finally{root.classList.remove('algorithm-only-print');root.dataset.theme=prev}
+ document.documentElement.classList.add('algorithm-only-print');
+ window.print();
 }
 </script>
 </body></html>
