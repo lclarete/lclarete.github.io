@@ -1973,12 +1973,12 @@ const approvedTreatmentRoutes = {
   'insights/prescriber-needs':['insights/prescriber-needs','clinical','Prescriber Needs'],
   'insights/therapeutic-decisions':['insights/therapeutic-decisions','decisions','Therapeutic Decisions'],
   'insights/real-world-access':['insights/real-world-access','access','Real-World Access'],
-  'insights/patient-cases':['insights/patient-cases','cases','Patient Cases'],
+  'insights/patient-cases':['insights/patient-cases','patient-case-evidence','Patient Cases'],
   'insights/prescribing':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
   'insights/algorithm-treatment':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
   'insights/treatment-algorithm':['insights/therapeutic-decisions','treatment-algorithm','Therapeutic Decisions'],
   'insights/rwe-treatment':['insights/therapeutic-decisions','decisions','Therapeutic Decisions'],
-  'insights/rwe-cases':['insights/patient-cases','cases','Patient Cases'],
+  'insights/rwe-cases':['insights/patient-cases','patient-case-evidence','Patient Cases'],
   'insights/rwe-add-ons':['insights/patient-cases','rwe-add-on-heading','Patient Cases'],
   'insights/rwe-changes':['insights/patient-cases','rwe-changes-heading','Patient Cases']
 };
@@ -2036,7 +2036,7 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261228-template-journeys';
+  frame.src = '/igan/treatment-insights.html?v=20261228-narrative';
 }
 
 const approvedHcpRoutes={
