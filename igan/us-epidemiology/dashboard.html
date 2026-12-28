@@ -482,6 +482,16 @@ main{max-width:none;padding:18px 0 14px}
 .dash .comparison-topic[data-comparison-topic="clinical"] .profile-study-group{min-width:0;padding:8px}
 @media(max-width:720px){.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-overview-grid{grid-template-columns:1fr}}
 @media(max-width:410px){.dash .comparison-topic[data-comparison-topic="clinical"] .comparison-bar{grid-template-columns:minmax(0,1.2fr) minmax(35px,.65fr) max-content;gap:5px}.dash .comparison-topic[data-comparison-topic="clinical"] .comparison-bar>strong{font-size:11px}}
+</style><style>
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);align-items:stretch}
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column{min-width:0;display:grid;gap:9px;grid-template-rows:auto 1fr}
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-groups{grid-template-columns:1fr;gap:4px;margin-top:0}
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-group{padding:5px 7px}
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-group h4{margin:0 0 2px;font-size:11.5px}
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-group h4 small{font-size:10px}
+.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-group .comparison-bar{min-height:16px;padding:0;font-size:10.5px;grid-template-columns:minmax(0,1.4fr) minmax(28px,1fr) max-content;gap:5px}
+@media(max-width:1050px){.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto}.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-overview-grid,.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column{grid-template-columns:1fr}.dash .comparison-topic[data-comparison-topic="clinical"] .clinical-renal-column .profile-study-groups{grid-template-columns:1fr}}
 </style></head>
 <body><main><h1>IgAN U.S. Epidemiology</h1>
 <div class="d-dashboard"><div class="d-kpis report-metrics"><div class="d-kpi"><span class="d-kpi-label">Diagnosed people</span><strong>~160K</strong><small><a href="https://www.vrtxmedical.com/us/disease-areas/nephrology/igan/epidemiology">Vertex estimate</a></small></div><div class="d-kpi"><span class="d-kpi-label">U.S. incidence estimates per 100,000/year</span><strong>1.4–2.2</strong><small><a href="https://doi.org/10.1159/000541869">1.4 · Sim et al. (2025), 2020 Census-standardized</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/39559835/">2.1–2.2 · DeCongelio et al., 2021 estimates</a></small></div><div class="d-kpi"><span class="d-kpi-label">Kidney failure or death at 20 years</span><strong>72%</strong><small><a href="https://research-information.bris.ac.uk/files/366575300/Long_Term_Outcomes_in_IgA_Nephropathy.125.pdf">UK RaDaR · selected adults</a></small></div><div class="d-kpi"><span class="d-kpi-label">Shorter life expectancy</span><strong>10.1 years</strong><small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5762959/">Historical southeastern U.S. cohort</a></small></div></div><section class="d-group population-dashboard"><h2>Population profile</h2><div class="d-grid"><article class="d-card d-span-4"><header><h3><span class="d-title-link">Age distribution</span></h3><small>Optum EHR · 2007–21 · n=9,984</small></header><div class="d-card-body"><div class="d-bars"><span class="d-bar"  title="Under 18 · 8.0%"><span>Under 18</span><i><b style="width:16.065705128205128%;background:var(--d-purple)"></b></i><strong>8.0%</strong></span><span class="d-bar"  title="18–45 · 41.1%"><span>18–45</span><i><b style="width:82.25160256410257%;background:var(--d-purple)"></b></i><strong>41.1%</strong></span><span class="d-bar"  title="46–65 · 38.5%"><span>46–65</span><i><b style="width:77.08333333333334%;background:var(--d-purple)"></b></i><strong>38.5%</strong></span><span class="d-bar"  title="Over 65 · 12.3%"><span>Over 65</span><i><b style="width:24.519230769230766%;background:var(--d-purple)"></b></i><strong>12.3%</strong></span><span class="d-bar"  title="Unknown · 0.0%"><span>Unknown</span><i><b style="width:0.08012820512820512%;background:var(--d-purple)"></b></i><strong>0.0%</strong></span></div></div><footer><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10457441/">Lerma et al. · Optum Market Clarity EHR</a></footer></article>
@@ -1690,7 +1700,7 @@ main{max-width:none;padding:18px 0 14px}
             const value=Number(chart.caption.match(/(?:Mean )?eGFR was ([0-9.]+)/i)?.[1]);if(Number.isFinite(value))egfr.push({study:c.name,studyIndex:getStudyIndex(c),category:'Mean eGFR with measurement available',value,detail:chart.caption.match(/among ([0-9,]+) patients/)?.[1]+' patients · mL/min/1.73 m²',citation:citationFor(c)});
           }
         }
-        const egfrChart=plot('eGFR values',egfr,'',90,value=>Number(value).toFixed(1)+' mL/min/1.73 m²');
+        const egfrChart=plot('eGFR values · mL/min/1.73 m²',egfr,'',90,value=>Number(value).toFixed(1));
         const proteinChart=proteinuriaComparison(comparisonCohorts);
         const stageCards=[];
         for (const c of comparisonCohorts) {
@@ -1703,7 +1713,7 @@ main{max-width:none;padding:18px 0 14px}
           }
         }
         const stagesChart=stageCards.length?`<article class="panel comparison-chart clinical-stage-compare"><h3>CKD stage at biopsy</h3><div class="clinical-distribution-grid">${stageCards.join('')}</div></article>`:'';
-        return `<div class="clinical-overview-grid">${core.join('')}${egfrChart}</div>${proteinChart}${stagesChart}${otherChart ? '<div class="clinical-other">'+otherChart+'</div>' : ''}`;
+        return `<div class="clinical-overview-grid">${core.slice(0,2).join('')}<div class="clinical-renal-column">${core[2]}${egfrChart}</div></div>${proteinChart}${stagesChart}${otherChart ? '<div class="clinical-other">'+otherChart+'</div>' : ''}`;
       }
       if(key==='treatment'){
         graphs.push(careUseComparison(comparisonCohorts));
