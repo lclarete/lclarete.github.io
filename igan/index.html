@@ -1683,7 +1683,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/treatment-side-effects","Treatment Side Effects"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/burden","Disease Burden & Unmet Needs"],["patients/treatment-decisions","Treatment Decision-Making"],["patients/experience","Treatment Experience & Side Effects"],["patients/access-persistence","Treatment Access & Persistence"]],"patients/overview"],["Organizations",[],"organizations"],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/treatment-side-effects","Treatment Side Effects"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMMERCIAL INTELLIGENCE",[["science/treatments","Drugs & Portfolios"],["industry/clinical-evidence","Clinical Evidence"],["industry/market-overview","Market Overview"],["forecasting","Forecasting"]]],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/burden","Disease Burden & Unmet Needs"],["patients/treatment-decisions","Treatment Decision-Making"],["patients/access-persistence","Treatment Access & Persistence"]],"patients/overview"],["Organizations",[],"organizations"],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const root = document.getElementById('nav');
@@ -2163,10 +2163,9 @@ const patientReportRoutes={
  'patients/journey':['patients/journey','pi-journey','Patient Journey'],
  'patients/burden':['patients/burden','pi-burden','Disease Burden & Unmet Needs'],
  'patients/treatment-decisions':['patients/treatment-decisions','pi-decisions','Treatment Decision-Making'],
- 'patients/experience':['patients/experience','pi-experience','Treatment Experience & Side Effects'],
  'patients/access-persistence':['patients/access-persistence','pi-access','Treatment Access & Persistence'],
 };
-const patientReportAliases={'patients/journey-2':'patients/journey','journeys':'patients/journey','patients/pain':'patients/experience'};
+const patientReportAliases={'patients/journey-2':'patients/journey','journeys':'patients/journey','patients/pain':'patients/overview','patients/experience':'patients/overview'};
 function patientReportRoute(id){return patientReportRoutes[patientReportAliases[id]||id]||null}
 let patientReportPosition=null, patientReportPending=false;
 function positionPatientReport(){
@@ -2188,24 +2187,7 @@ function mountPatientReport(route){
  }
  const p=patientReportContent;
  const sideTemplate=document.createElement('template');sideTemplate.innerHTML=C['patients/pain'].body;
- const side=sideTemplate.content.querySelector('.igan-pain');
- const sideStyle=side.querySelector('style').outerHTML;
- side.querySelector('style').remove();
- const parts=[...side.querySelectorAll(':scope > section.se-section')];
- const getPart=heading=>parts.find(n=>n.querySelector('h2')?.textContent.trim()===heading);
- const extract=heading=>{const part=getPart(heading);if(!part)return '';const markup=part.outerHTML;part.remove();return markup};
- const drivers=extract('Treatment Decision Drivers');
- extract('Medication Switching Map');
- extract('Treatment Decisions Identified on Reddit');
- side.querySelector('h1')?.remove();side.querySelector('.se-intro')?.remove();
- // Keep qualifications below the original map and clinical comparison.
- const map=side.querySelector('.se-anatomical-map'),mapNote=side.querySelector(':scope > p.se-note');
- if(map&&mapNote)map.after(mapNote);
- const clinical=side.querySelector(':scope > section.se-section');
- const clinicalNote=clinical?.querySelector(':scope > p.se-note');if(clinicalNote)clinical.append(clinicalNote);
- root.innerHTML='<article class="patient-report">'+p.css+sideStyle+p.summary+p.journey+p.burden+
-  '<section class="pi-section" id="pi-decisions"><h2>Treatment Decision-Making</h2>'+p.pref+'<div class="igan-pain">'+drivers+'</div><p class="pi-source">Decision drivers are illustrative themes from public patient reports; they are distinct from the published preference study.</p></section>'+
-  '<section class="pi-section" id="pi-experience"><h2>Treatment Experience &amp; Side Effects</h2><article class="igan-pain" aria-label="Side effects evidence">'+side.innerHTML+'</article></section>'+
+ const side=sideTemplon" id="pi-decisions"><h2>Treatment Decision-Making</h2>'+p.pref+'<div class="igan-pain">'+drivers+'</div><p class="pi-source">Decision drivers are illustrative themes from public patient reports; they are distinct from the published preference study.</p></section>'+
   '<section class="pi-section" id="pi-access"><h2>Treatment Access &amp; Persistence</h2>'+p.access+'<p class="pi-source"><a href="#insights/patient-cases">Medication Switching Map and patient cases</a></p></section></article>';
  const report=root.querySelector('.patient-report');
  const frame=report.querySelector('#patient-journey2-frame');
