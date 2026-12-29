@@ -961,6 +961,29 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
  .ms-row{break-inside:avoid;padding:4px 0}
  .ms-med,.ms-route,.ms-status{font-size:9px}.ms-source{font-size:8px}
 }
+</style><style id="prescriber-compact-refresh">
+#clinical>.prescriber-top-grid{gap:8px;margin:0 0 8px;align-items:stretch}
+#clinical>.prescriber-top-grid>.panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;padding:10px 12px!important;min-height:0}
+#clinical>.prescriber-top-grid>.panel>h3{margin:0 0 2px;line-height:1.25}
+#clinical>.prescriber-top-grid>.panel>.chart-footer{margin:3px 0 0!important;padding-top:4px!important}
+#clinical>.prescriber-top-grid .adopt-grid{margin:0;gap:8px;align-content:space-between;min-height:116px;padding:1px 0}
+#clinical>.prescriber-top-grid .adopt-item{gap:4px}
+#clinical>.prescriber-top-grid .adopt-bars{gap:4px 7px}
+#clinical>.prescriber-top-grid .adopt-bars .rail{height:10px}
+#clinical>.prescriber-top-grid .prescriber-protein-body{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-height:116px}
+#clinical>.prescriber-top-grid .proteinuria-visual{margin:0;gap:7px}
+#clinical>.prescriber-top-grid .proteinuria-stack{height:46px}
+#clinical>.prescriber-top-grid .proteinuria-visual .ep-legend{gap:5px 9px}
+#clinical>.prescriber-top-grid .prescriber-protein-body>.micro{font-size:11.5px!important;line-height:1.25!important;margin:2px 0 0}
+#clinical>.prescriber-top-grid .prescriber-protein-body>.micro strong{color:var(--text);font-weight:650}
+#clinical>.prescriber-top-grid .gauge-wrap{flex:0;min-height:0;margin:0;gap:14px;align-items:center;justify-content:center}
+#clinical>.prescriber-top-grid .gauge-svg{width:124px;height:124px;display:block;overflow:visible;flex-shrink:0}
+#clinical>.prescriber-top-grid .gauge-copy{gap:0;flex:0 1 auto}
+#clinical>.prescriber-top-grid .gauge-copy .line-legend{margin:0!important;gap:5px;flex-direction:column}
+#clinical>.prescriber-top-grid .gauge-copy .line-legend span{font-size:11px;line-height:1.25}
+@media screen and (min-width:900px){#clinical>.prescriber-top-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#clinical>.prescriber-top-grid>.panel:last-child{grid-column:auto}}
+@media screen and (max-width:540px){#clinical>.prescriber-top-grid>.panel{padding:10px!important}#clinical>.prescriber-top-grid .gauge-svg{width:122px;height:122px}#clinical>.prescriber-top-grid .gauge-wrap{gap:16px}}
+@media print{#clinical>.prescriber-top-grid>.panel{padding:7px!important;gap:3px!important}#clinical>.prescriber-top-grid .gauge-svg{width:100px!important;height:100px!important}#clinical>.prescriber-top-grid .gauge-wrap{flex-direction:row;gap:6px!important}#clinical>.prescriber-top-grid .prescriber-protein-body,#clinical>.prescriber-top-grid .adopt-grid{min-height:90px}#clinical>.prescriber-top-grid .proteinuria-stack{height:32px}}
 </style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section id="summary" class="market-thesis" aria-label="Key insights">
 <ul class="insight-list">
@@ -972,7 +995,7 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <li><strong>Patient preferences are part of treatment selection.</strong> Beyond clinical efficacy, treatment decisions must consider tolerability, administration and lifestyle compatibility. In a recent US study of 25 IgAN patients, 80% preferred monthly over weekly injections, while 96% preferred an autoinjector over a prefilled syringe. <a href="/igan/#patients/overview" target="_top" data-igan-internal>Patient Insights</a></li>
 </ul><div class="source paragraph-source"><a href="https://www.kidney.org/sites/default/files/2026-11/742-0568_2609-teachcard_igan_medication_table-v2.pdf" rel="noopener noreferrer" target="_blank">NKF · IgAN medication table</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761108s046lbl.pdf" rel="noopener noreferrer" target="_blank">FDA · Ultomiris</a> · <a href="https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf" rel="noopener noreferrer" target="_blank">KDIGO 2025</a> · <a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · ASN 2026</a> · <a href="https://doi.org/10.1093/ndt/gfag160.1532" rel="noopener noreferrer" target="_blank">Ipsos · ERA 2026</a> · <a href="https://www.asn-online.org/education/kidneyweek/2026/program-abstract.aspx?controlId=4557464" rel="noopener noreferrer" target="_blank">Spherix · unmet treatment needs</a> · <a href="https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug" rel="noopener noreferrer" target="_blank">CMS Medicare Part D</a> · <a href="https://ndmedicaid.acentra.com/wp-content/uploads/sites/17/2026/11/NDPDL.pdf" rel="noopener noreferrer" target="_blank">ND Medicaid · Nov 2026</a> · <a href="https://doi.org/10.1080/03007995.2026.2758492" rel="noopener noreferrer" target="_blank">Iff et al. · patient preferences</a> · <a href="https://clinicaltrials.gov/study/NCT06564142" rel="noopener noreferrer" target="_blank">RAINIER</a> · <a href="https://clinicaltrials.gov/study/NCT05852938" rel="noopener noreferrer" target="_blank">BEYOND</a> · <a href="https://clinicaltrials.gov/study/NCT05797610" rel="noopener noreferrer" target="_blank">IMAgINATION</a> · <a href="https://clinicaltrials.gov/study/NCT06935357" rel="noopener noreferrer" target="_blank">PREVAIL</a> · <a href="https://clinicaltrials.gov/study/NCT06963827" rel="noopener noreferrer" target="_blank">Mezagitamab</a> · <a href="https://clinicaltrials.gov/study/NCT05799287" rel="noopener noreferrer" target="_blank">TELIGAN</a></div></section>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
-<div class="grid3">
+<div class="grid3 prescriber-top-grid">
 <article class="panel">
 <h3>Treatment use · US chart audits</h3>
 
@@ -996,24 +1019,24 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <article class="panel">
 <h3>Most recent proteinuria (UPCR)</h3>
 
-<div class="proteinuria-visual" role="img" aria-label="61% at or above 0.5 g/g, 19% from 0.3 to 0.49, 12% below 0.3, 8% not reported">
+<div class="prescriber-protein-body"><div class="proteinuria-visual" role="img" aria-label="61% at or above 0.5 g/g, 19% from 0.3 to 0.49, 12% below 0.3, 8% not reported">
 <div class="proteinuria-stack"><span style="--share:61;--segment:var(--risk)">61%</span><span style="--share:19;--segment:var(--blue2)">19%</span><span style="--share:12;--segment:var(--ok)">12%</span><span style="--share:8;--segment:#64748b">8%</span></div>
-<div class="ep-legend"><span><i style="background:var(--risk)"></i>≥0.5 g/g</span><span><i style="background:var(--blue2)"></i>0.3–0.49 g/g</span><span><i style="background:var(--ok)"></i>&lt;0.3 g/g</span><span><i style="background:#64748b"></i>Not reported</span></div></div><p class="micro">Mean UPCR: 1.0 g/g</p>
+<div class="ep-legend"><span><i style="background:var(--risk)"></i>≥0.5 g/g</span><span><i style="background:var(--blue2)"></i>0.3–0.49 g/g</span><span><i style="background:var(--ok)"></i>&lt;0.3 g/g</span><span><i style="background:#64748b"></i>Not reported</span></div></div><p class="micro">Mean UPCR: <strong>1.0 g/g</strong></p></div>
 <footer class="chart-footer"><p class="chart-footnote">US audit · Q1 2026, n=507 · KDIGO: &lt;0.5 g/day or equivalent (ideally &lt;0.3).</p><div class="source"><a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · Figure 7</a></div></footer></article>
 <article class="panel">
-<h3>Physician support for combination therapy</h3>
+<h3>Concurrent targeted therapy needed to meet goals</h3>
 
 <div class="gauge-wrap">
-<svg aria-label="87% agree, 11% neutral, 2% disagree" class="gauge-svg" role="img" viewbox="0 0 100 100">
-<circle cx="50" cy="50" fill="none" r="38" stroke="var(--track)" stroke-width="11"></circle>
-<circle cx="50" cy="50" fill="none" r="38" stroke="var(--blue2)" stroke-dasharray="207.7 238.8" stroke-dashoffset="0" stroke-linecap="butt" stroke-width="11" transform="rotate(-90 50 50)"></circle>
-<circle cx="50" cy="50" fill="none" r="38" stroke="#64758b" stroke-dasharray="26.3 238.8" stroke-dashoffset="-207.7" stroke-width="11" transform="rotate(-90 50 50)"></circle>
-<circle cx="50" cy="50" fill="none" r="38" stroke="var(--risk)" stroke-dasharray="4.8 238.8" stroke-dashoffset="-234.0" stroke-width="11" transform="rotate(-90 50 50)"></circle>
+<svg aria-label="Concurrent use of newer targeted therapies is needed to reach treatment goals: 87% agree, 11% neutral, 2% disagree" class="gauge-svg" role="img" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="38" stroke="var(--track)" stroke-width="20"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="var(--blue2)" stroke-dasharray="207.7 238.8" stroke-dashoffset="0" stroke-linecap="butt" stroke-width="20" transform="rotate(-90 50 50)"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="#64758b" stroke-dasharray="26.3 238.8" stroke-dashoffset="-207.7" stroke-width="20" transform="rotate(-90 50 50)"></circle>
+<circle cx="50" cy="50" fill="none" r="38" stroke="var(--risk)" stroke-dasharray="4.8 238.8" stroke-dashoffset="-234.0" stroke-width="20" transform="rotate(-90 50 50)"></circle>
 <text fill="var(--text)" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="50" y="55">87%</text>
-<text fill="var(--text)" font-size="8.5" font-weight="650" x="22" y="14" text-anchor="middle">11%</text><text fill="var(--text)" font-size="8.5" font-weight="650" x="49" y="8" text-anchor="middle">2%</text></svg>
+</svg>
 <div class="gauge-copy">
-<span>Agree concurrent use of newer targeted therapies is needed to reach treatment goals.</span>
-<div class="line-legend" style="margin-top:4px">
+
+<div class="line-legend">
 <span><i style="background:var(--blue2)"></i>Agree</span>
 <span><i style="background:#64758b"></i>Neutral</span>
 <span><i style="background:var(--risk)"></i>Disagree</span>
