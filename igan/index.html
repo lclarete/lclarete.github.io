@@ -2186,8 +2186,8 @@ function mountPatientReport(route){
    positionPatientReport();return;
  }
  const p=patientReportContent;
- const sideTemplate=document.createElement('template');sideTemplate.innerHTML=C['patients/pain'].body;
- const side=sideTemplon" id="pi-decisions"><h2>Treatment Decision-Making</h2>'+p.pref+'<div class="igan-pain">'+drivers+'</div><p class="pi-source">Decision drivers are illustrative themes from public patient reports; they are distinct from the published preference study.</p></section>'+
+ root.innerHTML='<article class="patient-report">'+p.css+sideStyle+p.summary+p.journey+p.burden+
+  '<section class="pi-section" id="pi-decisions"><h2>Treatment Decision-Making</h2>'+p.pref+'<div class="igan-pain">'+drivers+'</div><p class="pi-source">Decision drivers are illustrative themes from public patient reports; they are distinct from the published preference study.</p></section>'+
   '<section class="pi-section" id="pi-access"><h2>Treatment Access &amp; Persistence</h2>'+p.access+'<p class="pi-source"><a href="#insights/patient-cases">Medication Switching Map and patient cases</a></p></section></article>';
  const report=root.querySelector('.patient-report');
  const frame=report.querySelector('#patient-journey2-frame');
