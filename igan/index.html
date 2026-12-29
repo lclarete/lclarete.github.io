@@ -2186,6 +2186,14 @@ function mountPatientReport(route){
    positionPatientReport();return;
  }
  const p=patientReportContent;
+ // Only reuse the treatment-decision drivers from the prior patient panel.
+ // The side-effects/body-map section is deliberately excluded.
+ const sideTemplate=document.createElement('template');
+ sideTemplate.innerHTML=C['patients/pain'].body;
+ const sidePanel=sideTemplate.content.querySelector('.igan-pain');
+ const sideStyle=sidePanel.querySelector('style')?.outerHTML||'';
+ const driverSection=[...sidePanel.querySelectorAll(':scope > section.se-section')].find(section=>section.querySelector('h2')?.textContent.trim()==='Treatment Decision Drivers');
+ const drivers=driverSection?.outerHTML||'';
  root.innerHTML='<article class="patient-report">'+p.css+sideStyle+p.summary+p.journey+p.burden+
   '<section class="pi-section" id="pi-decisions"><h2>Treatment Decision-Making</h2>'+p.pref+'<div class="igan-pain">'+drivers+'</div><p class="pi-source">Decision drivers are illustrative themes from public patient reports; they are distinct from the published preference study.</p></section>'+
   '<section class="pi-section" id="pi-access"><h2>Treatment Access &amp; Persistence</h2>'+p.access+'<p class="pi-source"><a href="#insights/patient-cases">Medication Switching Map and patient cases</a></p></section></article>';
