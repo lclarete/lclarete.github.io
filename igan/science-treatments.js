@@ -101,20 +101,17 @@ window.iganTreatments = (() => {
   }).join('');
   const rows = drugs.map(d => `<tr>
     <th scope="row"><button type="button" class="rx-select" data-follow="${d.brand}" aria-controls="follow-${d.brand}">${d.brand}</button><small>${d.generic} · ${d.company}</small><small>First U.S. approval · ${d.date}</small><small>${link(fda+d.label,indications[d.approval][0])} · ${indications[d.approval][1]}</small></th>
-    <td><b>${d.reduction}%</b><small>vs. ${d.comparator.toLowerCase()}<br>Week ${d.weeks}</small></td>
-    <td><b class="rx-route ${d.route.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[d.route]}</svg>${d.route}</b><small>${d.dose}</small></td>
-    <td title="${d.basis}">${d.pricing ? link(d.pricing,d.price) : d.price}<small>${d.priced}</small></td>
-    <td class="rx-position">${link(d.positioningSource,d.positioning)}</td>
-    <td>${d.use}</td><td class="rx-markets">${d.markets.map(([name,url])=>link(url,name)).join(', ')}</td>
+    <td data-label="UPCR reduction"><b>${d.reduction}%</b><small>vs. ${d.comparator.toLowerCase()}<br>Week ${d.weeks}</small></td>
+    <td data-label="Adult regimen"><b class="rx-route ${d.route.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[d.route]}</svg>${d.route}</b><small>${d.dose}</small></td>
+    <td data-label="Mechanism" class="rx-position">${link(d.positioningSource,d.positioning)}</td>
+    <td data-label="Approved markets" class="rx-markets">${d.markets.map(([name,url])=>link(url,name)).join(', ')}</td>
   </tr>`).join('');
   return `<section class="rx-guide"><h1>IgAN treatments</h1>
     <p class="rx-intro"><strong>Tarpeyo</strong> (targeted-release budesonide) became the first FDA-approved medicine for adults with primary IgA nephropathy on December 15, 2021. Its initial approval was for reducing protein in the urine in adults at risk of rapid disease progression. ${link('https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/215935Orig1s000Approv.pdf','FDA approval')}</p>
     <h2 class="rx-sub">FDA approvals for adult primary IgAN</h2>
-    <div class="rx-table-wrap" role="region" tabindex="0" aria-label="Compare seven IgAN medicines"><table class="rx-table" aria-label="Adult IgAN treatments and relative reduction in urine protein-to-creatinine ratio"><thead><tr><th>Drug</th><th>UPCR reduction</th><th>Adult regimen</th><th>U.S. cost</th><th>Positioning</th><th>U.S. use</th><th>Approved markets</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="rx-note">Markets shown have a documented IgAN indication. U.S. acquisition prices before rebates, per 28 or 30 days. Patient costs vary by coverage.</p>
+    <div class="rx-table-wrap" role="region" tabindex="0" aria-label="Compare seven IgAN medicines"><table class="rx-table" aria-label="Adult IgAN treatments and relative reduction in urine protein-to-creatinine ratio"><thead><tr><th>Drug</th><th>UPCR reduction</th><th>Adult regimen</th><th>Mechanism</th><th>Approved markets</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="rx-note">Markets shown have a documented IgAN indication.</p>
     <p class="rx-note">UPCR measures the urine protein-to-creatinine ratio. Each percentage compares treatment with its own trial control. ≈39 weeks converts a reported 9-month endpoint. VISIONARY scheduled that visit at week 40. The separate trials do not establish a ranking.</p>
-    <p class="rx-note">CMS counts include refills and all covered indications. Beneficiaries are counted separately from claims. <a href="./data/cms-drug-spending.json">CMS data extract</a></p>
-    <p class="rx-note">Market landscape reference · ${link('https://koalagains.com/stocks/NASDAQ/VERA/business-and-moat','KoalaGains: Vera Therapeutics')}</p>
     <h2 class="rx-sub">Supportive care</h2>
     <p class="rx-history"><strong>ACE inhibitors and ARBs</strong> help lower blood pressure and reduce proteinuria. KDIGO recommends either an angiotensin-converting enzyme (ACE) inhibitor or an angiotensin receptor blocker (ARB) when tolerated. Supportive care also includes blood pressure control, sodium reduction and SGLT2 inhibitors for eligible patients. ${link('https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2025-IgAN-IgAV-Guideline.pdf','KDIGO guideline')}</p>
     <section id="rx-follow"><h2 class="rx-sub">Relative UPCR reduction over time</h2>
