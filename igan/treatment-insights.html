@@ -1202,6 +1202,35 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 #treatment-algorithm .algo-hotspot{stroke:rgba(71,135,201,.34)}
 @media(max-width:540px){#treatment-algorithm .algorithm-heading{align-items:flex-start;gap:6px}#treatment-algorithm .algo-hint-pill{display:block;width:max-content;max-width:100%;margin:4px 0 0;padding:2px 6px;font-size:10px}#treatment-algorithm .algo-quick-pills{gap:4px}#treatment-algorithm .aqp-btn{padding:4px 7px}.rwe-drawer{width:100%;max-width:100%}.rwe-d-head{padding:12px}.rwe-d-nav{padding:8px 12px}.rwe-d-body{padding:10px 12px}}
 @media print{#treatment-algorithm .algo-hint-pill,#treatment-algorithm .algo-quick-pills,#treatment-algorithm .algo-hotspot,#rweBackdrop,#rweDrawer{display:none!important}}
+
+/* Compact visual evidence drawer, independent of the report layout. */
+.rwe-drawer{width:min(480px,100%);background:var(--bg)}
+.rwe-d-head{padding:14px 16px 10px;background:var(--surface)}
+.rwe-d-head h3{font-size:21px;letter-spacing:-.025em}
+.rwe-d-kicker{letter-spacing:.045em}
+.rwe-d-nav{background:var(--bg);padding:8px 16px}
+.rwe-d-body{align-content:start;grid-auto-rows:max-content;gap:9px;padding:11px 16px 16px;line-height:1.45}
+.rwe-d-kpis{gap:7px}
+.rwe-d-kpi{padding:10px 11px 9px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.rwe-d-kpi strong{font-size:clamp(21px,3.1vw,28px);letter-spacing:-.04em;color:var(--blue)}
+.rwe-d-kpi span{font-size:11px;line-height:1.28;margin:0;color:var(--subtle)}
+.rwe-d-kpi .rwe-mini-track{height:5px;background:var(--track);border-radius:3px;overflow:hidden;margin-top:auto}
+.rwe-mini-track i{display:block;height:100%;background:var(--blue2);border-radius:3px}
+.rwe-d-block{background:var(--surface);padding:10px 12px;border-radius:7px}
+.rwe-d-block h4{font-size:13px;font-weight:680;letter-spacing:0;text-transform:none;color:var(--text);margin:0 0 7px}
+.rwe-d-block ul{list-style:none;padding:0;gap:7px}
+.rwe-d-block li{border-left:2px solid var(--blue2);padding-left:9px}
+.rwe-d-block.rwe-safety li{border-color:var(--risk)}
+.rwe-d-block.rwe-patient li{border-color:var(--ok)}
+.rwe-d-step{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px;align-items:center;margin:1px 0 9px}
+.rwe-d-step>div{padding:7px 6px;border:1px solid var(--line);background:var(--bg);border-radius:5px;text-align:center;font-weight:650;color:var(--text);font-size:11px;min-width:0}
+.rwe-d-step>span{color:var(--blue);font-size:10px;text-align:center;line-height:1.15}
+.rwe-d-step>span b{display:block;font-size:16px}
+.rwe-d-cases{margin:7px 0 0;gap:7px}
+.rwe-d-cases .rwe-case-ref{margin:0}
+#treatment-algorithm .algo-hotspot{stroke:transparent}
+#treatment-algorithm .algo-hotspot:hover,#treatment-algorithm .algo-hotspot:focus,#treatment-algorithm .algo-hotspot.active{stroke:var(--blue)}
+@media(max-width:540px){.rwe-d-head{padding:11px 12px 9px}.rwe-d-nav{padding:7px 12px;gap:4px}.rwe-d-body{padding:9px 10px 14px;gap:8px}.rwe-d-kpi{padding:8px 9px}.rwe-d-kpi strong{font-size:23px}.rwe-d-kpi span{font-size:10.5px}.rwe-d-block{padding:9px 10px}}
 </style><style id="rwe-drawer-accessibility">.rwe-drawer:not(.open){visibility:hidden;pointer-events:none}.rwe-case-ref{font-size:10.5px;text-decoration:underline;color:var(--blue);margin-right:5px}#treatment-algorithm .algo-hotspot:focus-visible{stroke:var(--blue);stroke-width:2;fill:rgba(71,135,201,.12)}</style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
 <div class="grid3 prescriber-top-grid">
@@ -2540,7 +2569,20 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
   var kickerEl = document.getElementById('rweDrawerKicker');
   var subEl = document.getElementById('rweDrawerSub');
 
-  var lastTrigger=null;
+  var lastTrigger=null,savedParentY=null,pointerY=null;
+  function hostScrollFor(trigger){
+    try{
+      if(window.parent===window||!window.frameElement)return null;
+      var f=window.frameElement.getBoundingClientRect(),t=trigger&&trigger.getBoundingClientRect(),y=parent.scrollY;
+      var header=parent.document.getElementById('portfolio-header'),top=header?header.getBoundingClientRect().bottom:0;
+      if(!t||f.top+t.top>=top&&f.top+t.bottom<=parent.innerHeight)return y;
+      return Math.max(0,y+f.top+t.top-top-80);
+    }catch(e){return null;}
+  }
+  function restoreViewport(y){
+    if(y===null)return;
+    try{parent.scrollTo({top:y,behavior:'instant'});fitDrawer();}catch(e){}
+  }
   var fitDrawer=function(){
     var frame=window.frameElement;
     if(!frame||window.parent===window){drawer.style.removeProperty('top');drawer.style.removeProperty('height');backdrop.style.removeProperty('top');backdrop.style.removeProperty('height');backdrop.style.removeProperty('bottom');return;}
@@ -2553,9 +2595,15 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
       backdrop.style.top=y+'px';backdrop.style.height=height+'px';backdrop.style.bottom='auto';
     }catch(e){}
   };
-  function sourceLinks(key,d){
-    var links=[['Treatment data','/igan/#insights/prescriber-needs'],['Coverage','/igan/#insights/real-world-access'],['Clinical evidence','/igan/#industry/clinical-evidence'],['Side effects','/igan/#insights/treatment-side-effects'],['Patient cases','/igan/#insights/patient-cases']];
-    return '<div class="rwe-d-links">'+links.map(function(v){return '<a href="'+v[1]+'" target="_top">'+v[0]+'</a>';}).join('')+'</div>';
+  var STEP = {
+    foundational:['ACEi/ARB + SGLT2i','3 months','Targeted therapy'],
+    vanrafia:['Filspari','6 months','Vanrafia'],
+    trutakna:['Voyxact','6 months','Trutakna'],
+    fabhalta:['Tarpeyo + MMF','6 months','Fabhalta']
+  };
+  function stepHtml(key){
+    var s=STEP[key];
+    return s?'<div class="rwe-d-step" role="img" aria-label="North Dakota Medicaid: '+s.join(' → ')+'"><div>'+s[0]+'</div><span>'+s[1]+'<b aria-hidden="true">→</b></span><div>'+s[2]+'</div></div>':'';
   }
   function caseLinks(d){
     return d.caseids.length?'<div class="rwe-d-cases">'+d.caseids.map(function(id){return '<a class="rwe-case-ref" href="/igan/#insights/patient-cases/'+id+'" target="_top">'+id.toUpperCase()+'</a>';}).join('')+'</div>':'';
@@ -2573,7 +2621,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
     var d = DATA[key];
     if (!d) return;
     var wasOpen=drawer.classList.contains('open');
-    if(!wasOpen){lastTrigger=trigger||document.activeElement;}
+    if(!wasOpen){lastTrigger=trigger||document.activeElement;savedParentY=pointerY!==null?pointerY:hostScrollFor(lastTrigger);pointerY=null;restoreViewport(savedParentY);}
     fitDrawer();
     kickerEl.innerHTML = d.kicker;
     titleEl.innerHTML = d.title;
@@ -2581,7 +2629,8 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
     renderNav(key);
 
     var kpiHtml = d.kpis.map(function(p){
-      return '<div class="rwe-d-kpi"><strong>' + p[0] + '</strong><span>' + p[1] + '</span></div>';
+      var percentage=/^(\d+(?:\.\d+)?)%$/.exec(p[0]); var fraction=/^(\d+) \/ (\d+)$/.exec(p[0]); var share=percentage?Number(percentage[1]):fraction?100*Number(fraction[1])/Number(fraction[2]):null;
+      return '<div class="rwe-d-kpi"><strong>' + p[0] + '</strong><span>' + p[1] + '</span>' + (share!==null?'<div class="rwe-mini-track" aria-hidden="true"><i style="width:'+Math.min(100,Math.max(0,share))+'%"></i></div>':'')+'</div>';
     }).join('');
     var listHtml = function(items){
       return '<ul>' + items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>';
@@ -2589,13 +2638,11 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
 
     bodyEl.innerHTML =
       '<div class="rwe-d-kpis">' + kpiHtml + '</div>' +
-      '<div class="rwe-d-block"><h4>Decision-making &amp; payer context</h4>' + listHtml(d.payer) + '</div>' +
-      '<div class="rwe-d-block"><h4>Safety &amp; tolerability</h4>' + listHtml(d.safety) + '</div>' +
-      '<div class="rwe-d-block"><h4>Illustrative patient accounts</h4>' + listHtml(d.cases) + caseLinks(d) + '</div>' +
-      '<p class="rwe-d-note">Evidence comes from different study designs and populations. Trial estimates are not head-to-head comparisons. Patient accounts are qualitative and do not establish incidence or causality. Coverage rules are plan-specific.</p>' +
-      sourceLinks(key,d);
+      '<div class="rwe-d-block"><h4>Access &amp; coverage</h4>' + stepHtml(key) + listHtml(d.payer) + '</div>' +
+      '<div class="rwe-d-block rwe-safety"><h4>Safety &amp; tolerability</h4>' + listHtml(d.safety) + '</div>' +
+      '<div class="rwe-d-block rwe-patient"><h4>RWE · Patient-reported experiences</h4>' + listHtml(d.cases) + caseLinks(d) + '</div>';
     bodyEl.scrollTop=0;
-    bodyEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+    bodyEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){closeDrawer(true);});});
     document.querySelectorAll('.algo-hotspot, .algo-quick-pills .aqp-btn').forEach(function(el){
       const selected=el.getAttribute('data-rwe') === key;el.classList.toggle('active',selected);el.setAttribute('aria-pressed',String(selected));
     });
@@ -2606,9 +2653,12 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
     backdrop.setAttribute('aria-hidden','false');
     fitDrawer();
     if(!wasOpen) closeBtn.focus({preventScroll:true}); else navEl.querySelector('[data-rwe="'+key+'"]')?.focus({preventScroll:true});
+    restoreViewport(savedParentY);
+    requestAnimationFrame(function(){if(drawer.classList.contains('open'))restoreViewport(savedParentY);});
+    setTimeout(function(){if(drawer.classList.contains('open'))restoreViewport(savedParentY);},65);
   }
 
-  function closeDrawer(){
+  function closeDrawer(skipRestore){
     if(!drawer.classList.contains('open'))return;
     drawer.classList.remove('open');
     backdrop.classList.remove('open');
@@ -2616,8 +2666,8 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
     backdrop.setAttribute('aria-hidden','true');
     drawer.inert=true;
     document.querySelectorAll('.algo-hotspot, .algo-quick-pills .aqp-btn').forEach(function(el){el.classList.remove('active');el.setAttribute('aria-pressed','false');});
-    if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus({preventScroll:true});
-    lastTrigger=null;
+    if(skipRestore!==true){if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus({preventScroll:true});restoreViewport(savedParentY);}
+    lastTrigger=null;savedParentY=null;pointerY=null;
   }
 
   closeBtn.addEventListener('click', closeDrawer);
@@ -2638,6 +2688,8 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
 
   document.querySelectorAll('.algo-hotspot, .algo-quick-pills .aqp-btn').forEach(function(el){
     el.setAttribute('aria-pressed','false');
+    el.addEventListener('pointerdown',function(){pointerY=hostScrollFor(el);});
+    el.addEventListener('mousedown',function(e){e.preventDefault();});
     el.addEventListener('click', function(){ openNode(el.getAttribute('data-rwe'),el); });
     el.addEventListener('keydown', function(e){
       if (el.localName!=='button' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openNode(el.getAttribute('data-rwe'),el); }
