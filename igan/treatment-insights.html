@@ -1121,7 +1121,88 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 #treatment-positioning .rx-couse-panel .meter small{font-size:7px}
 #treatment-positioning .rx-couse-panel .base-flag{font-size:6px;padding:1px 2px}
 }
-</style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
+</style><style id="algorithm-interactive-style">
+.algo-hint-pill{
+  display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 10px;
+  border-radius:999px;font-size:11px;font-weight:650;color:var(--blue);
+  background:rgba(71,135,201,.14);border:1px solid rgba(71,135,201,.38);vertical-align:middle;
+}
+.algo-hotspot{
+  fill:rgba(71,135,201,.001);stroke:rgba(71,135,201,.28);stroke-width:1.4;stroke-dasharray:4 3;
+  cursor:pointer;pointer-events:all !important;rx:8;ry:8;
+  transition:stroke .16s ease, fill .16s ease;
+}
+.algo-hotspot:hover,.algo-hotspot:focus{
+  fill:rgba(71,135,201,.10);stroke:#4787c9;outline:none;
+}
+.algo-hotspot.active{
+  fill:rgba(71,135,201,.14);stroke:#86b7f3;
+}
+.algo-quick-pills{
+  display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center;
+}
+.algo-quick-pills span{
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:2px;
+}
+.aqp-btn{
+  font:inherit;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface2);color:var(--subtle);cursor:pointer;
+}
+.aqp-btn:hover{border-color:var(--blue2);color:var(--text)}
+.aqp-btn.active{background:var(--blue3);border-color:var(--blue);color:var(--blue)}
+
+/* Slide-over RWE Drawer */
+.rwe-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;
+  transition:opacity .2s ease;z-index:9990;
+}
+.rwe-backdrop.open{opacity:1;pointer-events:auto}
+.rwe-drawer{
+  position:fixed;top:0;right:0;height:100vh;width:min(440px,94vw);
+  background:var(--surface);border-left:1px solid var(--border);
+  box-shadow:-12px 0 36px rgba(0,0,0,.45);
+  transform:translateX(100%);transition:transform .24s cubic-bezier(.22,.9,.32,1);
+  z-index:9995;display:flex;flex-direction:column;overflow:hidden;
+}
+.rwe-drawer.open{transform:translateX(0)}
+.rwe-d-head{
+  padding:16px 18px 12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.rwe-d-kicker{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:3px}
+.rwe-d-head h3{font-size:19px;font-weight:700;margin:0;color:var(--text);line-height:1.2}
+.rwe-d-sub{font-size:11.5px;color:var(--muted);margin:3px 0 0}
+.rwe-d-close{
+  font:inherit;font-size:18px;line-height:1;width:30px;height:30px;border-radius:6px;
+  border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;flex-shrink:0;
+}
+.rwe-d-close:hover{border-color:var(--blue2)}
+.rwe-d-body{padding:14px 18px 24px;overflow-y:auto;display:grid;gap:13px;font-size:12.5px;color:var(--subtle);line-height:1.52}
+.rwe-d-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rwe-d-kpi{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+.rwe-d-kpi strong{display:block;font-size:18px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.15}
+.rwe-d-kpi span{font-size:10.3px;color:var(--muted);display:block;margin-top:2px}
+.rwe-d-block{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 12px}
+.rwe-d-block h4{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 5px}
+.rwe-d-block ul{margin:0;padding:0 0 0 15px;display:grid;gap:5px}
+.rwe-d-block li b{color:var(--text)}
+.rwe-d-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.rwe-d-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.rwe-d-links a{font-size:11.5px;font-weight:600;color:var(--blue);border:1px solid var(--border);border-radius:5px;padding:5px 9px;background:var(--surface2);text-decoration:none}
+.rwe-d-links a:hover{border-color:var(--blue2)}
+
+/* Keep the evidence drawer visible within the parent dashboard viewport. */
+.rwe-drawer{overscroll-behavior:contain;max-width:100%}.rwe-d-body{min-height:0;flex:1;overscroll-behavior:contain}.rwe-d-head,.rwe-d-nav{flex-shrink:0}
+.rwe-d-nav .aqp-btn[aria-pressed=true]{background:var(--blue3);border-color:var(--blue);color:var(--blue)}
+.rwe-d-note{font-size:10.5px;color:var(--muted);line-height:1.35;margin:0}
+.rwe-d-links a{font-size:10.5px;padding:4px 7px}
+.rwe-d-cases{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#treatment-algorithm .algo-hint-pill{font-weight:500;font-size:11px;letter-spacing:0}
+#treatment-algorithm .algo-quick-pills{margin-bottom:8px}
+#treatment-algorithm .algo-hotspot{stroke:rgba(71,135,201,.34)}
+@media(max-width:540px){#treatment-algorithm .algorithm-heading{align-items:flex-start;gap:6px}#treatment-algorithm .algo-hint-pill{display:block;width:max-content;max-width:100%;margin:4px 0 0;padding:2px 6px;font-size:10px}#treatment-algorithm .algo-quick-pills{gap:4px}#treatment-algorithm .aqp-btn{padding:4px 7px}.rwe-drawer{width:100%;max-width:100%}.rwe-d-head{padding:12px}.rwe-d-nav{padding:8px 12px}.rwe-d-body{padding:10px 12px}}
+@media print{#treatment-algorithm .algo-hint-pill,#treatment-algorithm .algo-quick-pills,#treatment-algorithm .algo-hotspot,#rweBackdrop,#rweDrawer{display:none!important}}
+</style><style id="rwe-drawer-accessibility">.rwe-drawer:not(.open){visibility:hidden;pointer-events:none}.rwe-case-ref{font-size:10.5px;text-decoration:underline;color:var(--blue);margin-right:5px}#treatment-algorithm .algo-hotspot:focus-visible{stroke:var(--blue);stroke-width:2;fill:rgba(71,135,201,.12)}</style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
 <div class="grid3 prescriber-top-grid">
 <article class="panel">
@@ -1223,7 +1304,7 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <div class="ra-restrict-row"><div class="ra-policy"><b>CareOregon Medicaid</b><span>Requested therapy + any of</span></div><div class="ra-pair"><span class="ra-drug trutakna">Trutakna</span><span class="ra-cross" aria-label="excluded with">×</span><div class="ra-chip-row"><span class="ra-drug tarpeyo">Tarpeyo</span><span class="ra-drug fabhalta">Fabhalta</span></div></div></div>
 <div class="ra-restrict-row"><div class="ra-policy"><b>Neighborhood Health Plan of RI</b><span>Requested therapy + any of</span></div><div class="ra-pair"><span class="ra-drug voyxact">Voyxact</span><span class="ra-cross" aria-label="excluded with">×</span><div class="ra-chip-row"><span class="ra-drug filspari">Filspari</span><span class="ra-drug tarpeyo">Tarpeyo</span><span class="ra-drug vanrafia">Vanrafia</span><span class="ra-drug fabhalta">Fabhalta</span></div></div></div>
 <footer class="chart-footer"><p class="chart-footnote">Plan-specific coverage rules, not clinical contraindications.</p><div class="source"><a href="https://ndmedicaid.acentra.com/wp-content/uploads/sites/17/2026/11/NDPDL.pdf#page=152" target="_blank" rel="noopener noreferrer">ND Medicaid</a> · <a href="https://www.careoregon.org/docs/default-source/providers/pharmacy-resources/pa-criteria/optum/Trutakna.pdf" target="_blank" rel="noopener noreferrer">CareOregon</a> · <a href="https://www.nhpri.org/wp-content/uploads/2026/04/Medicaid_Voyxact_aCAS_20260210.pdf" target="_blank" rel="noopener noreferrer">RI</a></div></footer></article>
-</div></section><section class="chapter" id="decisions"><div class="algorithm" id="treatment-algorithm"><div class="algorithm-heading"><h2 class="section-heading">Treatment Algorithm</h2><button class="print-algorithm" type="button" onclick="printTreatmentAlgorithm()">Print algorithm</button></div><section aria-label="Four Pillars and Two-Bucket Model" class="rx-pillars">
+</div></section><section class="chapter" id="decisions"><div class="algorithm" id="treatment-algorithm"><div class="algorithm-heading"><h2 class="section-heading">Treatment Algorithm<span class="algo-hint-pill">Select a therapy or step to explore evidence</span></h2><button class="print-algorithm" type="button" onclick="printTreatmentAlgorithm()">Print algorithm</button></div><div class="algo-quick-pills" aria-label="Inspect RWE by algorithm node"><span>Explore evidence:</span><button type="button" class="aqp-btn" data-rwe="foundational">Line 1: RASi ± SGLT2i</button><button type="button" class="aqp-btn" data-rwe="filspari">Filspari</button><button type="button" class="aqp-btn" data-rwe="vanrafia">Vanrafia</button><button type="button" class="aqp-btn" data-rwe="tarpeyo">Tarpeyo</button><button type="button" class="aqp-btn" data-rwe="trutakna">Trutakna</button><button type="button" class="aqp-btn" data-rwe="voyxact">Voyxact</button><button type="button" class="aqp-btn" data-rwe="fabhalta">Fabhalta</button><button type="button" class="aqp-btn" data-rwe="ultomiris">Ultomiris</button><button type="button" class="aqp-btn" data-rwe="reassess">Reassess / Switch</button></div><section aria-label="Four Pillars and Two-Bucket Model" class="rx-pillars">
 <style>
 
     .rx-pillars .page-sheet {
@@ -1586,7 +1667,7 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <!-- FILSPARI Card -->
 <rect fill="#ffffff" height="132" rx="8" stroke="#be185d" stroke-width="1.4" width="168" x="22" y="532"></rect>
 <text fill="#881337" font-size="12.5" font-weight="800" text-anchor="middle" x="106" y="553">FILSPARI</text>
-<text fill="#64748b" font-size="10" font-weight="600" text-anchor="middle" x="106" y="567">(Sparsentan)</text>
+<text fill="#64748b" font-size="10" font-weight="600" text-anchor="middle" x="106" y="567">(sparsentan)</text>
 <line stroke="#f1f5f9" stroke-width="1" x1="34" x2="178" y1="576" y2="576"></line>
 <text fill="#1e293b" font-size="10.2" x="34" y="593">• Replaces ACEi/ARB</text>
 <text fill="#1e293b" font-size="10.2" x="34" y="609">• Dual ET<tspan baseline-shift="sub" font-size="7.5">A</tspan> / AT1 blocker</text>
@@ -1595,7 +1676,7 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <!-- VANRAFIA Card -->
 <rect fill="#ffffff" height="132" rx="8" stroke="#be185d" stroke-width="1.4" width="168" x="210" y="532"></rect>
 <text fill="#9d174d" font-size="12.5" font-weight="800" text-anchor="middle" x="294" y="553">VANRAFIA</text>
-<text fill="#64748b" font-size="10" font-weight="600" text-anchor="middle" x="294" y="567">(Atrasentan)</text>
+<text fill="#64748b" font-size="10" font-weight="600" text-anchor="middle" x="294" y="567">(atrasentan)</text>
 <line stroke="#f1f5f9" stroke-width="1" x1="222" x2="366" y1="576" y2="576"></line>
 <text fill="#1e293b" font-size="10.2" x="222" y="593">• Can retain ACEi/ARB</text>
 <text fill="#1e293b" font-size="10.2" x="222" y="609">• Selective ET<tspan baseline-shift="sub" font-size="7.5">A</tspan> blocker</text>
@@ -1709,9 +1790,21 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 <text fill="#334155" font-size="9.1" text-anchor="middle" x="951" y="749">The Trutakna label states that use with</text>
 <text fill="#334155" font-size="9.1" text-anchor="middle" x="951" y="761">other immune-modulating therapies has</text>
 <text fill="#334155" font-size="9.1" text-anchor="middle" x="951" y="773">not been evaluated.</text>
+
+<!-- Interactive transparent RWE hotspots (zero layout shift) -->
+<rect class="algo-hotspot" data-rwe="foundational" tabindex="0" role="button" aria-label="Inspect RWE for Line 1 ACEi/ARB and SGLT2i" x="14" y="16" width="368" height="68" rx="8"><title>Click for RWE: Foundational Therapy (ACEi/ARB ± SGLT2i)</title></rect>
+<rect class="algo-hotspot" data-rwe="filspari" tabindex="0" role="button" aria-label="Inspect RWE for Filspari" x="22" y="528" width="168" height="132" rx="8"><title>Click for RWE: Filspari (sparsentan)</title></rect>
+<rect class="algo-hotspot" data-rwe="vanrafia" tabindex="0" role="button" aria-label="Inspect RWE for Vanrafia" x="210" y="528" width="168" height="132" rx="8"><title>Click for RWE: Vanrafia (atrasentan)</title></rect>
+<rect class="algo-hotspot" data-rwe="tarpeyo" tabindex="0" role="button" aria-label="Inspect RWE for Tarpeyo" x="492" y="482" width="188" height="178" rx="8"><title>Click for RWE: Tarpeyo (budesonide DR)</title></rect>
+<rect class="algo-hotspot" data-rwe="trutakna" tabindex="0" role="button" aria-label="Inspect RWE for Trutakna" x="703" y="482" width="188" height="90" rx="8"><title>Click for RWE: Trutakna (atacicept-vymj)</title></rect>
+<rect class="algo-hotspot" data-rwe="voyxact" tabindex="0" role="button" aria-label="Inspect RWE for Voyxact" x="703" y="576" width="188" height="84" rx="8"><title>Click for RWE: Voyxact (sibeprenlimab)</title></rect>
+<rect class="algo-hotspot" data-rwe="fabhalta" tabindex="0" role="button" aria-label="Inspect RWE for Fabhalta" x="914" y="482" width="188" height="62" rx="8"><title>Click for RWE: Fabhalta (iptacopan)</title></rect>
+<rect class="algo-hotspot" data-rwe="ultomiris" tabindex="0" role="button" aria-label="Inspect RWE for Ultomiris" x="914" y="546" width="188" height="62" rx="8"><title>Click for RWE: Ultomiris (ravulizumab)</title></rect>
+<rect class="algo-hotspot" data-rwe="reassess" tabindex="0" role="button" aria-label="Inspect RWE for Reassessment and Switching" x="22" y="690" width="356" height="78" rx="8"><title>Click for RWE: Risk-Based Reassessment</title></rect>
+<rect class="algo-hotspot" data-rwe="reassess" tabindex="0" role="button" aria-label="Inspect RWE for Reassessment and Switch" x="492" y="700" width="286" height="68" rx="8"><title>Click for RWE: Reassess &amp; Switch if Indicated</title></rect>
 </svg>
 </div>
-<svg class="rx-algorithm-mobile" viewBox="0 0 352 1020" role="img" aria-label="Mobile version of the treatment algorithm: foundational support, progression assessment, parallel hemodynamic and immune and complement pathways, and relevant drug options."><title>Two-bucket clinical decision flowchart</title><defs><marker id="alg-tip" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#8295a9"/></marker></defs><rect class="alg-support" x="14" y="4" width="324" height="62" rx="7"/><text class="alg-title" x="176" y="24" text-anchor="middle">FIRST-LINE SUPPORT</text><text class="alg-body" x="176" y="40" text-anchor="middle">ACEi/ARB ± SGLT2i, as appropriate</text><text class="alg-body" x="176" y="54" text-anchor="middle">Optimize supportive care as tolerated</text><path class="alg-arrow" d="M176 66 V83" marker-end="url(#alg-tip)"/><path class="alg-decision" d="M176,83 L334,115 176,147 18,115 Z"/><text class="alg-title" x="176" y="112" text-anchor="middle">Progression risk?</text><text class="alg-body" x="176" y="127" text-anchor="middle">UPCR ≥0.5 g/g or falling eGFR?</text><path class="alg-arrow" d="M176 147 V160 H88 V181" marker-end="url(#alg-tip)"/><path class="alg-arrow" d="M176 160 H264 V181" marker-end="url(#alg-tip)"/><text class="alg-label" x="64" y="174" text-anchor="middle">NO</text><text class="alg-label" x="287" y="174" text-anchor="middle">YES</text><rect class="alg-support" x="8" y="184" width="160" height="80" rx="7"/><text class="alg-title" x="88" y="204" text-anchor="middle">Stable eGFR</text><text class="alg-body" x="88" y="220" text-anchor="middle">UPCR &lt;0.5 g/g</text><text class="alg-body" x="88" y="234" text-anchor="middle">Maintain supportive care</text><text class="alg-body" x="88" y="248" text-anchor="middle">Monitor UPCR and eGFR</text><rect class="alg-decision-rect" x="184" y="184" width="160" height="80" rx="7"/><text class="alg-title" x="264" y="204" text-anchor="middle">Review pathways</text><text class="alg-body" x="264" y="220" text-anchor="middle">Consider both buckets</text><text class="alg-body" x="264" y="234" text-anchor="middle">Biopsy informs risk</text><path class="alg-rose-arrow" d="M264 264 V286 H20 V305" marker-end="url(#alg-tip)"/><path class="alg-purple-arrow" d="M264 286 H345 V589 H340" marker-end="url(#alg-tip)"/><text class="alg-label" x="176" y="300" text-anchor="middle">CONSIDER BOTH PATHWAYS IN PARALLEL</text><rect class="alg-bucket1" x="8" y="310" width="332" height="240" rx="7"/><rect class="alg-bucket1-head" x="8" y="310" width="332" height="44" rx="7"/><text class="alg-rose-title" x="174" y="327" text-anchor="middle">BUCKET 1 · HEMODYNAMIC / FILTER</text><text class="alg-body" x="174" y="343" text-anchor="middle">Goal: UPCR &lt;0.5 g/g, stable eGFR</text><rect class="alg-support" x="20" y="363" width="308" height="55" rx="7"/><text class="alg-title" x="174" y="383" text-anchor="middle">FOUNDATIONAL THERAPY</text><text class="alg-body" x="174" y="399" text-anchor="middle">SGLT2i + ACEi/ARB, as tolerated</text><path class="alg-arrow" d="M174 418 V428" marker-end="url(#alg-tip)"/><text class="alg-label" x="174" y="440" text-anchor="middle">Regimen fit · BP, RAS and liver safety</text><rect class="alg-rose-node" x="20" y="452" width="148" height="85" rx="7"/><text class="alg-title" x="94" y="470" text-anchor="middle">Filspari</text><text class="alg-small" x="94" y="485" text-anchor="middle">Dual ETA/AT1 blocker</text><text class="alg-small" x="94" y="497" text-anchor="middle">Replaces ACEi/ARB</text><text class="alg-small" x="94" y="509" text-anchor="middle">Oral daily · REMS</text><text class="alg-small" x="94" y="521" text-anchor="middle">Liver labs every 3 months</text><rect class="alg-rose-node" x="180" y="452" width="148" height="85" rx="7"/><text class="alg-title" x="254" y="470" text-anchor="middle">Vanrafia</text><text class="alg-small" x="254" y="485" text-anchor="middle">Selective ETA blocker</text><text class="alg-small" x="254" y="497" text-anchor="middle">Can retain ACEi/ARB</text><text class="alg-small" x="254" y="509" text-anchor="middle">Oral daily</text><text class="alg-small" x="254" y="521" text-anchor="middle">Review fluid retention</text><rect class="alg-bucket2" x="8" y="567" width="332" height="442" rx="7"/><rect class="alg-bucket2-head" x="8" y="567" width="332" height="44" rx="7"/><text class="alg-purple-title" x="174" y="584" text-anchor="middle">BUCKET 2 · IMMUNE / COMPLEMENT</text><text class="alg-small" x="174" y="600" text-anchor="middle">Goal: reduce IgAN injury; preserve kidney function</text><path class="alg-decision" d="M174,613 L325.5,646 174,679 22.5,646 Z"/><text class="alg-title" x="174" y="643" text-anchor="middle">Select targeted therapy</text><text class="alg-body" x="174" y="658" text-anchor="middle">Profile, evidence and safety</text><path class="alg-arrow" d="M174 679 V683 H14 V916"/><path class="alg-arrow" d="M14 724 H20" marker-end="url(#alg-tip)"/><path class="alg-arrow" d="M14 820 H20" marker-end="url(#alg-tip)"/><path class="alg-arrow" d="M14 916 H20" marker-end="url(#alg-tip)"/><rect class="alg-orange-node" x="20" y="688" width="308" height="73" rx="7"/><text class="alg-orange-title" x="174" y="705" text-anchor="middle">MUCOSAL THERAPY · Tarpeyo</text><text class="alg-small" x="174" y="720" text-anchor="middle">Budesonide · oral daily · finite 9-month course</text><text class="alg-small" x="174" y="733" text-anchor="middle">Reduces kidney function loss · hepatic precautions</text><text class="alg-small" x="174" y="746" text-anchor="middle">Reassess response at month 9 or intolerance</text><rect class="alg-purple-node" x="20" y="770" width="308" height="101" rx="7"/><text class="alg-purple-title" x="174" y="787" text-anchor="middle">IgA PATHWAY</text><path class="alg-divider" d="M174 796 V861"/><text class="alg-title" x="99" y="810" text-anchor="middle">Trutakna</text><text class="alg-small" x="99" y="824" text-anchor="middle">BAFF + APRIL</text><text class="alg-small" x="99" y="837" text-anchor="middle">Atacicept-vymj · SC weekly</text><text class="alg-small" x="99" y="850" text-anchor="middle">Assess infection risk</text><text class="alg-title" x="251" y="810" text-anchor="middle">Voyxact</text><text class="alg-small" x="251" y="824" text-anchor="middle">Anti-APRIL</text><text class="alg-small" x="251" y="837" text-anchor="middle">Sibeprenlimab · SC q4w</text><text class="alg-small" x="251" y="850" text-anchor="middle">Assess infection risk</text><rect class="alg-amber-node" x="20" y="881" width="308" height="70" rx="7"/><text class="alg-orange-title" x="174" y="899" text-anchor="middle">COMPLEMENT PATHWAY</text><text class="alg-small" x="174" y="914" text-anchor="middle">Fabhalta · Factor B · oral twice daily</text><text class="alg-small" x="174" y="927" text-anchor="middle">Ultomiris · C5 · IV q8w after loading</text><text class="alg-small" x="174" y="940" text-anchor="middle">Vaccination · REMS · infection risk</text><text class="alg-label" x="174" y="969" text-anchor="middle">Reassess response, tolerability and coverage</text><text class="alg-small" x="174" y="984" text-anchor="middle">Trutakna + other immune modulators:</text><text class="alg-small" x="174" y="997" text-anchor="middle">combination has not been evaluated.</text></svg>
+<svg class="rx-algorithm-mobile" viewBox="0 0 352 1020" role="img" aria-label="Mobile version of the treatment algorithm: foundational support, progression assessment, parallel hemodynamic and immune and complement pathways, and relevant drug options."><title>Two-bucket clinical decision flowchart</title><defs><marker id="alg-tip" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#8295a9"/></marker></defs><rect class="alg-support" x="14" y="4" width="324" height="62" rx="7"/><text class="alg-title" x="176" y="24" text-anchor="middle">FIRST-LINE SUPPORT</text><text class="alg-body" x="176" y="40" text-anchor="middle">ACEi/ARB ± SGLT2i, as appropriate</text><text class="alg-body" x="176" y="54" text-anchor="middle">Optimize supportive care as tolerated</text><path class="alg-arrow" d="M176 66 V83" marker-end="url(#alg-tip)"/><path class="alg-decision" d="M176,83 L334,115 176,147 18,115 Z"/><text class="alg-title" x="176" y="112" text-anchor="middle">Progression risk?</text><text class="alg-body" x="176" y="127" text-anchor="middle">UPCR ≥0.5 g/g or falling eGFR?</text><path class="alg-arrow" d="M176 147 V160 H88 V181" marker-end="url(#alg-tip)"/><path class="alg-arrow" d="M176 160 H264 V181" marker-end="url(#alg-tip)"/><text class="alg-label" x="64" y="174" text-anchor="middle">NO</text><text class="alg-label" x="287" y="174" text-anchor="middle">YES</text><rect class="alg-support" x="8" y="184" width="160" height="80" rx="7"/><text class="alg-title" x="88" y="204" text-anchor="middle">Stable eGFR</text><text class="alg-body" x="88" y="220" text-anchor="middle">UPCR &lt;0.5 g/g</text><text class="alg-body" x="88" y="234" text-anchor="middle">Maintain supportive care</text><text class="alg-body" x="88" y="248" text-anchor="middle">Monitor UPCR and eGFR</text><rect class="alg-decision-rect" x="184" y="184" width="160" height="80" rx="7"/><text class="alg-title" x="264" y="204" text-anchor="middle">Review pathways</text><text class="alg-body" x="264" y="220" text-anchor="middle">Consider both buckets</text><text class="alg-body" x="264" y="234" text-anchor="middle">Biopsy informs risk</text><path class="alg-rose-arrow" d="M264 264 V286 H20 V305" marker-end="url(#alg-tip)"/><path class="alg-purple-arrow" d="M264 286 H345 V589 H340" marker-end="url(#alg-tip)"/><text class="alg-label" x="176" y="300" text-anchor="middle">CONSIDER BOTH PATHWAYS IN PARALLEL</text><rect class="alg-bucket1" x="8" y="310" width="332" height="240" rx="7"/><rect class="alg-bucket1-head" x="8" y="310" width="332" height="44" rx="7"/><text class="alg-rose-title" x="174" y="327" text-anchor="middle">BUCKET 1 · HEMODYNAMIC / FILTER</text><text class="alg-body" x="174" y="343" text-anchor="middle">Goal: UPCR &lt;0.5 g/g, stable eGFR</text><rect class="alg-support" x="20" y="363" width="308" height="55" rx="7"/><text class="alg-title" x="174" y="383" text-anchor="middle">FOUNDATIONAL THERAPY</text><text class="alg-body" x="174" y="399" text-anchor="middle">SGLT2i + ACEi/ARB, as tolerated</text><path class="alg-arrow" d="M174 418 V428" marker-end="url(#alg-tip)"/><text class="alg-label" x="174" y="440" text-anchor="middle">Regimen fit · BP, RAS and liver safety</text><rect class="alg-rose-node" x="20" y="452" width="148" height="85" rx="7"/><text class="alg-title" x="94" y="470" text-anchor="middle">Filspari</text><text class="alg-small" x="94" y="485" text-anchor="middle">Dual ETA/AT1 blocker</text><text class="alg-small" x="94" y="497" text-anchor="middle">Replaces ACEi/ARB</text><text class="alg-small" x="94" y="509" text-anchor="middle">Oral daily · REMS</text><text class="alg-small" x="94" y="521" text-anchor="middle">Liver labs every 3 months</text><rect class="alg-rose-node" x="180" y="452" width="148" height="85" rx="7"/><text class="alg-title" x="254" y="470" text-anchor="middle">Vanrafia</text><text class="alg-small" x="254" y="485" text-anchor="middle">Selective ETA blocker</text><text class="alg-small" x="254" y="497" text-anchor="middle">Can retain ACEi/ARB</text><text class="alg-small" x="254" y="509" text-anchor="middle">Oral daily</text><text class="alg-small" x="254" y="521" text-anchor="middle">Review fluid retention</text><rect class="alg-bucket2" x="8" y="567" width="332" height="442" rx="7"/><rect class="alg-bucket2-head" x="8" y="567" width="332" height="44" rx="7"/><text class="alg-purple-title" x="174" y="584" text-anchor="middle">BUCKET 2 · IMMUNE / COMPLEMENT</text><text class="alg-small" x="174" y="600" text-anchor="middle">Goal: reduce IgAN injury; preserve kidney function</text><path class="alg-decision" d="M174,613 L325.5,646 174,679 22.5,646 Z"/><text class="alg-title" x="174" y="643" text-anchor="middle">Select targeted therapy</text><text class="alg-body" x="174" y="658" text-anchor="middle">Profile, evidence and safety</text><path class="alg-arrow" d="M174 679 V683 H14 V916"/><path class="alg-arrow" d="M14 724 H20" marker-end="url(#alg-tip)"/><path class="alg-arrow" d="M14 820 H20" marker-end="url(#alg-tip)"/><path class="alg-arrow" d="M14 916 H20" marker-end="url(#alg-tip)"/><rect class="alg-orange-node" x="20" y="688" width="308" height="73" rx="7"/><text class="alg-orange-title" x="174" y="705" text-anchor="middle">MUCOSAL THERAPY · Tarpeyo</text><text class="alg-small" x="174" y="720" text-anchor="middle">Budesonide · oral daily · finite 9-month course</text><text class="alg-small" x="174" y="733" text-anchor="middle">Reduces kidney function loss · hepatic precautions</text><text class="alg-small" x="174" y="746" text-anchor="middle">Reassess response at month 9 or intolerance</text><rect class="alg-purple-node" x="20" y="770" width="308" height="101" rx="7"/><text class="alg-purple-title" x="174" y="787" text-anchor="middle">IgA PATHWAY</text><path class="alg-divider" d="M174 796 V861"/><text class="alg-title" x="99" y="810" text-anchor="middle">Trutakna</text><text class="alg-small" x="99" y="824" text-anchor="middle">BAFF + APRIL</text><text class="alg-small" x="99" y="837" text-anchor="middle">Atacicept-vymj · SC weekly</text><text class="alg-small" x="99" y="850" text-anchor="middle">Assess infection risk</text><text class="alg-title" x="251" y="810" text-anchor="middle">Voyxact</text><text class="alg-small" x="251" y="824" text-anchor="middle">Anti-APRIL</text><text class="alg-small" x="251" y="837" text-anchor="middle">Sibeprenlimab · SC q4w</text><text class="alg-small" x="251" y="850" text-anchor="middle">Assess infection risk</text><rect class="alg-amber-node" x="20" y="881" width="308" height="70" rx="7"/><text class="alg-orange-title" x="174" y="899" text-anchor="middle">COMPLEMENT PATHWAY</text><text class="alg-small" x="174" y="914" text-anchor="middle">Fabhalta · Factor B · oral twice daily</text><text class="alg-small" x="174" y="927" text-anchor="middle">Ultomiris · C5 · IV q8w after loading</text><text class="alg-small" x="174" y="940" text-anchor="middle">Vaccination · REMS · infection risk</text><text class="alg-label" x="174" y="969" text-anchor="middle">Reassess response, tolerability and coverage</text><text class="alg-small" x="174" y="984" text-anchor="middle">Trutakna + other immune modulators:</text><text class="alg-small" x="174" y="997" text-anchor="middle">combination has not been evaluated.</text><rect class="algo-hotspot" data-rwe="foundational" tabindex="0" role="button" aria-label="Inspect evidence for Foundational care" x="14" y="4" width="324" height="62" rx="5"><title>Inspect evidence: Foundational care</title></rect><rect class="algo-hotspot" data-rwe="foundational" tabindex="0" role="button" aria-label="Inspect evidence for Foundational therapy" x="20" y="363" width="308" height="55" rx="5"><title>Inspect evidence: Foundational therapy</title></rect><rect class="algo-hotspot" data-rwe="filspari" tabindex="0" role="button" aria-label="Inspect evidence for Filspari" x="20" y="452" width="148" height="85" rx="5"><title>Inspect evidence: Filspari</title></rect><rect class="algo-hotspot" data-rwe="vanrafia" tabindex="0" role="button" aria-label="Inspect evidence for Vanrafia" x="180" y="452" width="148" height="85" rx="5"><title>Inspect evidence: Vanrafia</title></rect><rect class="algo-hotspot" data-rwe="tarpeyo" tabindex="0" role="button" aria-label="Inspect evidence for Tarpeyo" x="20" y="688" width="308" height="73" rx="5"><title>Inspect evidence: Tarpeyo</title></rect><rect class="algo-hotspot" data-rwe="trutakna" tabindex="0" role="button" aria-label="Inspect evidence for Trutakna" x="20" y="793" width="154" height="75" rx="5"><title>Inspect evidence: Trutakna</title></rect><rect class="algo-hotspot" data-rwe="voyxact" tabindex="0" role="button" aria-label="Inspect evidence for Voyxact" x="174" y="793" width="154" height="75" rx="5"><title>Inspect evidence: Voyxact</title></rect><rect class="algo-hotspot" data-rwe="fabhalta" tabindex="0" role="button" aria-label="Inspect evidence for Fabhalta" x="20" y="902" width="308" height="17" rx="5"><title>Inspect evidence: Fabhalta</title></rect><rect class="algo-hotspot" data-rwe="ultomiris" tabindex="0" role="button" aria-label="Inspect evidence for Ultomiris" x="20" y="921" width="308" height="18" rx="5"><title>Inspect evidence: Ultomiris</title></rect><rect class="algo-hotspot" data-rwe="reassess" tabindex="0" role="button" aria-label="Inspect evidence for Reassess and switch" x="20" y="952" width="308" height="50" rx="5"><title>Inspect evidence: Reassess and switch</title></rect></svg>
 <!-- RE-EVALUATE BAR -->
 <section class="reeval-bar">
 <div class="reeval-title">Reassessment: Risk-Based Follow-up / Month 9 Post-Tarpeyo</div>
@@ -1732,7 +1825,7 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
       Filspari replaces ACEi/ARB; do not combine with another ERA (including Vanrafia). Review immune-modulator overlap, infection risk and product labels.
     </footer>
 </div>
-</section><p class="chart-footnote algorithm-footnote">Mechanism-based treatment framework · KDIGO 2025 and current US prescribing information. Ultomiris received accelerated approval for proteinuria reduction; long-term kidney-function benefit remains unestablished. Boxed warning: serious meningococcal infections.</p><div class="source"><a href="https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf" rel="noopener noreferrer" target="_blank">KDIGO practice points 1.4.1–1.4.2</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf" rel="noopener noreferrer" target="_blank">Filspari label</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7e7f85-bfd0-44a0-beda-3bcfa8215c64" rel="noopener noreferrer" target="_blank">Vanrafia label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf" rel="noopener noreferrer" target="_blank">Trutakna label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s008lbl.pdf" rel="noopener noreferrer" target="_blank">Updated Fabhalta label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761108s046lbl.pdf" rel="noopener noreferrer" target="_blank">Ultomiris label</a></div></div></section><section class="chapter" id="treatment-side-effects"><h2 class="section-heading">Treatment Side Effects</h2><style id="ts-interactive-style">
+</section><p class="chart-footnote algorithm-footnote">Mechanism-based treatment framework · KDIGO 2025 and current US prescribing information. Ultomiris received accelerated approval for proteinuria reduction; long-term kidney-function benefit remains unestablished. Boxed warning: serious meningococcal infections.</p><div class="source"><a href="https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf" rel="noopener noreferrer" target="_blank">KDIGO practice points 1.4.1–1.4.2</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf" rel="noopener noreferrer" target="_blank">Filspari label</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7e7f85-bfd0-44a0-beda-3bcfa8215c64" rel="noopener noreferrer" target="_blank">Vanrafia label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf" rel="noopener noreferrer" target="_blank">Trutakna label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s008lbl.pdf" rel="noopener noreferrer" target="_blank">Updated Fabhalta label</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=938cada4-d6bf-4252-836f-dd40f9eadb4d" rel="noopener noreferrer" target="_blank">Tarpeyo label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf" rel="noopener noreferrer" target="_blank">Voyxact label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761108s046lbl.pdf" rel="noopener noreferrer" target="_blank">Ultomiris label</a></div></div></section><section class="chapter" id="treatment-side-effects"><h2 class="section-heading">Treatment Side Effects</h2><style id="ts-interactive-style">
 #treatment-side-effects [data-ts-color="tarpeyo"]{--ts-med:#1265b5}:root[data-theme=dark] #treatment-side-effects [data-ts-color="tarpeyo"]{--ts-med:#65b3ff}
 #treatment-side-effects [data-ts-color="filspari"]{--ts-med:#b6500b}:root[data-theme=dark] #treatment-side-effects [data-ts-color="filspari"]{--ts-med:#ff9b57}
 #treatment-side-effects [data-ts-color="vanrafia"]{--ts-med:#7543b1}:root[data-theme=dark] #treatment-side-effects [data-ts-color="vanrafia"]{--ts-med:#c397ff}
@@ -2415,5 +2508,140 @@ svg.addEventListener('click',e=>activate(e.target));svg.addEventListener('keydow
 </script><script>
 (()=>{const root=document.getElementById('treatment-side-effects');if(!root)return;const panel=root.querySelector('.ts-panel'),overview=root.querySelector('[data-ts-overview]'),caption=root.querySelector('.ts-map-caption'),details=[...root.querySelectorAll('[data-ts-detail]')],points=[...root.querySelectorAll('[data-ts-point]')],choices=[...root.querySelectorAll('.ts-choice')],names={"tarpeyo":"Tarpeyo","filspari":"Filspari","vanrafia":"Vanrafia","fabhalta":"Fabhalta","voyxact":"Voyxact","trutakna":"Trutakna","ultomiris":"Ultomiris","prednisone":"Prednisone","sglt2":"SGLT2i","ras":"ACEi/ARB"};function select(med){if(med!=='all'&&!Object.hasOwn(names,med))return;panel.dataset.active=med;choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tsSelect===med)));overview.hidden=false;root.querySelectorAll('.ts-matrix button[data-ts-select]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tsSelect===med)));root.querySelector('[data-ts-drivers]').hidden=med!=='all';root.querySelectorAll('[data-ts-row]').forEach(row=>row.toggleAttribute('data-selected',row.dataset.tsRow===med));details.forEach(d=>d.hidden=d.dataset.tsDetail!==med);let visible=0;points.forEach(p=>{const show=med==='all'||p.dataset.tsPoint===med;p.toggleAttribute('hidden',!show);if(show)visible++});caption.textContent=med==='all'?'Reported symptom locations · all medications':visible?'Reported symptom locations · '+names[med]:'No localized reports identified · '+names[med];}
 root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-select]');if(b)select(b.dataset.tsSelect)});select('all');
+})();
+</script><div class="rwe-backdrop" id="rweBackdrop" aria-hidden="true"></div>
+<aside class="rwe-drawer" id="rweDrawer" inert role="dialog" aria-modal="true" aria-labelledby="rweDrawerTitle" aria-hidden="true">
+  <div class="rwe-d-head">
+    <div>
+      <span class="rwe-d-kicker" id="rweDrawerKicker">Treatment evidence</span>
+      <h3 id="rweDrawerTitle">Select a node</h3>
+      <p class="rwe-d-sub" id="rweDrawerSub"></p>
+    </div>
+    <button type="button" class="rwe-d-close" id="rweDrawerClose" aria-label="Close RWE drawer">&times;</button>
+  </div>
+  <div class="rwe-d-nav" id="rweDrawerNav"></div>
+  <div class="rwe-d-body" id="rweDrawerBody"></div>
+</aside><script>
+(function(){
+  var DATA = {"foundational":{"kicker":"Line 1 · Foundational care","title":"ACEi/ARB ± SGLT2i","sub":"Supportive base before and alongside targeted therapy","kpis":[["94%","Foundational use · US chart audit (n=507)"],["61%","UPCR ≥0.5 g/g · same audit"],["112 / 127","ACEi/ARB prescribers · Medicare Part D (2024)"],["105 / 127","SGLT2i prescribers · same cohort"]],"payer":["<b>ND Medicaid:</b> requires 3 months of ACEi/ARB + SGLT2i before initial targeted therapy authorization, subject to other eligibility criteria."],"safety":["<b>Patient accounts:</b> cough or other tolerability concerns preceded lisinopril-to-losartan switches (C13, C16)."],"cases":["<b>C01, C04:</b> RAS blockade was reported during the diagnostic workup.","<b>C31:</b> continued ramipril as proteinuria reportedly improved."],"caseids":["c01","c04","c13","c16","c31"]},"filspari":{"kicker":"Bucket 1 · Hemodynamic / filter","title":"Filspari (sparsentan)","sub":"Dual endothelin and angiotensin blockade","kpis":[["86%","SGLT2i co-use · audited patients (n=87)"],["11%","Ideal first-line positioning (n=100)"],["38%","Ideal second-line positioning (n=100)"],["35%","Trial UPCR reduction vs irbesartan · 36 wk"]],"payer":["<b>ND Medicaid:</b> preferred initial targeted option requiring PA; unsuccessful six-month Filspari trial is a prerequisite for Vanrafia under selected criteria."],"safety":["<b>Patient reports:</b> low blood pressure and dizziness may complicate treatment continuation. Consult the prescribing label for contraindications and monitoring."],"cases":["<b>C51:</b> dose maintained because of low blood pressure and dizziness.","<b>C24:</b> poor tolerability preceded a switch to Voyxact.","<b>C60:</b> Voyxact add-on was deferred after reported eGFR improvement."],"caseids":["c51","c24","c60"]},"vanrafia":{"kicker":"Bucket 1 · Selective ETA antagonist","title":"Vanrafia (atrasentan)","sub":"Selective endothelin A blockade","kpis":[["86%","SGLT2i co-use · low n (n=22)"],["8%","Ideal first-line positioning · low n (n=25)"],["32%","Ideal second-line positioning · low n (n=25)"],["34%","Trial UPCR reduction vs placebo · 36 wk"]],"payer":["<b>ND Medicaid:</b> six-month unsuccessful Filspari trial required before Vanrafia, with residual proteinuria and other criteria.","<b>Coverage exclusions:</b> selected concurrent use involving Filspari, Fabhalta or Voyxact is excluded."],"safety":["<b>Label context:</b> fluid retention warrants review; the patient switching map includes tolerability-related transitions."],"cases":["<b>Medication switching map:</b> a patient reported starting Vanrafia after cumulative Tarpeyo adverse effects despite perceived benefit."],"caseids":[]},"tarpeyo":{"kicker":"Bucket 2 · Mucosal therapy","title":"Tarpeyo (targeted-release budesonide)","sub":"Finite nine-month course","kpis":[["86%","SGLT2i co-use · audited patients (n=103)"],["19%","Ideal first-line positioning (n=178)"],["40%","Ideal second-line positioning (n=178)"],["31%","Trial UPCR reduction vs placebo · 9 mo"]],"payer":["<b>ND Medicaid:</b> non-preferred initial targeted option; payable for nine months every three years.","<b>OK Medicaid:</b> 38% of FY2025 IgAN medication petitions were denied; drug-level denial outcomes were not disclosed."],"safety":["<b>Patient accounts:</b> symptoms during or following taper/stop included joint pain, headache and fatigue. These reports do not establish incidence or causality."],"cases":["<b>C21:</b> a perceived limited benefit preceded Fabhalta use.","<b>C33:</b> intolerance preceded a subsequent Trutakna and Filspari regimen; start order unclear."],"caseids":["c21","c33"]},"trutakna":{"kicker":"Bucket 2 · APRIL/BAFF","title":"Trutakna (atacicept-vymj)","sub":"FDA accelerated approval · July 2026","kpis":[["41.8%","Trial UPCR reduction vs placebo · 36 wk"],["$10.3M","Q3 2026 reported net product revenue"],["Weekly","Subcutaneous injection"],["—","Q1 2026 survey preceded approval"]],"payer":["<b>ND Medicaid:</b> six-month unsuccessful Voyxact trial and UPCR ≥1 g/g required, among other criteria.","<b>CareOregon Medicaid:</b> concurrent requested Trutakna with Tarpeyo or Fabhalta is excluded from coverage."],"safety":["<b>Label context:</b> infection risk and administration reactions warrant review. Use with other immune-modulating therapies has not been evaluated."],"cases":["<b>C32:</b> a bridge program enabled initiation while coverage remained unresolved; five injections reported.","<b>C33:</b> subsequent Trutakna and Filspari use was reported after Tarpeyo intolerance."],"caseids":["c32","c33"]},"voyxact":{"kicker":"Bucket 2 · APRIL monoclonal antibody","title":"Voyxact (sibeprenlimab)","sub":"Subcutaneous injection every four weeks","kpis":[["50%","SGLT2i co-use · low n (n=8)"],["13%","Ideal second-line positioning · low n (n=8)"],["63%","Ideal fourth-line or later positioning · low n"],["51%","Trial UPCR reduction vs placebo · 40 wk"]],"payer":["<b>ND Medicaid:</b> preferred initial targeted option requiring PA.","<b>Rhode Island plan:</b> excludes requested Voyxact with Filspari, Tarpeyo, Vanrafia or Fabhalta."],"safety":["<b>Patient accounts:</b> injection-site reactions and concerns about infection are described in the side-effect and switching analyses."],"cases":["<b>C36:</b> discontinued Voyxact after an intense injection-site reaction; pursued Trutakna approval.","<b>C24:</b> started Voyxact after poor Filspari tolerability."],"caseids":["c36","c24"]},"fabhalta":{"kicker":"Bucket 2 · Complement factor B inhibitor","title":"Fabhalta (iptacopan)","sub":"Oral complement inhibition · multiple indications","kpis":[["67%","SGLT2i co-use · low n (n=15)"],["5%","Ideal first-line positioning · low n (n=21)"],["19%","Ideal second-line positioning · low n (n=21)"],["38.3%","Trial UPCR reduction vs placebo · 9 mo"]],"payer":["<b>ND Medicaid:</b> unsuccessful six-month Tarpeyo + MMF trial required, with residual proteinuria and other criteria.","<b>Claims context:</b> product-level public utilization includes other indications, so it should not be interpreted as IgAN-only."],"safety":["<b>Label context:</b> serious infections with encapsulated bacteria are a key safety consideration. Consult current prescribing information."],"cases":["<b>C21:</b> a patient reported Fabhalta use after limited perceived Tarpeyo benefit; overlap and lab values were unreported."],"caseids":["c21"]},"ultomiris":{"kicker":"Bucket 2 · Complement C5 inhibitor","title":"Ultomiris (ravulizumab-cwvz)","sub":"FDA accelerated approval · October 2026","kpis":[["43.4%","Trial UPCR reduction vs placebo · 34 wk"],["IV q8w","Maintenance infusion cadence after loading"],["—","Q1 2026 survey preceded approval"],["Boxed","Serious meningococcal infection warning"]],"payer":["<b>Post-fieldwork entry:</b> no Q1 2026 Spherix line-of-therapy split for this treatment."],"safety":["<b>Label:</b> accelerated approval based on proteinuria reduction; long-term kidney function benefit remains unestablished. Boxed warning for serious meningococcal infections; REMS."],"cases":["No matching treatment-switch case was documented in the report’s selected patient-case archive."],"caseids":[]},"reassess":{"kicker":"Monitoring · Reassessment and switching","title":"Reassessment & regimen changes","sub":"Clinical response, tolerability and access","kpis":[["310","Patients initiating ≥2 targeted therapies within 60 days · linked claims"],["70%","Commercial insurance among combination initiators"],["9 days","Median interval between starts"],["87%","Nephrologists supporting concurrent targeted use (n=194)"]],"payer":["<b>Coverage context:</b> selected payer policies restrict concurrent use and impose step-therapy criteria, even across different mechanisms."],"safety":["<b>Patient accounts:</b> regimen changes reflect perceived benefit, intolerance, administration burden and continuing uncertainty."],"cases":["<b>C18:</b> Fabhalta add-on considered after prior denial; first dose unreported.","<b>C20:</b> Trutakna add-on planned alongside Filspari; start unreported."],"caseids":["c18","c20"]}};
+
+  var ORDER = ['foundational','filspari','vanrafia','tarpeyo','trutakna','voyxact','fabhalta','ultomiris','reassess'];
+  var LABELS = {
+    foundational:'Line 1', filspari:'Filspari', vanrafia:'Vanrafia', tarpeyo:'Tarpeyo',
+    trutakna:'Trutakna', voyxact:'Voyxact', fabhalta:'Fabhalta', ultomiris:'Ultomiris', reassess:'Reassess'
+  };
+
+  var drawer = document.getElementById('rweDrawer');
+  var backdrop = document.getElementById('rweBackdrop');
+  var closeBtn = document.getElementById('rweDrawerClose');
+  var navEl = document.getElementById('rweDrawerNav');
+  var bodyEl = document.getElementById('rweDrawerBody');
+  var titleEl = document.getElementById('rweDrawerTitle');
+  var kickerEl = document.getElementById('rweDrawerKicker');
+  var subEl = document.getElementById('rweDrawerSub');
+
+  var lastTrigger=null;
+  var fitDrawer=function(){
+    var frame=window.frameElement;
+    if(!frame||window.parent===window){drawer.style.removeProperty('top');drawer.style.removeProperty('height');backdrop.style.removeProperty('top');backdrop.style.removeProperty('height');backdrop.style.removeProperty('bottom');return;}
+    try{
+      var f=frame.getBoundingClientRect(),header=parent.document.getElementById('portfolio-header');
+      var top=Math.max(header?header.getBoundingClientRect().bottom:0,f.top,0);
+      var bottom=Math.min(parent.innerHeight,f.bottom);
+      var y=Math.max(0,top-f.top),height=Math.max(0,bottom-top);
+      drawer.style.top=y+'px';drawer.style.height=height+'px';
+      backdrop.style.top=y+'px';backdrop.style.height=height+'px';backdrop.style.bottom='auto';
+    }catch(e){}
+  };
+  function sourceLinks(key,d){
+    var links=[['Treatment data','/igan/#insights/prescriber-needs'],['Coverage','/igan/#insights/real-world-access'],['Clinical evidence','/igan/#industry/clinical-evidence'],['Side effects','/igan/#insights/treatment-side-effects'],['Patient cases','/igan/#insights/patient-cases']];
+    return '<div class="rwe-d-links">'+links.map(function(v){return '<a href="'+v[1]+'" target="_top">'+v[0]+'</a>';}).join('')+'</div>';
+  }
+  function caseLinks(d){
+    return d.caseids.length?'<div class="rwe-d-cases">'+d.caseids.map(function(id){return '<a class="rwe-case-ref" href="/igan/#insights/patient-cases/'+id+'" target="_top">'+id.toUpperCase()+'</a>';}).join('')+'</div>':'';
+  }
+  function renderNav(activeKey){
+    navEl.innerHTML = ORDER.map(function(k){
+      return '<button type="button" class="aqp-btn' + (k===activeKey?' active':'') + '" data-rwe="'+k+'" aria-pressed="'+(k===activeKey?'true':'false')+'">' + LABELS[k] + '</button>';
+    }).join('');
+    navEl.querySelectorAll('[data-rwe]').forEach(function(b){
+      b.addEventListener('click', function(){ openNode(b.getAttribute('data-rwe')); });
+    });
+  }
+
+  function openNode(key,trigger){
+    var d = DATA[key];
+    if (!d) return;
+    var wasOpen=drawer.classList.contains('open');
+    if(!wasOpen){lastTrigger=trigger||document.activeElement;}
+    fitDrawer();
+    kickerEl.innerHTML = d.kicker;
+    titleEl.innerHTML = d.title;
+    subEl.innerHTML = d.sub;
+    renderNav(key);
+
+    var kpiHtml = d.kpis.map(function(p){
+      return '<div class="rwe-d-kpi"><strong>' + p[0] + '</strong><span>' + p[1] + '</span></div>';
+    }).join('');
+    var listHtml = function(items){
+      return '<ul>' + items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    };
+
+    bodyEl.innerHTML =
+      '<div class="rwe-d-kpis">' + kpiHtml + '</div>' +
+      '<div class="rwe-d-block"><h4>Decision-making &amp; payer context</h4>' + listHtml(d.payer) + '</div>' +
+      '<div class="rwe-d-block"><h4>Safety &amp; tolerability</h4>' + listHtml(d.safety) + '</div>' +
+      '<div class="rwe-d-block"><h4>Illustrative patient accounts</h4>' + listHtml(d.cases) + caseLinks(d) + '</div>' +
+      '<p class="rwe-d-note">Evidence comes from different study designs and populations. Trial estimates are not head-to-head comparisons. Patient accounts are qualitative and do not establish incidence or causality. Coverage rules are plan-specific.</p>' +
+      sourceLinks(key,d);
+    bodyEl.scrollTop=0;
+    bodyEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeDrawer);});
+    document.querySelectorAll('.algo-hotspot, .algo-quick-pills .aqp-btn').forEach(function(el){
+      const selected=el.getAttribute('data-rwe') === key;el.classList.toggle('active',selected);el.setAttribute('aria-pressed',String(selected));
+    });
+    drawer.inert=false;
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    backdrop.setAttribute('aria-hidden','false');
+    fitDrawer();
+    if(!wasOpen) closeBtn.focus({preventScroll:true}); else navEl.querySelector('[data-rwe="'+key+'"]')?.focus({preventScroll:true});
+  }
+
+  function closeDrawer(){
+    if(!drawer.classList.contains('open'))return;
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    backdrop.setAttribute('aria-hidden','true');
+    drawer.inert=true;
+    document.querySelectorAll('.algo-hotspot, .algo-quick-pills .aqp-btn').forEach(function(el){el.classList.remove('active');el.setAttribute('aria-pressed','false');});
+    if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus({preventScroll:true});
+    lastTrigger=null;
+  }
+
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if(!drawer.classList.contains('open'))return;
+    if(e.key==='Escape'){e.preventDefault();closeDrawer();return;}
+    if(e.key==='Tab'){
+      var items=[...drawer.querySelectorAll('button:not([disabled]),a[href]')];
+      if(!items.length)return;
+      if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items[items.length-1].focus({preventScroll:true});}
+      else if(!e.shiftKey&&document.activeElement===items[items.length-1]){e.preventDefault();items[0].focus({preventScroll:true});}
+    }
+  });
+  window.addEventListener('resize',fitDrawer);
+  if(window.parent!==window){try{parent.addEventListener('scroll',fitDrawer,{passive:true});parent.addEventListener('resize',fitDrawer);window.addEventListener('pagehide',()=>{parent.removeEventListener('scroll',fitDrawer);parent.removeEventListener('resize',fitDrawer);});}catch(e){}}
+
+
+  document.querySelectorAll('.algo-hotspot, .algo-quick-pills .aqp-btn').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click', function(){ openNode(el.getAttribute('data-rwe'),el); });
+    el.addEventListener('keydown', function(e){
+      if (el.localName!=='button' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openNode(el.getAttribute('data-rwe'),el); }
+    });
+  });
 })();
 </script></body></html>
