@@ -1911,7 +1911,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["Summary",[],"summary"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/treatment-side-effects","Treatment Side Effects"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMPETITIVE LANDSCAPE",[["science/treatments","Treatment Evolution"],["science/approved-therapies","Approved Therapies"],["industry/clinical-evidence","Clinical Evidence"],["science/trial-populations","Trial Populations & Subgroup Efficacy"],["science/patents","Transactions, Patents & Exclusivity"],["science/pipeline","Pipeline"]],"science/treatments"],["MARKET INTELLIGENCE",[["industry/market-overview","Market Size & Share"],["industry/commercial-performance","Commercial Performance"],["industry/drug-utilization","Drug Utilization"],["forecasting","Forecasting"]],"industry/market-overview"],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/burden","Disease Burden & Unmet Needs"],["patients/treatment-decisions","Treatment Decision-Making"],["patients/access-persistence","Treatment Access & Persistence"]],"patients/overview"],["Organizations",[],"organizations"],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["Summary",[],"summary"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/industry-engagement","Industry Engagement"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/treatment-side-effects","Treatment Side Effects"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMPETITIVE LANDSCAPE",[["science/treatments","Treatment Evolution"],["science/approved-therapies","Approved Therapies"],["industry/clinical-evidence","Clinical Evidence"],["science/trial-populations","Trial Populations & Subgroup Efficacy"],["science/patents","Transactions, Patents & Exclusivity"],["science/pipeline","Pipeline"]],"science/treatments"],["MARKET INTELLIGENCE",[["industry/market-overview","Market Size & Share"],["industry/commercial-performance","Commercial Performance"],["industry/drug-utilization","Drug Utilization"],["forecasting","Forecasting"]],"industry/market-overview"],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/named-physician-engagement","Named Physician Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/burden","Disease Burden & Unmet Needs"],["patients/treatment-decisions","Treatment Decision-Making"],["patients/access-persistence","Treatment Access & Persistence"]],"patients/overview"],["Organizations",[],"organizations"],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const root = document.getElementById('nav');
@@ -2202,6 +2202,9 @@ const approvedTreatmentRoutes = {
   'insights/treatment-positioning':['insights/treatment-positioning','treatment-positioning','Treatment Positioning'],
   'insights/therapeutic-decisions':['insights/therapeutic-decisions','decisions','Treatment Algorithm'],
   'insights/observed-prescribing-behavior':['insights/observed-prescribing-behavior','observed-medicare-prescribing','Observed Prescribing Behavior'],
+  'insights/industry-engagement':['insights/industry-engagement','industry-engagement','Industry Engagement'],
+  'hcp/prescribing-behavior':['insights/observed-prescribing-behavior','observed-medicare-prescribing','Observed Prescribing Behavior'],
+  'hcp/industry-engagement':['insights/industry-engagement','industry-engagement','Industry Engagement'],
   'insights/real-world-access':['insights/real-world-access','access','Real-World Access'],
   'insights/treatment-side-effects':['insights/treatment-side-effects','treatment-side-effects','Treatment Side Effects'],
   'insights/patient-cases':['insights/patient-cases','patient-case-evidence','Patient Cases'],
@@ -2315,14 +2318,13 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261230-interactive-algorithm-v2';
+  frame.src = '/igan/treatment-insights.html?v=20261230-prescribing-consolidation';
 }
 
 const approvedHcpRoutes={
  'hcp/profile':['hcp/profile','summary','US Nephrologists'],
  'hcp/geographic-footprint':['hcp/geographic-footprint','footprint','Geographic Footprint'],
- 'hcp/prescribing-behavior':['hcp/prescribing-behavior','prescribing','Prescribing Behavior'],
- 'hcp/industry-engagement':['hcp/industry-engagement','engagement','Industry Engagement'],
+ 'hcp/named-physician-engagement':['hcp/named-physician-engagement','engagement','Named Physician Engagement'],
  'hcp/diagnostic-centers':['hcp/profile','diagnostics','Diagnostic Center Intelligence'],
  'hcp/prescriber-directory':['hcp/profile','directory','Unified Prescriber Directory']
 };
@@ -2353,16 +2355,19 @@ function sendHcpFilter(){
 }
 window.iganSelectHcpFlow=function(source,data){
  const root=document.getElementById('content'),frame=root?.querySelector('#hcp-report-frame');
- if(source!==frame?.contentWindow||data?.type!=='hcp-flow-select'||!Array.isArray(data.npis))return false;
+ const treatmentFrame=root?.querySelector('#approved-treatment-frame');
+ const fromTreatment=source===treatmentFrame?.contentWindow;
+ if((source!==frame?.contentWindow&&!fromTreatment)||data?.type!=='hcp-flow-select'||!Array.isArray(data.npis))return false;
  hcpPendingFilter={npis:data.npis.filter(x=>typeof x==='string'&&/^\d{10}$/.test(x)),label:String(data.label||'')};
  if(!hcpPendingFilter.npis.length){hcpPendingFilter=null;return false}
+ if(fromTreatment){location.hash='hcp/prescriber-directory';return true;}
  hcpPosition=['hcp/profile','directory','Unified Prescriber Directory'];sendHcpFilter();positionHcp();return true;
 };
 window.addEventListener('message',event=>{if(event.origin===location.origin)window.iganSelectHcpFlow(event.source,event.data)});
 function mountApprovedHcp(route){
  const root=document.getElementById('content');
  const previous=root.dataset.page==='hcp/nephrologists',requested=new URLSearchParams(location.search).get('view');
- hcpPosition=!previous&&requested==='prescribers'&&route[1]==='summary'?approvedHcpRoutes['hcp/prescribing-behavior']:route;
+ hcpPosition=!previous&&requested==='prescribers'&&route[1]==='summary'?approvedHcpRoutes['hcp/prescriber-directory']:route;
  root.dataset.page='hcp/nephrologists';markActiveNav(route[0]);document.title=route[2]+' · Perspective';
  const routeLabel=document.getElementById('page-label');routeLabel.classList.remove('policy-title');routeLabel.removeAttribute('role');routeLabel.removeAttribute('aria-level');routeLabel.textContent='';routeLabel.parentElement.hidden=true;
  if(previous&&root.querySelector('#hcp-report-frame')){positionHcp();return;}
@@ -2382,7 +2387,7 @@ function mountApprovedHcp(route){
    if(frame.id==='hcp-directory-frame')sendHcpFilter();
    requestAnimationFrame(()=>{resize();if(hcpPosition?.[1]==='directory'&&frames[0].dataset.ready!=='true')return;positionHcp()});
  })});
- frames[0].src='/igan/nephrologist-insights.html?v=20261226-restored-intelligence';
+ frames[0].src='/igan/nephrologist-insights.html?v=20261230-named-engagement';
  frames[1].src='/igan/prescriber-intelligence.html?embed=1&directory=1&v=20261226-gemini-v4';
 }
 
