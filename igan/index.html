@@ -9,7 +9,7 @@
 })();
 </script><style>html{background:#fff;color-scheme:light}html[data-theme=dark]{background:#000;color:#eee;color-scheme:dark}</style>
 <link rel="stylesheet" href="dashboard.css?v=inline-age-labels">
-<script src="science-treatments.js?v=20261230-compact-competitive-v2"></script>
+<script src="science-treatments.js?v=20261230-evolution-v1"></script>
 <script src="dashboard-data.js?v=patient-profile-cohorts"></script>
 <script src="dashboard.js?v=compact-patient-heading"></script>
 <script src="igan-stage-outcomes.js?v=3"></script>
@@ -422,6 +422,24 @@ body:has(.rx-guide, .igan-chapters, .epi-revised, .policy-timeline, .cost-story)
 .ce .ce-card-source{font-size:10px}.ce .legend{font-size:9px}
 }
 @media print{.ce-pair,.ce-forest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ce .panel,.ce .forest-section,.rx-evolution,.regulatory-calendar{break-inside:avoid}.ce .filters,.ce .ce-toolbar,.ce-export-controls{display:none}}
+</style><style id="rx-approval-timeline-style">
+#content[data-page="science/treatments"] .rx-approval-timeline{margin:7px 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;container-type:inline-size}
+#content[data-page="science/treatments"] .rx-approval-timeline h2{font:650 16px/1.2 var(--sans);margin:0 0 3px}
+.rx-timeline-caption{font:11px/1.3 var(--sans);color:var(--muted);margin:0 0 8px}
+.rx-approval-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;text-align:center}
+.rx-approval-item{min-width:0;display:grid;grid-template-rows:auto 6px auto auto;gap:4px;align-items:center;--approval:#298e85}
+.rx-approval-item.accelerated{--approval:#c2754e}
+:root[data-theme=dark] .rx-approval-item{--approval:#65b8ac}
+:root[data-theme=dark] .rx-approval-item.accelerated{--approval:#df966f}
+.rx-approval-item time{font:11.5px/1.2 var(--sans);color:var(--muted);white-space:nowrap}
+.rx-approval-segment{height:6px;border-radius:999px;background:var(--approval)}
+.rx-approval-item b{font:680 13px/1.2 var(--sans);color:var(--ink);white-space:nowrap}
+.rx-approval-item small{font:11px/1.2 var(--sans);color:var(--muted)}
+.rx-approval-timeline .rx-timeline-note{font:10.5px/1.45 var(--sans);color:var(--muted);margin:9px 0 0;padding:6px 0 0;border-top:1px solid var(--line)}
+.rx-timeline-note a{font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+@container(max-width:650px){.rx-approval-track{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.rx-approval-item b{font-size:12px}.rx-approval-item small{font-size:10px}}
+@container(max-width:315px){.rx-approval-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.rx-approval-track{grid-template-columns:repeat(7,minmax(0,1fr))}.rx-approval-item b{font-size:10px}.rx-approval-item small,.rx-approval-item time{font-size:8px}}
 </style></head><body><header id="portfolio-header"><a class="igan-brand" href="/igan/#intro">Perspective / IgAN</a><a class="portfolio-brand" href="/" aria-label="Livia Work home">LIVIA.WORK</a><button id="portfolio-theme" type="button" aria-label="Switch to dark mode"><svg class="portfolio-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></svg><svg class="portfolio-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></header><div class="app"><aside class="side"><nav id="nav"></nav><small>Research edition</small></aside><div class="main"><div class="top"><span id="page-label">IgA nephropathy · United States</span></div><main class="content" id="content"></main></div></div>
 <script>
 const C={
@@ -1866,7 +1884,7 @@ function setupClinicalEvidence(panel) {
  el('csv').onclick=()=>{const h=['therapy','characteristic','subgroup','N','relative_reduction_pct','lower','upper','interaction_p','method','source'];const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';let csv=[h,...data.filter(selected).map(r=>[r.d,r.dim,r.g,r.n,r.v,r.lo,r.hi,'not verified',r.method,sources[r.src]])].map(r=>r.map(q).join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='IgAN_Subgroup_Efficacy.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  update();
 }
-const groups=[["Overview",[],"intro"],["Summary",[],"summary"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/treatment-side-effects","Treatment Side Effects"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMPETITIVE LANDSCAPE",[["science/treatments","Approved Therapies"],["industry/clinical-evidence","Clinical Evidence"],["science/pipeline","Pipeline"],["science/recent-developments","Recent Developments"],["science/patents","Patent & Exclusivity"]],"science/treatments"],["MARKET INTELLIGENCE",[["industry/market-overview","Market Size & Share"],["industry/commercial-performance","Commercial Performance"],["industry/drug-utilization","Drug Utilization"],["forecasting","Forecasting"]],"industry/market-overview"],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/burden","Disease Burden & Unmet Needs"],["patients/treatment-decisions","Treatment Decision-Making"],["patients/access-persistence","Treatment Access & Persistence"]],"patients/overview"],["Organizations",[],"organizations"],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
+const groups=[["Overview",[],"intro"],["Summary",[],"summary"],["DISEASE LANDSCAPE",[["science/biology","Biology"],["igan-epidemiology","Epidemiology"],["us-epidemiology","U.S. Epidemiology"]]],["TREATMENT INSIGHTS",[["insights/prescriber-needs","Prescriber Needs"],["insights/treatment-positioning","Treatment Positioning"],["insights/observed-prescribing-behavior","Observed Prescribing Behavior"],["insights/real-world-access","Real-World Access"],["insights/therapeutic-decisions","Treatment Algorithm"],["insights/treatment-side-effects","Treatment Side Effects"],["insights/patient-cases","Patient Cases"]],"insights/treatment"],["COMPETITIVE LANDSCAPE",[["science/treatments","Treatment Evolution"],["science/approved-therapies","Approved Therapies"],["industry/clinical-evidence","Clinical Evidence"],["science/pipeline","Pipeline"],["science/recent-developments","Recent Developments"],["science/patents","Patent & Exclusivity"]],"science/treatments"],["MARKET INTELLIGENCE",[["industry/market-overview","Market Size & Share"],["industry/commercial-performance","Commercial Performance"],["industry/drug-utilization","Drug Utilization"],["forecasting","Forecasting"]],"industry/market-overview"],["NEPHROLOGIST INSIGHTS",[["hcp/geographic-footprint","Geographic Footprint"],["hcp/prescribing-behavior","Prescribing Behavior"],["hcp/industry-engagement","Industry Engagement"]],"hcp/profile"],["PATIENT INSIGHTS",[["patients/journey","Patient Journey"],["patients/burden","Disease Burden & Unmet Needs"],["patients/treatment-decisions","Treatment Decision-Making"],["patients/access-persistence","Treatment Access & Persistence"]],"patients/overview"],["Organizations",[],"organizations"],["MARKET ACCESS",[["healthcare/treatment-access","Public Access"],["healthcare/access","Access Operations"],["healthcare/policy","Public Policy"]]]];
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.data?.type!=='patient-journey2-resize')return;const frame=document.getElementById('patient-journey2-frame');if(frame&&event.source===frame.contentWindow&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=`${event.data.height}px`;frame.dataset.ready=''}});
 function nav() {
   const root = document.getElementById('nav');
@@ -2393,6 +2411,7 @@ function mountPatientReport(route){
 
 const competitiveRoutes = {
   'science/treatments':['science/treatments',null,'Competitive Landscape'],
+  'science/approved-therapies':['science/approved-therapies','competitive-approved','Approved Therapies'],
   'industry/clinical-evidence':['industry/clinical-evidence','competitive-clinical','Clinical Evidence'],
   'science/pipeline':['science/pipeline','competitive-pipeline','Pipeline'],
   'science/recent-developments':['science/recent-developments','competitive-developments','Recent Developments'],
