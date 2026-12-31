@@ -96,3 +96,11 @@ html[data-editorial] .forecast-panel .fc-control-table :is(th,td){border-color:v
 html[data-editorial] .forecast-panel #fc-live{background:transparent!important}
 html[data-editorial="shell"] .side #nav .nav-group-toggle{min-height:34px!important}
 html[data-editorial="shell"] .side #nav a{padding-block:7px!important}
+
+/* Shell and iframe breakpoints must be independent: the report frame is narrower than the browser. */
+@media(min-width:900px){html[data-editorial="shell"] #portfolio-header #editorial-menu-toggle{display:none!important}}
+html[data-editorial="shell"] .side #nav .nav-group.nav-current>.nav-group-toggle{border-left:3px solid var(--ed-accent)!important}
+@media(min-width:700px){html[data-editorial-page="market"] .kpi-strip{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+html[data-editorial-page="market"] .ed-plot-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:3px}
+@media(max-width:600px){html[data-editorial-page="market"] .ed-plot-scroll>svg.chart-svg{min-width:520px!important;width:100%!important}}
+html[data-editorial-page="market"] .ed-plot-scroll>svg.chart-svg{display:block}
