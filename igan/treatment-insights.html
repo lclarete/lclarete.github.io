@@ -1283,6 +1283,49 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 @media(max-width:810px){#observed-medicare-prescribing .rx-paired-charts{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:480px){#observed-medicare-prescribing .rx-pair-svg.pair-desktop{display:none}#observed-medicare-prescribing .rx-pair-svg.pair-mobile{display:block;max-width:420px;max-height:210px}#observed-medicare-prescribing .rx-paired-charts>.panel{padding:10px}#observed-medicare-prescribing .rx-paired-charts .pair-legend{font-size:10px;gap:4px 9px}}
 @media print{#observed-medicare-prescribing .rx-paired-charts{grid-template-columns:repeat(2,minmax(0,1fr))!important;break-inside:avoid}#observed-medicare-prescribing .rx-pair-svg.pair-desktop{display:block;max-height:135px}#observed-medicare-prescribing .rx-pair-svg.pair-mobile{display:none}}
+</style><style id="single-line-chart-labels">
+/* Let the labels determine one aligned column; the bar track absorbs the remaining width. */
+#clinical .clinical-needs-panel .need-chart{display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;column-gap:9px!important;row-gap:7px!important;align-items:center;min-width:0;container-type:inline-size;container-name:needschart}
+#clinical .clinical-needs-panel .need-row{display:contents!important}
+#clinical .clinical-needs-panel .need-label{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:13px!important;line-height:1.22!important;min-width:0;overflow:visible!important}
+#clinical .need-compact{display:none}
+#clinical .clinical-needs-panel .need-bar{grid-column:auto!important;min-width:0!important;width:auto!important;margin:0!important;height:14px!important;align-self:center}
+#clinical .clinical-needs-panel .need-value{white-space:nowrap!important;font-size:13px!important;left:calc(100% + 5px)!important}
+@container needschart (max-width: 520px){
+ #clinical .clinical-needs-panel .need-label{font-size:12px!important}
+ #clinical .need-full{display:none}
+ #clinical .need-compact{display:inline}
+ #clinical .clinical-needs-panel .need-bar{margin-right:6px!important}
+ #clinical .clinical-needs-panel .need-value{font-size:12px!important;left:calc(100% + 4px)!important}
+}
+@container needschart (max-width: 340px){
+ #clinical .clinical-needs-panel .need-label{font-size:10.5px!important}
+ #clinical .clinical-needs-panel .need-bar{height:11px!important;margin-right:13px!important}
+ #clinical .clinical-needs-panel .need-value{font-size:10.5px!important;left:calc(100% + 3px)!important}
+}
+@container needschart (max-width: 265px){
+ #clinical .clinical-needs-panel .need-label{font-size:9.5px!important}
+ #clinical .clinical-needs-panel .need-bar{margin-right:16px!important}
+ #clinical .clinical-needs-panel .need-value{font-size:9.5px!important;left:calc(100% + 2px)!important}
+}
+/* Avoid fixed empty label/value gutters on the other horizontal comparative charts. */
+#treatment-positioning .rx-couse-panel .meter{grid-template-columns:104px minmax(0,1fr) 31px 35px!important;gap:5px!important}
+#treatment-positioning .rx-couse-panel .meter .co-med,#treatment-positioning .rx-couse-panel .meter strong,#treatment-positioning .rx-couse-panel .meter small{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+.hcp-moved .bar-row,.hcp-moved .bar-row.compact{grid-template-columns:110px minmax(0,1fr) max-content!important;gap:5px!important}
+.hcp-moved .bar-row>span,.hcp-moved .pair-row>b,.hcp-moved .rec-bar>span,.hcp-moved .rec-adoption-row>b{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;overflow:visible!important;text-overflow:clip!important}
+.hcp-moved .bar-row>strong,.hcp-moved .pair-row>.pair-val,.hcp-moved .rec-bar>b{white-space:nowrap!important}
+.hcp-moved .pair-row{grid-template-columns:114px minmax(0,1fr) 56px!important;gap:5px!important}
+.hcp-moved .rec-bar{grid-template-columns:64px minmax(0,1fr) max-content!important;gap:5px!important}
+.hcp-moved .rec-state-bars .rec-bar{grid-template-columns:25px minmax(0,1fr) max-content!important}
+@media screen and (max-width:600px){
+ #treatment-positioning .rx-couse-panel .meter{grid-template-columns:85px minmax(0,1fr) 26px 29px!important;gap:4px!important;font-size:10px!important}
+ #treatment-positioning .rx-couse-panel .meter strong{font-size:10px!important}
+ #treatment-positioning .rx-couse-panel .meter small{font-size:9px!important}
+ .hcp-moved .bar-row,.hcp-moved .bar-row.compact{grid-template-columns:100px minmax(0,1fr) max-content!important;font-size:10.5px!important;gap:4px!important}
+ .hcp-moved .pair-row{grid-template-columns:97px minmax(0,1fr) 49px!important;font-size:10px!important;gap:4px!important}
+ .hcp-moved .rec-bar{grid-template-columns:57px minmax(0,1fr) max-content!important;gap:4px!important}
+ .hcp-moved .rec-state-bars .rec-bar{grid-template-columns:22px minmax(0,1fr) max-content!important}
+}
 </style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
 <div class="grid3 prescriber-top-grid">
@@ -1337,17 +1380,17 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 </div>
 <div class="clinical-new-grid">
 <article class="panel clinical-needs-panel"><h3>US nephrologist-reported unmet needs · Q4 2025</h3>
-<div class="need-chart" role="img" aria-label="Earlier detection and diagnosis: 69%; Biomarkers to reduce reliance on biopsy: 68%; Long-term outcomes evidence: 66%; More disease-modifying options for personalized care: 64%; Guidance on treatment sequencing and combinations: 61%; Understanding of treatment mechanisms: 55%."><div class="need-row"><span class="need-label">Earlier detection and diagnosis</span><div class="need-bar"><div class="need-fill" style="--value:69"><strong class="need-value">69%</strong></div></div></div>
-<div class="need-row"><span class="need-label">Biomarkers to reduce reliance on biopsy</span><div class="need-bar"><div class="need-fill" style="--value:68"><strong class="need-value">68%</strong></div></div></div>
-<div class="need-row"><span class="need-label">Long-term outcomes evidence</span><div class="need-bar"><div class="need-fill" style="--value:66"><strong class="need-value">66%</strong></div></div></div>
-<div class="need-row"><span class="need-label">More disease-modifying options for personalized care</span><div class="need-bar"><div class="need-fill" style="--value:64"><strong class="need-value">64%</strong></div></div></div>
-<div class="need-row"><span class="need-label">Guidance on treatment sequencing and combinations</span><div class="need-bar"><div class="need-fill" style="--value:61"><strong class="need-value">61%</strong></div></div></div>
-<div class="need-row"><span class="need-label">Understanding of treatment mechanisms</span><div class="need-bar"><div class="need-fill" style="--value:55"><strong class="need-value">55%</strong></div></div></div></div>
+<div class="need-chart" role="img" aria-label="Earlier detection and diagnosis: 69%; Biomarkers to reduce reliance on biopsy: 68%; Long-term outcomes evidence: 66%; More disease-modifying options for personalized care: 64%; Guidance on treatment sequencing and combinations: 61%; Understanding of treatment mechanisms: 55%."><div class="need-row"><span class="need-label" title="Earlier detection and diagnosis" aria-label="Earlier detection and diagnosis"><span class="need-full">Earlier detection and diagnosis</span><span class="need-compact" aria-hidden="true">Earlier detection &amp; diagnosis</span></span><div class="need-bar"><div class="need-fill" style="--value:69"><strong class="need-value">69%</strong></div></div></div>
+<div class="need-row"><span class="need-label" title="Biomarkers to reduce reliance on biopsy" aria-label="Biomarkers to reduce reliance on biopsy"><span class="need-full">Biomarkers to reduce reliance on biopsy</span><span class="need-compact" aria-hidden="true">Biomarkers to reduce biopsy</span></span><div class="need-bar"><div class="need-fill" style="--value:68"><strong class="need-value">68%</strong></div></div></div>
+<div class="need-row"><span class="need-label" title="Long-term outcomes evidence" aria-label="Long-term outcomes evidence"><span class="need-full">Long-term outcomes evidence</span><span class="need-compact" aria-hidden="true">Long-term outcomes evidence</span></span><div class="need-bar"><div class="need-fill" style="--value:66"><strong class="need-value">66%</strong></div></div></div>
+<div class="need-row"><span class="need-label" title="More disease-modifying options for personalized care" aria-label="More disease-modifying options for personalized care"><span class="need-full">More disease-modifying options for personalized care</span><span class="need-compact" aria-hidden="true">Personalized DMT options</span></span><div class="need-bar"><div class="need-fill" style="--value:64"><strong class="need-value">64%</strong></div></div></div>
+<div class="need-row"><span class="need-label" title="Guidance on treatment sequencing and combinations" aria-label="Guidance on treatment sequencing and combinations"><span class="need-full">Guidance on treatment sequencing and combinations</span><span class="need-compact" aria-hidden="true">Sequencing &amp; combinations</span></span><div class="need-bar"><div class="need-fill" style="--value:61"><strong class="need-value">61%</strong></div></div></div>
+<div class="need-row"><span class="need-label" title="Understanding of treatment mechanisms" aria-label="Understanding of treatment mechanisms"><span class="need-full">Understanding of treatment mechanisms</span><span class="need-compact" aria-hidden="true">Understanding mechanisms</span></span><div class="need-bar"><div class="need-fill" style="--value:55"><strong class="need-value">55%</strong></div></div></div></div>
 <footer class="chart-footer"><p class="chart-footnote">Ipsos · 74 US nephrologists · Oct–Dec 2025.</p><div class="source"><a href="https://doi.org/10.1093/ndt/gfag160.1532" rel="noopener noreferrer" target="_blank">Baskett et al. · ERA 2026 abstract</a></div></footer>
 </article>
 <article class="panel clinical-needs-panel clinical-demand-panel"><h3>Demand for new therapies · Q1 2026</h3>
-<div class="need-chart" role="img" aria-label="See unmet need for additional therapies: 72%; Rank dual APRIL/BAFF inhibition among the top three mechanisms: 70%."><div class="need-row"><span class="need-label">See unmet need for additional therapies</span><div class="need-bar"><div class="need-fill" style="--value:72"><strong class="need-value">72%</strong></div></div></div>
-<div class="need-row"><span class="need-label">Rank dual APRIL/BAFF inhibition among the top three mechanisms</span><div class="need-bar"><div class="need-fill" style="--value:70"><strong class="need-value">70%</strong></div></div></div></div>
+<div class="need-chart" role="img" aria-label="See unmet need for additional therapies: 72%; Rank dual APRIL/BAFF inhibition among the top three mechanisms: 70%."><div class="need-row"><span class="need-label" title="See unmet need for additional therapies" aria-label="See unmet need for additional therapies"><span class="need-full">See unmet need for additional therapies</span><span class="need-compact" aria-hidden="true">Need additional therapies</span></span><div class="need-bar"><div class="need-fill" style="--value:72"><strong class="need-value">72%</strong></div></div></div>
+<div class="need-row"><span class="need-label" title="Rank dual APRIL/BAFF inhibition among the top three mechanisms" aria-label="Rank dual APRIL/BAFF inhibition among the top three mechanisms"><span class="need-full">Rank dual APRIL/BAFF inhibition among the top three mechanisms</span><span class="need-compact" aria-hidden="true">Dual APRIL/BAFF in top 3</span></span><div class="need-bar"><div class="need-fill" style="--value:70"><strong class="need-value">70%</strong></div></div></div></div>
 <footer class="chart-footer"><p class="chart-footnote">72%: US survey, Feb 2026 (n=105 HCPs). 70%: US chart audit (n=507; fig. 8).</p><div class="source"><a href="https://www.asn-online.org/education/kidneyweek/2026/program-abstract.aspx?controlId=4557464" rel="noopener noreferrer" target="_blank">Spherix · ASN 2026 abstract</a> · <a href="https://www.spherixglobalinsights.com/wp-content/uploads/2026/11/IgAN-Treatment-Patterns_-ASN2026_-Final.pdf" rel="noopener noreferrer" target="_blank">Spherix · Figure 8</a></div></footer>
 </article>
 </div>
