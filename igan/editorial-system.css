@@ -104,3 +104,6 @@ html[data-editorial="shell"] .side #nav .nav-group.nav-current>.nav-group-toggle
 html[data-editorial-page="market"] .ed-plot-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:3px}
 @media(max-width:600px){html[data-editorial-page="market"] .ed-plot-scroll>svg.chart-svg{min-width:520px!important;width:100%!important}}
 html[data-editorial-page="market"] .ed-plot-scroll>svg.chart-svg{display:block}
+
+html[data-editorial="shell"] .side #nav .nav-group.nav-current .nav-group-head>.nav-group-toggle{border-left:3px solid var(--ed-accent)!important;color:var(--accent-text)!important}
+html[data-editorial="shell"] .side #nav .nav-group.nav-current .nav-group-head>.nav-group-toggle[aria-expanded="false"]{background:var(--ed-paper)!important}
