@@ -507,3 +507,6 @@ html[data-editorial="shell"] #portfolio-header .portfolio-brand{font-family:var(
 html[data-editorial] :is(.sec-head,.section-head,.section-header){border-bottom:1px solid var(--ed-hair)!important}
 html[data-editorial] table:not(.fc-control-table) tr.tot td{border-top:1px solid var(--ed-hair)!important;border-bottom:1px solid var(--ed-hair)!important}
 html[data-editorial] .hm-best{outline-color:var(--rule)}
+
+/* The embedded report viewport is reduced by the desktop sidebar. Keep paired charts side by side until the report itself is narrow. */
+@media (min-width:700px){html[data-editorial-page="market"].editorial-framed .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
