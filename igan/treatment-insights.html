@@ -1326,6 +1326,22 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
  .hcp-moved .rec-bar{grid-template-columns:57px minmax(0,1fr) max-content!important;gap:4px!important}
  .hcp-moved .rec-state-bars .rec-bar{grid-template-columns:22px minmax(0,1fr) max-content!important}
 }
+/* The longer two-row demand chart needs more room for its full labels. */
+@container needschart (max-width:650px){
+ #clinical .clinical-demand-panel .need-full{display:none}
+ #clinical .clinical-demand-panel .need-compact{display:inline}
+ #clinical .clinical-demand-panel .need-bar{margin-right:8px!important}
+}
+#treatment-positioning .rx-positioning-panel .line-chart-row{grid-template-columns:141px minmax(0,1fr)!important;gap:5px!important}
+#treatment-positioning .rx-positioning-panel .line-brand{display:flex;align-items:center;gap:5px;white-space:nowrap!important}
+#treatment-positioning .rx-positioning-panel .line-brand small{display:inline-flex;align-items:center;white-space:nowrap!important;gap:3px}
+#treatment-positioning .rx-positioning-panel .line-brand .base-flag{margin:0;padding:1px 3px;font-size:8px}
+@media screen and (max-width:600px){
+ #treatment-positioning .rx-positioning-panel .line-chart-row{grid-template-columns:112px minmax(0,1fr)!important;gap:4px!important}
+ #treatment-positioning .rx-positioning-panel .line-brand{font-size:10px;gap:3px}
+ #treatment-positioning .rx-positioning-panel .line-brand small{font-size:8px;gap:2px}
+ #treatment-positioning .rx-positioning-panel .line-brand .base-flag{font-size:6.5px;padding:1px 2px}
+}
 </style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
 <div class="grid3 prescriber-top-grid">
