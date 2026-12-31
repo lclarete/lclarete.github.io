@@ -284,7 +284,7 @@ a { color: var(--accent-text); }
   main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
 }
 </style>
-<link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-chart-rails-v1"></head>
+<link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-editorial-audit-v1"></head>
 <body>
 <div class="page">
 
@@ -292,7 +292,7 @@ a { color: var(--accent-text); }
 <section class="sec" id="size" style="margin-top:8px;">
   <div class="sec-head">
     <h1>Market Size &amp; Growth</h1>
-    <span class="sec-meta">H1 2026 snapshot · quarterly total fill progression</span>
+    
   </div>
 
 <div class="kpi-strip">
@@ -320,11 +320,7 @@ a { color: var(--accent-text); }
     </div>
     <figure style="margin:0;">
       <div class="fig-title">Matched quarterly fills grew 22.5x from 2022 Q4 to 2026 Q2</div>
-      <svg viewBox="0 0 540 280" width="100%" role="img" class="chart-svg">
-<rect x="48" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="65" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Public</text>
-<rect x="130" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="147" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Commercial est.</text>
+      <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>Public</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>Commercial est.</span></span></div><svg viewBox="0 22 540 258" width="100%" role="img" class="chart-svg">
 <line x1="48" y1="242.0" x2="524" y2="242.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="40" y="246.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="48" y1="190.5" x2="524" y2="190.5" stroke="var(--hair)" stroke-width="1"/>
@@ -383,7 +379,7 @@ a { color: var(--accent-text); }
 <section class="sec" id="prescription-fills">
   <div class="sec-head">
     <h2>US Prescription Fills by Drug and Payer</h2>
-    <span class="sec-meta">2022 to 2026F · FDA approval timeline</span>
+    
   </div>
   <article class="forecast-panel" style="max-width:none;width:100%;line-height:1.65"><div id="fc-live" style="width:100%;height:clamp(320px,42vw,430px);position:relative"></div><style>.forecast-panel .fc-control-wrap{width:100%;margin:0;overflow-x:auto}.forecast-panel .fc-control-table{width:100%;min-width:300px;table-layout:fixed;border-collapse:collapse;text-align:center;line-height:1.15;font-size:12px}.forecast-panel .fc-control-table th,.forecast-panel .fc-control-table td{padding:6px 3px;text-align:center;background:transparent;color:inherit;vertical-align:middle;letter-spacing:0;text-transform:none}.forecast-panel .fc-control-table thead th{font-size:11px;font-weight:650;white-space:normal;padding:5px 2px}.forecast-panel .fc-control-table thead th svg{display:block;margin:0 auto 3px;color:var(--muted)}.forecast-panel .fc-control-table thead span,.forecast-panel .fc-control-table thead small{display:block;line-height:1.15}.forecast-panel .fc-control-table thead small{font-size:inherit;font-weight:400}.forecast-panel .fc-control-table .fc-med-name{text-align:left;font-weight:700;padding-left:4px;white-space:nowrap}.forecast-panel .fc-control-table input{vertical-align:middle;cursor:pointer}.forecast-panel .fc-control-table input:disabled{cursor:default}@media(max-width:620px){.forecast-panel .fc-control-table{font-size:11px}.forecast-panel .fc-control-table thead th{font-size:clamp(8px,2.35vw,11px);padding:5px 1px}.forecast-panel .fc-control-table th,.forecast-panel .fc-control-table td{padding-block:7px}.forecast-panel .fc-control-table .fc-med-name{font-size:clamp(9px,2.65vw,12px)}}</style><div class="fc-control-wrap"><table class="fc-control-table" aria-label="Select utilization series by medication"><colgroup><col style="width:24%"><col style="width:15.2%"><col style="width:15.2%"><col style="width:15.2%"><col style="width:15.2%"><col style="width:15.2%"></colgroup><thead><tr><th scope="col" class="fc-med-name">Medication</th><th scope="col"><svg aria-hidden="true" width="27" height="8" viewBox="0 0 29 8"><path class="forecast-source-line" data-series="total" d="M2 4H27" stroke="currentColor"/></svg><span>Total</span><small>(est.)</small></th><th scope="col"><svg aria-hidden="true" width="27" height="8" viewBox="0 0 29 8"><path class="forecast-source-line" data-series="commercial" d="M2 4H27" stroke="currentColor"/></svg><span>Commercial</span><small>(est.)</small></th><th scope="col"><svg aria-hidden="true" width="27" height="8" viewBox="0 0 29 8"><path class="forecast-source-line" data-series="public" d="M2 4H27" stroke="currentColor"/></svg><span>Public</span><small>total</small></th><th scope="col"><svg aria-hidden="true" width="27" height="8" viewBox="0 0 29 8"><path class="forecast-source-line" data-series="md" d="M2 4H27" stroke="currentColor"/></svg><span>Medicaid</span></th><th scope="col"><svg aria-hidden="true" width="27" height="8" viewBox="0 0 29 8"><path class="forecast-source-line" data-series="med" d="M2 4H27" stroke="currentColor"/></svg><span>Medicare</span><small>Part D</small></th></tr></thead><tbody><tr><th scope="row" class="fc-med-name" style="color:var(--forecast-tarpeyo)">Tarpeyo</th><td><input type="checkbox" style="width:13px;height:13px;margin:0" checked aria-label="Tarpeyo Total available estimated fills" data-fc-toggle="total-0" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Tarpeyo Commercial estimated fills" data-fc-toggle="commercial-0" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Tarpeyo Public market total" data-fc-toggle="public-0" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Tarpeyo Medicaid · prescriptions" data-fc-toggle="md-0" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Tarpeyo Medicare Part D · claims" data-fc-toggle="med-0" onchange="window.fcDraw()"></td></tr><tr><th scope="row" class="fc-med-name" style="color:var(--forecast-filspari)">Filspari</th><td><input type="checkbox" style="width:13px;height:13px;margin:0" checked aria-label="Filspari Total available estimated fills" data-fc-toggle="total-1" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Filspari Commercial estimated fills" data-fc-toggle="commercial-1" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Filspari Public market total" data-fc-toggle="public-1" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Filspari Medicaid · prescriptions" data-fc-toggle="md-1" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Filspari Medicare Part D · claims" data-fc-toggle="med-1" onchange="window.fcDraw()"></td></tr><tr><th scope="row" class="fc-med-name" style="color:var(--forecast-fabhalta)">Fabhalta</th><td><input type="checkbox" style="width:13px;height:13px;margin:0" checked aria-label="Fabhalta Total available estimated fills" data-fc-toggle="total-2" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Fabhalta Commercial estimated fills" data-fc-toggle="commercial-2" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Fabhalta Public market total" data-fc-toggle="public-2" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Fabhalta Medicaid · prescriptions" data-fc-toggle="md-2" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Fabhalta Medicare Part D · claims" data-fc-toggle="med-2" onchange="window.fcDraw()"></td></tr><tr><th scope="row" class="fc-med-name" style="color:var(--forecast-vanrafia)">Vanrafia</th><td><input type="checkbox" style="width:13px;height:13px;margin:0" checked aria-label="Vanrafia Total available estimated fills" data-fc-toggle="total-3" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Vanrafia Commercial estimated fills" data-fc-toggle="commercial-3" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Vanrafia Public market total" data-fc-toggle="public-3" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Vanrafia Medicaid · prescriptions" data-fc-toggle="md-3" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Vanrafia Medicare Part D · claims" data-fc-toggle="med-3" onchange="window.fcDraw()"></td></tr><tr><th scope="row" class="fc-med-name" style="color:var(--forecast-voyxact)">Voyxact</th><td><input type="checkbox" style="width:13px;height:13px;margin:0" checked aria-label="Voyxact Total available estimated fills" data-fc-toggle="total-4" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Voyxact Commercial estimated fills" data-fc-toggle="commercial-4" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  aria-label="Voyxact Public market total" data-fc-toggle="public-4" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Voyxact Medicaid · prescriptions" data-fc-toggle="md-4" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"   aria-label="Voyxact Medicare Part D · claims" data-fc-toggle="med-4" onchange="window.fcDraw()"></td></tr><tr><th scope="row" class="fc-med-name" style="color:var(--forecast-trutakna)">Trutakna</th><td><input type="checkbox" style="width:13px;height:13px;margin:0" disabled title="No public or commercial estimate for the matched period." aria-label="Trutakna Total available estimated fills" data-fc-toggle="total-5" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0" title="Trutakna launch evidence: start forms and net sales, not commercial fill counts" aria-label="Trutakna commercial launch evidence" data-fc-toggle="commercial-5" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  disabled title="Launch after June 2026" aria-label="Trutakna Public market total" data-fc-toggle="public-5" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  disabled aria-label="Trutakna Medicaid · prescriptions" data-fc-toggle="md-5" onchange="window.fcDraw()"></td><td><input type="checkbox" style="width:13px;height:13px;margin:0"  disabled aria-label="Trutakna Medicare Part D · claims" data-fc-toggle="med-5" onchange="window.fcDraw()"></td></tr></tbody></table></div><style>.forecast-panel .fc-range{margin:12px 6px 7px}.forecast-panel .fc-range-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}.forecast-panel .fc-range-head output{font-weight:700;color:var(--ink)}.forecast-panel .fc-range-track{position:relative;height:30px;margin:0 7px;--from:0%;--to:100%}.forecast-panel .fc-range-track:before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:4px;background:linear-gradient(to right,var(--line) 0%,var(--line) var(--from),var(--blue,#3568ac) var(--from),var(--blue,#3568ac) var(--to),var(--line) var(--to),var(--line) 100%)}.forecast-panel .fc-range-track input{position:absolute;left:-7px;top:0;width:calc(100% + 14px);height:30px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;pointer-events:none;outline:none}.forecast-panel .fc-range-track input::-webkit-slider-runnable-track{height:4px;background:transparent}.forecast-panel .fc-range-track input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:18px;width:18px;margin-top:-7px;border:2px solid var(--blue,#3568ac);border-radius:50%;background:var(--paper,#fff);pointer-events:auto;cursor:grab}.forecast-panel .fc-range-track input::-moz-range-track{height:4px;background:transparent}.forecast-panel .fc-range-track input::-moz-range-thumb{height:16px;width:16px;border:2px solid var(--blue,#3568ac);border-radius:50%;background:var(--paper,#fff);pointer-events:auto;cursor:grab}.forecast-panel .fc-range-track input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}.forecast-panel .fc-range-ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding:0 3px}.forecast-panel .forecast-series-segment[data-forecast="true"]{stroke-dasharray:5 5;opacity:.8}</style><div class="fc-range" aria-label="Chart year range"><div class="fc-range-head"><span>Year range</span><output id="fc-range-value">2022–2026</output></div><div class="fc-range-track" id="fc-range-track"><input id="fc-year-start" type="range" min="2022" max="2026" value="2022" step="1" aria-label="First year" oninput="window.fcRange('start')"><input id="fc-year-end" type="range" min="2022" max="2026" value="2026" step="1" aria-label="Last year" oninput="window.fcRange('end')"></div><div class="fc-range-ticks" aria-hidden="true"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div><p class="note-sm" style="font-size:12px;margin:8px 0 0">2026F = Market Overview FY forecast (H1 public reported + H2 forecast; commercial modeled). Medicaid and Medicare FY estimates use H1 payer shares. FDA approval dates are marked on the timeline; diamonds indicate non-IgAN indications (PNH, C3G, FSGS); tap for details and sources. Brand-level fills cannot be separated by indication. Historical total = public + estimated commercial; Vanrafia 2025 commercial is Q3–Q4 only. Trutakna: <a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm" target="_blank" rel="noopener noreferrer">≈700 PSFs to Nov 5; $10.3M Q3 net sales</a>, no verified payer-specific fills or full-year forecast.</p></article>
   <style id="forecast-standalone-style">/* The drug controls and chart points share a palette. The source controls the stroke. */
@@ -451,7 +447,7 @@ a { color: var(--accent-text); }
 <section class="sec" id="share"><span id="competition" aria-hidden="true"></span>
   <div class="sec-head">
     <h2>Market Share &amp; Growth</h2>
-    <span class="sec-meta">H1 2026 share · Q2 2026 QoQ &amp; YoY · quarterly mix</span>
+    
   </div>
   <div class="grid-2">
     <div>
@@ -497,17 +493,7 @@ a { color: var(--accent-text); }
 
   <figure>
     <div class="fig-title">Filspari steadily expanded share while newer launches began fragmenting volume in 2025 to 2026</div>
-    <svg viewBox="0 0 720 320" width="100%" role="img" class="chart-svg">
-<rect x="62" y="8" width="12" height="12" rx="2" fill="var(--c-filspari)"/>
-<text x="79" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Filspari</text>
-<rect x="156.0" y="8" width="12" height="12" rx="2" fill="var(--c-tarpeyo)"/>
-<text x="173.0" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Tarpeyo</text>
-<rect x="242.5" y="8" width="12" height="12" rx="2" fill="var(--c-fabhalta)"/>
-<text x="259.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Fabhalta</text>
-<rect x="336.5" y="8" width="12" height="12" rx="2" fill="var(--c-vanrafia)"/>
-<text x="353.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Vanrafia</text>
-<rect x="430.5" y="8" width="12" height="12" rx="2" fill="var(--c-voyxact)"/>
-<text x="447.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Voyxact</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-filspari)"></i><span>Filspari</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-tarpeyo)"></i><span>Tarpeyo</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-fabhalta)"></i><span>Fabhalta</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-vanrafia)"></i><span>Vanrafia</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-voyxact)"></i><span>Voyxact</span></span></div><svg viewBox="0 22 720 298" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="274.0" x2="700" y2="274.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="278.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0%</text>
 <line x1="62" y1="217.0" x2="700" y2="217.0" stroke="var(--hair)" stroke-width="1"/>
@@ -585,7 +571,7 @@ a { color: var(--accent-text); }
 <section class="sec" id="acquisition"><span id="patients" aria-hidden="true"></span>
   <div class="sec-head">
     <h2>Patient Acquisition &amp; Retention</h2>
-    <span class="sec-meta">Medicare utilization intensity · disclosed benchmarks</span>
+    
   </div>
   <div class="grid-2">
     <div>
@@ -614,18 +600,12 @@ a { color: var(--accent-text); }
 <section class="sec" id="payer">
   <div class="sec-head">
     <h2>Payer Dynamics</h2>
-    <span class="sec-meta">FY 2025 public payer split &amp; channel breakdown</span>
+    
   </div>
 
   <figure>
     <div class="fig-title">Commercial payers account for 65% to 71% of estimated H1 2026 fills across all five brands</div>
-    <svg viewBox="0 0 760 240" width="100%" role="img" class="chart-svg">
-<rect x="90" y="8" width="12" height="12" rx="2" fill="var(--c-medicaid)"/>
-<text x="107" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicaid</text>
-<rect x="226" y="8" width="12" height="12" rx="2" fill="var(--c-medicare)"/>
-<text x="243" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicare Part D</text>
-<rect x="362" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="379" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Commercial est.</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-medicaid)"></i><span>Medicaid</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-medicare)"></i><span>Medicare Part D</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>Commercial est.</span></span></div><svg viewBox="0 22 760 218" width="100%" role="img" class="chart-svg">
 <text x="80" y="56" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">Tarpeyo</text>
 <rect x="90.0" y="38" width="95.4" height="26" fill="var(--c-medicaid)"><title>Tarpeyo · Medicaid: 1,362 (14.6%)</title></rect>
 <text x="137.7" y="55" text-anchor="middle" font-size="11" fill="var(--label-on-color)" font-weight="600" font-family="IBM Plex Mono, monospace">14.6%</text>
@@ -682,13 +662,7 @@ a { color: var(--accent-text); }
     </div>
     <figure style="margin:0;">
       <div class="fig-title">FY 2025 fills by payer: FFS, managed care &amp; Part D</div>
-      <svg viewBox="0 0 540 280" width="100%" role="img" class="chart-svg">
-<rect x="48" y="8" width="12" height="12" rx="2" fill="var(--c-ffs)"/>
-<text x="65" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicaid FFS</text>
-<rect x="172.0" y="8" width="12" height="12" rx="2" fill="var(--c-mc)"/>
-<text x="189.0" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicaid MC</text>
-<rect x="288.5" y="8" width="12" height="12" rx="2" fill="var(--c-medicare)"/>
-<text x="305.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicare Part D</text>
+      <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-ffs)"></i><span>Medicaid FFS</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-mc)"></i><span>Medicaid MC</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-medicare)"></i><span>Medicare Part D</span></span></div><svg viewBox="0 22 540 258" width="100%" role="img" class="chart-svg">
 <line x1="48" y1="240.0" x2="524" y2="240.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="40" y="244.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="48" y1="189.5" x2="524" y2="189.5" stroke="var(--hair)" stroke-width="1"/>
@@ -725,9 +699,7 @@ a { color: var(--accent-text); }
   </div>
 
   <div class="grid-2">
-    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Public fills · quarterly</div><svg viewBox="0 0 540 240" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-public)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Public fills</text>
+    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Public fills · quarterly</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-public)"></i><span>Public fills</span></span></div><svg viewBox="0 22 540 218" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="196.0" x2="514" y2="196.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="200.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="62" y1="158.5" x2="514" y2="158.5" stroke="var(--hair)" stroke-width="1"/>
@@ -763,9 +735,7 @@ a { color: var(--accent-text); }
 <circle cx="487.4" cy="90.3" r="3.1" fill="var(--c-public)" stroke="#fff" stroke-width="1"><title>Public fills · 2026 Q1: 5,638</title></circle>
 <circle cx="514.0" cy="62.1" r="3.1" fill="var(--c-public)" stroke="#fff" stroke-width="1"><title>Public fills · 2026 Q2: 7,140</title></circle>
 </svg></figure>
-    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Medicaid fills · quarterly</div><svg viewBox="0 0 540 240" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-medicaid)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicaid</text>
+    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Medicaid fills · quarterly</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-medicaid)"></i><span>Medicaid</span></span></div><svg viewBox="0 22 540 218" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="196.0" x2="514" y2="196.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="200.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="62" y1="158.5" x2="514" y2="158.5" stroke="var(--hair)" stroke-width="1"/>
@@ -801,9 +771,7 @@ a { color: var(--accent-text); }
 <circle cx="487.4" cy="63.9" r="3.1" fill="var(--c-medicaid)" stroke="#fff" stroke-width="1"><title>Medicaid · 2026 Q1: 2,201</title></circle>
 <circle cx="514.0" cy="52.8" r="3.1" fill="var(--c-medicaid)" stroke="#fff" stroke-width="1"><title>Medicaid · 2026 Q2: 2,387</title></circle>
 </svg></figure>
-    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Medicare Part D fills · quarterly</div><svg viewBox="0 0 540 240" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-medicare)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Medicare Part D</text>
+    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Medicare Part D fills · quarterly</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-medicare)"></i><span>Medicare Part D</span></span></div><svg viewBox="0 22 540 218" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="196.0" x2="514" y2="196.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="200.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="62" y1="158.5" x2="514" y2="158.5" stroke="var(--hair)" stroke-width="1"/>
@@ -839,9 +807,7 @@ a { color: var(--accent-text); }
 <circle cx="487.4" cy="92.9" r="3.1" fill="var(--c-medicare)" stroke="#fff" stroke-width="1"><title>Medicare Part D · 2026 Q1: 3,437</title></circle>
 <circle cx="514.0" cy="53.4" r="3.1" fill="var(--c-medicare)" stroke="#fff" stroke-width="1"><title>Medicare Part D · 2026 Q2: 4,753</title></circle>
 </svg></figure>
-    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Commercial fills est. · quarterly</div><svg viewBox="0 0 540 240" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-comm)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Commercial est.</text>
+    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">Commercial fills est. · quarterly</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-comm)"></i><span>Commercial est.</span></span></div><svg viewBox="0 22 540 218" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="196.0" x2="514" y2="196.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="200.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="62" y1="158.5" x2="514" y2="158.5" stroke="var(--hair)" stroke-width="1"/>
@@ -884,19 +850,11 @@ a { color: var(--accent-text); }
 <section class="sec" id="financial">
   <div class="sec-head">
     <h2>Financial Performance</h2>
-    <span class="sec-meta">Latest sales, reference prices, GTN &amp; historical benchmarks</span>
+    
   </div>
   <figure>
     <div class="fig-title">Filspari US net sales surpassed Fabhalta and Tarpeyo in Q3 2026</div>
-    <svg viewBox="0 0 720 320" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-filspari)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Filspari</text>
-<line x1="156.8" y1="14" x2="172.8" y2="14" stroke="var(--c-fabhalta)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="178.8" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Fabhalta</text>
-<line x1="251.60000000000002" y1="14" x2="267.6" y2="14" stroke="var(--c-tarpeyo)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="273.6" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Tarpeyo</text>
-<line x1="338.8" y1="14" x2="354.8" y2="14" stroke="var(--c-trutakna)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="360.8" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Trutakna</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-filspari)"></i><span>Filspari</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-fabhalta)"></i><span>Fabhalta</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-tarpeyo)"></i><span>Tarpeyo</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-trutakna)"></i><span>Trutakna</span></span></div><svg viewBox="0 22 720 298" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="276.0" x2="694" y2="276.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="280.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">$0M</text>
 <line x1="62" y1="218.5" x2="694" y2="218.5" stroke="var(--hair)" stroke-width="1"/>
@@ -973,13 +931,7 @@ a { color: var(--accent-text); }
   </figure>
   <figure>
     <div class="fig-title">Global net sales accelerated across Fabhalta, Voyxact, and Vanrafia through Q3 2026</div>
-    <svg viewBox="0 0 720 290" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-fabhalta)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Fabhalta</text>
-<line x1="156.8" y1="14" x2="172.8" y2="14" stroke="var(--c-voyxact)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="178.8" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Voyxact</text>
-<line x1="244.0" y1="14" x2="260.0" y2="14" stroke="var(--c-vanrafia)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="266.0" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Vanrafia</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-fabhalta)"></i><span>Fabhalta</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-voyxact)"></i><span>Voyxact</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-vanrafia)"></i><span>Vanrafia</span></span></div><svg viewBox="0 22 720 268" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="246.0" x2="694" y2="246.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="250.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">$0M</text>
 <line x1="62" y1="196.0" x2="694" y2="196.0" stroke="var(--hair)" stroke-width="1"/>
@@ -1029,19 +981,7 @@ a { color: var(--accent-text); }
   </figure>
   <figure>
     <div class="fig-title">Monthly reference prices span from $13.2k (Filspari) to $46.6k (Fabhalta)</div>
-    <svg viewBox="0 0 720 320" width="100%" role="img" class="chart-svg">
-<line x1="62" y1="14" x2="78" y2="14" stroke="var(--c-filspari)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="84" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Filspari</text>
-<line x1="156.8" y1="14" x2="172.8" y2="14" stroke="var(--c-tarpeyo)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="178.8" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Tarpeyo</text>
-<line x1="244.0" y1="14" x2="260.0" y2="14" stroke="var(--c-fabhalta)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="266.0" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Fabhalta</text>
-<line x1="338.8" y1="14" x2="354.8" y2="14" stroke="var(--c-vanrafia)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="360.8" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Vanrafia</text>
-<line x1="433.6" y1="14" x2="449.6" y2="14" stroke="var(--c-voyxact)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="455.6" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Voyxact</text>
-<line x1="520.8" y1="14" x2="536.8" y2="14" stroke="var(--c-trutakna)" stroke-width="2.6" stroke-linecap="round"/>
-<text x="542.8" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Trutakna</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-filspari)"></i><span>Filspari</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-tarpeyo)"></i><span>Tarpeyo</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-fabhalta)"></i><span>Fabhalta</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-vanrafia)"></i><span>Vanrafia</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-voyxact)"></i><span>Voyxact</span></span><span class="ed-legend-item"><i class="ed-legend-line" style="background:var(--c-trutakna)"></i><span>Trutakna</span></span></div><svg viewBox="0 22 720 298" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="276.0" x2="694" y2="276.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="280.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">$0k</text>
 <line x1="62" y1="218.5" x2="694" y2="218.5" stroke="var(--hair)" stroke-width="1"/>
@@ -1135,7 +1075,7 @@ a { color: var(--accent-text); }
 <section class="sec" id="forecasting"><span id="forecast" aria-hidden="true"></span>
   <div class="sec-head">
     <h2>Forecasting</h2>
-    <span class="sec-meta">2025 backtests · H1 2026 holdout · FY 2026 base scenario</span>
+    
   </div>
 
   <div class="kpi-strip">
@@ -1146,15 +1086,7 @@ a { color: var(--accent-text); }
   </div>
 
   <div class="grid-2">
-    <figure style="margin:0;"><div class="fig-title">2026 quarterly outlook reaches 26,318 fills in Q4</div><svg viewBox="0 0 540 270" width="100%" role="img" class="chart-svg">
-<rect x="52" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="69" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Public</text>
-<rect x="134" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="151" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Public (fcst)</text>
-<rect x="265.5" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="282.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Comm. est.</text>
-<rect x="374.5" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="391.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Comm. (fcst)</text>
+    <figure style="margin:0;"><div class="fig-title">2026 quarterly outlook reaches 26,318 fills in Q4</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>Public</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>Public fcst.</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>Comm. est.</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>Comm. fcst.</span></span></div><svg viewBox="0 22 540 248" width="100%" role="img" class="chart-svg">
 <line x1="52" y1="234.0" x2="526" y2="234.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="44" y="238.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="52" y1="185.5" x2="526" y2="185.5" stroke="var(--hair)" stroke-width="1"/>
@@ -1182,11 +1114,7 @@ a { color: var(--accent-text); }
 <text x="466.8" y="57.8" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="600" font-family="IBM Plex Mono, monospace">26,318</text>
 <text x="466.8" y="252" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">Q4 proj</text>
 </svg></figure>
-    <figure style="margin:0;"><div class="fig-title">2025 public fills tracked fixed prior 2Q forecast closely</div><svg viewBox="0 0 540 270" width="100%" role="img" class="chart-svg">
-<rect x="48" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="65" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Reported</text>
-<rect x="144" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="161" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">2Q fcst</text>
+    <figure style="margin:0;"><div class="fig-title">2025 public fills tracked fixed prior 2Q forecast closely</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>Reported</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>2Q fcst</span></span></div><svg viewBox="0 22 540 248" width="100%" role="img" class="chart-svg">
 <line x1="48" y1="234.0" x2="526" y2="234.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="40" y="238.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="48" y1="185.5" x2="526" y2="185.5" stroke="var(--hair)" stroke-width="1"/>
@@ -1251,11 +1179,7 @@ a { color: var(--accent-text); }
   <p class="note-sm">WAPE = sum |observed - forecast| / sum observed. The 50% multiplier was selected on six 2025 Q3 to Q4 one-step tests (4.97% WAPE).</p>
 
   <div class="grid-2" style="margin-top:24px;">
-    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">2026 base scenario by quarter (91,708 FY total)</div><svg viewBox="0 0 540 270" width="100%" role="img" class="chart-svg">
-<rect x="52" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="69" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Public (reported / fcst)</text>
-<rect x="266.0" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="283.0" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Commercial est.</text>
+    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">2026 base scenario by quarter (91,708 FY total)</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>Public (incl. forecast)</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>Commercial est.</span></span></div><svg viewBox="0 22 540 248" width="100%" role="img" class="chart-svg">
 <line x1="52" y1="234.0" x2="526" y2="234.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="44" y="238.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="52" y1="185.5" x2="526" y2="185.5" stroke="var(--hair)" stroke-width="1"/>
@@ -1283,15 +1207,7 @@ a { color: var(--accent-text); }
 <text x="466.8" y="57.8" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="600" font-family="IBM Plex Mono, monospace">26,318</text>
 <text x="466.8" y="252" text-anchor="middle" font-size="11" fill="var(--mute)" font-family="IBM Plex Mono, monospace">26Q4p</text>
 </svg></figure>
-    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">2026 base scenario by brand (H1 / Q3p / Q4p / Comm.)</div><svg viewBox="0 0 540 270" width="100%" role="img" class="chart-svg">
-<rect x="52" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="69" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">H1 public</text>
-<rect x="153.5" y="8" width="12" height="12" rx="2" fill="var(--c-medicaid)"/>
-<text x="170.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Q3p public</text>
-<rect x="262.5" y="8" width="12" height="12" rx="2" fill="var(--c-voyxact)"/>
-<text x="279.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Q4p public</text>
-<rect x="371.5" y="8" width="12" height="12" rx="2" fill="var(--c-comm)"/>
-<text x="388.5" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">FY comm. est.</text>
+    <figure style="margin:0;"><div class="fig-title" style="font-size:15px;">2026 base scenario by brand (H1 / Q3p / Q4p / Comm.)</div><div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>H1 public</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-medicaid)"></i><span>Q3p public</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-voyxact)"></i><span>Q4p public</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-comm)"></i><span>FY comm. est.</span></span></div><svg viewBox="0 22 540 248" width="100%" role="img" class="chart-svg">
 <line x1="52" y1="234.0" x2="526" y2="234.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="44" y="238.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="52" y1="185.5" x2="526" y2="185.5" stroke="var(--hair)" stroke-width="1"/>
@@ -1384,11 +1300,7 @@ a { color: var(--accent-text); }
 
   <figure>
     <div class="fig-title">Updated 4-brand 2026 public outlook raises Filspari on sales-enhanced trend</div>
-    <svg viewBox="0 0 720 270" width="100%" role="img" class="chart-svg">
-<rect x="62" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="79" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">June-only public</text>
-<rect x="217.6" y="8" width="12" height="12" rx="2" fill="var(--c-tarpeyo)"/>
-<text x="234.6" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Sales-enhanced public</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>June-only public</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-tarpeyo)"></i><span>Sales-enhanced public</span></span></div><svg viewBox="0 22 720 248" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="226.0" x2="700" y2="226.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="230.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="62" y1="181.0" x2="700" y2="181.0" stroke="var(--hair)" stroke-width="1"/>
@@ -1441,7 +1353,7 @@ a { color: var(--accent-text); }
     <div style="width:18%; background:var(--c-voyxact);">18% Cust. 2</div>
     <div style="width:6%; background:var(--c-comm);">6%</div>
   </div>
-  <p class="note-sm">Named customers disclosed: No. Launch window: July to September 2026. Source: <a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449826/vera-20260930.htm" target="_blank" rel="noopener noreferrer">Vera Therapeutics Form 10-Q (Q3 2026)</a>.</p>
+  <p class="note-sm">The two largest customers are a specialty pharmacy and a specialty distributor (names undisclosed); customer concentration is not payer mix or prescription volume. Source: <a href="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449826/vera-20260930.htm" target="_blank" rel="noopener noreferrer">Vera Therapeutics Form 10-Q (Q3 2026)</a>.</p>
 </section>
 
 <!-- PAGE 19-20: Methodology & Data Quality -->
@@ -1453,13 +1365,7 @@ a { color: var(--accent-text); }
 
   <figure>
     <div class="fig-title">Payer-mix, WAC, and GTN models diverge most for Filspari in Q2 2026</div>
-    <svg viewBox="0 0 720 290" width="100%" role="img" class="chart-svg">
-<rect x="62" y="8" width="12" height="12" rx="2" fill="var(--c-public)"/>
-<text x="79" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">Payer mix</text>
-<rect x="164.39999999999998" y="8" width="12" height="12" rx="2" fill="var(--c-voyxact)"/>
-<text x="181.39999999999998" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">WAC implied</text>
-<rect x="282.0" y="8" width="12" height="12" rx="2" fill="var(--c-medicare)"/>
-<text x="299.0" y="18" font-size="12" fill="var(--ink2)" font-family="IBM Plex Sans, sans-serif">GTN implied</text>
+    <div class="ed-svg-legend" aria-label="Chart legend"><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-public)"></i><span>Payer mix</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-voyxact)"></i><span>WAC implied</span></span><span class="ed-legend-item"><i class="ed-legend-swatch" style="background:var(--c-medicare)"></i><span>GTN implied</span></span></div><svg viewBox="0 22 720 268" width="100%" role="img" class="chart-svg">
 <line x1="62" y1="246.0" x2="700" y2="246.0" stroke="var(--hair)" stroke-width="1"/>
 <text x="54" y="250.0" text-anchor="end" font-size="11.5" fill="var(--mute)" font-family="IBM Plex Mono, monospace">0</text>
 <line x1="62" y1="196.0" x2="700" y2="196.0" stroke="var(--hair)" stroke-width="1"/>
@@ -1570,5 +1476,5 @@ for (const d of active) {
     const x = X(p.year), y = Y(p.value);
 const label=p.displayLabel || (p.prefix+Math.round(p.value).toLocaleString('en-US')+(p.partial?' · '+p.period.slice(5):''));const lw=label.length*5.9+8;const latest=false,lx=Math.min(w-lw/2-4,Math.max(lw/2+4,x));const free=v=>v>=T+11&&v<B-4&&!occupied.some(q=>Math.abs(q.x-lx)<(q.w+lw)/2&&Math.abs(q.y-v)<(q.point?10:14));const isEndpoint=p===d.points[d.points.length-1];const ly=isEndpoint?[-12,16,-27,31,-42,46,-57,61].map(n=>y+n).find(free):undefined;const showLabel=ly!==undefined;if(showLabel)occupied.push({x:lx,y:ly,w:lw});const detail=names[j]+' | '+(sources[src]||src)+' | '+p.period+' | '+p.prefix+p.value.toLocaleString()+' '+p.unit+' | '+p.scope+(p.note?' | '+p.note:'')+(p.partial?' (partial period)':'');out+='<g tabindex="0" role="button" data-detail="'+detail+'" style="cursor:pointer"><title>'+detail+'</title><circle cx="'+x+'" cy="'+y+'" r="10" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+(p.forecast?4:3)+'" fill="'+(p.forecast?'var(--paper,#fff)':color)+'" stroke="'+color+'" stroke-width="'+(p.forecast?1.8:0)+'"/>'+(showLabel&&(latest||Math.abs(ly-y)>19)?'<path d="M'+x+' '+y+'L'+(latest?lx-4:lx)+' '+(ly+(latest?-4:ly<y?3:-10))+'" stroke="'+color+'" opacity=".45"/>':'')+(showLabel?'<text x="'+lx+'" y="'+ly+'" text-anchor="'+(latest?'start':'middle')+'" font-size="11" fill="'+color+'">'+label+'</text>':'')+'</g>';});}if(trutaknaSelected){const detail='Trutakna | Commercial launch evidence (not payer-specific fills) | 5 Nov 2026: approximately 700 cumulative patient start forms since Jul 7. Q3 US net product sales: $10.277M; management attributed about half to inventory. No verified paid commercial TRx through November.';const y=hasValues?h-7:(T+B)/2;out+='<g tabindex="0" role="button" aria-label="'+escapeAttr(detail)+'" data-detail="'+escapeAttr(detail)+'" data-source="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm" style="cursor:pointer"><title>'+escapeAttr(detail)+'</title><text x="'+(hasValues?R:w/2)+'" y="'+y+'" text-anchor="'+(hasValues?'end':'middle')+'" font-size="10" font-weight="650" fill="var(--forecast-trutakna)">Trutakna · ≈700 PSFs (Nov 5)</text>'+(hasValues?'':'<text x="'+(w/2)+'" y="'+(y+17)+'" text-anchor="middle" font-size="10" fill="currentColor">No verified commercial fill count</text>')+'</g>';}el.innerHTML=out+'</svg><div data-tip style="max-width:95%;pointer-events:auto;display:none;position:absolute;top:4px;left:4px;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#aaa);padding:6px;font-size:12px;z-index:2"></div>';if(observations.length)window.forecastTreatmentEvidence.draw(el.querySelector('svg'),{X,Y,T,B,w,occupied},observations);
 for(const g of el.querySelectorAll('[data-detail]')){const show=()=>{const tip=el.querySelector('[data-tip]');tip.textContent=g.dataset.detail;if(g.dataset.source){const link=document.createElement('a');link.href=g.dataset.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Source';link.style.display='block';link.style.marginTop='4px';tip.append(link);}tip.style.display='block';};g.onclick=()=>{el.dataset.pinned='1';show()};g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}};g.onmouseenter=g.onfocus=show;g.onmouseleave=()=>{if(!el.dataset.pinned)el.querySelector('[data-tip]').style.display='none'};el.onclick=e=>{if(!e.target.closest('[data-detail]')&&!e.target.closest('[data-tip]')){delete el.dataset.pinned;el.querySelector('[data-tip]').style.display='none'}};}};const init=()=>{const el=document.getElementById('fc-live');if(!el)return;root=el;observer=new ResizeObserver(window.fcDraw);observer.observe(el);window.fcDraw();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();</script>
-<script>(()=>{const all=[...document.querySelectorAll('svg.chart-svg')];for(const svg of all){if(svg.viewBox.baseVal.width>=680){const wrap=document.createElement('div');wrap.className='ed-plot-scroll';svg.before(wrap);wrap.append(svg)}}function size(svg){let vb=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!vb.width||!w)return;const scale=w/vb.width;for(const t of svg.querySelectorAll('text')){if(!t.dataset.edFont)t.dataset.edFont=t.getAttribute('font-size')||'12';let f=Number(t.dataset.edFont)||12;const target=Math.max(f,12/scale);t.setAttribute('font-size',target);}const ticks=[...svg.querySelectorAll('text')].filter(t=>/^(?:\d{2}Q[1-4]p?|\d{4}\s*·\s*Q[1-4])$/.test(t.textContent.trim()));for(const t of ticks)t.style.display='';let past=-Infinity;for(const t of ticks){let box=t.getBoundingClientRect();if(box.left<past+5)t.style.display='none';else past=box.right;}}const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));all.forEach(svg=>{ro.observe(svg);size(svg)});document.fonts?.ready.then(()=>all.forEach(size));})();</script><script src="/igan/editorial-chart-rows.js?v=20261231-chart-rails-v1"></script></body>
+<script>(()=>{const all=[...document.querySelectorAll('svg.chart-svg')];for(const svg of all){if(svg.viewBox.baseVal.width>=680){const wrap=document.createElement('div');wrap.className='ed-plot-scroll';svg.before(wrap);wrap.append(svg)}}function size(svg){let vb=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!vb.width||!w)return;const scale=w/vb.width;for(const t of svg.querySelectorAll('text')){if(!t.dataset.edFont)t.dataset.edFont=t.getAttribute('font-size')||'12';let f=Number(t.dataset.edFont)||12;const target=Math.max(f,12/scale);t.setAttribute('font-size',target);}const ticks=[...svg.querySelectorAll('text')].filter(t=>/^(?:\d{2}Q[1-4]p?|\d{4}\s*·\s*Q[1-4])$/.test(t.textContent.trim()));for(const t of ticks)t.style.display='';let past=-Infinity;for(const t of ticks){let box=t.getBoundingClientRect();if(box.left<past+5)t.style.display='none';else past=box.right;}}const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));all.forEach(svg=>{ro.observe(svg);size(svg)});document.fonts?.ready.then(()=>all.forEach(size));})();</script><script src="/igan/editorial-chart-rows.js?v=20261231-editorial-audit-v1"></script></body>
 </html>

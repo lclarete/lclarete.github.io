@@ -2,14 +2,14 @@
 (()=>{
  const NS="http://www.w3.org/2000/svg";
  function init(doc){
-  if(!doc?.documentElement?.dataset.editorial||doc.documentElement.dataset.chartRowsInit)return;
+  if(!doc?.documentElement?.dataset.editorial||doc.documentElement.dataset.chartRowsInit||/patient-journey-2\.html/.test(doc.URL))return;
   doc.documentElement.dataset.chartRowsInit="1";
   const rows=new Set(), watched=new WeakSet();
   const create=(tag,cls)=>{const e=doc.createElement(tag);e.className=cls;return e};
   const isHead=e=>e?.matches("h2,h3,h4,.fig-title");
-  const isCaption=e=>e?.matches("figcaption,.source,.micro,.note-sm,.chart-footer,.chart-footnote,.chart-foot");
+  const isCaption=e=>e?.matches("figcaption,.source,.micro,.note-sm,.chart-footer,.chart-footnote,.chart-foot,.pi-foot,.org-caption,.am-note");
   const pair=e=>e?.matches(".pair-legend");
-  const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar");
+  const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar,.pi-bars,.org-bars");
   function addRow(row, special=""){
    if(!row||row.dataset.chartRowReady)return;
    const cols=Array.from(row.children);if(cols.length<2||cols.length>6)return;
@@ -73,7 +73,8 @@
    addRow(doc.querySelector("#observed-medicare-prescribing .rx-paired-charts"),"observed-paired-row");
    addRow(doc.querySelector("#prescribing-details .rec-brand-detail"),"state-util-row");
    addRow(doc.querySelector("#prescribing-details > .grid2"),"medicaid-row");
-   for(const row of doc.querySelectorAll(".grid-2,.grid2,.grid3,.rx-positioning-grid,.ra-grid,.rx-claims-grid"))addRow(row);
+   addRow(doc.querySelector("#pi-burden .pi-grid"),"patient-chart-row");
+   for(const row of doc.querySelectorAll(".grid-2,.grid2,.grid3,.rx-positioning-grid,.ra-grid,.rx-claims-grid,.chart-pair,.am-grid"))addRow(row);
   }
   scan();medicaid();schedule();doc.fonts?.ready.then(schedule);
   new doc.defaultView.MutationObserver(mutations=>{if(mutations.some(m=>m.addedNodes.length||m.removedNodes.length))schedule()}).observe(doc.body,{childList:true,subtree:true});

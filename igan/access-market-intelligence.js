@@ -189,7 +189,7 @@ function mount(){
   style();append('am-specialty-distribution',distribution);
  }else if(page==='industry/market-overview'){
   if(!root.querySelector('iframe.igan-market-overview-frame'))return;
-  style();append('am-channel-concentration',concentration);
+  // Distribution concentration is presented once, in the market report.
  }else if(page==='healthcare/treatment-access'){
   const f=root.querySelector('#igan-formulary-section');if(!f)return;
   style();append('am-plan-pricing',el=>{el.innerHTML=note('Loading quarterly CMS data…');data().then(d=>{if(el.isConnected)pricing(el,d)}).catch(()=>{if(el.isConnected)el.innerHTML=note('CMS pricing data could not be loaded. Refresh to retry.')})},f);
