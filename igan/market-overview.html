@@ -284,11 +284,17 @@ a { color: var(--accent-text); }
   main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
 }
 </style>
-<link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-theme-shell-v2"></head>
+<link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-chart-rails-v1"></head>
 <body>
 <div class="page">
 
-<!-- PAGE 1: Top KPIs + Market Size & Growth -->
+<!-- PAGE 1: Market Size & Growth -->
+<section class="sec" id="size" style="margin-top:8px;">
+  <div class="sec-head">
+    <h1>Market Size &amp; Growth</h1>
+    <span class="sec-meta">H1 2026 snapshot · quarterly total fill progression</span>
+  </div>
+
 <div class="kpi-strip">
   <div class="kpi-item" style="border-top-color:#0e7490;"><div class="kpi-val">≈40,305</div><div class="kpi-lbl">Matched total fills · H1 2026</div></div>
   <div class="kpi-item" style="border-top-color:#6d28d9;"><div class="kpi-val">12,778</div><div class="kpi-lbl">Public claims · reported/reconstructed</div></div>
@@ -296,11 +302,6 @@ a { color: var(--accent-text); }
   <div class="kpi-item" style="border-top-color:#d97706;"><div class="kpi-val">2,138</div><div class="kpi-lbl">Part D brand-beneficiary counts (not unique across drugs)</div></div>
 </div>
 
-<section class="sec" id="size" style="margin-top:8px;">
-  <div class="sec-head">
-    <h1>Market Size &amp; Growth</h1>
-    <span class="sec-meta">H1 2026 snapshot · quarterly total fill progression</span>
-  </div>
 
   <div class="grid-2">
     <div class="donut-box">
@@ -1569,5 +1570,5 @@ for (const d of active) {
     const x = X(p.year), y = Y(p.value);
 const label=p.displayLabel || (p.prefix+Math.round(p.value).toLocaleString('en-US')+(p.partial?' · '+p.period.slice(5):''));const lw=label.length*5.9+8;const latest=false,lx=Math.min(w-lw/2-4,Math.max(lw/2+4,x));const free=v=>v>=T+11&&v<B-4&&!occupied.some(q=>Math.abs(q.x-lx)<(q.w+lw)/2&&Math.abs(q.y-v)<(q.point?10:14));const isEndpoint=p===d.points[d.points.length-1];const ly=isEndpoint?[-12,16,-27,31,-42,46,-57,61].map(n=>y+n).find(free):undefined;const showLabel=ly!==undefined;if(showLabel)occupied.push({x:lx,y:ly,w:lw});const detail=names[j]+' | '+(sources[src]||src)+' | '+p.period+' | '+p.prefix+p.value.toLocaleString()+' '+p.unit+' | '+p.scope+(p.note?' | '+p.note:'')+(p.partial?' (partial period)':'');out+='<g tabindex="0" role="button" data-detail="'+detail+'" style="cursor:pointer"><title>'+detail+'</title><circle cx="'+x+'" cy="'+y+'" r="10" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="'+(p.forecast?4:3)+'" fill="'+(p.forecast?'var(--paper,#fff)':color)+'" stroke="'+color+'" stroke-width="'+(p.forecast?1.8:0)+'"/>'+(showLabel&&(latest||Math.abs(ly-y)>19)?'<path d="M'+x+' '+y+'L'+(latest?lx-4:lx)+' '+(ly+(latest?-4:ly<y?3:-10))+'" stroke="'+color+'" opacity=".45"/>':'')+(showLabel?'<text x="'+lx+'" y="'+ly+'" text-anchor="'+(latest?'start':'middle')+'" font-size="11" fill="'+color+'">'+label+'</text>':'')+'</g>';});}if(trutaknaSelected){const detail='Trutakna | Commercial launch evidence (not payer-specific fills) | 5 Nov 2026: approximately 700 cumulative patient start forms since Jul 7. Q3 US net product sales: $10.277M; management attributed about half to inventory. No verified paid commercial TRx through November.';const y=hasValues?h-7:(T+B)/2;out+='<g tabindex="0" role="button" aria-label="'+escapeAttr(detail)+'" data-detail="'+escapeAttr(detail)+'" data-source="https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm" style="cursor:pointer"><title>'+escapeAttr(detail)+'</title><text x="'+(hasValues?R:w/2)+'" y="'+y+'" text-anchor="'+(hasValues?'end':'middle')+'" font-size="10" font-weight="650" fill="var(--forecast-trutakna)">Trutakna · ≈700 PSFs (Nov 5)</text>'+(hasValues?'':'<text x="'+(w/2)+'" y="'+(y+17)+'" text-anchor="middle" font-size="10" fill="currentColor">No verified commercial fill count</text>')+'</g>';}el.innerHTML=out+'</svg><div data-tip style="max-width:95%;pointer-events:auto;display:none;position:absolute;top:4px;left:4px;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#aaa);padding:6px;font-size:12px;z-index:2"></div>';if(observations.length)window.forecastTreatmentEvidence.draw(el.querySelector('svg'),{X,Y,T,B,w,occupied},observations);
 for(const g of el.querySelectorAll('[data-detail]')){const show=()=>{const tip=el.querySelector('[data-tip]');tip.textContent=g.dataset.detail;if(g.dataset.source){const link=document.createElement('a');link.href=g.dataset.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Source';link.style.display='block';link.style.marginTop='4px';tip.append(link);}tip.style.display='block';};g.onclick=()=>{el.dataset.pinned='1';show()};g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}};g.onmouseenter=g.onfocus=show;g.onmouseleave=()=>{if(!el.dataset.pinned)el.querySelector('[data-tip]').style.display='none'};el.onclick=e=>{if(!e.target.closest('[data-detail]')&&!e.target.closest('[data-tip]')){delete el.dataset.pinned;el.querySelector('[data-tip]').style.display='none'}};}};const init=()=>{const el=document.getElementById('fc-live');if(!el)return;root=el;observer=new ResizeObserver(window.fcDraw);observer.observe(el);window.fcDraw();};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();</script>
-<script>(()=>{const all=[...document.querySelectorAll('svg.chart-svg')];for(const svg of all){if(svg.viewBox.baseVal.width>=680){const wrap=document.createElement('div');wrap.className='ed-plot-scroll';svg.before(wrap);wrap.append(svg)}}function size(svg){let vb=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!vb.width||!w)return;const scale=w/vb.width;for(const t of svg.querySelectorAll('text')){if(!t.dataset.edFont)t.dataset.edFont=t.getAttribute('font-size')||'12';let f=Number(t.dataset.edFont)||12;const target=Math.max(f,12/scale);t.setAttribute('font-size',target);}const ticks=[...svg.querySelectorAll('text')].filter(t=>/^(?:\d{2}Q[1-4]p?|\d{4}\s*·\s*Q[1-4])$/.test(t.textContent.trim()));for(const t of ticks)t.style.display='';let past=-Infinity;for(const t of ticks){let box=t.getBoundingClientRect();if(box.left<past+5)t.style.display='none';else past=box.right;}}const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));all.forEach(svg=>{ro.observe(svg);size(svg)});document.fonts?.ready.then(()=>all.forEach(size));})();</script></body>
+<script>(()=>{const all=[...document.querySelectorAll('svg.chart-svg')];for(const svg of all){if(svg.viewBox.baseVal.width>=680){const wrap=document.createElement('div');wrap.className='ed-plot-scroll';svg.before(wrap);wrap.append(svg)}}function size(svg){let vb=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!vb.width||!w)return;const scale=w/vb.width;for(const t of svg.querySelectorAll('text')){if(!t.dataset.edFont)t.dataset.edFont=t.getAttribute('font-size')||'12';let f=Number(t.dataset.edFont)||12;const target=Math.max(f,12/scale);t.setAttribute('font-size',target);}const ticks=[...svg.querySelectorAll('text')].filter(t=>/^(?:\d{2}Q[1-4]p?|\d{4}\s*·\s*Q[1-4])$/.test(t.textContent.trim()));for(const t of ticks)t.style.display='';let past=-Infinity;for(const t of ticks){let box=t.getBoundingClientRect();if(box.left<past+5)t.style.display='none';else past=box.right;}}const ro=new ResizeObserver(es=>es.forEach(e=>size(e.target)));all.forEach(svg=>{ro.observe(svg);size(svg)});document.fonts?.ready.then(()=>all.forEach(size));})();</script><script src="/igan/editorial-chart-rows.js?v=20261231-chart-rails-v1"></script></body>
 </html>
