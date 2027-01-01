@@ -12,7 +12,7 @@
   const skip=e=>e.closest("#pi-journey,#treatment-algorithm");
   const pair=e=>e?.matches(".pair-legend");
   const isLegend=e=>e?.matches(".legend,.line-legend,.pair-legend,.legend-inline,.ed-svg-legend,.rec-op-legend,.am-legend,.ni-legend,.ix-legend,.profile-legend,.chart-legend,.rx-legend,.ep-legend,.neph-legend");
-  const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar,.pi-bars,.org-bars,.need-chart,.hbar-row,.gauge-wrap,.adopt-grid,.am-chart-row,.neph-rank-rail,.ix-bars,.ni-bars,.brow,.comparison-bar,.reason-list,.bars,.canvas,.ce-primary-row,.ce-time-row,.am-price-row,.line-chart-row,.pair-row,.d-bars,.am-flow");
+  const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar,.pi-bars,.org-bars,.need-chart,.hbar-row,.gauge-wrap,.adopt-grid,.am-chart-row,.neph-rank-rail,.ix-bars,.ni-bars,.brow,.comparison-bar,.reason-list,.bars,.canvas,.ce-primary-row,.ce-time-row,.am-price-row,.line-chart-row,.pair-row,.d-bars,.am-flow,.pa-row,.pa-stack,.ni-stack-group,.ni-stack-track");
   function addRow(row, special=""){
    if(!row||row.dataset.chartRowReady||skip(row))return;
    const cols=Array.from(row.children);if(cols.length<2||cols.length>6)return;
@@ -139,7 +139,7 @@
   function harmonizeBars(){
    const peers=new Map();
    for(const g of barGroups){
-    if(!g.isConnected||!g.clientWidth)continue;const row=g.closest(".chart-row,.pi-grid,.d-grid");if(!row)continue;
+    if(!g.isConnected||!g.clientWidth)continue;const row=g.closest(".chart-row,.pi-grid,.d-grid,.barrier-sections");if(!row)continue;
     const bucket=Math.round(g.clientWidth/80), key=row;
     if(!peers.has(key))peers.set(key,new Map());const m=peers.get(key);if(!m.has(bucket))m.set(bucket,[]);m.get(bucket).push(g);
    }

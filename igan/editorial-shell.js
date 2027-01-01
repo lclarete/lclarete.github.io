@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const root=document.documentElement, version="20261231-full-editorial-v6", sheet="/igan/editorial-system.css?v="+version;
+const root=document.documentElement, version="20261231-market-access-v7", sheet="/igan/editorial-system.css?v="+version;
 const theme=()=>root.dataset.theme||"light";
 const numeric=/^(?:[≈~<>≤≥+−-]?\s*\$?\d[\d,.]*(?:\s*[%x×kKmMbB]|\s*(?:–|—|to)\s*[+-]?\d[\d,.]*%?)?|N\/A|—|–)$/i;
 const wrappers=".table-wrap,.table-scroll,.table-responsive,.ed-scroll,.hm-wrap,.ix-table,.ni-table-wrap,.am-table-wrap,.rec-table-wrap,.stage-scroll,.coverage-chart-scroll";
@@ -50,7 +50,7 @@ function frame(f){
  if(existing){if(!existing.href.endsWith(sheet))existing.href=sheet;}
  else{const l=d.createElement("link");l.rel="stylesheet";l.href=sheet;l.dataset.editorialSheet="1";d.head.append(l);}
  if(seen.get(f)===d)return;seen.set(f,d);decorate(d);
- if(f.matches(".igan-market-overview-frame,#hcp-report-frame,#hcp-directory-frame")){
+ if(f.matches(".igan-market-overview-frame,#hcp-report-frame,#hcp-directory-frame,#public-treatment-access-frame,#igan-formulary-frame,.commercial-dashboard")){
   d.documentElement.classList.add("editorial-auto-height");f.setAttribute("scrolling","no");sizeFrame(f,d,false)
  }
 }

@@ -60,8 +60,8 @@ function network(){
  const y=i=>34+i*42, yy=i=>52+i*48;
  let svg='<svg viewBox="0 0 560 276" class="am-network" role="img" aria-label="Six brands linked to five publicly identified specialty pharmacies; link widths do not represent sales">';
  svg+='<text class="sub" x="8" y="12">BRAND</text><text class="sub" x="370" y="12">SPECIALTY PHARMACY</text>';
- links.forEach(([i,j])=>{svg+='<path d="M120 '+y(i)+' C225 '+y(i)+', 250 '+yy(j)+', 352 '+yy(j)+'"><title>'+brands[i]+' → '+pharmacies[j]+'</title></path>'});
- brands.forEach((b,i)=>{svg+='<rect x="112" y="'+(y(i)-13)+'" width="8" height="26" rx="2"/><text font-size="13" x="8" y="'+(y(i)+4)+'">'+e(b)+'</text>'});
+ links.forEach(([i,j])=>{svg+='<path style="stroke:var(--c-'+brands[i].toLowerCase()+')" d="M120 '+y(i)+' C225 '+y(i)+', 250 '+yy(j)+', 352 '+yy(j)+'"><title>'+brands[i]+' → '+pharmacies[j]+'</title></path>'});
+ brands.forEach((b,i)=>{svg+='<rect style="fill:var(--c-'+b.toLowerCase()+')" x="112" y="'+(y(i)-13)+'" width="8" height="26" rx="2"/><text font-size="13" x="8" y="'+(y(i)+4)+'">'+e(b)+'</text>'});
  pharmacies.forEach((b,i)=>{svg+='<rect x="352" y="'+(yy(i)-13)+'" width="8" height="26" rx="2"/><text font-size="12" x="369" y="'+(yy(i)+4)+'">'+e(b)+'</text>'});
  return svg+'</svg>';
 }
@@ -116,7 +116,7 @@ function paOutcomes(el){
  const legend='<div class="am-legend pa-legend">'+['Approved','Denied','Incomplete'].map((x,j)=>'<span><i style="background:'+colors[j]+'"></i>'+x+'</span>').join('')+'</div>';
  const stack=r=>{
   const n=r.a+r.d+r.i;
-  return '<div class="pa-row"><div class="pa-name"><b>'+e(r.year||r.name)+'</b><span>'+n+' requests</span></div><div class="pa-stack" role="img" aria-label="'+e((r.year||r.name)+': '+r.a+' approved, '+r.d+' denied, '+r.i+' incomplete')+'">'+[r.a,r.d,r.i].map((v,j)=>v?'<span style="width:'+v/n*100+'%;background:'+colors[j]+';color:'+(j===1?'#122a40':'#fff')+'" title="'+['Approved','Denied','Incomplete'][j]+': '+v+' ('+(v/n*100).toFixed(1)+'%)">'+v+'</span>':'').join('')+'</div><div class="pa-rate">'+(r.a/n*100).toFixed(1)+'% approved</div></div>';
+  return '<div class="pa-row"><div class="pa-name"><b>'+e(r.year||r.name)+'</b><span>'+n+' requests</span></div><div class="pa-stack" role="img" aria-label="'+e((r.year||r.name)+': '+r.a+' approved, '+r.d+' denied, '+r.i+' incomplete')+'">'+[r.a,r.d,r.i].map((v,j)=>v?'<span style="width:'+v/n*100+'%;background:'+colors[j]+';color:'+(j===1?'#122a40':'#fff')+'" title="'+['Approved','Denied','Incomplete'][j]+': '+v+' ('+(v/n*100).toFixed(1)+'%)"></span>':'').join('')+'</div><div class="pa-counts" aria-label="Approved / denied / incomplete">'+r.a+' / '+r.d+' / '+r.i+'</div><div class="pa-rate">'+(r.a/n*100).toFixed(1)+'% approved</div></div>';
  };
  const ok24='https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2025/may/05142025%20DUR%20packet_UPDATED.pdf#page=344';
  const ok25='https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2026/april/04082026%20DUR%20Packet.pdf#page=248';

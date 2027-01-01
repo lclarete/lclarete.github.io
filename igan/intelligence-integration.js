@@ -117,7 +117,7 @@
     if(root.dataset.page==='healthcare/treatment-access'&&!root.querySelector('#igan-formulary-frame')){
       const existing=root.querySelector('#public-treatment-access-frame');if(!existing)return;
       const section=document.createElement('section');section.className='igan-formulary-section';section.id='igan-formulary-section';section.setAttribute('aria-label','Formulary and payer coverage');
-      const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage','/igan/formulary-intelligence.html?embed=1&v=20261225-compact');
+      const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage','/igan/formulary-intelligence.html?embed=1&v=20261231-market-access-v7');
       section.appendChild(frame);existing.insertAdjacentElement('afterend',section);
       if(requestedView==='formulary'){
         requestedView=null;

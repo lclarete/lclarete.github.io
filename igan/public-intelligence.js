@@ -72,9 +72,9 @@ const brandText=b=>b?Object.entries(b).map(([k,v])=>k+' · '+fmt(v)).join(' / ')
 const txStatus=s=>({RECRUITING:'Recruiting',ACTIVE_NOT_RECRUITING:'Active, not recruiting',NOT_YET_RECRUITING:'Not yet recruiting',ENROLLING_BY_INVITATION:'By invitation',COMPLETED:'Completed',TERMINATED:'Terminated',WITHDRAWN:'Withdrawn',SUSPENDED:'Suspended',NOT_REPORTED:'Not reported',UNKNOWN:'Unknown'})[s]||String(s||'').replace(/_/g,' ');
 function renderCost(root,D){
  const data=D.cost,nat=data.filter(r=>r.level==='National'),latest=brands.map(b=>nat.find(r=>r.year===2024&&r.brand===b)).filter(Boolean);
- const series=brands.map((b,i)=>({label:b,color:colors[i],values:[2022,2023,2024].map(y=>{const r=nat.find(r=>r.year===y&&r.brand===b);return r?total(r):null})}));
+ const series=brands.map((b,i)=>({label:b,color:'var(--c-'+b.toLowerCase()+')',values:[2022,2023,2024].map(y=>{const r=nat.find(r=>r.year===y&&r.brand===b);return r?total(r):null})}));
  const totalAll=sum(latest,total);
- const paid=latest.map(r=>[r.brand,total(r)/r.beneficiaries,colors[brands.indexOf(r.brand)]]);
+ const paid=latest.map(r=>[r.brand,total(r)/r.beneficiaries,'var(--c-'+r.brand.toLowerCase()+')']);
  const breakdown='<div class="ni-stack-group">'+latest.map(r=>'<div class="ni-stack-row"><div><strong>'+esc(r.brand)+'</strong><strong>'+money(total(r))+'</strong></div><div class="ni-stack-track"><i style="width:'+100*r.lis/total(r)+'%;background:var(--ni-blue3)" title="With subsidy: '+money(r.lis)+'"></i><i style="width:'+100*r.nonlis/total(r)+'%;background:var(--ni-blue1)" title="Without subsidy: '+money(r.nonlis)+'"></i></div><div class="ni-stack-values"><span>'+money(r.lis)+'</span><span>'+money(r.nonlis)+'</span></div></div>').join('')+'</div>'+legends([['With low-income subsidy','var(--ni-blue3)'],['Without subsidy','var(--ni-blue1)']]);
  const states=[...new Set(data.filter(r=>r.year===2024&&r.level==='State').map(r=>r.geo))].map(geo=>({geo,values:brands.map(b=>{const r=data.find(r=>r.year===2024&&r.level==='State'&&r.geo===geo&&r.brand===b);return r?total(r):null})})).sort((a,b)=>sum(b.values,v=>v)-sum(a.values,v=>v));
  const max=Math.max(...states.flatMap(s=>s.values.filter(v=>v!=null)),1);
