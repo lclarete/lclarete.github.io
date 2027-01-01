@@ -38,19 +38,19 @@
   const headingFrames = new WeakSet();
   const primaryFrames = '#igan-epidemiology,#patient-journey2-frame,.igan-market-overview-frame,.commercial-dashboard,#public-treatment-access-frame';
   const sectionFrames = '#igan-prescriber-frame,#igan-formulary-frame';
-  const inlineFramePages = ['igan-epidemiology','us-epidemiology','patients/journey','industry/market-overview','healthcare/access','healthcare/treatment-access'];
+  const inlineFramePages = ['igan-epidemiology','us-epidemiology','industry/market-overview','healthcare/access','healthcare/treatment-access'];
   function headingStyles(doc, scope, kind){
     if(!doc?.head || doc.getElementById('igan-heading-system'))return;
     const style=doc.createElement('style');style.id='igan-heading-system';
     const isParent=kind==='parent', section=kind==='section'||kind==='panel';
     const pageSize=section?'clamp(22px,2.7vw,30px)':'clamp(28px,4vw,43px)';
     style.textContent=`
-      :root{--igan-heading-color:#03196b;--igan-heading-font:system-ui,sans-serif}
-      :root[data-theme=dark]{--igan-heading-color:#e0eaff}
+      :root{--igan-heading-color:var(--ink,#0f172a);--igan-heading-font:var(--ed-sans,"IBM Plex Sans",system-ui,sans-serif)}
+      :root[data-theme=dark]{--igan-heading-color:var(--ink,#f5f5f5)}
       ${scope} :is(h1,#rwe-heading){
-        font-family:var(--igan-heading-font)!important;font-weight:650!important;font-size:${pageSize}!important;
-        line-height:1.2!important;letter-spacing:${section?'-.035em':'-.055em'}!important;color:var(--igan-heading-color)!important;
-        margin:0 0 ${section?'6px':'14px'}!important;
+        font-family:var(--igan-heading-font)!important;font-weight:700!important;font-size:var(--igan-primary-heading-size,34px)!important;
+        line-height:1.18!important;letter-spacing:-.035em!important;color:var(--igan-heading-color)!important;
+        margin:0 0 12px!important;
       }
       ${scope} h2{
         font-family:var(--ed-sans, "IBM Plex Sans", system-ui, sans-serif)!important;font-size:19px!important;font-weight:650!important;

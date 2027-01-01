@@ -1359,9 +1359,13 @@ html[data-editorial-page="market"] body .h1-medication-table td:first-child{font
    The original interactive Journey diagram and all chart/section titles are untouched. */
 html[data-editorial]{
  --igan-primary-heading-size:34px;
+ --igan-section-heading-size:24px;
 }
 @media(max-width:600px){
- html[data-editorial]{--igan-primary-heading-size:28px}
+ html[data-editorial]:not(.editorial-framed){--igan-primary-heading-size:28px;--igan-section-heading-size:22px}
+}
+html[data-editorial].editorial-framed[data-compact-headings="true"]{
+ --igan-primary-heading-size:28px;--igan-section-heading-size:22px;
 }
 html[data-editorial] body:not(:has(#journeyScroller)) h1,
 html[data-editorial] body:not(:has(#journeyScroller)) :is(main,#content,.page,.d-dashboard) h1,
@@ -1380,9 +1384,13 @@ html[data-editorial="shell"]{overflow-anchor:none;scroll-behavior:auto!important
 html[data-editorial="shell"] #content iframe{background:var(--paper);transition:none!important}
 html[data-editorial="shell"] #content :is(.competitive-report,.patient-v4-shell){animation:none!important;transition:none!important}
 
-/* Market Size & Growth uses only the section's single heading rule. */
+/* Main page heading has no rule; the one divider belongs below the four KPIs. */
+html[data-editorial-page="market"] body #size>.sec-head{
+ border:0!important;padding:0!important;margin:0!important;
+}
 html[data-editorial-page="market"] body #size>.kpi-strip{
- border:0!important;padding:0!important;margin:0 0 20px!important;
+ border:0!important;border-bottom:1px solid var(--hair)!important;
+ padding:0 0 18px!important;margin:0 0 20px!important;
 }
 html[data-editorial-page="market"] body #size>.kpi-strip .kpi-item{
  border:0!important;background:transparent!important;box-shadow:none!important;
@@ -1461,4 +1469,56 @@ html[data-editorial-page="hcp"] body .neph-rank-row>b{font:500 12.5px/1.35 var(-
 html[data-editorial-page="hcp"] body .neph-legend{font:400 12px/1.35 var(--ed-sans)!important}
 @media(max-width:720px){
  html[data-editorial-page="hcp"] body #summary .exec-pillars{grid-template-columns:1fr!important;gap:24px!important}
+}
+
+/* Sitewide heading hierarchy. H1 = unruled page title; H2 = one section rail.
+   The same tokens apply inside embedded reports and the outer application shell. */
+html[data-editorial] body:not(:has(#journeyScroller)) :is(.pagehead,.hero,.sec-head,.section-head,.section-header):has(>h1){
+ border:0!important;box-shadow:none!important;background:transparent!important;
+ padding:0!important;margin:0!important;min-height:0!important;
+}
+html[data-editorial] body:not(:has(#journeyScroller)) h1{
+ border:0!important;padding:0!important;
+}
+/* Forecasting is a full-width page, not a padded chart card. */
+html[data-editorial="shell"] #content>.forecast-panel:has(>h1){padding-top:0!important}
+
+/* Secondary section headings share one size, weight, text color and rule. */
+html[data-editorial] body :is(.chapter,.d-group,.comparison-topic,.staging,.evidence-continuum,.org-section,.pi-section,.summary-group,.report-section)>h2,
+html[data-editorial="shell"] #content :is(.org-page>h2,.atlas>section>h2,.atlas .bio-model>h2,.atlas .bio-overview>h2,.competitive-report .report-section>h2),
+html[data-editorial="shell"] #content[data-page="intro"] .d-group>h2,
+html[data-editorial="shell"] #content[data-page="science/treatments"] .competitive-report .report-section>h2,
+html[data-editorial-page="hcp"] body .chapter>h2.section-heading,
+html[data-hcp-directory="true"] body .hcp-directory-only>h2,
+html[data-editorial] body .public-comparison>h2{
+ font:650 var(--igan-section-heading-size)/1.25 var(--ed-sans)!important;
+ color:var(--ink)!important;letter-spacing:-.02em!important;
+ border:0!important;border-bottom:1px solid var(--hair)!important;
+ padding:0 0 8px!important;margin:32px 0 20px!important;
+}
+html[data-editorial] body :is(.sec-head,.section-head,.section-header):has(>h2),
+html[data-editorial] body #treatment-algorithm .algorithm-heading{
+ border:0!important;border-bottom:1px solid var(--hair)!important;
+ padding:0 0 8px!important;margin:0 0 20px!important;
+ min-height:0!important;align-items:center!important;
+}
+html[data-editorial] body :is(.sec-head,.section-head,.section-header)>h2,
+html[data-editorial] body #treatment-algorithm .algorithm-heading>h2.section-heading{
+ font:650 var(--igan-section-heading-size)/1.25 var(--ed-sans)!important;
+ color:var(--ink)!important;letter-spacing:-.02em!important;
+ padding:0!important;margin:0!important;border:0!important;
+}
+html[data-editorial] body #treatment-algorithm .algorithm-heading{
+ justify-content:space-between!important;gap:12px!important;
+}
+html[data-editorial] body #treatment-algorithm .print-algorithm{
+ font:400 12px/1.35 var(--ed-sans)!important;
+ color:var(--ink2)!important;border:1px solid var(--hair)!important;
+ border-radius:4px!important;background:transparent!important;padding:6px 10px!important;
+ flex-shrink:0!important;
+}
+html[data-editorial] body #treatment-algorithm .algo-hint-pill{display:none!important}
+@media print{
+ html[data-editorial] body #treatment-algorithm .algorithm-heading>h2.section-heading{font-size:17pt!important}
+ html[data-editorial] body #treatment-algorithm .print-algorithm{display:none!important}
 }

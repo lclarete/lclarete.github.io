@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const root=document.documentElement, version="20261231-nav-v15", sheet="/igan/editorial-system.css?v="+version;
+const root=document.documentElement, version="20261231-title-v16", sheet="/igan/editorial-system.css?v="+version;
 const theme=()=>root.dataset.theme||"light";
 const numeric=/^(?:[≈~<>≤≥+−-]?\s*\$?\d[\d,.]*(?:\s*[%x×kKmMbB]|\s*(?:–|—|to)\s*[+-]?\d[\d,.]*%?)?|N\/A|—|–)$/i;
 const wrappers=".table-wrap,.table-scroll,.table-responsive,.ed-scroll,.hm-wrap,.ix-table,.ni-table-wrap,.am-table-wrap,.rec-table-wrap,.stage-scroll,.coverage-chart-scroll";
@@ -50,6 +50,8 @@ function frame(f){
  }
  if(!d.documentElement.dataset.editorial)d.documentElement.dataset.editorial="embed";
  d.documentElement.classList.add("editorial-framed");
+ // Use the outer viewport for responsive heading typography, not the narrower report iframe.
+ d.documentElement.dataset.compactHeadings=String(matchMedia("(max-width: 600px)").matches);
  const existing=d.querySelector("link[data-editorial-sheet]");
  if(existing){if(!existing.href.endsWith(sheet))existing.href=sheet;}
  else{const l=d.createElement("link");l.rel="stylesheet";l.href=sheet;l.dataset.editorialSheet="1";d.head.append(l);}
