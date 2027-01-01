@@ -804,7 +804,7 @@ html[data-editorial] body #treatment-positioning .rx-couse-panel .meter.hbar-row
 html[data-editorial="shell"] #content .patient-report .pi-bar.hbar-row,
 html[data-editorial="shell"] #content .org-page .org-bar-row.hbar-row,
 html[data-editorial] .chart-row.launch-chart-row .bar-row.compact.hbar-row{
- display:grid!important;grid-template-columns:minmax(var(--hbar-label-min,110px),42%) minmax(0,1fr) var(--hbar-value-width,54px)!important;
+ display:grid!important;grid-template-columns:minmax(var(--hbar-label-min,120px),38%) minmax(0,1fr) var(--hbar-value-width,56px)!important;
  gap:12px!important;align-items:center!important;grid-column:auto!important;
  min-width:var(--hbar-row-min,224px)!important;width:100%!important;max-width:none!important;
  margin:0 0 10px!important;padding:0!important;min-height:0!important;box-sizing:border-box;line-height:1.3!important
@@ -863,3 +863,146 @@ html[data-editorial] body :is(.callout-note,.ci-note,.formula-block,.formula,.me
  html[data-editorial] .chart-row,html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
  html[data-editorial] .hbar-group{overflow:visible!important}
 }
+
+/* Whole-dashboard editorial alignment. Preserve semantic scales and native chart controls. */
+html[data-editorial] body .chart-row{display:grid!important;align-items:stretch!important;gap:28px 40px!important;min-width:0}
+html[data-editorial] body .chart-row.cols-3{gap:28px 36px!important}
+html[data-editorial] .chart-row>.chart-col>.chart-head{min-height:0!important}
+html[data-editorial] .chart-head-inner{min-height:var(--chart-head-h,0px);min-width:0}
+html[data-editorial] .chart-legend-top{min-height:var(--chart-legend-h,0px);min-width:0;max-width:100%}
+html[data-editorial] .chart-legend-content:not(:empty){padding-top:8px}
+html[data-editorial] .chart-legend-content :is(.legend,.line-legend,.pair-legend,.legend-inline,.ed-svg-legend,.rec-op-legend,.am-legend,.ni-legend,.ix-legend,.profile-legend,.chart-legend,.rx-legend,.ep-legend){
+ display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important;gap:6px 16px!important;margin:0!important;padding:0!important;min-width:0!important;max-width:100%!important;height:auto!important
+}
+html[data-editorial] .chart-legend-content :is(.legend,.line-legend,.pair-legend,.legend-inline,.rec-op-legend,.am-legend,.ni-legend,.ix-legend,.profile-legend,.chart-legend,.rx-legend,.ep-legend)>span{
+ display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap!important
+}
+html[data-editorial] .chart-legend-content .ed-svg-legend{overflow-x:auto!important;flex-wrap:nowrap!important}
+html[data-editorial] :is(.chart-head-inner,.ed-solo-chart,.d-card header,.ix-card,.ni-card,.card,.comparison-chart)>:is(h2,h3,h4,.fig-title),
+html[data-editorial] .chart-head-inner :is(.card-head,.barrier-title)>:is(h2,h3,h4){
+ font-family:var(--ed-sans)!important;font-size:15px!important;line-height:1.3!important;font-weight:600!important;color:var(--ink)!important;text-wrap:pretty;margin:0!important
+}
+html[data-editorial] .chart-head-inner :is(.card-head,.barrier-title){margin:0!important;padding:0!important;position:static!important}
+html[data-editorial] .chart-row .chart-body :is(.donut-svg,.gauge-svg){max-inline-size:100%!important;align-self:center!important}
+html[data-editorial-page="market"] .chart-row .donut-svg{width:clamp(150px,22vw,210px)!important;height:clamp(150px,22vw,210px)!important;flex:none!important;overflow:visible!important}
+html[data-editorial] .chart-row>.chart-col>.chart-foot{margin-top:auto!important}
+html[data-editorial] :is(.chart-foot-inner,.ed-inline-foot) :is(.note,.caption,.d-source,.pi-source,.ni-note,.ix-note,.ce-card-source){
+ display:inline!important;font:400 12px/1.45 var(--ed-sans)!important;color:var(--mute)!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important
+}
+/* Legacy Overview and U.S. Epidemiology dashboard cards */
+html[data-editorial] body .d-dashboard{--d-surface:var(--paper);--d-ink:var(--ink);--d-muted:var(--mute);--d-line:var(--hair);--d-track:var(--hair);font-family:var(--ed-sans)!important}
+html[data-editorial] body :is(.d-grid,.biomarker-primary,.evidence-pair,.d-dashboard .race-pair){align-items:stretch!important;gap:28px 36px!important}
+html[data-editorial] body .d-dashboard .d-card,html[data-editorial] body :is(.biomarkers,.evidence-panel) .d-card{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;
+ min-width:0!important;min-height:0!important;height:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important
+}
+html[data-editorial] .d-card[data-ed-dashboard-card]>header{display:block!important;min-height:var(--d-head-h,0px)!important;margin:0!important;padding:0!important}
+html[data-editorial] .d-card[data-ed-dashboard-card]>.d-card-body{display:grid!important;justify-content:stretch!important;align-content:start!important;align-items:start;flex:0 0 auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important}
+html[data-editorial] .d-card[data-ed-dashboard-card]>.d-ed-foot{
+ margin-top:auto!important;min-height:calc(var(--d-foot-h,0px) + 8px)!important;padding:7px 0 0!important;border:0!important;border-top:1px solid var(--hair)!important;
+ color:var(--mute)!important;font:400 12px/1.4 var(--ed-sans)!important
+}
+html[data-editorial] .d-card .d-ed-context{display:inline!important;color:var(--mute)!important;font:inherit!important}
+html[data-editorial] .d-card .d-foot-inner{display:block}
+html[data-editorial] body .d-title-link{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;text-wrap:pretty;text-decoration:none}
+html[data-editorial] body .d-title-link>span{position:static!important;flex:none!important;margin:0!important;padding:0!important;color:var(--mute)!important}
+html[data-editorial] body .d-kpis{border:0!important;border-radius:0!important;background:transparent!important;gap:20px!important;overflow:visible!important}
+html[data-editorial] body .d-kpi{display:grid!important;grid-template-rows:minmax(2.65em,auto) auto 1fr;align-content:start!important;gap:4px!important;border:0!important;background:transparent!important;border-radius:0!important;padding:0 20px 0 0!important;min-width:0!important}
+html[data-editorial] body .d-kpi-label{align-self:end!important;line-height:1.3!important;font-size:12px!important;min-height:0!important}
+html[data-editorial] body .d-kpi strong{font-family:var(--ed-mono)!important;align-self:start!important;color:var(--ink)!important;font-size:clamp(22px,2.6vw,30px)!important;white-space:nowrap}
+html[data-editorial] body .d-kpi .d-arrow{right:0!important;top:0!important}
+html[data-editorial] body :is(.d-group,.chapter,.comparison-topic,.staging,.evidence-continuum,.org-section,.pi-section)>h2:not(.ep-title){
+ font-family:var(--ed-sans)!important;font-size:clamp(22px,2.5vw,28px)!important;font-weight:650!important;line-height:1.25!important;color:var(--ink)!important;
+ border:0!important;border-bottom:1px solid var(--hair)!important;padding:0 0 8px!important;margin:32px 0 20px!important;text-wrap:pretty
+}
+html[data-editorial] body .d-group>h2>span{display:none!important}
+html[data-editorial] body :is(.ix-card,.ni-card,.evidence-panel,.card.coverage-chart,.barriers>.card,.prevalence-pair>.card,.prevalence-pair>.global-stage,.dash .comparison-chart,.dash .study-map){
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;min-height:0!important
+}
+html[data-editorial] body :is(.ix-grid,.ni-grid,.prevalence-pair,.barriers,.coverage-pair,.demo-summary-ethnicity,.demo-sex-race,.clinical-overview-grid,.neph-grid){gap:28px 40px!important;align-items:stretch!important;min-width:0!important}
+html[data-editorial] body :is(.ix-card,.ni-card,.evidence-panel,.barriers>.card,.prevalence-pair>.card){height:auto!important}
+html[data-editorial] body :is(.ni-head,.ix-title,.ix-section-label){font-family:var(--ed-sans)!important;font-weight:650!important;color:var(--ink)!important;text-wrap:pretty}
+html[data-editorial] body .ni-head{border:0!important;border-bottom:1px solid var(--hair)!important;padding-bottom:8px!important;margin:32px 0 20px!important}
+html[data-editorial] body .ix-sub{font-size:12px!important;color:var(--mute)!important}
+/* One comparative bar grid. Long labels remain intact on a narrow viewport; only the chart scrolls. */
+html[data-editorial] body :is(.hbar-row.hbar-row,.d-card .d-bar.hbar-row,.comparison-bar.hbar-row,.ix-bar.hbar-row,.ni-bar-row.hbar-row,.brow.hbar-row,.reason-list>li.hbar-row,.dm-row.hbar-row){
+ display:grid!important;grid-template-columns:minmax(var(--hbar-label-min,120px),38%) minmax(0,1fr) var(--hbar-value-width,56px)!important;
+ min-width:var(--hbar-row-min,236px)!important;align-items:center!important;gap:12px!important;padding:0!important;margin:0 0 10px!important;
+ width:100%!important;max-width:none!important;line-height:1.3!important;box-sizing:border-box
+}
+html[data-editorial] body :is(.hbar-row.hbar-row,.d-card .d-bar.hbar-row,.comparison-bar.hbar-row,.ix-bar.hbar-row,.ni-bar-row.hbar-row,.brow.hbar-row,.reason-list>li.hbar-row,.dm-row.hbar-row):last-child{margin-bottom:0!important}
+html[data-editorial] body .hbar-row>.hbar-label{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;font-size:12.5px!important}
+html[data-editorial] body .hbar-row>.hbar-label :is(small,b,strong){white-space:nowrap!important}
+html[data-editorial] body .hbar-row>.hbar-label.comparison-bar-study{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;align-items:baseline!important}
+html[data-editorial] body :is(.d-card .d-bar.hbar-row,.comparison-bar.hbar-row,.ix-bar.hbar-row,.ni-bar-row.hbar-row,.brow.hbar-row,.reason-list>li.hbar-row,.dm-row.hbar-row)>.hbar-track,
+html[data-editorial] body .hbar-row>.hbar-track{
+ display:block!important;height:10px!important;min-height:10px!important;max-height:10px!important;min-width:0!important;width:100%!important;
+ background:var(--hair)!important;border-radius:3px!important;overflow:hidden!important;margin:0!important;padding:0!important
+}
+html[data-editorial] body .hbar-row>.hbar-track>.hbar-fill{display:block!important;height:100%!important;border-radius:3px!important}
+html[data-editorial] body .hbar-row[data-ed-brand]>.hbar-track>.hbar-fill{background:var(--ed-brand)!important}
+html[data-editorial] body .hbar-row>.hbar-val{font-family:var(--ed-mono)!important;font-size:12.5px!important;text-align:right!important;white-space:nowrap!important;line-height:1.3!important}
+html[data-editorial] body :is(.pair-row,.brow.pair,.ix-dual) .rail,html[data-editorial] body :is(.pair-row,.ix-dual,.brow) :is(.track,.ix-track){height:10px!important;border-radius:3px!important}
+html[data-editorial] body #clinical .prescriber-protein-body{min-height:0!important;gap:6px!important;justify-content:flex-start!important}
+html[data-editorial] body #clinical .proteinuria-visual{margin:0!important;gap:6px!important}
+html[data-editorial] body #clinical .proteinuria-visual .ep-legend{display:flex!important;flex-wrap:wrap!important;gap:4px 10px!important}
+html[data-editorial] body #clinical .proteinuria-stack{height:24px!important}
+html[data-editorial] body #clinical .prescriber-protein-body>.micro{margin:0!important;font-size:12px!important}
+html[data-editorial] body #clinical .clinical-needs-panel .need-chart{max-width:100%;width:100%}
+html[data-editorial] body #treatment-positioning .chart-body{gap:0!important}
+html[data-editorial] body #treatment-positioning .rx-positioning-panel .line-chart-row{min-height:41px!important;margin:0!important;align-items:center!important}
+html[data-editorial] body #treatment-positioning .rx-positioning-panel .line-chart-row .stack{height:19px!important;overflow:visible!important;border-radius:2px!important}
+html[data-editorial] body #treatment-positioning .stack>span{min-width:0!important;overflow:hidden!important;border-radius:0!important;display:flex!important;justify-content:center!important;align-items:center!important;padding:0!important}
+html[data-editorial] body #treatment-positioning .stack .segment-value{padding:0!important;white-space:nowrap!important;font:600 10px/1 var(--ed-mono)!important}
+html[data-editorial] body #treatment-positioning .stack .segment-value.ed-segment-small{visibility:hidden!important}
+html[data-editorial] body #treatment-positioning .line-values{white-space:nowrap!important;font:400 10.5px/1.25 var(--ed-mono)!important;margin-top:3px!important}
+html[data-editorial] body #treatment-positioning .rx-couse-panel .hbar-row{min-height:41px!important;margin:0!important}
+html[data-editorial] body #treatment-positioning .rx-couse-panel .hbar-group{gap:0!important}
+html[data-editorial] body #industry-engagement .rec-op-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 40px!important;align-items:stretch!important}
+html[data-editorial] body #industry-engagement :is(.rec-op-cohorts,.launch-totals){margin:24px 0!important;min-width:0}
+html[data-editorial] body #industry-engagement .launch-density-pair{margin:24px 0!important}
+html[data-editorial] body #industry-engagement .pair-row{grid-template-columns:minmax(120px,38%) minmax(0,1fr) 80px!important;gap:12px!important;margin:0 0 10px!important}
+html[data-editorial] body #industry-engagement .pair-row .rail:first-child>i{background:var(--c-medicare)!important}
+html[data-editorial] body #industry-engagement .pair-row .rail:nth-child(2)>i{background:var(--c-medicaid)!important}
+html[data-editorial] body #industry-engagement .rec-op-grid .chart-body .rec-payment-chart{width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;flex:none}
+html[data-editorial] body #industry-engagement .rec-op-cohorts .legend>span:first-child>i{background:var(--c-medicare)!important}
+html[data-editorial] body #industry-engagement .rec-op-cohorts .legend>span:nth-child(2)>i{background:var(--c-medicaid)!important}
+/* Use the neutral palette for map chrome; actual choropleth data retains its scale. */
+html[data-editorial][data-theme="dark"] body .dash .map-surface,
+html[data-editorial][data-theme="dark"] body .dash .study-map .map-surface{background:var(--surface)!important;border:1px solid var(--hair)!important;border-radius:0!important}
+html[data-editorial] body .nephrology-page .neph-legend,html[data-editorial] body .neph-legend{display:flex!important;gap:12px 16px!important;flex-wrap:wrap!important;justify-content:flex-start!important}
+html[data-editorial] body .neph-legend>span{display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap}
+html[data-editorial] body .rec-brand-tag{border:0!important;padding:0!important;border-radius:0!important;background:transparent!important;color:var(--ed-brand,var(--tag,var(--ink)))!important;font-weight:600!important;white-space:nowrap!important}
+html[data-editorial] .competitive-report [data-ed-brand] .ce-ci,html[data-editorial] .competitive-report [data-ed-brand] .ce-ci::before,html[data-editorial] .competitive-report [data-ed-brand] .ce-ci::after{background:var(--ed-brand)!important}
+html[data-editorial] .competitive-report [data-ed-brand] .ce-point:not(.missing){background:var(--ed-brand)!important;box-shadow:0 0 0 1px var(--ed-brand)!important}
+html[data-editorial] .competitive-report [data-ed-brand] :is(.ce-time-line,.ce-time-dot){stroke:var(--ed-brand)!important}
+html[data-editorial] .competitive-report [data-ed-brand] .ce-time-dot{fill:var(--ed-brand)!important}
+html[data-editorial] .competitive-report :is(.ce-primary-head,.ce-time-head,.ce-primary-row,.ce-time-row){min-height:var(--ce-peer-height,0px)!important}
+html[data-editorial] .competitive-report .ce-unaligned{grid-template-columns:minmax(0,1fr)!important}
+html[data-editorial] .competitive-report .ce-primary-head,html[data-editorial] .competitive-report .ce-time-head{font-size:12px!important}
+html[data-editorial-page="market"] body .kpi-strip .kpi-item{border:0!important;border-top:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+html[data-editorial-page="market"] body .kpi-strip{border-bottom:1px solid var(--hair)!important;margin:0 0 24px!important;padding:0 0 18px!important}
+html[data-editorial] body :is(.table-wrap,.table-scroll,.table-responsive,.ed-scroll,.hm-wrap,.ix-table,.ni-table-wrap,.am-table-wrap,.rec-table-wrap,.stage-scroll,.coverage-chart-scroll){
+ display:block;min-width:0!important;max-width:100%!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin
+}
+html[data-editorial-page="market"] body .page{width:100%!important;min-width:0!important;max-width:100%!important}
+html[data-editorial-page="market"] body .table-wrap table{min-width:max-content!important;table-layout:auto!important;width:100%!important}
+html[data-editorial-page="market"] body .table-wrap table :is(th.n,td.n){white-space:nowrap!important}
+html[data-editorial].editorial-auto-height,html[data-editorial].editorial-auto-height>body{overflow-y:hidden!important;min-height:0!important;height:auto!important}
+html[data-editorial] body :is(.callout-note,.ci-note,.formula-block,.formula,.method-callout,.hygiene-note,.data-hygiene-note,.callout):not(#pi-journey *):not(#treatment-algorithm *){background:transparent!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;box-shadow:none!important;padding:12px 0 0!important}
+@media(max-width:900px){
+ html[data-editorial] body .chart-row.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-editorial] body :is(.d-grid,.biomarker-primary,.evidence-pair,.d-dashboard .race-pair){gap:24px!important}
+}
+@media(max-width:720px){
+ html[data-editorial] body .chart-row,html[data-editorial] body .chart-row.cols-3,html[data-editorial] body #industry-engagement .rec-op-grid{grid-template-columns:1fr!important;gap:24px!important}
+ html[data-editorial] .chart-head-inner,.chart-legend-top{min-height:0!important}
+ html[data-editorial] body #treatment-positioning .rx-couse-panel .hbar-row{min-height:26px!important}
+ html[data-editorial] body .d-kpi{padding-right:14px!important}
+}
+@media print{html[data-editorial] body .chart-row{gap:16px!important}html[data-editorial] body .hbar-group{overflow:visible!important}}
+
+html[data-editorial] body #treatment-positioning .stack .segment-value{display:inline!important;flex:none!important;min-width:0!important;max-width:none!important;overflow:visible!important;background:transparent!important;color:inherit!important}
+html[data-editorial] body #industry-engagement .rec-op-trend{margin-bottom:24px!important}
+html[data-editorial] body #industry-engagement .rec-op-trend .rec-payment-chart{width:100%!important;max-width:850px!important;height:auto!important;max-height:none!important;display:block!important;overflow:visible!important}
+html[data-editorial] body #industry-engagement .rec-op-trend .rec-op-legend{order:0}
