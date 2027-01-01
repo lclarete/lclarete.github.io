@@ -4,26 +4,29 @@
  function init(doc){
   if(!doc?.documentElement?.dataset.editorial||doc.documentElement.dataset.chartRowsInit||/patient-journey-2\.html/.test(doc.URL))return;
   doc.documentElement.dataset.chartRowsInit="1";
-  const rows=new Set(), watched=new WeakSet();
+  const rows=new Set(), watched=new WeakSet(), barGroups=new Set();
   const create=(tag,cls)=>{const e=doc.createElement(tag);e.className=cls;return e};
   const isHead=e=>e?.matches("h2,h3,h4,.fig-title");
-  const isCaption=e=>e?.matches("figcaption,.source,.micro,.note-sm,.chart-footer,.chart-footnote,.chart-foot,.pi-foot,.org-caption,.am-note");
+  const isCaption=e=>e?.matches("figcaption,.source,.micro,.note-sm,.chart-footer,.chart-footnote,.chart-foot,.pi-foot,.org-caption,.am-note,.am-source,.chart-context");
+  const isSub=e=>e?.matches(".chart-sub,.chart-subtitle,.fig-sub,.chart-context");
+  const skip=e=>e.closest("#pi-journey,#treatment-algorithm");
   const pair=e=>e?.matches(".pair-legend");
-  const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar,.pi-bars,.org-bars");
+  const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar,.pi-bars,.org-bars,.need-chart,.hbar-row,.gauge-wrap,.adopt-grid,.am-chart-row,.neph-rank-rail");
   function addRow(row, special=""){
-   if(!row||row.dataset.chartRowReady)return;
+   if(!row||row.dataset.chartRowReady||skip(row))return;
    const cols=Array.from(row.children);if(cols.length<2||cols.length>6)return;
    if(!cols.every(col=>isHead(col.firstElementChild)&&chart(col)))return;
    // Protect intentionally non-chart or mixed-format rows.
-   if(!special&&!cols.every(col=>col.matches("figure,article,.panel,.chart-card,.donut-box")||col.firstElementChild?.matches(".fig-title")))return;
+   if(!special&&!cols.every(col=>col.matches("figure,article,.panel,.chart-card,.donut-box,.am-card,.pi-panel,.org-panel")||col.firstElementChild?.matches(".fig-title")))return;
    row.dataset.chartRowReady="1";row.classList.add("chart-row");if(cols.length===3)row.classList.add("cols-3");if(special)row.classList.add(special);
    for(const col of cols){
     col.classList.add("chart-col");const nodes=Array.from(col.children),heading=nodes.shift();
     const head=create("div","chart-head"),headInner=create("div","chart-head-inner"),body=create("div","chart-body"),foot=create("footer","chart-foot"),inner=create("div","chart-foot-inner");
     headInner.append(heading);
-    while(nodes[0]?.matches(".chart-sub,.chart-subtitle,.fig-sub"))headInner.append(nodes.shift());
+    const context=[];while(isSub(nodes[0])){const n=nodes.shift();n.classList.add("chart-context");context.push(n)}
     head.append(headInner);
     const tail=[];while(nodes.length&&isCaption(nodes.at(-1)))tail.unshift(nodes.pop());
+    for(const n of context)inner.append(n);
     if(special==="observed-paired-row"&&pair(nodes.at(-1))){
      const legend=create("div","chart-legend-rail"),legendInner=create("div","chart-legend-inner"),source=create("div","chart-source-rail");
      legendInner.append(nodes.pop());legend.append(legendInner);for(const n of tail)source.append(n);
@@ -48,11 +51,89 @@
    const groups=[];for(const col of cols){const y=col.getBoundingClientRect().top;let group=groups.find(g=>Math.abs(g.y-y)<3);if(!group){group={y,cols:[]};groups.push(group)}group.cols.push(col)}
    for(const g of groups){
     const single=g.cols.length===1;
-    const legendH=Math.max(0,...g.cols.map(c=>Math.ceil(c.querySelector(".chart-legend-inner")?.getBoundingClientRect().height||0)+12));
+    const legendH=Math.max(0,...g.cols.map(c=>Math.ceil(c.querySelector(".chart-legend-inner")?.getBoundingClientRect().height||0)));
     for(const c of g.cols)setVar(c,"--chart-legend-h",legendH+"px");
-    const h=single?0:Math.max(52,...g.cols.map(c=>Math.ceil(c.querySelector(".chart-head-inner")?.getBoundingClientRect().height||0)));
-    const f=single?0:Math.max(58,...g.cols.map(c=>{const inner=c.querySelector(".chart-foot-inner");const special=c.querySelector(".chart-foot")?.classList.contains("has-legend");return Math.ceil(inner?.getBoundingClientRect().height||0)+(special?0:13)}));
+    const h=single?0:Math.max(0,...g.cols.map(c=>Math.ceil(c.querySelector(".chart-head-inner")?.getBoundingClientRect().height||0)));
+    const f=single?0:Math.max(0,...g.cols.map(c=>{const inner=c.querySelector(".chart-foot-inner");const special=c.querySelector(".chart-foot")?.classList.contains("has-legend");return Math.ceil(inner?.getBoundingClientRect().height||0)+(special?0:0)}));
     for(const c of g.cols){setVar(c,"--chart-head-h",h+"px");setVar(c,"--chart-foot-h",f+"px")}
+   }
+  }
+
+  // Subtitles are chart context, not extra headings. Move the actual nodes,
+  // including links and qualification text, into the same source rail.
+  function normalizeSolo(){
+   const panels=doc.querySelectorAll("article,.panel,.chart-card,.chart-panel,figure,.pi-panel,.org-panel,.am-card,.neph-side");
+   for(const col of panels){
+    if(col.classList.contains("chart-col")||col.dataset.chartSoloReady||skip(col)||!isHead(col.firstElementChild)||!chart(col))continue;
+    const h=col.firstElementChild, context=[];
+    let next=h.nextElementSibling;
+    while(isSub(next)||(next?.matches("p")&&h.textContent.trim()==="Top 12 states by listed nephrologists")){
+     const n=next;next=next.nextElementSibling;n.classList.add("chart-context");context.push(n);
+    }
+    // Only simple chart-bearing panels, not composite interactive controls.
+    if(!context.length&&!col.querySelector(":scope > svg,:scope > .hbar-group,:scope > .bar-row,:scope > .need-chart,:scope > .pi-bars,:scope > .org-bar-group"))continue;
+    col.classList.add("ed-solo-chart");col.dataset.chartSoloReady="1";
+    let foot=Array.from(col.children).find(n=>n.matches(".chart-footer,.chart-foot"));
+    if(!foot){
+     const tail=[];let n=col.lastElementChild;
+     while(n&&n!==h&&(isCaption(n)||context.includes(n))){tail.unshift(n);n=n.previousElementSibling}
+     foot=create("footer","chart-foot");for(const el of tail)if(!context.includes(el))foot.append(el);col.append(foot);
+    }
+    foot.classList.add("ed-inline-foot");
+    for(const n of context.reverse())foot.prepend(n);
+    if(!foot.children.length)foot.setAttribute("aria-hidden","true");
+   }
+  }
+  const rowSelector=".bar-row,.meter,.meter-v2,.need-row,.rec-bar,.rec-adoption-track,.pi-bar,.org-bar-row,.neph-rank-row,.am-chart-row,.adopt-hbar";
+  const trackSelector=".rail,.bar-track,.need-bar,.pi-rail,.org-bar-track,.neph-rank-rail,.am-track";
+  function normalizeBars(){
+   // The two audit rows were flat grid triplets, not individual rows.
+   for(const grid of doc.querySelectorAll(".adopt-bars:not([data-hbar-converted])")){
+    if(skip(grid))continue;const nodes=Array.from(grid.children);if(nodes.length!==6||!nodes[1].matches(".rail")||!nodes[4].matches(".rail"))continue;
+    grid.dataset.hbarConverted="1";
+    for(let i=0;i<6;i+=3){const row=create("div","adopt-hbar");row.append(...nodes.slice(i,i+3));grid.append(row)}
+   }
+   const parents=new Set();
+   for(const row of doc.querySelectorAll(rowSelector)){
+    if(skip(row))continue;
+    if(row.classList.contains("hbar-row")){parents.add(row.parentElement);continue}
+    let kids=Array.from(row.children),track=kids.find(e=>e.matches(trackSelector));if(!track||kids.indexOf(track)!==1)continue;
+    const label=kids[0];let val=kids[2];
+    if(row.matches(".need-row")){
+     val=track.querySelector(".need-value");if(!val)continue;row.append(val);
+    }
+    if(!val||val===track||!val.textContent.trim())continue;
+    // Keep sample sizes on the same label line, not a fourth overflow column.
+    if(row.matches(".meter,.meter-v2")&&kids.length===4&&kids[3].matches("small")){
+     kids[3].classList.add("hbar-sample");label.append(kids[3]);
+    }else if(kids.length!==3&&!row.matches(".need-row"))continue;
+    row.classList.add("hbar-row");label.classList.add("hbar-label");track.classList.add("hbar-track");val.classList.add("hbar-val");
+    for(const child of track.children)child.classList.add("hbar-fill");
+    parents.add(row.parentElement);
+   }
+   // One independent scrolling container for a run of bars, not the whole page.
+   for(const parent of parents){
+    if(!parent||parent.classList.contains("hbar-group"))continue;
+    const kids=Array.from(parent.children);
+    if(kids.length&&kids.every(n=>n.classList.contains("hbar-row"))){parent.classList.add("hbar-group");barGroups.add(parent);if(ro&&!watched.has(parent)){watched.add(parent);ro.observe(parent)}continue}
+    let run=[];const flush=()=>{if(!run.length)return;const group=create("div","hbar-group");run[0].before(group);group.append(...run);barGroups.add(group);if(ro){watched.add(group);ro.observe(group)}run=[]};
+    for(const n of kids){if(n.classList.contains("hbar-row"))run.push(n);else flush()}flush();
+   }
+   for(const group of doc.querySelectorAll(".hbar-group"))if(!skip(group))barGroups.add(group);
+  }
+  function textWidth(el){
+   if(!el)return 0;const r=doc.createRange();r.selectNodeContents(el);const rect=r.getBoundingClientRect();return Math.ceil(rect.width);
+  }
+  function fitBars(){
+   for(const group of barGroups){
+    if(!group.isConnected){barGroups.delete(group);continue}
+    if(!group.getBoundingClientRect().width)continue;
+    let label=110,value=54;
+    for(const row of group.children){if(!row.classList.contains("hbar-row"))continue;
+     label=Math.max(label,textWidth(row.querySelector(".hbar-label")));value=Math.max(value,textWidth(row.querySelector(".hbar-val")));
+    }
+    setVar(group,"--hbar-label-min",label+"px");setVar(group,"--hbar-value-width",value+"px");
+    setVar(group,"--hbar-row-min",(label+value+24+36)+"px");
    }
   }
   function medicaid(){
@@ -65,7 +146,7 @@
    let next=177.8+gap;for(const t of labels.sort((a,b)=>Number(b.dataset.naturalY)-Number(a.dataset.naturalY))){const y=Math.min(Number(t.dataset.naturalY),next-gap);t.setAttribute("y",String(y));next=y;const line=[...svg.querySelectorAll("[data-medicaid-leader]")].find(l=>l.getAttribute("data-medicaid-leader")===t.textContent.trim());if(line){line.setAttribute("y1",String(t.textContent.includes("SGLT2i")?165.2:t.textContent.includes("ACEi/ARB")?176.2:Number(t.dataset.naturalY)-3.5));line.setAttribute("y2",String(y-3.5));}}
   }
   let scheduled=false;
-  const schedule=()=>{if(scheduled)return;scheduled=true;doc.defaultView.requestAnimationFrame(()=>{scheduled=false;scan();for(const r of rows)align(r);medicaid()})};
+  const schedule=()=>{if(scheduled)return;scheduled=true;doc.defaultView.requestAnimationFrame(()=>{scheduled=false;scan();for(const r of rows)align(r);fitBars();medicaid()})};
   const ro=typeof doc.defaultView.ResizeObserver==="function"?new doc.defaultView.ResizeObserver(schedule):null;
   function observeRow(row){if(!ro)return;for(const el of [row,...row.querySelectorAll(".chart-head-inner,.chart-foot-inner,.chart-legend-inner")])if(!watched.has(el)){watched.add(el);ro.observe(el)}}
   function scan(){
@@ -74,7 +155,8 @@
    addRow(doc.querySelector("#prescribing-details .rec-brand-detail"),"state-util-row");
    addRow(doc.querySelector("#prescribing-details > .grid2"),"medicaid-row");
    addRow(doc.querySelector("#pi-burden .pi-grid"),"patient-chart-row");
-   for(const row of doc.querySelectorAll(".grid-2,.grid2,.grid3,.rx-positioning-grid,.ra-grid,.rx-claims-grid,.chart-pair,.am-grid"))addRow(row);
+   for(const row of doc.querySelectorAll(".grid-2,.grid2,.grid3,.rx-positioning-grid,.ra-grid,.rx-claims-grid,.chart-pair,.am-grid,.org-grid,.pi-grid"))addRow(row);
+   normalizeSolo();normalizeBars();
   }
   scan();medicaid();schedule();doc.fonts?.ready.then(schedule);
   new doc.defaultView.MutationObserver(mutations=>{if(mutations.some(m=>m.addedNodes.length||m.removedNodes.length))schedule()}).observe(doc.body,{childList:true,subtree:true});

@@ -682,3 +682,184 @@ html[data-editorial="shell"] #content :is(.patient-report,.org-page,.am-section,
 html[data-editorial="shell"] #content .patient-report .pi-bars{grid-template-columns:max-content minmax(18px,1fr) max-content!important;column-gap:8px!important}
 html[data-editorial="shell"] #content .patient-report .pi-bar{grid-column:1/-1!important;grid-template-columns:subgrid!important}
 html[data-editorial] .ed-svg-legend{column-gap:12px}
+
+/* Compact editorial chart rhythm. All simple comparative bars use the same rails. */
+html[data-editorial] .chart-row{align-items:stretch!important;gap:24px 32px!important}
+html[data-editorial] .chart-row.cols-3{gap:24px 28px!important}
+html[data-editorial] .chart-row>.chart-col{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:12px!important;min-height:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;padding-block:0!important
+}
+html[data-editorial] .chart-row>.chart-col>.chart-head{
+ flex:0 0 auto!important;position:static!important;height:auto!important;
+ min-height:var(--chart-head-h,0px)!important;max-height:none!important;margin:0!important;padding:0!important
+}
+html[data-editorial] :is(.chart-head-inner,.ed-solo-chart)>:is(h2,h3,h4,.fig-title){
+ font-size:15px!important;font-weight:600!important;line-height:1.3!important;
+ margin:0!important;padding:0!important;position:static!important;
+ color:var(--ink)!important;min-height:0!important;height:auto!important
+}
+html[data-editorial] .chart-row>.chart-col>.chart-body{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:10px!important;flex:0 0 auto!important;position:static!important;
+ min-height:0!important;height:auto!important;max-height:none!important;min-width:0!important;
+ margin:0!important;padding:0!important;overflow:visible!important
+}
+html[data-editorial] .chart-body>svg{flex:none!important;position:static!important;margin-block:0!important}
+html[data-editorial] .chart-body>:first-child{margin-top:0!important}
+html[data-editorial] .chart-body>:last-child{margin-bottom:0!important}
+html[data-editorial] .chart-row>.chart-col>.chart-foot{
+ flex:0 0 auto!important;margin-top:auto!important;padding:0!important;
+ border:0!important;min-height:var(--chart-foot-h,0px)!important;height:auto!important;
+ font:400 12px/1.45 var(--ed-sans)!important;color:var(--mute)!important
+}
+html[data-editorial] .chart-row .chart-source-rail{border:0!important;padding:0!important}
+html[data-editorial] .chart-row .chart-legend-rail{min-height:0!important;padding:0 0 8px!important}
+html[data-editorial] .ed-solo-chart:not(.chart-col){
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-items:stretch;gap:12px!important;min-height:0!important;height:auto!important;max-height:none!important
+}
+html[data-editorial] .ed-solo-chart>:nth-child(2){margin-top:0!important}
+html[data-editorial] .ed-solo-chart>svg{margin-block:0!important;flex:none!important}
+html[data-editorial] .ed-inline-foot,html[data-editorial] .chart-foot-inner,html[data-editorial] .chart-context{
+ font:400 12px/1.45 var(--ed-sans)!important;color:var(--mute)!important;
+ min-height:0!important;height:auto!important;max-height:none!important
+}
+html[data-editorial] .ed-solo-chart>.ed-inline-foot{margin-top:auto!important;border:0!important;padding:0!important}
+html[data-editorial] :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail) :is(.chart-context,.chart-footer,.source,.micro,.note-sm,.chart-footnote,.pi-foot,.org-caption,.am-note,.am-source,figcaption){
+ display:inline!important;min-height:0!important;height:auto!important;
+ font:400 12px/1.45 var(--ed-sans)!important;color:var(--mute)!important;
+ position:static!important;margin:0!important;padding:0!important;border:0!important;white-space:normal!important
+}
+html[data-editorial] :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail,.chart-footer) > :is(.chart-context,.chart-footer,.source,.micro,.note-sm,.chart-footnote,.pi-foot,.org-caption,.am-note,.am-source,figcaption):not(:first-child)::before{
+ content:" · ";color:var(--mute)
+}
+html[data-editorial] :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail) a{white-space:normal!important}
+html[data-editorial] .chart-foot[aria-hidden="true"]{padding:0!important;border:0!important;min-height:0!important}
+html[data-editorial] .chart-row:has(>.chart-col>.chart-foot:not([aria-hidden="true"])) .chart-foot[aria-hidden="true"]{min-height:var(--chart-foot-h,0px)!important}
+
+/* One title, then plot. No forced center alignment or empty grid tracks. */
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid){
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 32px!important;
+ margin:0 0 24px!important;align-items:stretch!important
+}
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid)>.panel{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ gap:12px!important;padding:0!important;min-height:0!important;grid-column:auto!important;grid-template-rows:none!important
+}
+html[data-editorial] body #clinical .prescriber-top-grid .adopt-grid{
+ display:grid!important;grid-template-columns:1fr!important;align-content:start!important;
+ min-height:0!important;margin:0!important;padding:0!important;gap:10px!important
+}
+html[data-editorial] body #clinical .prescriber-top-grid .prescriber-protein-body{
+ justify-content:flex-start!important;min-height:0!important;margin:0!important;gap:10px!important
+}
+html[data-editorial] body #clinical .prescriber-short-grid .gauge-wrap{
+ display:flex!important;flex:0 0 auto!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-items:center!important;gap:10px!important;min-height:0!important;height:auto!important;
+ max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;position:static!important
+}
+html[data-editorial] body #clinical .prescriber-short-grid .gauge-svg{
+ width:150px!important;height:150px!important;min-width:150px!important;min-height:150px!important;
+ flex:0 0 150px!important;display:block!important;position:static!important;overflow:visible!important;margin:0!important
+}
+html[data-editorial] body #clinical .prescriber-short-grid .gauge-copy{width:auto!important;flex:none!important;min-width:0!important}
+html[data-editorial] body #clinical .prescriber-short-grid .gauge-copy .line-legend{
+ display:flex!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0!important
+}
+html[data-editorial] body #clinical .clinical-needs-wide{display:block!important;margin:0!important}
+html[data-editorial] body #clinical .clinical-needs-panel{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-height:0!important;height:auto!important;gap:12px!important;padding:0!important
+}
+html[data-editorial] body #clinical .clinical-needs-panel .need-chart{
+ display:flex!important;flex-direction:column!important;grid-template-columns:none!important;
+ min-height:0!important;height:auto!important;margin:0!important;gap:0!important;justify-content:flex-start!important;align-content:start!important
+}
+html[data-editorial] body #clinical .clinical-needs-panel .need-value.hbar-val{
+ position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important
+}
+html[data-editorial] body #treatment-positioning .rx-positioning-grid>.panel{
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:12px!important;
+ min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important
+}
+html[data-editorial] body #treatment-positioning .rx-positioning-grid .chart-body{
+ min-height:0!important;height:auto!important;max-height:none!important;justify-content:flex-start!important
+}
+html[data-editorial] body #treatment-positioning .rx-positioning-grid .line-legend{margin:0 0 2px!important}
+html[data-editorial] body #treatment-positioning .rx-positioning-panel .line-chart-row{
+ margin:0!important;min-height:0!important;padding:0!important
+}
+/* Each bar has its own independent value rail. On a truly narrow column,
+   the chart itself may scroll, never clip a number or wrap a category label. */
+html[data-editorial] body .hbar-group{
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ grid-template-columns:none!important;min-width:0!important;width:100%!important;
+ max-width:100%!important;min-height:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+ scrollbar-width:thin;box-sizing:border-box;margin-block:0!important;padding:0!important
+}
+html[data-editorial] body .hbar-row.hbar-row,
+html[data-editorial] body #clinical .clinical-needs-panel .need-row.hbar-row,
+html[data-editorial] body #treatment-positioning .rx-couse-panel .meter.hbar-row,
+html[data-editorial="shell"] #content .patient-report .pi-bar.hbar-row,
+html[data-editorial="shell"] #content .org-page .org-bar-row.hbar-row,
+html[data-editorial] .chart-row.launch-chart-row .bar-row.compact.hbar-row{
+ display:grid!important;grid-template-columns:minmax(var(--hbar-label-min,110px),42%) minmax(0,1fr) var(--hbar-value-width,54px)!important;
+ gap:12px!important;align-items:center!important;grid-column:auto!important;
+ min-width:var(--hbar-row-min,224px)!important;width:100%!important;max-width:none!important;
+ margin:0 0 10px!important;padding:0!important;min-height:0!important;box-sizing:border-box;line-height:1.3!important
+}
+html[data-editorial] body .hbar-row.hbar-row:last-child{margin-bottom:0!important}
+html[data-editorial] body .hbar-row>.hbar-label{
+ min-width:0!important;white-space:nowrap!important;overflow:visible!important;
+ font-weight:500;line-height:1.3!important;overflow-wrap:normal!important;word-break:normal!important
+}
+html[data-editorial] body .hbar-row>.hbar-label .hbar-sample{
+ display:inline!important;white-space:nowrap!important;grid-column:auto!important;margin:0 0 0 5px!important;
+ color:var(--mute)!important;font-size:10px!important;font-weight:400!important
+}
+html[data-editorial] body .hbar-row>.hbar-track,
+html[data-editorial] body #clinical .clinical-needs-panel .need-row .need-bar.hbar-track,
+html[data-editorial] body #treatment-positioning .rx-couse-panel .meter .rail.hbar-track,
+html[data-editorial="shell"] #content .patient-report .pi-bar .pi-rail.hbar-track,
+html[data-editorial="shell"] #content .org-page .org-bar-row .org-bar-track.hbar-track{
+ height:10px!important;min-height:10px!important;max-height:10px!important;min-width:0!important;width:100%!important;
+ margin:0!important;padding:0!important;background:var(--hair)!important;
+ border-radius:3px!important;overflow:hidden!important;box-sizing:border-box
+}
+html[data-editorial] body .hbar-row>.hbar-track>.hbar-fill{height:100%!important;border-radius:3px!important;margin-block:0!important}
+html[data-editorial] body .hbar-row>.hbar-val,
+html[data-editorial="shell"] #content .patient-report .pi-bar>.hbar-val,
+html[data-editorial="shell"] #content .org-page .org-bar-row>.hbar-val{
+ display:block!important;text-align:right!important;font-family:var(--ed-mono, "IBM Plex Mono",monospace)!important;
+ font-size:12.5px!important;line-height:1.3!important;white-space:nowrap!important;
+ position:static!important;transform:none!important;margin:0!important;padding:0!important;min-width:0!important;overflow:visible!important
+}
+html[data-editorial="shell"] #content .patient-report .pi-bars.hbar-group{
+ display:flex!important;grid-template-columns:none!important;gap:0!important;container-type:inline-size
+}
+html[data-editorial] body #clinical .clinical-needs-panel .need-label{font-size:13px!important}
+html[data-editorial] body #clinical .clinical-needs-panel .need-compact{display:none!important}
+html[data-editorial] body #clinical .clinical-needs-panel .need-full{display:inline!important}
+@container needschart (max-width:550px){
+ html[data-editorial] body #clinical .clinical-needs-panel .need-full{display:none!important}
+ html[data-editorial] body #clinical .clinical-needs-panel .need-compact{display:inline!important}
+}
+html[data-editorial] body #clinical .clinical-demand-panel .need-full{display:none!important}
+html[data-editorial] body #clinical .clinical-demand-panel .need-compact{display:inline!important}
+html[data-editorial] body :is(.callout-note,.ci-note,.formula-block,.formula,.method-callout,.hygiene-note,.data-hygiene-note,.callout):not(#pi-journey *):not(#treatment-algorithm *){
+ background:transparent!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;
+ box-shadow:none!important;padding:12px 0 0!important;margin:18px 0!important;
+ color:var(--ink2)!important;font-size:13px!important;line-height:1.55!important
+}
+@media (max-width:720px){
+ html[data-editorial] .chart-row,html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid){
+  grid-template-columns:1fr!important;gap:24px!important
+ }
+ html[data-editorial] .chart-row>.chart-col>.chart-head{min-height:0!important;margin:0!important}
+ html[data-editorial] .chart-row>.chart-col>.chart-foot{min-height:0!important;margin-top:0!important}
+}
+@media print{
+ html[data-editorial] .chart-row,html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+ html[data-editorial] .hbar-group{overflow:visible!important}
+}
