@@ -369,6 +369,13 @@ h3{font-size:15px;font-weight:600}
 [data-theme=dark] svg text[fill="#fff"]{fill:#0a0a0a}
 [data-theme=dark] svg [stroke="#fed7aa"],[data-theme=dark] svg [stroke="#fde68a"],[data-theme=dark] svg [stroke="#e9d5ff"],[data-theme=dark] svg [stroke="#a5f3fc"]{stroke:var(--edge)}
 @media(max-width:720px){.grid-2,.grid-3,.class-grid,.burden-grid,.cases-3{grid-template-columns:1fr;gap:18px}.hero h1{font-size:27px}.jump-nav{gap:7px 12px}.chart-svg{min-width:0}}
+</style><style id="patient-v4-fit">
+html[data-patient-v4] body .page .hbar-row{grid-template-columns:minmax(110px,42%) minmax(0,1fr) 110px!important;gap:10px!important;align-items:center}
+html[data-patient-v4] body .page .hbar-val{width:auto!important;min-width:0;white-space:nowrap!important;font-size:12px!important;text-align:right!important}
+html[data-patient-v4] body .page .hbar-track{min-width:0!important;width:100%!important;height:10px!important}
+html[data-patient-v4] body .page .class-card p strong{display:inline!important}
+html[data-patient-v4] body .page .class-card{border-top-color:var(--hair)!important}
+@media(max-width:440px){html[data-patient-v4] body .page .hbar-row{grid-template-columns:minmax(100px,40%) minmax(0,1fr) 100px!important;gap:6px!important}}
 </style></head>
 <body>
 <div class="page">
@@ -877,13 +884,14 @@ h3{font-size:15px;font-weight:600}
     <g font-family="IBM Plex Sans, sans-serif">
       <rect x="8" y="22" width="142" height="56" rx="6" fill="#f5f3ff" stroke="var(--c-p2)" stroke-width="1.3"/><text x="79" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Start Form (Rx)</text><text x="79" y="63" text-anchor="middle" font-size="10.2" fill="var(--mute)">55 access · 47 cov.</text><line x1="150" y1="50" x2="180" y2="50" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#pa)"/>
       <rect x="182" y="22" width="150" height="56" rx="6" fill="#fff" stroke="var(--edge)" stroke-width="1.3"/><text x="257" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">PA Review</text><text x="257" y="63" text-anchor="middle" font-size="10.2" fill="var(--mute)">Pending (6) · Appr. (5)</text><line x1="332" y1="50" x2="362" y2="50" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#pa)"/>
-      <rect x="364" y="8" width="152" height="42" rx="6" fill="#fff7ed" stroke="var(--c-tarpeyo)" stroke-width="1.3"/><text x="440" y="26" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3412">Denial (4) → Appeal (3)</text><text x="440" y="40" text-anchor="middle" font-size="9.8" fill="#7c2d12">T01 favored Filspari/Vanrafia</text>
+      <rect x="364" y="8" width="152" height="42" rx="6" fill="#fff7ed" stroke="var(--c-tarpeyo)" stroke-width="1.3"/><text x="440" y="34" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a3412">4 denials · 3 appeals</text>
       <rect x="364" y="58" width="152" height="40" rx="6" fill="#fffbeb" stroke="var(--c-voyxact)" stroke-width="1.2"/><text x="440" y="76" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400e">Coverage Loss Gap</text><text x="440" y="90" text-anchor="middle" font-size="9.8" fill="#78350f">2 stops w/o substitute</text>
       <line x1="516" y1="30" x2="554" y2="48" stroke="var(--mute)" stroke-width="1.4" marker-end="url(#pa)"/>
       <rect x="556" y="22" width="160" height="56" rx="6" fill="#f0f9ff" stroke="var(--c-filspari)" stroke-width="1.3"/><text x="636" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Bridge / PAP</text><text x="636" y="63" text-anchor="middle" font-size="10.2" fill="var(--mute)">Bridge (7) · PAP (8)</text><line x1="716" y1="50" x2="746" y2="50" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#pa)"/>
       <rect x="748" y="22" width="162" height="56" rx="6" fill="#f0fdf4" stroke="var(--c-p3)" stroke-width="1.4"/><text x="829" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">1st Dose &amp; Train</text><text x="829" y="63" text-anchor="middle" font-size="10.2" fill="#166534">Specialty Rx · 87 use tags</text>
     </g>
   </svg>
+<p class="note-sm">Case T01: payer preference for Filspari/Vanrafia.</p>
 <p class="section-context">Stages 06 to 07 · KDIGO 2025 target &lt;0.5 g/d</p>
 </section>
 
