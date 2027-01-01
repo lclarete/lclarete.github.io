@@ -1374,3 +1374,91 @@ html[data-editorial-page="market"] body .sec-head h1{
  margin:0 0 12px!important;
  padding:0!important;
 }
+
+/* Stable navigation: changing iframe height must not re-anchor the outer page. */
+html[data-editorial="shell"]{overflow-anchor:none;scroll-behavior:auto!important}
+html[data-editorial="shell"] #content iframe{background:var(--paper);transition:none!important}
+html[data-editorial="shell"] #content :is(.competitive-report,.patient-v4-shell){animation:none!important;transition:none!important}
+
+/* Market Size & Growth uses only the section's single heading rule. */
+html[data-editorial-page="market"] body #size>.kpi-strip{
+ border:0!important;padding:0!important;margin:0 0 20px!important;
+}
+html[data-editorial-page="market"] body #size>.kpi-strip .kpi-item{
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html[data-editorial-page="market"] body #size>.kpi-strip .kpi-lbl{
+ white-space:nowrap!important;min-height:0!important;
+}
+
+/* Nephrologist report: open canvas, concise chart names, shared type and rails. */
+html[data-editorial-page="hcp"] body #summary .exec-pillars{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:28px 40px!important;align-items:stretch!important;margin:12px 0 24px!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-card{
+ display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-title{
+ font:600 15px/1.35 var(--ed-sans)!important;color:var(--ink)!important;
+ min-height:0!important;margin:0!important;padding:0!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-viz{
+ border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;gap:12px!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-stat-row{
+ display:flex!important;align-items:baseline!important;gap:8px!important;flex-wrap:wrap!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-stat-row strong{
+ font:700 28px/1.1 var(--ed-mono)!important;letter-spacing:-.035em!important;color:var(--ink)!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-stat-row span{
+ font:400 12.5px/1.35 var(--ed-sans)!important;color:var(--mute)!important;margin:0!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-bar{
+ order:2;gap:0!important;height:10px!important;border-radius:3px!important;overflow:hidden!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-legend{
+ order:1;display:flex!important;align-items:center!important;gap:6px 12px!important;
+ font:400 12px/1.35 var(--ed-sans)!important;color:var(--mute)!important;margin:0!important;
+}
+html[data-editorial-page="hcp"] body #summary .ep-legend span{white-space:nowrap!important;display:inline-flex;align-items:center;gap:5px}
+html[data-editorial-page="hcp"] body #summary .ep-legend i{height:9px!important;width:9px!important;margin:0!important;border-radius:2px!important}
+html[data-editorial-page="hcp"] body #summary .ep-desc{
+ margin-top:auto!important;font:400 12px/1.45 var(--ed-sans)!important;color:var(--mute)!important;
+ padding:8px 0 0!important;border:0!important;
+}
+html[data-editorial-page="hcp"] body .chapter>h2.section-heading,
+html[data-hcp-directory="true"] body .hcp-directory-only>h2{
+ font:650 clamp(22px,2.5vw,28px)/1.25 var(--ed-sans)!important;color:var(--ink)!important;
+ border:0!important;border-bottom:1px solid var(--hair)!important;padding:0 0 8px!important;margin:32px 0 20px!important;
+}
+html[data-editorial-page="hcp"] body :is(.panel,.neph-side,figure)>h3{
+ font:600 15px/1.35 var(--ed-sans)!important;margin:0 0 12px!important;color:var(--ink)!important;
+}
+html[data-editorial-page="hcp"] body .rec-table-wrap{
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html[data-editorial-page="hcp"] body .rec-group-grid{
+ border:0!important;margin:0!important;
+}
+html[data-editorial-page="hcp"] body .rec-group{
+ border-bottom:1px solid var(--hair)!important;padding:8px 0!important;color:var(--ink)!important;font:400 13px/1.4 var(--ed-sans)!important;
+}
+html[data-editorial-page="hcp"] body .rec-group-head{
+ font:500 12px/1.4 var(--ed-mono)!important;border-bottom:1px solid var(--rule)!important;color:var(--mute)!important;
+}
+html[data-editorial-page="hcp"] body .rec-group b{font:500 13px/1.4 var(--ed-mono)!important;color:var(--ink)!important}
+html[data-editorial-page="hcp"] body .neph-rank-list{gap:10px!important;margin:0!important}
+html[data-editorial-page="hcp"] body .neph-rank-row{
+ grid-template-columns:minmax(120px,38%) minmax(0,1fr) 56px!important;gap:12px!important;
+ font:400 12.5px/1.35 var(--ed-sans)!important;
+}
+html[data-editorial-page="hcp"] body .neph-rank-row>span{white-space:nowrap!important}
+html[data-editorial-page="hcp"] body .neph-rank-rail{height:10px!important;border-radius:3px!important;background:var(--hair)!important}
+html[data-editorial-page="hcp"] body .neph-rank-row>b{font:500 12.5px/1.35 var(--ed-mono)!important;color:var(--ink)!important}
+html[data-editorial-page="hcp"] body .neph-legend{font:400 12px/1.35 var(--ed-sans)!important}
+@media(max-width:720px){
+ html[data-editorial-page="hcp"] body #summary .exec-pillars{grid-template-columns:1fr!important;gap:24px!important}
+}
