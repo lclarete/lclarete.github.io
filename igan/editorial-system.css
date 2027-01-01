@@ -1353,3 +1353,24 @@ html[data-editorial-page="market"] body .h1-medication-table td:first-child{font
  html[data-editorial] body #industry-engagement{padding-right:8px!important}
  html[data-editorial] body #industry-engagement .rec-op-grid{gap:24px!important}
 }
+
+
+/* Primary page headings: same typography in the shell and its reports.
+   The original interactive Journey diagram and all chart/section titles are untouched. */
+html[data-editorial]{
+ --igan-primary-heading-size:34px;
+}
+@media(max-width:600px){
+ html[data-editorial]{--igan-primary-heading-size:28px}
+}
+html[data-editorial] body:not(:has(#journeyScroller)) h1,
+html[data-editorial] body:not(:has(#journeyScroller)) :is(main,#content,.page,.d-dashboard) h1,
+html[data-editorial="shell"] #content :is(.org-page,.patient-report,.summary-overview,.atlas,.competitive-report,.am-section) h1,
+html[data-editorial="shell"] #content>.igan-page-heading,
+html[data-editorial-page="market"] body .sec-head h1{
+ color:var(--ink)!important;
+ font:700 var(--igan-primary-heading-size)/1.18 var(--ed-sans)!important;
+ letter-spacing:-.035em!important;
+ margin:0 0 12px!important;
+ padding:0!important;
+}
