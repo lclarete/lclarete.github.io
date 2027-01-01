@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const root=document.documentElement, version="20261231-market-access-v7", sheet="/igan/editorial-system.css?v="+version;
+const root=document.documentElement, version="20261231-polish-v8", sheet="/igan/editorial-system.css?v="+version;
 const theme=()=>root.dataset.theme||"light";
 const numeric=/^(?:[≈~<>≤≥+−-]?\s*\$?\d[\d,.]*(?:\s*[%x×kKmMbB]|\s*(?:–|—|to)\s*[+-]?\d[\d,.]*%?)?|N\/A|—|–)$/i;
 const wrappers=".table-wrap,.table-scroll,.table-responsive,.ed-scroll,.hm-wrap,.ix-table,.ni-table-wrap,.am-table-wrap,.rec-table-wrap,.stage-scroll,.coverage-chart-scroll";
@@ -40,8 +40,12 @@ function frame(f){
  d.documentElement.dataset.theme=theme();
  if(journey){
   // Keep the original journey design. Only remove the blank-frame failure.
-  f.style.visibility="visible";f.dataset.ready="";
-  if(seen.get(f)!==d){seen.set(f,d);sizeFrame(f,d,true)}
+  // The patient report owns readiness and height; never reveal a blank document.
+  if(!d.getElementById('journeyScroller')||!d.querySelector('.journey-board'))return;
+  if(f.id!=='patient-journey2-frame'||!f.closest('.patient-report')){
+   f.style.visibility="visible";f.dataset.ready="";
+   if(seen.get(f)!==d){seen.set(f,d);sizeFrame(f,d,true)}
+  }
   return
  }
  if(!d.documentElement.dataset.editorial)d.documentElement.dataset.editorial="embed";
@@ -50,6 +54,7 @@ function frame(f){
  if(existing){if(!existing.href.endsWith(sheet))existing.href=sheet;}
  else{const l=d.createElement("link");l.rel="stylesheet";l.href=sheet;l.dataset.editorialSheet="1";d.head.append(l);}
  if(seen.get(f)===d)return;seen.set(f,d);decorate(d);
+ if(f.id==="approved-treatment-frame"){d.documentElement.classList.add("editorial-auto-height");f.setAttribute("scrolling","no");return;}
  if(f.matches(".igan-market-overview-frame,#hcp-report-frame,#hcp-directory-frame,#public-treatment-access-frame,#igan-formulary-frame,.commercial-dashboard")){
   d.documentElement.classList.add("editorial-auto-height");f.setAttribute("scrolling","no");sizeFrame(f,d,false)
  }

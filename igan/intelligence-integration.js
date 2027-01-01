@@ -53,7 +53,7 @@
         margin:0 0 ${section?'6px':'14px'}!important;
       }
       ${scope} h2{
-        font-family:var(--igan-heading-font)!important;font-size:19px!important;font-weight:650!important;
+        font-family:var(--ed-sans, "IBM Plex Sans", system-ui, sans-serif)!important;font-size:19px!important;font-weight:650!important;
         line-height:1.25!important;letter-spacing:-.025em!important;color:var(--igan-heading-color)!important;
       }
       ${scope} h3{
@@ -117,7 +117,7 @@
     if(root.dataset.page==='healthcare/treatment-access'&&!root.querySelector('#igan-formulary-frame')){
       const existing=root.querySelector('#public-treatment-access-frame');if(!existing)return;
       const section=document.createElement('section');section.className='igan-formulary-section';section.id='igan-formulary-section';section.setAttribute('aria-label','Formulary and payer coverage');
-      const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage','/igan/formulary-intelligence.html?embed=1&v=20261231-market-access-v7');
+      const frame=makeFrame('igan-formulary-frame','Formulary and payer coverage','/igan/formulary-intelligence.html?embed=1&v=20261231-polish-v8');
       section.appendChild(frame);existing.insertAdjacentElement('afterend',section);
       if(requestedView==='formulary'){
         requestedView=null;
