@@ -752,20 +752,20 @@ html[data-editorial] body #clinical .prescriber-top-grid .adopt-grid{
  display:grid!important;grid-template-columns:1fr!important;align-content:start!important;
  min-height:0!important;margin:0!important;padding:0!important;gap:10px!important
 }
-html[data-editorial] body #clinical .prescriber-top-grid .prescriber-protein-body{
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid) .prescriber-protein-body{
  justify-content:flex-start!important;min-height:0!important;margin:0!important;gap:10px!important
 }
-html[data-editorial] body #clinical .prescriber-short-grid .gauge-wrap{
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid) .gauge-wrap{
  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;justify-content:flex-start!important;
  align-items:center!important;gap:10px!important;min-height:0!important;height:auto!important;
  max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;position:static!important
 }
-html[data-editorial] body #clinical .prescriber-short-grid .gauge-svg{
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid) .gauge-svg{
  width:150px!important;height:150px!important;min-width:150px!important;min-height:150px!important;
  flex:0 0 150px!important;display:block!important;position:static!important;overflow:visible!important;margin:0!important
 }
-html[data-editorial] body #clinical .prescriber-short-grid .gauge-copy{width:auto!important;flex:none!important;min-width:0!important}
-html[data-editorial] body #clinical .prescriber-short-grid .gauge-copy .line-legend{
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid) .gauge-copy{width:auto!important;flex:none!important;min-width:0!important}
+html[data-editorial] body #clinical :is(.prescriber-top-grid,.prescriber-short-grid) .gauge-copy .line-legend{
  display:flex!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap!important;gap:6px 12px!important;margin:0!important
 }
 html[data-editorial] body #clinical .clinical-needs-wide{display:block!important;margin:0!important}

@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const root=document.documentElement, version="20261231-compact-charts-v3", sheet="/igan/editorial-system.css?v="+version;
+const root=document.documentElement, version="20261231-compact-charts-v4", sheet="/igan/editorial-system.css?v="+version;
 const theme=()=>root.dataset.theme||"light";
 const numeric=/^(?:[≈~<>≤≥+−-]?\s*\$?\d[\d,.]*(?:\s*[%x×kKmMbB]|\s*(?:–|—|to)\s*[+-]?\d[\d,.]*%?)?|N\/A|—|–)$/i;
 const decorate=(doc)=>{for(const table of doc.querySelectorAll("table:not(.fc-control-table)")){if(table.dataset.edDecorated)continue;table.dataset.edDecorated="1";for(const cell of table.querySelectorAll("td"))if(numeric.test(cell.textContent.trim()))cell.classList.add("ed-num");
