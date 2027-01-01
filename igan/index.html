@@ -1440,21 +1440,6 @@ C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="sec
       </svg>
     </div>
 
-    <!-- RE-EVALUATE BAR -->
-    <section class="reeval-bar">
-      <div class="reeval-title">Re-Evaluate Every 3–6 Months / Month 9 Post-Tarpeyo</div>
-      <div class="reeval-grid">
-        <div class="reeval-item">
-          Persistent proteinuria or declining kidney function on supportive therapy<br />
-          <strong>→ Reassess progression risk and discuss additional options</strong>
-        </div>
-        <div class="reeval-item">
-          Tarpeyo Month 9 completion or rebound / steroid intolerance<br />
-          <strong>→ Review response and discuss next options if needed</strong>
-        </div>
-      </div>
-    </section>
-
     <!-- EXCLUSION RULE BAR -->
     <footer class="exclusion-bar">
       <strong>Regimen overlap to review:</strong> &nbsp;
@@ -2322,7 +2307,7 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261231-polish-v9';
+  frame.src = '/igan/treatment-insights.html?v=20261231-engagement-width-v11';
 }
 
 const approvedHcpRoutes={
