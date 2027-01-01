@@ -11,7 +11,7 @@
   const isSub=e=>e?.matches(".chart-sub,.chart-subtitle,.fig-sub,.chart-context,.subtitle,.chart-context");
   const skip=e=>e.closest("#pi-journey,#treatment-algorithm");
   const pair=e=>e?.matches(".pair-legend");
-  const isLegend=e=>e?.matches(".legend,.line-legend,.pair-legend,.legend-inline,.ed-svg-legend,.rec-op-legend,.am-legend,.ni-legend,.ix-legend,.profile-legend,.chart-legend,.rx-legend,.ep-legend");
+  const isLegend=e=>e?.matches(".legend,.line-legend,.pair-legend,.legend-inline,.ed-svg-legend,.rec-op-legend,.am-legend,.ni-legend,.ix-legend,.profile-legend,.chart-legend,.rx-legend,.ep-legend,.neph-legend");
   const chart=e=>e?.querySelector("svg,.rail,.bar-row,.bar-track,.chart-svg,.rec-util,.rec-bars,table,.metric-track,.proteinuria-stack,.line-chart-row,.bm-list,.rec-adoption,.rec-kpi,.ra-metrics,.ra-pa-bar,.pi-bars,.org-bars,.need-chart,.hbar-row,.gauge-wrap,.adopt-grid,.am-chart-row,.neph-rank-rail,.ix-bars,.ni-bars,.brow,.comparison-bar,.reason-list,.bars,.canvas,.ce-primary-row,.ce-time-row,.am-price-row,.line-chart-row,.pair-row,.d-bars,.am-flow");
   function addRow(row, special=""){
    if(!row||row.dataset.chartRowReady||skip(row))return;
@@ -24,7 +24,7 @@
     col.classList.add("chart-col");const nodes=Array.from(col.children),heading=nodes.shift();
     const head=create("div","chart-head"),headInner=create("div","chart-head-inner"),body=create("div","chart-body"),foot=create("footer","chart-foot"),inner=create("div","chart-foot-inner");
     headInner.append(heading);
-    const context=[];while(isSub(nodes[0])){const n=nodes.shift();n.classList.add("chart-context");context.push(n)}
+    const context=[];while(isSub(nodes[0])||(special==="neph-map-row"&&nodes[0]?.matches("p")&&heading.textContent.includes("Top 12 states"))){const n=nodes.shift();n.classList.add("chart-context");context.push(n)}
     head.append(headInner);
     const tail=[];while(nodes.length&&isCaption(nodes.at(-1))&&!isLegend(nodes.at(-1)))tail.unshift(nodes.pop());
     const legends=nodes.filter(isLegend);for(const n of legends)nodes.splice(nodes.indexOf(n),1);
@@ -155,7 +155,7 @@
    for(const row of doc.querySelectorAll(".hbar-row,[data-drug],.rec-brand-tag,.line-brand,.co-med,.ce-drug")){
     if(skip(row))continue;
     if(row.matches("[data-drug]"))brandToken(row,brandOf(row.dataset.drug));
-    else if(row.matches(".hbar-row"))brandToken(row,brandOf(row.querySelector(".hbar-label")?.textContent));
+    else if(row.matches(".hbar-row")){const label=row.querySelector(".hbar-label");brandToken(row,brandOf(label?.textContent)||brandOf(label?.firstChild?.textContent));}
     else brandToken(row,brandOf(row.textContent));
    }
    for(const legend of doc.querySelectorAll(".legend span,.legend-inline span,.rec-op-legend span,.ed-legend-item,.d-legend-item,.am-legend span,.pi-legend span,.ni-legend span")){
@@ -236,6 +236,7 @@
    addRow(doc.querySelector("#prescribing-details .rec-brand-detail"),"state-util-row");
    addRow(doc.querySelector("#prescribing-details > .grid2"),"medicaid-row");
    addRow(doc.querySelector("#pi-burden .pi-grid"),"patient-chart-row");
+   addRow(doc.querySelector(".nephrology-page .neph-grid"),"neph-map-row");
    for(const row of doc.querySelectorAll(".grid-2,.grid2,.grid3,.rx-positioning-grid,.ra-grid,.rx-claims-grid,.chart-pair,.am-grid,.org-grid,.pi-grid,.ix-grid,.ni-grid,.grid.two,.grid,.barriers,.demo-summary-ethnicity,.demo-sex-race,.coverage-pair"))addRow(row);
    normalizeBars();normalizeSolo();normalizeDashboards();brands();
   }

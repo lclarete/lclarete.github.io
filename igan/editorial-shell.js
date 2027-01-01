@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const root=document.documentElement, version="20261231-full-editorial-v5", sheet="/igan/editorial-system.css?v="+version;
+const root=document.documentElement, version="20261231-full-editorial-v6", sheet="/igan/editorial-system.css?v="+version;
 const theme=()=>root.dataset.theme||"light";
 const numeric=/^(?:[≈~<>≤≥+−-]?\s*\$?\d[\d,.]*(?:\s*[%x×kKmMbB]|\s*(?:–|—|to)\s*[+-]?\d[\d,.]*%?)?|N\/A|—|–)$/i;
 const wrappers=".table-wrap,.table-scroll,.table-responsive,.ed-scroll,.hm-wrap,.ix-table,.ni-table-wrap,.am-table-wrap,.rec-table-wrap,.stage-scroll,.coverage-chart-scroll";

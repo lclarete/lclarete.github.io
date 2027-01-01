@@ -1006,3 +1006,35 @@ html[data-editorial] body #treatment-positioning .stack .segment-value{display:i
 html[data-editorial] body #industry-engagement .rec-op-trend{margin-bottom:24px!important}
 html[data-editorial] body #industry-engagement .rec-op-trend .rec-payment-chart{width:100%!important;max-width:850px!important;height:auto!important;max-height:none!important;display:block!important;overflow:visible!important}
 html[data-editorial] body #industry-engagement .rec-op-trend .rec-op-legend{order:0}
+
+
+/* Final live alignment pass: eliminate card margins and keep caption rails level. */
+html[data-editorial] .chart-row>.chart-col{margin:0!important;align-self:stretch!important}
+html[data-editorial] .chart-row>.chart-col>.chart-foot{min-height:var(--chart-foot-h,0px)!important}
+html[data-editorial] .chart-row>.chart-col>.chart-body.hbar-group{gap:0!important}
+html[data-editorial] body #treatment-positioning .rx-couse-panel .meter.hbar-row{
+ min-height:41px!important;margin:0!important;align-items:center!important
+}
+html[data-editorial] body #treatment-positioning .rx-couse-panel .meter.hbar-row[data-ed-brand] .rail>i{
+ background:var(--ed-brand)!important
+}
+html[data-editorial] body #industry-engagement .rec-op-grid>.panel.chart-col{margin:0!important}
+html[data-editorial] body #industry-engagement .rec-op-grid .chart-body{gap:0!important}
+html[data-editorial] body #industry-engagement .rec-op-grid :is(.bar-row.hbar-row,.pair-row){
+ min-height:37px!important;margin:0!important;align-items:center!important
+}
+html[data-editorial] body #industry-engagement .rec-op-grid .pair-row .rail{height:10px!important;border-radius:3px!important}
+html[data-editorial] body .nephrology-page .neph-grid>figure,
+html[data-editorial] body .nephrology-page .neph-grid>.neph-side{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0!important;margin:0!important;
+}
+html[data-editorial] body .nephrology-page .neph-grid{align-items:stretch!important;gap:28px 40px!important}
+html[data-editorial] body .neph-map-row .chart-body>svg{max-height:340px!important;width:100%!important;height:auto!important}
+html[data-editorial] body .neph-map-row .chart-head .neph-legend{font-size:12px!important}
+html[data-editorial-page="market"] .chart-row .donut-svg{
+ width:clamp(150px,22vw,245px)!important;height:clamp(150px,22vw,245px)!important
+}
+@media(max-width:720px){
+ html[data-editorial] body #treatment-positioning .rx-couse-panel .meter.hbar-row{min-height:32px!important}
+}
