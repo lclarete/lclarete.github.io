@@ -913,8 +913,8 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 .ra-preference-label{font-size:10px;color:var(--muted);margin-left:2px}.ra-chip-row{display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;min-width:0}
 .ra-drug,.ms-med{--drug:var(--blue);color:var(--drug);border-left:2px solid var(--drug);background:color-mix(in srgb,var(--drug) 8%,var(--bg));border-radius:3px;font-weight:650;line-height:1.2}
 .ra-drug{display:inline-block;padding:4px 6px;font-size:11px}
-.tarpeyo{--drug:#1265b5}.filspari{--drug:#b6500b}.vanrafia{--drug:#7543b1}.fabhalta{--drug:#137544}.voyxact{--drug:#ab2467}.trutakna{--drug:#836700}
-[data-theme=dark] .tarpeyo{--drug:#65b3ff}[data-theme=dark] .filspari{--drug:#ff9b57}[data-theme=dark] .vanrafia{--drug:#c397ff}[data-theme=dark] .fabhalta{--drug:#6bd68f}[data-theme=dark] .voyxact{--drug:#ff80b8}[data-theme=dark] .trutakna{--drug:#f6d74f}
+.tarpeyo{--drug:var(--c-tarpeyo)}.filspari{--drug:var(--c-filspari)}.vanrafia{--drug:var(--c-vanrafia)}.fabhalta{--drug:var(--c-fabhalta)}.voyxact{--drug:var(--c-voyxact)}.trutakna{--drug:var(--c-trutakna)}
+[data-theme=dark] .tarpeyo{--drug:var(--c-tarpeyo)}[data-theme=dark] .filspari{--drug:var(--c-filspari)}[data-theme=dark] .vanrafia{--drug:var(--c-vanrafia)}[data-theme=dark] .fabhalta{--drug:var(--c-fabhalta)}[data-theme=dark] .voyxact{--drug:var(--c-voyxact)}[data-theme=dark] .trutakna{--drug:var(--c-trutakna)}
 .ra-path-header,.ra-path{display:grid;grid-template-columns:minmax(0,1.2fr) 15px minmax(0,.95fr) minmax(53px,.53fr);gap:6px;align-items:center}
 .ra-path-header{font-size:10px;color:var(--muted);line-height:1.2;padding:0 0 4px;border-bottom:1px solid var(--border)}
 .ra-path{padding:5px 0;border-bottom:1px solid var(--border);font-size:11.5px;line-height:1.2}
@@ -1342,7 +1342,7 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
  #treatment-positioning .rx-positioning-panel .line-brand small{font-size:8px;gap:2px}
  #treatment-positioning .rx-positioning-panel .line-brand .base-flag{font-size:6.5px;padding:1px 2px}
 }
-</style><link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-editorial-audit-v1"></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
+</style><link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-editorial-audit-v2"></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
 <div class="grid3 prescriber-top-grid">
 <article class="panel">
@@ -2077,12 +2077,12 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
     </footer>
 </div>
 </section><p class="chart-footnote algorithm-footnote">Mechanism-based treatment framework · KDIGO 2025 and current US prescribing information. Ultomiris received accelerated approval for proteinuria reduction; long-term kidney-function benefit remains unestablished. Boxed warning: serious meningococcal infections.</p><div class="source"><a href="https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf" rel="noopener noreferrer" target="_blank">KDIGO practice points 1.4.1–1.4.2</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/216403s006lbl.pdf" rel="noopener noreferrer" target="_blank">Filspari label</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a7e7f85-bfd0-44a0-beda-3bcfa8215c64" rel="noopener noreferrer" target="_blank">Vanrafia label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761486Orig1s000lbl.pdf" rel="noopener noreferrer" target="_blank">Trutakna label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218276s008lbl.pdf" rel="noopener noreferrer" target="_blank">Updated Fabhalta label</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=938cada4-d6bf-4252-836f-dd40f9eadb4d" rel="noopener noreferrer" target="_blank">Tarpeyo label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761434s000lbl.pdf" rel="noopener noreferrer" target="_blank">Voyxact label</a> · <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761108s046lbl.pdf" rel="noopener noreferrer" target="_blank">Ultomiris label</a></div></div></section><section class="chapter" id="treatment-side-effects"><h2 class="section-heading">Treatment Side Effects</h2><style id="ts-interactive-style">
-#treatment-side-effects [data-ts-color="tarpeyo"]{--ts-med:#1265b5}:root[data-theme=dark] #treatment-side-effects [data-ts-color="tarpeyo"]{--ts-med:#65b3ff}
-#treatment-side-effects [data-ts-color="filspari"]{--ts-med:#b6500b}:root[data-theme=dark] #treatment-side-effects [data-ts-color="filspari"]{--ts-med:#ff9b57}
-#treatment-side-effects [data-ts-color="vanrafia"]{--ts-med:#7543b1}:root[data-theme=dark] #treatment-side-effects [data-ts-color="vanrafia"]{--ts-med:#c397ff}
-#treatment-side-effects [data-ts-color="fabhalta"]{--ts-med:#137544}:root[data-theme=dark] #treatment-side-effects [data-ts-color="fabhalta"]{--ts-med:#6bd68f}
-#treatment-side-effects [data-ts-color="voyxact"]{--ts-med:#ab2467}:root[data-theme=dark] #treatment-side-effects [data-ts-color="voyxact"]{--ts-med:#ff80b8}
-#treatment-side-effects [data-ts-color="trutakna"]{--ts-med:#836700}:root[data-theme=dark] #treatment-side-effects [data-ts-color="trutakna"]{--ts-med:#f6d74f}
+#treatment-side-effects [data-ts-color="tarpeyo"]{--ts-med:var(--c-tarpeyo)}:root[data-theme=dark] #treatment-side-effects [data-ts-color="tarpeyo"]{--ts-med:var(--c-tarpeyo)}
+#treatment-side-effects [data-ts-color="filspari"]{--ts-med:var(--c-filspari)}:root[data-theme=dark] #treatment-side-effects [data-ts-color="filspari"]{--ts-med:var(--c-filspari)}
+#treatment-side-effects [data-ts-color="vanrafia"]{--ts-med:var(--c-vanrafia)}:root[data-theme=dark] #treatment-side-effects [data-ts-color="vanrafia"]{--ts-med:var(--c-vanrafia)}
+#treatment-side-effects [data-ts-color="fabhalta"]{--ts-med:var(--c-fabhalta)}:root[data-theme=dark] #treatment-side-effects [data-ts-color="fabhalta"]{--ts-med:var(--c-fabhalta)}
+#treatment-side-effects [data-ts-color="voyxact"]{--ts-med:var(--c-voyxact)}:root[data-theme=dark] #treatment-side-effects [data-ts-color="voyxact"]{--ts-med:var(--c-voyxact)}
+#treatment-side-effects [data-ts-color="trutakna"]{--ts-med:var(--c-trutakna)}:root[data-theme=dark] #treatment-side-effects [data-ts-color="trutakna"]{--ts-med:var(--c-trutakna)}
 #treatment-side-effects [data-ts-color="ultomiris"]{--ts-med:#197783}:root[data-theme=dark] #treatment-side-effects [data-ts-color="ultomiris"]{--ts-med:#7dd4d6}
 #treatment-side-effects [data-ts-color="prednisone"]{--ts-med:#475569}:root[data-theme=dark] #treatment-side-effects [data-ts-color="prednisone"]{--ts-med:#b5c1d2}
 #treatment-side-effects [data-ts-color="sglt2"]{--ts-med:#077d91}:root[data-theme=dark] #treatment-side-effects [data-ts-color="sglt2"]{--ts-med:#78d7e7}
@@ -2921,4 +2921,4 @@ root.addEventListener('click',e=>{const b=e.target.closest('button[data-ts-selec
 </script><script>
 document.querySelectorAll('[data-npis]').forEach(p=>{p.addEventListener('click',()=>{const data={type:'hcp-flow-select',npis:p.dataset.npis.split(','),label:p.dataset.label};try{if(typeof parent.iganSelectHcpFlow==='function'&&parent.iganSelectHcpFlow(window,data))return}catch{}parent.postMessage(data,location.origin)})});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-npis]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
-</script><script src="/igan/editorial-chart-rows.js?v=20261231-editorial-audit-v1"></script></body></html>
+</script><script src="/igan/editorial-chart-rows.js?v=20261231-editorial-audit-v2"></script></body></html>
