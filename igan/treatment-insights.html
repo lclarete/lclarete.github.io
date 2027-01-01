@@ -1342,7 +1342,27 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
  #treatment-positioning .rx-positioning-panel .line-brand small{font-size:8px;gap:2px}
  #treatment-positioning .rx-positioning-panel .line-brand .base-flag{font-size:6.5px;padding:1px 2px}
 }
-</style><link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-polish-v8"></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
+</style><link rel="stylesheet" data-editorial-sheet="1" href="/igan/editorial-system.css?v=20261231-polish-v8"><style id="ra-policy-editorial">
+html[data-editorial] #access .ra-policy-tables{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px;width:100%}
+html[data-editorial] #access .ra-policy-open{min-width:0;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+html[data-editorial] #access .ra-policy-open h3{margin:0 0 12px!important}
+html[data-editorial] #access .ra-policy-criteria{display:grid;gap:6px;margin:0 0 16px;font-size:13px;line-height:1.45}
+html[data-editorial] #access .ra-policy-criteria>div{display:grid;grid-template-columns:minmax(185px,25%) minmax(0,1fr);gap:12px}
+html[data-editorial] #access .ra-policy-criteria dt{font-weight:600;color:var(--ink)}
+html[data-editorial] #access .ra-policy-criteria dd{margin:0;color:var(--ink2)}
+html[data-editorial] #access .ra-policy-table-wrap{width:100%;min-width:0;overflow-x:auto}
+html[data-editorial] #access .ra-policy-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;font-size:13px!important;background:transparent!important}
+html[data-editorial] #access .ra-policy-table :is(th,td){padding:9px 10px!important;text-align:left!important;vertical-align:middle;border:0!important;border-bottom:1px solid var(--hair)!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;background:transparent!important}
+html[data-editorial] #access .ra-policy-table th{font:500 12px/1.35 'IBM Plex Mono',monospace!important;color:var(--mute)!important;border-bottom:1px solid var(--rule)!important}
+html[data-editorial] #access .ra-policy-table :is(th,td):first-child{padding-left:0!important}
+html[data-editorial] #access .ra-policy-table :is(th,td):last-child{padding-right:0!important}
+html[data-editorial] #access .ra-coverage-table :is(th,td):last-child{text-align:right!important;white-space:nowrap!important}
+html[data-editorial] #access .ra-coverage-table td:last-child{font-family:'IBM Plex Mono',monospace}
+html[data-editorial] #access .ra-policy-open .chart-footer{margin:10px 0 0!important;padding:0!important;border:0!important}
+html[data-editorial] #access .ra-policy-open .chart-footnote{margin:0!important}
+html[data-editorial] #access .ra-policy-open .source{display:inline;margin:0!important}
+@media(max-width:550px){html[data-editorial] #access .ra-policy-criteria>div{grid-template-columns:1fr;gap:2px}html[data-editorial] #access .ra-coverage-table{min-width:440px}html[data-editorial] #access .ra-exclusions-table{min-width:460px}}
+</style></head><body><main class="content"><header class="pagehead"><h1>Treatment Insights</h1></header>
 <section class="chapter" id="clinical"><h2 class="section-heading">Prescriber Needs</h2>
 <div class="grid2 prescriber-top-grid">
 <article class="panel">
@@ -1541,17 +1561,37 @@ main.content{font:inherit;background:var(--bg);color:var(--text)}
 </article>
 <article class="panel ra-pa"><h3>IgAN authorization outcomes · Oklahoma Medicaid</h3><div class="ra-pa-legend"><span><i class="ra-pa-app"></i>Approved</span><span><i class="ra-pa-inc"></i>Incomplete</span><span><i class="ra-pa-den"></i>Denied</span></div><div class="ra-pa-row"><div class="ra-pa-meta"><b>FY2024</b><span>n=29</span></div><div class="ra-pa-bar" role="img" aria-label="FY2024: 17% approved (5), 55% incomplete (16), 28% denied (8)"><div class="ra-pa-seg ra-pa-app" style="flex:17.2"><b>17%</b><small>n=5</small></div><div class="ra-pa-seg ra-pa-inc" style="flex:55.2"><b>55%</b><small>n=16</small></div><div class="ra-pa-seg ra-pa-den" style="flex:27.6"><b>28%</b><small>n=8</small></div></div></div><div class="ra-pa-row"><div class="ra-pa-meta"><b>FY2025</b><span>n=55</span></div><div class="ra-pa-bar" role="img" aria-label="FY2025: 16% approved (9), 46% incomplete (25), 38% denied (21)"><div class="ra-pa-seg ra-pa-app" style="flex:16.4"><b>16%</b><small>n=9</small></div><div class="ra-pa-seg ra-pa-inc" style="flex:45.5"><b>46%</b><small>n=25</small></div><div class="ra-pa-seg ra-pa-den" style="flex:38.2"><b>38%</b><small>n=21</small></div></div></div>
 <footer class="chart-footer"><p class="chart-footnote">All plans, IgAN medication petitions; drug-level outcomes undisclosed (FY2025 paid drugs: Tarpeyo, Filspari).</p><div class="source"><a href="https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2025/may/05142025%20DUR%20packet_UPDATED.pdf#page=338" target="_blank" rel="noopener noreferrer">FY24 DUR</a> · <a href="https://oklahoma.gov/content/dam/ok/en/okhca/docs/about/boards-and-committees/dur/2026/april/04082026%20DUR%20Packet.pdf#page=241" target="_blank" rel="noopener noreferrer">FY25 DUR</a></div></footer></article>
-<article class="panel ra-sequence"><h3>North Dakota Medicaid · coverage sequence</h3>
-<div class="ra-base"><b>3 months · ACEi/ARB + SGLT2i</b><span>Biopsy-confirmed IgAN · persistent proteinuria · eGFR ≥30</span></div>
-<div class="ra-first"><span>Initial targeted options (PA)</span><div class="ra-chip-row"><span class="ra-preference-label">Preferred</span><span class="ra-drug voyxact">Voyxact</span><span class="ra-drug filspari">Filspari</span><span class="ra-preference-label">Non-preferred</span><span class="ra-drug tarpeyo">Tarpeyo</span></div></div>
-<div class="ra-path-header"><span>Unsuccessful trial (6 mo.)</span><span></span><span>Requested therapy</span><span>UPCR</span></div><div class="ra-path"><span class="ra-drug voyxact">Voyxact</span><span class="ra-path-arrow" aria-hidden="true">→</span><span class="ra-drug trutakna">Trutakna</span><span class="ra-threshold">≥1 g/g</span></div><div class="ra-path"><span class="ra-drug filspari">Filspari</span><span class="ra-path-arrow" aria-hidden="true">→</span><span class="ra-drug vanrafia">Vanrafia</span><span class="ra-threshold">≥0.5 g/g</span></div><div class="ra-path"><span class="ra-drug tarpeyo">Tarpeyo + MMF</span><span class="ra-path-arrow" aria-hidden="true">→</span><span class="ra-drug fabhalta">Fabhalta</span><span class="ra-threshold">≥0.5 g/g</span></div>
+</div>
+<div class="ra-policy-tables">
+<article class="ra-policy-open ra-sequence">
+<h3>North Dakota Medicaid · coverage sequence</h3>
+<dl class="ra-policy-criteria">
+<div><dt>Foundational therapy</dt><dd>ACEi/ARB + SGLT2i for 3 months</dd></div>
+<div><dt>Eligibility</dt><dd>Biopsy-confirmed IgAN · persistent proteinuria · eGFR ≥30</dd></div>
+<div><dt>Initial targeted options (PA)</dt><dd><strong>Preferred:</strong> Voyxact, Filspari &nbsp;·&nbsp; <strong>Non-preferred:</strong> Tarpeyo</dd></div>
+</dl>
+<div class="ra-policy-table-wrap"><table class="ra-policy-table ra-coverage-table">
+<colgroup><col style="width:38%"><col style="width:38%"><col style="width:24%"></colgroup>
+<thead><tr><th scope="col">Unsuccessful 6-month trial</th><th scope="col">Requested therapy</th><th scope="col">UPCR threshold</th></tr></thead>
+<tbody><tr><td>Voyxact</td><td><strong>Trutakna</strong></td><td>≥1 g/g</td></tr>
+<tr><td>Filspari</td><td><strong>Vanrafia</strong></td><td>≥0.5 g/g</td></tr>
+<tr><td>Tarpeyo + MMF</td><td><strong>Fabhalta</strong></td><td>≥0.5 g/g</td></tr></tbody>
+</table></div>
 <footer class="chart-footer"><p class="chart-footnote">Tarpeyo payable 9 months every 3 years. Effective Nov 18, 2026; other criteria apply. MMF = mycophenolate mofetil; protein excretion equivalents accepted.</p><div class="source"><a href="https://ndmedicaid.acentra.com/wp-content/uploads/sites/17/2026/11/NDPDL.pdf#page=152" target="_blank" rel="noopener noreferrer">ND PDL, pp. 152–153</a></div></footer></article>
-<article class="panel ra-restrictions"><h3>Concurrent treatment exclusions · selected payers</h3>
-<div class="ra-restrict-row"><div class="ra-policy"><b>North Dakota Medicaid</b><span>Any combination among</span></div><div class="ra-chip-row"><span class="ra-drug fabhalta">Fabhalta</span><span class="ra-drug filspari">Filspari</span><span class="ra-drug vanrafia">Vanrafia</span><span class="ra-drug voyxact">Voyxact</span></div></div>
-<div class="ra-restrict-row"><div class="ra-policy"><b>CareOregon Medicaid</b><span>Requested therapy + any of</span></div><div class="ra-pair"><span class="ra-drug trutakna">Trutakna</span><span class="ra-cross" aria-label="excluded with">×</span><div class="ra-chip-row"><span class="ra-drug tarpeyo">Tarpeyo</span><span class="ra-drug fabhalta">Fabhalta</span></div></div></div>
-<div class="ra-restrict-row"><div class="ra-policy"><b>Neighborhood Health Plan of RI</b><span>Requested therapy + any of</span></div><div class="ra-pair"><span class="ra-drug voyxact">Voyxact</span><span class="ra-cross" aria-label="excluded with">×</span><div class="ra-chip-row"><span class="ra-drug filspari">Filspari</span><span class="ra-drug tarpeyo">Tarpeyo</span><span class="ra-drug vanrafia">Vanrafia</span><span class="ra-drug fabhalta">Fabhalta</span></div></div></div>
+<article class="ra-policy-open ra-restrictions">
+<h3>Concurrent treatment exclusions · selected payers</h3>
+<div class="ra-policy-table-wrap"><table class="ra-policy-table ra-exclusions-table">
+<colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+<thead><tr><th scope="col">Payer</th><th scope="col">Excluded concurrent treatment</th></tr></thead>
+<tbody>
+<tr><td><strong>North Dakota Medicaid</strong></td><td>Any combination among Fabhalta, Filspari, Vanrafia and Voyxact</td></tr>
+<tr><td><strong>CareOregon Medicaid</strong></td><td><strong>Trutakna</strong> with Tarpeyo or Fabhalta</td></tr>
+<tr><td><strong>Neighborhood Health Plan of RI</strong></td><td><strong>Voyxact</strong> with Filspari, Tarpeyo, Vanrafia or Fabhalta</td></tr>
+</tbody>
+</table></div>
 <footer class="chart-footer"><p class="chart-footnote">Plan-specific coverage rules, not clinical contraindications.</p><div class="source"><a href="https://ndmedicaid.acentra.com/wp-content/uploads/sites/17/2026/11/NDPDL.pdf#page=152" target="_blank" rel="noopener noreferrer">ND Medicaid</a> · <a href="https://www.careoregon.org/docs/default-source/providers/pharmacy-resources/pa-criteria/optum/Trutakna.pdf" target="_blank" rel="noopener noreferrer">CareOregon</a> · <a href="https://www.nhpri.org/wp-content/uploads/2026/04/Medicaid_Voyxact_aCAS_20260210.pdf" target="_blank" rel="noopener noreferrer">RI</a></div></footer></article>
-</div></section><section class="chapter" id="decisions"><div class="algorithm" id="treatment-algorithm"><div class="algorithm-heading"><h2 class="section-heading">Treatment Algorithm<span class="algo-hint-pill">Select a therapy or step to explore evidence</span></h2><button class="print-algorithm" type="button" onclick="printTreatmentAlgorithm()">Print algorithm</button></div><div class="algo-quick-pills" aria-label="Inspect RWE by algorithm node"><span>Explore evidence:</span><button type="button" class="aqp-btn" data-rwe="foundational">Line 1: RASi ± SGLT2i</button><button type="button" class="aqp-btn" data-rwe="filspari">Filspari</button><button type="button" class="aqp-btn" data-rwe="vanrafia">Vanrafia</button><button type="button" class="aqp-btn" data-rwe="tarpeyo">Tarpeyo</button><button type="button" class="aqp-btn" data-rwe="trutakna">Trutakna</button><button type="button" class="aqp-btn" data-rwe="voyxact">Voyxact</button><button type="button" class="aqp-btn" data-rwe="fabhalta">Fabhalta</button><button type="button" class="aqp-btn" data-rwe="ultomiris">Ultomiris</button><button type="button" class="aqp-btn" data-rwe="reassess">Reassess / Switch</button></div><section aria-label="Four Pillars and Two-Bucket Model" class="rx-pillars">
+</div>
+</section><section class="chapter" id="decisions"><div class="algorithm" id="treatment-algorithm"><div class="algorithm-heading"><h2 class="section-heading">Treatment Algorithm<span class="algo-hint-pill">Select a therapy or step to explore evidence</span></h2><button class="print-algorithm" type="button" onclick="printTreatmentAlgorithm()">Print algorithm</button></div><div class="algo-quick-pills" aria-label="Inspect RWE by algorithm node"><span>Explore evidence:</span><button type="button" class="aqp-btn" data-rwe="foundational">Line 1: RASi ± SGLT2i</button><button type="button" class="aqp-btn" data-rwe="filspari">Filspari</button><button type="button" class="aqp-btn" data-rwe="vanrafia">Vanrafia</button><button type="button" class="aqp-btn" data-rwe="tarpeyo">Tarpeyo</button><button type="button" class="aqp-btn" data-rwe="trutakna">Trutakna</button><button type="button" class="aqp-btn" data-rwe="voyxact">Voyxact</button><button type="button" class="aqp-btn" data-rwe="fabhalta">Fabhalta</button><button type="button" class="aqp-btn" data-rwe="ultomiris">Ultomiris</button><button type="button" class="aqp-btn" data-rwe="reassess">Reassess / Switch</button></div><section aria-label="Four Pillars and Two-Bucket Model" class="rx-pillars">
 <style>
 
     .rx-pillars .page-sheet {
