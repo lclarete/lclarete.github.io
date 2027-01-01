@@ -576,8 +576,8 @@ html[data-editorial-page="market"] .sec-head h1{
  color:var(--ink)!important;font:700 clamp(26px,3vw,34px)/1.18 var(--ed-sans)!important;letter-spacing:-.035em!important
 }
 html[data-editorial="shell"] #content :is(.org-page>h2,.patient-report>.pi-section:not(#pi-journey)>h2,.summary-group>h2,.atlas>section>h2,.atlas .bio-model>h2,.atlas .bio-overview>h2,.competitive-report .report-section>h2,.am-head>h2){
- font:700 clamp(21px,2.2vw,26px)/1.25 var(--ed-sans)!important;letter-spacing:-.023em!important;color:var(--ink)!important;
- margin:36px 0 18px!important;padding:0 0 8px!important;border:0!important;border-bottom:1px solid var(--hair)!important
+ font:650 var(--igan-section-heading-size)/1.25 var(--ed-sans)!important;letter-spacing:-.02em!important;color:var(--ink)!important;
+ margin:32px 0 20px!important;padding:0 0 8px!important;border:0!important;border-bottom:1px solid var(--hair)!important
 }
 html[data-editorial="shell"] #content .competitive-report .report-section{border:0!important;padding-top:0!important}
 html[data-editorial="shell"] #content .competitive-report :is(.source-box,.subgroup-integrated,.table-panel){
@@ -912,7 +912,7 @@ html[data-editorial] body .d-kpi-label{align-self:end!important;line-height:1.3!
 html[data-editorial] body .d-kpi strong{font-family:var(--ed-mono)!important;align-self:start!important;color:var(--ink)!important;font-size:clamp(22px,2.6vw,30px)!important;white-space:nowrap}
 html[data-editorial] body .d-kpi .d-arrow{right:0!important;top:0!important}
 html[data-editorial] body :is(.d-group,.chapter,.comparison-topic,.staging,.evidence-continuum,.org-section,.pi-section)>h2:not(.ep-title){
- font-family:var(--ed-sans)!important;font-size:clamp(22px,2.5vw,28px)!important;font-weight:650!important;line-height:1.25!important;color:var(--ink)!important;
+ font-family:var(--ed-sans)!important;font-size:var(--igan-section-heading-size)!important;font-weight:650!important;line-height:1.25!important;color:var(--ink)!important;letter-spacing:-.02em!important;
  border:0!important;border-bottom:1px solid var(--hair)!important;padding:0 0 8px!important;margin:32px 0 20px!important;text-wrap:pretty
 }
 html[data-editorial] body .d-group>h2>span{display:none!important}
@@ -1257,7 +1257,7 @@ html[data-editorial="shell"] #content .policy-card a{font:400 12px/1.4 var(--ed-
 /* v8 — final, scoped QA corrections. */
 html[data-editorial="shell"] #content[data-page="intro"] .d-group>h2,
 html[data-editorial="shell"] #content .competitive-report .report-section>h2 {
- font:700 clamp(21px,2.2vw,26px)/1.25 var(--ed-sans)!important;
+ font:650 var(--igan-section-heading-size)/1.25 var(--ed-sans)!important;
  letter-spacing:-.023em!important;
 }
 html[data-editorial="shell"] #content .pi-journey{border:0!important;border-radius:0!important}
@@ -1296,7 +1296,7 @@ html[data-editorial] body #industry-engagement .rec-op-grid .pair-val{
  white-space:nowrap!important;text-align:right!important;font:500 12px/1.3 var(--ed-mono)!important;
  min-width:0!important;max-width:100%!important;overflow:visible!important;
 }
-html[data-editorial] body :is(#clinical,#industry-engagement) .chart-foot-inner{overflow-wrap:anywhere;text-wrap:pretty}
+html[data-editorial] body :is(#clinical,#industry-engagement) .chart-foot-inner{overflow-wrap:normal!important;text-wrap:nowrap!important;white-space:nowrap!important;overflow-x:auto!important}
 html[data-editorial] body #industry-engagement .rec-op-grid .chart-foot-inner{
  max-width:100%;min-width:0;
 }
@@ -1439,7 +1439,7 @@ html[data-editorial-page="hcp"] body #summary .ep-desc{
 }
 html[data-editorial-page="hcp"] body .chapter>h2.section-heading,
 html[data-hcp-directory="true"] body .hcp-directory-only>h2{
- font:650 clamp(22px,2.5vw,28px)/1.25 var(--ed-sans)!important;color:var(--ink)!important;
+ font:650 var(--igan-section-heading-size)/1.25 var(--ed-sans)!important;color:var(--ink)!important;
  border:0!important;border-bottom:1px solid var(--hair)!important;padding:0 0 8px!important;margin:32px 0 20px!important;
 }
 html[data-editorial-page="hcp"] body :is(.panel,.neph-side,figure)>h3{
@@ -1521,4 +1521,27 @@ html[data-editorial] body #treatment-algorithm .algo-hint-pill{display:none!impo
 @media print{
  html[data-editorial] body #treatment-algorithm .algorithm-heading>h2.section-heading{font-size:17pt!important}
  html[data-editorial] body #treatment-algorithm .print-algorithm{display:none!important}
+}
+
+/* Quiet, single-line chart notes. Retain qualifications and source links;
+   in a genuinely narrow column the line scrolls rather than wrapping or clipping. */
+html[data-editorial] body :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail,.chart-footer,.chart-footnote,.note-sm,.col-foot,.section-context,.source-note,.stage-note,.md-note,.map-source,.comparison-notes,.medicaid-note,.ci-note,.pi-foot,.pi-source,.org-caption,.am-note,.am-source,.ni-note,.ix-note,.d-source,.ce-card-source,figcaption,.micro,.source,.chart-context,.note):not(:has(table,svg,button,input,select,details)){
+ white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;text-wrap:nowrap!important;
+ max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+ text-overflow:clip!important;scrollbar-width:thin;
+ font:400 12px/1.45 var(--ed-sans)!important;color:var(--mute)!important;
+}
+html[data-editorial] body :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail,.chart-footer):not(:has(table,svg,button,input,select,details)) :is(.chart-context,.chart-footer,.source,.micro,.note-sm,.chart-footnote,.pi-foot,.org-caption,.am-note,.am-source,.ni-note,.ix-note,.d-source,.ce-card-source,.note,figcaption){
+ display:inline!important;white-space:nowrap!important;overflow:visible!important;margin:0!important;padding:0!important;max-width:none!important;
+}
+html[data-editorial] body :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail,.chart-footer,.note-sm,.col-foot,.section-context,.source-note,.chart-footnote,.source,.micro,.note) a{white-space:nowrap!important}
+html[data-editorial] body .ed-method-details{
+ margin:0 0 16px;padding:0;font:400 12px/1.45 var(--ed-sans);color:var(--mute);
+}
+html[data-editorial] body .ed-method-details>summary{
+ cursor:pointer;width:max-content;max-width:100%;font:500 12px/1.45 var(--ed-sans);color:var(--accent-text);
+}
+html[data-editorial] body .ed-method-details>p{margin:8px 0;white-space:normal;color:var(--ink2)}
+@media print{
+ html[data-editorial] body :is(.chart-foot-inner,.ed-inline-foot,.chart-source-rail,.chart-footer,.chart-footnote,.note-sm,.col-foot,.section-context,.source-note,.stage-note,.md-note,.map-source,.comparison-notes,.medicaid-note,.ci-note,.pi-foot,.pi-source,.org-caption,.am-note,.am-source,.ni-note,.ix-note,.d-source,.ce-card-source,figcaption,.micro,.source,.chart-context,.note){white-space:normal!important;overflow:visible!important}
 }
