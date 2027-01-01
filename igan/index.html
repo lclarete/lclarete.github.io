@@ -1440,16 +1440,7 @@ C['insights/prescribing']={title:'Treatment Algorithm',body:`<article class="sec
       </svg>
     </div>
 
-    <!-- EXCLUSION RULE BAR -->
-    <footer class="exclusion-bar">
-      <strong>Regimen overlap to review:</strong> &nbsp;
-      Filspari ≠ ACEi/ARB &nbsp;·&nbsp;
-      Filspari ≠ Vanrafia &nbsp;·&nbsp;
-      Tarpeyo ≠ Prednisone &nbsp;·&nbsp;
-      Trutakna ≠ Voyxact
-    </footer>
-
-  </div>
+    </div>
 </section>
 </article>
 <section class="rwe-cases" aria-labelledby="rwe-heading">
@@ -2307,7 +2298,7 @@ function mountApprovedTreatment(route) {
     frame.style.visibility = 'visible';
     requestAnimationFrame(() => { if (frame.isConnected) {resize();position(frame);} });
   });
-  frame.src = '/igan/treatment-insights.html?v=20261231-engagement-width-v11';
+  frame.src = '/igan/treatment-insights.html?v=20261231-remove-overlap-v12';
 }
 
 const approvedHcpRoutes={
