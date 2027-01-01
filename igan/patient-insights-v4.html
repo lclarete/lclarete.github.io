@@ -381,6 +381,7 @@ html[data-patient-v4] body .page .class-card{border-top-color:var(--hair)!import
 <div class="page">
 
 <header class="hero">
+  <h1>IgAN Patient Journey</h1>
   <p class="deck">Patient experience, clinical monitoring, treatment decisions, switching and coverage.</p>
   <nav class="jump-nav">
     <a href="#journey">Journey Map</a>
@@ -945,6 +946,8 @@ html[data-patient-v4] body .page .class-card{border-top-color:var(--hair)!import
   let ro;
   const fit=()=>{
     try{const body=original.contentDocument?.body;if(!body)return;
+      const duplicate=body.querySelector('.page-header .header-top h1');
+      if(duplicate&&duplicate.parentElement.style.getPropertyValue('display')!=='none')duplicate.parentElement.style.setProperty('display','none','important');
       const height=Math.ceil(Math.max(body.getBoundingClientRect().height,body.scrollHeight))+2;
       if(height>2&&Math.abs(parseInt(original.style.height||0)-height)>1)original.style.height=height+'px';
     }catch{}
